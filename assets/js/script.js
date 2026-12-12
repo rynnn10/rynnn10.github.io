@@ -93,15 +93,32 @@ projectList.innerHTML = projects.map((p, i) => `
     </button>
   </li>`).join('');
 
+// featured: projects that carry a story (problem, solution, result)
+const featured = $('[data-featured]');
+$('[data-featured-list]').innerHTML = PROJECTS.filter(p => p.story).sort((a, b) => !!b.video - !!a.video).map(p => `
+  <li class="feature">
+    <div class="feature-media">${media(p, 'preload="none"')}</div>
+    <div class="feature-body">
+      <h4 class="h4 notranslate">${p.title}</h4>
+      <p class="project-dialog-tech notranslate">${p.tech}</p>
+      <dl>
+        <dt>Masalah</dt><dd>${p.story.problem}</dd>
+        <dt>Solusi</dt><dd>${p.story.solution}</dd>
+        <dt>Hasil</dt><dd>${p.story.result}</dd>
+      </dl>
+      <button class="service-link" data-open="${p.id}">Lihat detail</button>
+    </div>
+  </li>`).join('');
+
 // preview videos play only while on screen
 if (motion) {
   const watcher = new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting }) => {
     if (isIntersecting) target.play().catch(() => {});
     else target.pause();
   }), { threshold: 0.6 });
-  $$('video', projectList).forEach(v => watcher.observe(v));
+  $$('.projects video').forEach(v => watcher.observe(v));
 } else {
-  $$('.project-card', projectList).forEach(card => {
+  $$('.project-card, .feature').forEach(card => {
     const video = $('video', card);
     if (!video) return;
     card.addEventListener('pointerenter', () => video.play().catch(() => {}));
@@ -127,6 +144,11 @@ const openProject = p => {
   dialog.showModal();
   if (motion) $('video', dialog)?.play().catch(() => {});
 };
+
+featured.addEventListener('click', e => {
+  const btn = e.target.closest('[data-open]');
+  if (btn) openProject(PROJECTS.find(p => p.id === btn.dataset.open));
+});
 
 projectList.addEventListener('click', e => {
   const card = e.target.closest('[data-project]');
@@ -189,6 +211,7 @@ const select = $('[data-select]');
 const filterBtns = $$('[data-filter-btn]');
 
 const setFilter = value => {
+  featured.hidden = value !== 'all';
   filterBtns.forEach(b => b.classList.toggle('active', b.dataset.filterBtn === value));
   $('[data-select-value]').textContent = $(`[data-select-item="${value}"]`).textContent;
   $$('[data-filter-item]').forEach(item =>
@@ -302,7 +325,7 @@ if (motion) {
     });
   }, { threshold: 0.1 });
 
-  $$('.stat, .service-item, .timeline-item, .skills-item, .project-item, .road-item, .gallery-list li, .contact-cards li')
+  $$('.stat, .service-item, .timeline-item, .skills-item, .feature, .project-item, .road-item, .gallery-list li, .contact-cards li')
     .forEach(el => { el.classList.add('reveal'); revealer.observe(el); });
 
   // 3D tilt + glow following the cursor
