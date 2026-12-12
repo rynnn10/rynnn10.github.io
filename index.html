@@ -18,8 +18,8 @@
     (function () {
       var d = document.documentElement, s = {};
       try { s = JSON.parse(localStorage.getItem('settings')) || {}; } catch (e) {}
-      var q = new URLSearchParams(location.search).get('theme');
-      d.dataset.theme = (q === 'light' || q === 'dark' ? q : s.theme) || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      d.dataset.theme = s.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      if (['en', 'ar', 'zh', 'ja'].indexOf(s.lang) > -1) { d.lang = s.lang; d.dir = s.lang === 'ar' ? 'rtl' : 'ltr'; }
       d.dataset.motion = s.motion || (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'on');
     })();
   </script>
@@ -52,7 +52,6 @@
     </div>
     <label class="settings-label" for="lang">Bahasa / Language</label>
     <select id="lang" class="form-input notranslate"></select>
-    <p class="settings-note">Selain bahasa Indonesia, halaman dibuka lewat penerjemah website Google.</p>
   </div>
 
   <main>
@@ -175,7 +174,7 @@
               <div class="service-content-box">
                 <h4 class="h4 service-item-title">Pengembangan Game</h4>
                 <p class="service-item-text">Game web dan Android: catur, teka-teki, arcade, sampai billiard dan monopoli dengan Godot.</p>
-                <button class="service-link" data-goto="game">Lihat <b data-stat="game">0</b> project</button>
+                <button class="service-link" data-goto="game"><span>Lihat project</span> (<b data-stat="game">0</b>)</button>
               </div>
             </li>
             <li class="service-item">
@@ -183,7 +182,7 @@
               <div class="service-content-box">
                 <h4 class="h4 service-item-title">Aplikasi Android</h4>
                 <p class="service-item-text">Aplikasi lapangan: sensus kebun dengan GPS, manajemen panen, dan buku SOP interaktif.</p>
-                <button class="service-link" data-goto="aplikasi">Lihat <b data-stat="aplikasi">0</b> project</button>
+                <button class="service-link" data-goto="aplikasi"><span>Lihat project</span> (<b data-stat="aplikasi">0</b>)</button>
               </div>
             </li>
             <li class="service-item">
@@ -191,7 +190,7 @@
               <div class="service-content-box">
                 <h4 class="h4 service-item-title">Web &amp; PWA</h4>
                 <p class="service-item-text">Web yang membantu pekerjaan: konversi dokumen, laporan foto otomatis, dan dashboard.</p>
-                <button class="service-link" data-goto="web">Lihat <b data-stat="web">0</b> project</button>
+                <button class="service-link" data-goto="web"><span>Lihat project</span> (<b data-stat="web">0</b>)</button>
               </div>
             </li>
             <li class="service-item">
@@ -199,7 +198,7 @@
               <div class="service-content-box">
                 <h4 class="h4 service-item-title">Internet of Things</h4>
                 <p class="service-item-text">ESP8266 dan ESP32 dengan sensor, relay, MQTT, Telegram, dan dashboard pemantauan.</p>
-                <button class="service-link" data-goto="iot">Lihat <b data-stat="iot">0</b> project</button>
+                <button class="service-link" data-goto="iot"><span>Lihat project</span> (<b data-stat="iot">0</b>)</button>
               </div>
             </li>
           </ul>
@@ -209,19 +208,19 @@
           <h3 class="h3 service-title">Kutipan yang Menginspirasi</h3>
           <div class="quote-stage">
             <figure class="quote active">
-              <blockquote>If I have seen further it is by standing on the shoulders of Giants.</blockquote>
+              <blockquote dir="ltr">If I have seen further it is by standing on the shoulders of Giants.</blockquote>
               <figcaption><span class="quote-avatar notranslate">IN</span><span><b class="notranslate">Isaac Newton</b><small>Surat kepada Robert Hooke, 1675</small></span></figcaption>
             </figure>
             <figure class="quote">
-              <blockquote>Talk is cheap. Show me the code.</blockquote>
+              <blockquote dir="ltr">Talk is cheap. Show me the code.</blockquote>
               <figcaption><span class="quote-avatar notranslate">LT</span><span><b class="notranslate">Linus Torvalds</b><small>Milis kernel Linux, 2000</small></span></figcaption>
             </figure>
             <figure class="quote">
-              <blockquote>We can only see a short distance ahead, but we can see plenty there that needs to be done.</blockquote>
+              <blockquote dir="ltr">We can only see a short distance ahead, but we can see plenty there that needs to be done.</blockquote>
               <figcaption><span class="quote-avatar notranslate">AT</span><span><b class="notranslate">Alan Turing</b><small>Computing Machinery and Intelligence, 1950</small></span></figcaption>
             </figure>
             <figure class="quote">
-              <blockquote>The Analytical Engine weaves algebraical patterns just as the Jacquard loom weaves flowers and leaves.</blockquote>
+              <blockquote dir="ltr">The Analytical Engine weaves algebraical patterns just as the Jacquard loom weaves flowers and leaves.</blockquote>
               <figcaption><span class="quote-avatar notranslate">AL</span><span><b class="notranslate">Ada Lovelace</b><small>Catatan tentang Analytical Engine, 1843</small></span></figcaption>
             </figure>
           </div>
@@ -463,6 +462,7 @@
     <img id="popupImage" src="./assets/images/PP.jpg" alt="">
   </div>
 
+  <script src="./assets/js/i18n.js"></script>
   <script src="./assets/js/projects.js"></script>
   <script src="./assets/js/script.js"></script>
   <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>

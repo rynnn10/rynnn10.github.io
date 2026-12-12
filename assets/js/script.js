@@ -38,27 +38,32 @@ $$('[data-motion-btn]').forEach(btn => btn.addEventListener('click', () => {
 markSettings();
 readAccent();
 
-// language: Indonesian is the source. Other languages open the page through Google's website
-// translator (translate.goog), which covers every language without shipping dictionaries.
-const languages = ['id', 'en', 'ms', 'jv', 'su', 'ar', 'zh-CN', 'zh-TW', 'ja', 'ko', 'hi', 'bn', 'ta', 'th', 'vi', 'tl', 'km', 'my', 'lo',
-  'es', 'pt', 'fr', 'de', 'it', 'nl', 'ru', 'uk', 'pl', 'cs', 'ro', 'hu', 'el', 'sv', 'no', 'da', 'fi', 'tr', 'fa', 'ur', 'iw', 'sw', 'am', 'zu', 'af'];
-const SITE = 'rynnn10.github.io';
+// language: Indonesian is the source text, translations live in i18n.js
+const lang = root.lang;
+const column = LANGUAGES.findIndex(([code]) => code === lang);
+const dict = new Map(I18N.map(row => [row[0], row[column]]));
+const t = text => dict.get(text) || text;
+
+const translate = el => {
+  if (lang === 'id') return;
+  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  for (let node; (node = walker.nextNode());) {
+    const text = node.nodeValue.replace(/\s+/g, ' ').trim();
+    if (dict.has(text)) node.nodeValue = dict.get(text);
+  }
+  el.querySelectorAll('[placeholder], [aria-label], [title], [alt]').forEach(e => {
+    ['placeholder', 'aria-label', 'title', 'alt'].forEach(name => {
+      if (dict.has(e.getAttribute(name))) e.setAttribute(name, dict.get(e.getAttribute(name)));
+    });
+  });
+};
+
 const langSelect = $('#lang');
-const currentLang = new URLSearchParams(location.search).get('_x_tr_tl') || 'id';
-
-langSelect.innerHTML = languages.map(code => {
-  const tag = code === 'iw' ? 'he' : code;
-  const name = new Intl.DisplayNames([tag], { type: 'language' }).of(tag);
-  return `<option value="${code}">${name}</option>`;
-}).join('');
-langSelect.value = currentLang;
-
+langSelect.innerHTML = LANGUAGES.map(([code, name]) => `<option value="${code}">${name}</option>`).join('');
+langSelect.value = lang;
 langSelect.addEventListener('change', () => {
-  const lang = langSelect.value;
-  // theme goes along because the translated page is a different origin with its own storage
-  location.href = lang === 'id'
-    ? `https://${SITE}/?theme=${root.dataset.theme}`
-    : `https://${SITE.replaceAll('.', '-')}.translate.goog/?theme=${root.dataset.theme}&_x_tr_sl=id&_x_tr_tl=${lang}&_x_tr_hl=${lang}`;
+  saveSetting('lang', langSelect.value);
+  location.reload();
 });
 
 
@@ -132,8 +137,7 @@ const openProject = p => {
   $('[data-dialog-media]').innerHTML = media(p, `controls ${motion ? 'autoplay' : ''}`);
   $('[data-dialog-title]').textContent = p.title;
   $('[data-dialog-tech]').textContent = p.tech;
-  // fresh element each time so Google Translate picks the new text up
-  $('[data-dialog-desc]').innerHTML = `<span>${p.desc}</span>`;
+  $('[data-dialog-desc]').textContent = p.desc;
 
   [['play', p.play && `./projects/${p.id}/index.html`], ['apk', p.apk], ['link', p.link]].forEach(([name, href]) => {
     const a = $(`[data-dialog-${name}]`);
@@ -141,6 +145,7 @@ const openProject = p => {
     if (href) a.href = href;
   });
 
+  translate(dialog);
   dialog.showModal();
   if (motion) $('video', dialog)?.play().catch(() => {});
 };
@@ -191,7 +196,7 @@ skillList.innerHTML = skills.map(s => `
   <li class="skills-item">
     <div class="title-wrapper">
       <h5 class="h5">${s.name}</h5>
-      <data value="${s.list.length}">${s.list.length} project</data>
+      <data value="${s.list.length}">${s.list.length} ${t('project')}</data>
     </div>
     <div class="skill-progress-bg">
       <div class="skill-progress-fill" style="width: ${s.list.length / skills[0].list.length * 100}%;"></div>
@@ -247,7 +252,7 @@ $('[data-sidebar-btn]').addEventListener('click', () => sidebar.classList.toggle
 
 const quotes = $$('.quote');
 const dots = $('[data-quote-dots]');
-dots.innerHTML = [...quotes].map((_, i) => `<button aria-label="Kutipan ${i + 1}"></button>`).join('');
+dots.innerHTML = [...quotes].map((_, i) => `<button aria-label="${t('Kutipan')} ${i + 1}"></button>`).join('');
 let quote = 0;
 const showQuote = n => {
   quote = (n + quotes.length) % quotes.length;
@@ -266,7 +271,7 @@ const preview = $('[data-preview]');
 
 const waText = () => {
   const data = new FormData(form);
-  return `Halo Riyan, saya ${data.get('fullname') || '…'}.\nTopik: ${data.get('topic')}\n\n${data.get('message') || '…'}`;
+  return `${t('Halo Riyan, saya')} ${data.get('fullname') || '…'}.\n${t('Topik')}: ${t(data.get('topic'))}\n\n${data.get('message') || '…'}`;
 };
 const updatePreview = () => { preview.textContent = waText(); };
 form.addEventListener('input', updatePreview);
@@ -304,6 +309,10 @@ document.addEventListener('keydown', e => {
 document.addEventListener('click', e => {
   if (!select.contains(e.target)) select.classList.remove('active');
 });
+
+
+// everything static and rendered is in place now
+translate(document.body);
 
 
 /* ---------- animations ---------- */
