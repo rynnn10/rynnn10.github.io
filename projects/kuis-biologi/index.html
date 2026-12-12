@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1e4d2b" />
+    <meta
+      name="description"
+      content="Kuis Biologi Interaktif dengan Penjelasan dan Suara"
+    />
+    <title>Kuis Biologi Interaktif</title>
+
+    <link rel="manifest" href="manifest.json" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body class="h-full">
+    <audio
+      id="sfx-correct"
+      src="https://assets.mixkit.co/active_storage/sfx/2000/2000-preview.mp3"
+    ></audio>
+    <audio
+      id="sfx-wrong"
+      src="https://assets.mixkit.co/active_storage/sfx/2003/2003-preview.mp3"
+    ></audio>
+    <audio
+      id="sfx-click"
+      src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3"
+    ></audio>
+    <audio
+      id="sfx-win"
+      src="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.mp3"
+    ></audio>
+
+    <div class="app-wrapper">
+      <div class="floating-cells" id="floatingCells"></div>
+      <div class="floating-leaves" id="floatingLeaves"></div>
+
+      <button id="settingsBtn" class="modern-settings-btn">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <main class="container">
+        <div id="startScreen" class="start-screen">
+          <div class="header">
+            <h1 class="title" id="quizTitle">BIO-QUIZ</h1>
+            <div class="subtitle">Eksplorasi Sains & Kehidupan</div>
+            <div class="emoji-header animate-pulse">🧬</div>
+          </div>
+
+          <div class="info-card">
+            <p class="font-semibold text-lg text-green-900">
+              Halo, Calon Ilmuwan!
+            </p>
+            <p class="text-sm mt-1 text-gray-600">
+              Pilih levelmu dan buktikan wawasan biologimu.
+            </p>
+          </div>
+
+          <div class="difficulty-selector">
+            <button class="difficulty-btn" data-level="mudah">
+              <div class="icon-clean bg-green-100 text-green-600">1</div>
+              <div class="text">
+                <strong>Mudah</strong>
+                <span>Dasar Biologi</span>
+              </div>
+            </button>
+            <button class="difficulty-btn" data-level="sedang">
+              <div class="icon-clean bg-yellow-100 text-yellow-600">2</div>
+              <div class="text">
+                <strong>Sedang</strong>
+                <span>Konsep Sel & Organ</span>
+              </div>
+            </button>
+            <button class="difficulty-btn" data-level="sulit">
+              <div class="icon-clean bg-red-100 text-red-600">3</div>
+              <div class="text">
+                <strong>Sulit</strong>
+                <span>Genetika & Molekuler</span>
+              </div>
+            </button>
+          </div>
+
+          <button class="start-btn" id="startBtn" disabled>
+            MULAI <i class="fas fa-play ml-2"></i>
+          </button>
+        </div>
+
+        <div id="quizScreen" class="hidden">
+          <div class="quiz-header">
+            <div class="score-pill">
+              <i class="fas fa-star text-yellow-500 mr-1"></i>
+              <span id="score">0</span>
+            </div>
+            <div class="progress-pill">
+              <span id="currentQNum">1</span> /
+              <span id="totalQuestions">0</span>
+            </div>
+          </div>
+
+          <div class="progress-bar-bg">
+            <div id="progressBar" class="progress-bar-fill"></div>
+          </div>
+
+          <div class="question-card">
+            <div class="question-text" id="questionText"></div>
+            <div class="answers-grid" id="answersGrid"></div>
+
+            <div id="explanationBox" class="explanation-box hidden">
+              <div class="explanation-title">
+                <i class="fas fa-info-circle"></i> Penjelasan:
+              </div>
+              <p id="explanationText"></p>
+            </div>
+          </div>
+
+          <button class="next-btn" id="nextBtn" disabled>
+            Lanjut <i class="fas fa-arrow-right ml-2"></i>
+          </button>
+        </div>
+
+        <div id="completionScreen" class="hidden">
+          <div class="header">
+            <h2 class="title">Selesai!</h2>
+          </div>
+          <div class="badge">
+            <div class="badge-emoji">🏆</div>
+            <div class="badge-title" id="achievementTitle">Ahli Biologi</div>
+
+            <div class="final-stats">
+              <div class="stat-item">
+                <span class="stat-label">Skor</span>
+                <span class="stat-value" id="finalScore">0</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Benar</span>
+                <span class="stat-value text-green-600" id="finalCorrectCount"
+                  >0</span
+                >
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Salah</span>
+                <span class="stat-value text-red-500" id="finalWrongCount"
+                  >0</span
+                >
+              </div>
+            </div>
+          </div>
+          <p class="welcome-text mb-4" id="completionMessage"></p>
+
+          <div class="action-buttons">
+            <button class="secondary-btn" id="homeBtn">
+              <i class="fas fa-home mr-2"></i> Menu Utama
+            </button>
+            <button class="start-btn" id="restartBtn">
+              <i class="fas fa-redo mr-2"></i> Main Lagi
+            </button>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <div id="settingsModal" class="modal-overlay hidden">
+      <div class="modal-content modern-modal">
+        <div class="modal-header">
+          <h3>Menu Game</h3>
+          <button id="closeSettings" class="close-btn">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <div class="tabs-nav">
+            <button class="tab-btn active" data-tab="settings">
+              Pengaturan
+            </button>
+            <button class="tab-btn" data-tab="info">Info Game</button>
+          </div>
+
+          <div id="tab-settings" class="tab-content active">
+            <div class="setting-group">
+              <label class="setting-label"
+                ><i class="fas fa-volume-up"></i> Suara Efek</label
+              >
+              <label class="switch">
+                <input type="checkbox" id="sfxToggle" checked />
+                <span class="slider round"></span>
+              </label>
+            </div>
+
+            <div class="setting-group mt-4">
+              <label class="setting-label"
+                ><i class="fas fa-list-ol"></i> Jumlah Soal</label
+              >
+              <div class="range-container">
+                <input
+                  type="range"
+                  min="5"
+                  max="20"
+                  step="5"
+                  value="10"
+                  class="range-slider"
+                  id="questionCountSlider"
+                />
+                <span id="questionCountDisplay" class="range-value">10</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="tab-info" class="tab-content hidden">
+            <div class="info-section">
+              <h4>
+                <i class="fas fa-gamepad text-green-600"></i> Cara Bermain
+              </h4>
+              <ul class="info-list">
+                <li>Pilih tingkat kesulitan (Mudah/Sedang/Sulit).</li>
+                <li>Jawab pertanyaan dengan memilih opsi yang benar.</li>
+                <li>Dapatkan poin dan pelajari faktanya!</li>
+              </ul>
+            </div>
+            <div class="info-section mt-4 border-t pt-4">
+              <h4><i class="fas fa-code text-blue-600"></i> Developer</h4>
+              <p class="text-sm text-gray-600">
+                Aplikasi ini dibuat sebagai media pembelajaran interaktif
+                Biologi berbasis PWA (Progressive Web App).
+              </p>
+              <p class="text-xs text-gray-400 mt-2">Versi 2.0.0 (Updated)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js");
+        });
+      }
+    </script>
+  </body>
+</html>

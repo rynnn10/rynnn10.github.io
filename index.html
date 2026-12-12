@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Riyan — Programmer, Game & IoT Developer</title>
+  <meta name="description" content="Portofolio Riyan: game, aplikasi, web, dan project IoT dari Sumatera Utara.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rynnn10.github.io/">
+  <meta property="og:title" content="Riyan — Programmer, Game & IoT Developer">
+  <meta property="og:description" content="Game, aplikasi, web, dan project IoT. Sebagian bisa langsung dimainkan.">
+  <meta property="og:image" content="https://rynnn10.github.io/assets/images/PP.jpg">
+
+  <!--
+    - favicon
+  -->
+  <link rel="shortcut icon" href="./assets/images/my-avatar.png" type="image/x-icon">
+
+  <!--
+    - custom css link
+  -->
+  <link rel="stylesheet" href="./assets/css/style.css">
+
+  <!--
+    - google font link
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+     .nama {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nama .riyan {
+      display: inline-block;
+      font-family:'Times New Roman', Times, serif;
+      font-size: 30px;
+      letter-spacing: 3px;
+      text-shadow: none;
+      animation: animate 1s infinite linear;
+    }
+
+    @keyframes animate{
+      0%{
+        color: #484844;
+        text-shadow: none;
+      }
+      18%{
+        color: #484844;
+        text-shadow: none;
+      }
+      20%{
+        color: #fff900;
+        text-shadow: 0 0 7px #fff900, 0 0 20px #ff6c00;
+      }
+      30%{
+        color: #484844;
+        text-shadow: none;
+      }
+      35%{
+        color: #fff900;
+        text-shadow: 0 0 7px #fff900, 0 0 20px #ff6c00;
+      }
+      70%{
+        color: #484844;
+        text-shadow: none;
+      }
+      85%{
+        color: #fff900;
+        text-shadow: 0 0 7px #fff900, 0 0 20px #ff6c00;
+      }
+      90%{
+        color: #484844;
+        text-shadow: none;
+      }
+      100%{
+        color: #484844;
+        text-shadow: none;
+      }
+    }
+
+    .nama .riyan:nth-child(1){
+      animation-delay: .2s;
+    }
+    .nama .riyan:nth-child(2){
+      animation-delay: .4s;
+    }
+    .nama .riyan:nth-child(3){
+      animation-delay: .6s;
+    }
+    .nama .riyan:nth-child(4){
+      animation-delay: .8s;
+    }
+    .nama .riyan:nth-child(5){
+      animation-delay: 1s;
+    }
+    .nama .riyan:nth-child(6){
+      animation-delay: 1.2s;
+    }
+    .nama .riyan:nth-child(7){
+      animation-delay: 1.4s;
+    }
+  </style>
+</head>
+
+<body>
+
+  <canvas id="bg" aria-hidden="true"></canvas>
+
+  <!--
+    - #MAIN
+  -->
+
+  <main>
+
+    <!--
+      - #SIDEBAR
+    -->
+
+    <aside class="sidebar" data-sidebar>
+
+      <div class="sidebar-info">
+
+        <figure class="avatar-box" >                   
+            <img id="pp" src="./assets/images/PP.jpg" alt="Riyan" width="80" style="outline: none;">
+        </figure>
+        <div class="popup" id="popup">
+          <img id="popupImage" src="./assets/images/PP.jpg" alt="Popup Image" style="display: none;">
+        </div>
+        
+
+        <div class="info-content">
+          <h1 class="name nama" aria-label="Riyan">
+            <span class="riyan" aria-hidden="true">R</span>
+            <span class="riyan" aria-hidden="true">I</span>
+            <span class="riyan" aria-hidden="true">Y</span>
+            <span class="riyan" aria-hidden="true">A</span>
+            <span class="riyan" aria-hidden="true">N</span>
+          </h1>
+
+          <p class="title"><span data-typing>Programmer</span></p>
+        </div>
+
+        <button class="info_more-btn" data-sidebar-btn>
+          <span>Show Contacts</span>
+
+          <ion-icon name="chevron-down"></ion-icon>
+        </button>
+
+      </div>
+
+      <div class="sidebar-info_more">
+
+        <div class="separator"></div>
+
+        <ul class="contacts-list">
+
+          <li class="contact-item">
+
+            <div class="icon-box">
+              <ion-icon name="mail-outline"></ion-icon>
+            </div>
+
+            <div class="contact-info">
+              <p class="contact-title">Email</p>
+
+              <a href="mailto:bbgriyanaza@gmail.com" class="contact-link">bbgriyanaza@gmail.com</a>
+            </div>
+
+          </li>
+
+          <li class="contact-item">
+
+            <div class="icon-box">
+              <ion-icon name="phone-portrait-outline"></ion-icon>
+            </div>
+
+            <div class="contact-info">
+              <p class="contact-title">Phone</p>
+
+              <a href="tel:+6282275894842" class="contact-link">+62 (822) 758-94842</a>
+            </div>
+
+          </li>
+
+          <li class="contact-item">
+
+            <div class="icon-box">
+              <ion-icon name="calendar-outline"></ion-icon>
+            </div>
+
+            <div class="contact-info">
+              <p class="contact-title">Birthday</p>
+
+              <time datetime="2004-06-10">June 10, 2004</time>
+            </div>
+
+          </li>
+
+          <li class="contact-item">
+
+            <div class="icon-box">
+              <ion-icon name="location-outline"></ion-icon>
+            </div>
+
+            <div class="contact-info">
+              <p class="contact-title">Location</p>
+
+              <address>Padang Lawas, Sumatera Utara, Indonesia</address>
+            </div>
+
+          </li>
+
+        </ul>
+
+        <div class="separator"></div>
+
+        <ul class="social-list">
+
+          <li class="social-item">
+            <a href="https://www.facebook.com/riyangmng" class="social-link" target="_blank" rel="noopener noreferrer">
+              <ion-icon name="logo-facebook"></ion-icon>
+            </a>
+          </li>
+
+          <li class="social-item">
+            <a href="https://youtube.com/@rynnnnn10" class="social-link" target="_blank" rel="noopener noreferrer">
+              <ion-icon name="logo-youtube"></ion-icon>
+            </a>
+          </li>
+
+          <li class="social-item">
+            <a href="https://instagram.com/rynnn_10" class="social-link" target="_blank" rel="noopener noreferrer">
+              <ion-icon name="logo-instagram"></ion-icon>
+            </a>
+          </li>
+
+        </ul>
+
+      </div>
+
+    </aside>
+
+
+
+
+
+    <!--
+      - #main-content
+    -->
+
+    <div class="main-content">
+
+      <!--
+        - #NAVBAR
+      -->
+
+      <nav class="navbar">
+
+        <ul class="navbar-list">
+
+          <li class="navbar-item">
+            <button class="navbar-link active" data-nav-link="about">About</button>
+          </li>
+
+          <li class="navbar-item">
+            <button class="navbar-link" data-nav-link="resume">Resume</button>
+          </li>
+
+          <li class="navbar-item">
+            <button class="navbar-link" data-nav-link="portfolio">Portfolio</button>
+          </li>
+
+          <li class="navbar-item">
+            <button class="navbar-link" data-nav-link="blog">Blog</button>
+          </li>
+
+          <li class="navbar-item">
+            <button class="navbar-link" data-nav-link="contact">Contact</button>
+          </li>
+
+        </ul>
+
+      </nav>
+
+
+
+
+
+      <!--
+        - #ABOUT
+      -->
+
+      <article class="about  active" data-page="about">
+
+        <header>
+          <h2 class="h2 article-title">About me</h2>
+        </header>
+
+        <section class="about-text">
+          <p>
+            I am a Programmer from North Sumatra. Currently studying at a university. I like learning new things about technology.
+          </p>
+
+          <p>
+            I'm still learning how to build an attractive website. But I only study when I have free time. My goal in creating this web design is to convey my message and identity in the most creative way possible.
+          </p>
+        </section>
+
+
+        <!--
+          - service
+        -->
+
+        <section class="service">
+
+          <h3 class="h3 service-title">What i'm doing</h3>
+
+          <ul class="service-list">
+
+            <li class="service-item">
+
+              <div class="service-icon-box">
+                <img src="./assets/images/icon-design.svg" alt="design icon" width="40">
+              </div>
+
+              <div class="service-content-box">
+                <h4 class="h4 service-item-title">Web design</h4>
+
+                <p class="service-item-text">
+                  Study the most modern and high-quality designs created for a professional level.
+                </p>
+              </div>
+
+            </li>
+
+            <li class="service-item">
+
+              <div class="service-icon-box">
+                <img src="./assets/images/game.svg" alt="Web development icon" width="40">
+              </div>
+
+              <div class="service-content-box">
+                <h4 class="h4 service-item-title">Game Development</h4>
+
+                <p class="service-item-text">
+                  Learn to make a game website to become a game development.
+                </p>
+              </div>
+
+            </li>
+
+            <li class="service-item">
+
+              <div class="service-icon-box">
+                <img src="./assets/images/icon-app.svg" alt="mobile app icon" width="40">
+              </div>
+
+              <div class="service-content-box">
+                <h4 class="h4 service-item-title">Mobile apps</h4>
+
+                <p class="service-item-text">
+                  Study professional development of applications for iOS and Android.
+                </p>
+              </div>
+
+            </li>
+
+            <li class="service-item">
+
+              <div class="service-icon-box">
+                <img src="./assets/images/icon-photo.svg" alt="camera icon" width="40">
+              </div>
+
+              <div class="service-content-box">
+                <h4 class="h4 service-item-title">Photography</h4>
+
+                <p class="service-item-text">
+                  I like to edit photos to make them high quality from any category.                                                       
+                </p>
+              </div>
+
+            </li>
+
+          </ul>
+
+        </section>
+
+
+        <!--
+          - testimonials
+        -->
+
+        <section class="testimonials">
+
+          <h3 class="h3 testimonials-title">Testimonials</h3>
+
+          <ul class="testimonials-list has-scrollbar">
+
+            <li class="testimonials-item">
+              <div class="content-card" data-testimonials-item>
+
+                <figure class="testimonials-avatar-box">
+                  <img src="./assets/images/avatar-1.png" alt="Nikola Tesla" width="60" data-testimonials-avatar>
+                </figure>
+
+                <h4 class="h4 testimonials-item-title" data-testimonials-title>Nikola Tesla</h4>
+
+                <div class="testimonials-text" data-testimonials-text>
+                  <p>
+                    "If you want to discover the secrets behind the universe, think about energy, frequency and vibration"                                                  
+                  </p>
+                </div>
+
+              </div>
+            </li>
+
+            <li class="testimonials-item">
+              <div class="content-card" data-testimonials-item>
+
+                <figure class="testimonials-avatar-box">
+                  <img src="./assets/images/avatar-2.png" alt="Albert Einstein" width="60" data-testimonials-avatar>
+                </figure>
+
+                <h4 class="h4 testimonials-item-title" data-testimonials-title>Albert Einstein</h4>
+                <div class="testimonials-text" data-testimonials-text>
+                  <p>
+                    "Everybody is a genius. But if you judge a fish by its ability to climb a tree, it will live its whole life believing that it is stupid"
+                  </p>
+                </div>
+
+              </div>
+            </li>
+
+            <li class="testimonials-item">
+              <div class="content-card" data-testimonials-item>
+
+                <figure class="testimonials-avatar-box">
+                  <img src="./assets/images/avatar-3.png" alt="Isaac Newton" width="60" data-testimonials-avatar>
+                </figure>
+
+                <h4 class="h4 testimonials-item-title" data-testimonials-title>Isaac Newton</h4>
+
+                <div class="testimonials-text" data-testimonials-text>
+                  <p>
+                    "Truth is always found in simplicity, not in variety and complexity"                                                           
+                  </p>
+                </div>
+
+              </div>
+            </li>
+
+            <li class="testimonials-item">
+              <div class="content-card" data-testimonials-item>
+
+                <figure class="testimonials-avatar-box">
+                  <img src="./assets/images/avatar-4.png" alt="Bill Gates" width="60" data-testimonials-avatar>
+                </figure>
+
+                <h4 class="h4 testimonials-item-title" data-testimonials-title>Bill Gates</h4>
+
+                <div class="testimonials-text" data-testimonials-text>
+                  <p>
+                    "I lost everything in all subject tests but my friend managed to do everything. Now he is an engineer at Microsoft and I am the owner."
+                  </p>
+                </div>
+
+              </div>
+            </li>
+
+          </ul>
+
+        </section>
+
+
+        <!--
+          - testimonials modal
+        -->
+
+        <div class="modal-container" data-modal-container>
+
+          <div class="overlay" data-overlay></div>
+
+          <section class="testimonials-modal">
+
+            <button class="modal-close-btn" data-modal-close-btn>
+              <ion-icon name="close-outline"></ion-icon>
+            </button>
+
+            <div class="modal-img-wrapper">
+              <figure class="modal-avatar-box">
+                <img src="./assets/images/avatar-1.png" alt="Nikola Tesla" width="80" data-modal-img>
+              </figure>
+
+              <img src="./assets/images/icon-quote.svg" alt="quote icon">
+            </div>
+
+            <div class="modal-content">
+
+              <h4 class="h3 modal-title" data-modal-title>Nikola Tesla</h4>
+              <div data-modal-text>
+                <p>
+                  "If you want to discover the secrets behind the universe, think about energy, frequency and vibration"
+                </p>
+              </div>
+
+            </div>
+
+          </section>
+
+        </div>
+
+      </article>
+
+
+
+
+
+      <!--
+        - #RESUME
+      -->
+
+      <article class="resume" data-page="resume">
+
+        <header>
+          <h2 class="h2 article-title">Resume</h2>
+        </header>
+
+        <section class="timeline">
+
+          <div class="title-wrapper">
+            <div class="icon-box"  style="z-index: 0;">
+              <ion-icon name="book-outline"></ion-icon>
+            </div>
+
+            <h3 class="h3">Education</h3>
+          </div>
+
+          <ol class="timeline-list">
+
+            <li class="timeline-item">
+
+              <h4 class="h4 timeline-item-title">Vocational School</h4>
+
+              <span>2020 — 2023</span>
+
+              <p class="timeline-text">
+                at SMKN 1 SOSA
+              </p>
+
+            </li>
+
+            <li class="timeline-item">
+
+              <h4 class="h4 timeline-item-title">Junior High School</h4>
+
+              <span>2017 — 2020</span>
+
+              <p class="timeline-text">
+                at SMPN 1 HUTRAJA TINGGI
+              </p>
+
+            </li>
+
+            <li class="timeline-item">
+
+              <h4 class="h4 timeline-item-title">grade school</h4>
+
+              <span>2014 — 2017</span>
+
+              <p class="timeline-text">
+                at SDN 0715 UJUNG BATU IV
+              </p>
+
+            </li>
+
+          </ol>
+
+        </section>
+
+        <section class="timeline">
+
+          <div class="title-wrapper">
+            <div class="icon-box"  style="z-index: 0;">
+              <ion-icon name="trophy-outline"></ion-icon>
+            </div>
+
+            <h3 class="h3">Experience</h3>
+          </div>
+
+          <ol class="timeline-list">
+
+            <li class="timeline-item">
+
+              <h4 class="h4 timeline-item-title">Academic Achievement</h4>
+
+              <!-- <span>2014 — 2017</span> -->
+
+              <p class="timeline-text">
+                Always gets first rank in class
+              </p>
+
+            </li>
+            <li class="timeline-item">
+
+              <h4 class="h4 timeline-item-title">Math Olympiad</h4>
+
+              <!-- <span>2014 — 2017</span> -->
+
+              <p class="timeline-text">
+                Only made it into the top ten
+              </p>
+
+            </li>
+
+          </ol>
+
+        </section>
+
+        <section class="skill">
+
+          <h3 class="h3 skills-title">My skills</h3>
+
+          <ul class="skills-list content-card"  style="z-index: 0;">
+
+            <li class="skills-item">
+
+              <div class="title-wrapper">
+                <h5 class="h5">Math logic</h5>
+                <data value="70">70%</data>
+              </div>
+
+              <div class="skill-progress-bg">
+                <div class="skill-progress-fill" style="width: 70%;"></div>
+              </div>
+
+            </li>
+
+            <li class="skills-item">
+
+              <div class="title-wrapper">
+                <h5 class="h5">HTML</h5>
+                <data value="60">60%</data>
+              </div>
+
+              <div class="skill-progress-bg">
+                <div class="skill-progress-fill" style="width: 60%;"></div>
+              </div>
+
+            </li>
+
+            <li class="skills-item">
+
+              <div class="title-wrapper">
+                <h5 class="h5"> CSS</h5>
+                <data value="50">50%</data>
+              </div>
+
+              <div class="skill-progress-bg">
+                <div class="skill-progress-fill" style="width: 50%;"></div>
+              </div>
+
+            </li>
+
+            <li class="skills-item">
+
+              <div class="title-wrapper">
+                <h5 class="h5">JAVASCRIPT</h5>
+                <data value="10">10%</data>
+              </div>
+
+              <div class="skill-progress-bg">
+                <div class="skill-progress-fill" style="width: 10%;"></div>
+              </div>
+
+            </li>
+
+          </ul>
+
+        </section>
+
+      </article>
+
+
+
+
+
+      <!--
+        - #PORTFOLIO
+      -->
+
+      <article class="portfolio" data-page="portfolio">
+
+        <header>
+          <h2 class="h2 article-title">Portfolio</h2>
+        </header>
+
+        <section class="projects">
+
+          <ul class="filter-list">
+
+            <li class="filter-item">
+              <button class="active" data-filter-btn>All</button>
+            </li>
+
+            <li class="filter-item">
+              <button data-filter-btn>Game</button>
+            </li>
+
+            <li class="filter-item">
+              <button data-filter-btn>Aplikasi</button>
+            </li>
+
+            <li class="filter-item">
+              <button data-filter-btn>Web</button>
+            </li>
+
+            <li class="filter-item">
+              <button data-filter-btn>IoT</button>
+            </li>
+
+          </ul>
+
+          <div class="filter-select-box">
+
+            <button class="filter-select" data-select>
+
+              <div class="select-value" data-selecct-value>Select category</div>
+
+              <div class="select-icon">
+                <ion-icon name="chevron-down"></ion-icon>
+              </div>
+
+            </button>
+
+            <ul class="select-list">
+
+              <li class="select-item">
+                <button data-select-item>All</button>
+              </li>
+
+              <li class="select-item">
+                <button data-select-item>Game</button>
+              </li>
+
+              <li class="select-item">
+                <button data-select-item>Aplikasi</button>
+              </li>
+
+              <li class="select-item">
+                <button data-select-item>Web</button>
+              </li>
+
+              <li class="select-item">
+                <button data-select-item>IoT</button>
+              </li>
+
+            </ul>
+
+          </div>
+
+          <ul class="project-list" data-project-list></ul>
+
+        </section>
+
+      </article>
+
+
+
+
+
+      <!--
+        - #BLOG
+      -->
+
+      <article class="blog" data-page="blog">
+
+        <header>
+          <h2 class="h2 article-title">Blog</h2>
+        </header>
+
+        <section class="blog-posts">
+
+          <ul class="blog-posts-list">
+
+            <li class="blog-post-item">
+              <a href="./assets/images/blog-1.jpg">
+
+                <figure class="blog-banner-box">
+                  <img src="./assets/images/blog-1.jpg" alt="Sunset in the afternoon" loading="lazy">
+                </figure>
+
+                <div class="blog-content">
+
+                  <div class="blog-meta">
+                    <p class="blog-category">Sunset</p>
+
+                    <span class="dot"></span>
+
+                    <time datetime="2023-05-01">May 1, 2023</time>
+                  </div>
+
+                  <h3 class="h3 blog-item-title">Sunset in the afternoon</h3>
+
+                  <p class="blog-text">
+                    The hidden beauty of the sunset on the island of Sumatra
+                  </p>
+
+                </div>
+
+              </a>
+            </li>
+
+            <li class="blog-post-item">
+              <a href="./assets/images/blog-2.jpg">
+
+                <figure class="blog-banner-box">
+                  <img src="./assets/images/blog-2.jpg" alt="Mosque at night" loading="lazy">
+                </figure>
+
+                <div class="blog-content">
+
+                  <div class="blog-meta">
+                    <p class="blog-category">Mosque</p>
+
+                    <span class="dot"></span>
+
+                    <time datetime="2023-04-19">Apr 19, 2023</time>
+                  </div>
+
+                  <h3 class="h3 blog-item-title">The beauty of the mosque at night</h3>
+
+                  <p class="blog-text">
+                    One of the panoramas of the beauty of Islamic light which is located in the mosque
+                  </p>
+
+                </div>
+
+              </a>
+            </li>
+
+            <li class="blog-post-item">
+              <a href="./assets/images/blog-3.jpg">
+
+                <figure class="blog-banner-box">
+                  <img src="./assets/images/blog-3.jpg" alt="Tourist attraction in Sumatra" loading="lazy">
+                </figure>
+
+                <div class="blog-content">
+
+                  <div class="blog-meta">
+                    <p class="blog-category">Tour</p>
+
+                    <span class="dot"></span>
+
+                    <time datetime="2023-05-15">May 15, 2023</time>
+                  </div>
+
+                  <h3 class="h3 blog-item-title">Tourist attractions in Sumatra</h3>
+
+                  <p class="blog-text">
+                    The beauty of tourist destinations in Sumatra in the afternoon
+                  </p>
+
+                </div>
+
+              </a>
+            </li>
+
+            <li class="blog-post-item">
+              <a href="./assets/images/blog-4.jpg">
+
+                <figure class="blog-banner-box">
+                  <img src="./assets/images/blog-4.jpg" alt="Beach sunset" loading="lazy">
+                </figure>
+
+                <div class="blog-content">
+
+                  <div class="blog-meta">
+                    <p class="blog-category">Beach</p>
+
+                    <span class="dot"></span>
+
+                    <time datetime="2023-03-04">Mar 4, 2023</time>
+                  </div>
+
+                  <h3 class="h3 blog-item-title">The beauty of a beach sunset</h3>
+
+                  <p class="blog-text">
+                    An unforgettable moment watching the sunset on the beach
+                  </p>
+
+                </div>
+
+              </a>
+            </li>
+
+            <li class="blog-post-item">
+              <a href="./assets/images/blog-5.jpg">
+
+                <figure class="blog-banner-box">
+                  <img src="./assets/images/blog-5.jpg" alt="City at night" loading="lazy">
+                </figure>
+
+                <div class="blog-content">
+
+                  <div class="blog-meta">
+                    <p class="blog-category">Night</p>
+
+                    <span class="dot"></span>
+
+                    <time datetime="2023-04-20">Apr 20, 2023</time>
+                  </div>
+
+                  <h3 class="h3 blog-item-title">Atmospheric beauty at night</h3>
+
+                  <p class="blog-text">
+                    Night atmosphere in a city on the island of Sumatra.
+                  </p>
+
+                </div>
+
+              </a>
+            </li>
+
+            <li class="blog-post-item">
+              <a href="./assets/images/blog-6.jpg">
+
+                <figure class="blog-banner-box">
+                  <img src="./assets/images/blog-6.jpg" alt="Pink morning sky" loading="lazy">
+                </figure>
+
+                <div class="blog-content">
+
+                  <div class="blog-meta">
+                    <p class="blog-category">Sky</p>
+
+                    <span class="dot"></span>
+
+                    <time datetime="2021-02-26">Feb 26, 2021</time>
+                  </div>
+
+                  <h3 class="h3 blog-item-title">Pink sky in the morning</h3>
+
+                  <p class="blog-text">
+                    A panorama rarely seen in the morning after dawn
+                  </p>
+
+                </div>
+
+              </a>
+            </li>
+
+          </ul>
+
+        </section>
+
+      </article>
+
+
+
+
+
+      <!--
+        - #CONTACT
+      -->
+
+      <article class="contact" data-page="contact">
+        <header>
+          <h2 class="h2 article-title">Contact</h2>
+        </header>
+      
+        <section class="mapbox" data-mapbox>
+          <figure>
+            <iframe
+              id="map"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d510592.7095204012!2d99.47180921797388!3d1.1565228112117418!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x302b86d7ffd04e3f%3A0xe091fd2d84182da0!2sPadang%20Lawas%20Regency%2C%20North%20Sumatra%2C%20Indonesia!5e0!3m2!1sen!2sbd!4v1687437565088!5m2!1sen!2sbd"
+              width="400" height="300" loading="lazy" title="Peta Padang Lawas">
+            </iframe>
+          </figure>
+        </section>
+        
+        <section class="contact-form">
+          <h3 class="h3 form-title">Contact Form</h3>
+          <form id="contact-form" action="mailto:bbgriyanaza@gmail.com" method="POST" enctype="text/plain">
+            <div class="input-wrapper">
+              <input type="text" name="fullname" class="form-input" placeholder="Full name" required>
+              <input type="email" name="email" class="form-input" placeholder="Email address" required>
+            </div>
+            <textarea name="message" class="form-input" placeholder="Your Message" required></textarea>
+      
+              
+      
+            <button class="form-btn" type="submit">
+              <ion-icon name="paper-plane"></ion-icon>
+              <span>Send Message</span>
+            </button>
+          </form>
+        </section>
+      </article>
+
+    </div>
+
+    <dialog class="project-dialog" data-project-dialog>
+      <button class="modal-close-btn" data-dialog-close aria-label="Tutup">
+        <ion-icon name="close-outline"></ion-icon>
+      </button>
+      <div class="project-dialog-media" data-dialog-media></div>
+      <h3 class="h3" data-dialog-title></h3>
+      <p class="project-dialog-tech" data-dialog-tech></p>
+      <p class="project-dialog-desc" data-dialog-desc></p>
+      <div class="project-dialog-actions">
+        <a class="form-btn" data-dialog-play target="_blank" rel="noopener">
+          <ion-icon name="play"></ion-icon><span>Mainkan / Buka</span>
+        </a>
+        <a class="form-btn" data-dialog-link target="_blank" rel="noopener noreferrer">
+          <ion-icon name="open-outline"></ion-icon><span>Lihat Live</span>
+        </a>
+      </div>
+    </dialog>
+
+  </main>
+
+
+
+
+
+
+  <!--
+    - custom js link
+  -->
+  <script src="./assets/js/projects.js"></script>
+  <script src="./assets/js/script.js"></script>
+
+  
+
+  <!--
+    - ionicon link
+  -->
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+</body>
+
+</html>

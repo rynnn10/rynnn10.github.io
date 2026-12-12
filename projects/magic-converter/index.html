@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Magic Converter</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#4338ca" />
+  <link rel="icon" href="icon-192.png" type="image/png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/docx@7.1.0/build/index.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.3.0/exceljs.min.js"></script>
+  <script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/gitbrent/pptxgenjs@3.12.0/libs/jszip.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/gitbrent/pptxgenjs@3.12.0/dist/pptxgen.min.js"></script>
+  <script>
+    // Konfigurasi wajib PDF.js
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
+  </script>
+
+  <style>
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #888;
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #555;
+    }
+
+    /* Spinner Loader untuk Popup */
+    .spinner {
+      width: 48px;
+      height: 48px;
+      border: 5px solid #fff;
+      border-bottom-color: transparent;
+      border-radius: 50%;
+      display: inline-block;
+      box-sizing: border-box;
+      animation: rotation 1s linear infinite;
+    }
+
+    @keyframes rotation {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Trik CSS untuk membuat kontainer persegi responsif */
+    .aspect-square-container {
+      position: relative;
+      width: 100%;
+      padding-bottom: 100%;
+      /* 1:1 Aspect Ratio */
+    }
+
+    .aspect-square-content {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+    }
+
+    /* Animasi Modal */
+    .modal-enter {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+
+    .modal-enter-active {
+      opacity: 1;
+      transform: scale(1);
+      transition: all 0.2s ease-out;
+    }
+  </style>
+</head>
+
+<body class="bg-gray-50 min-h-screen font-sans text-gray-800 flex flex-col relative">
+  <header class="bg-indigo-700 text-white shadow-lg sticky top-0 z-40">
+    <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+      <h1 class="text-lg md:text-2xl font-bold flex items-center gap-2">
+        ✨ Magic Converter
+      </h1>
+      <button onclick="showAppInfo()" class="p-2 hover:bg-indigo-600 rounded-full transition-colors focus:outline-none"
+        title="Informasi Website">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="bg-white shadow-sm border-b overflow-x-auto whitespace-nowrap sticky top-[68px] z-30">
+    <div class="container mx-auto px-4 flex gap-2 py-3" id="tabContainer">
+      <button onclick="switchTool('image-doc')" id="tab-image-doc"
+        class="px-4 py-2 rounded-lg bg-indigo-100 text-indigo-700 font-bold text-sm transition">Image to
+        Word/Excel</button>
+      <button onclick="switchTool('pdf-merge')" id="tab-pdf-merge"
+        class="px-4 py-2 rounded-lg text-gray-500 hover:bg-gray-100 font-medium text-sm transition">Merge PDF</button>
+      <button onclick="switchTool('ppt-tools')" id="tab-ppt-tools"
+        class="px-4 py-2 rounded-lg text-gray-500 hover:bg-gray-100 font-medium text-sm transition">Alat PPT</button>
+    </div>
+  </nav>
+
+  <main class="container mx-auto px-4 py-8 max-w-5xl flex-grow mb-28">
+
+    <div id="tool-image-doc" class="block">
+      <div
+        class="bg-white rounded-xl shadow-sm p-8 mb-8 text-center border-2 border-dashed border-indigo-300 hover:border-indigo-500 hover:bg-indigo-50 transition-all cursor-pointer group"
+        id="dropZone" onclick="document.getElementById('fileInput').click()">
+        <input type="file" id="fileInput" multiple accept="image/*" class="hidden" onchange="handleFiles(event)" />
+        <div
+          class="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-indigo-100 mb-4 group-hover:scale-110 transition-transform">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-indigo-600" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+        </div>
+        <p class="text-lg font-semibold text-gray-700">Tarik & Lepas Foto di sini</p>
+        <p class="text-sm text-gray-500 mt-1">atau klik untuk memilih file</p>
+      </div>
+
+      <div id="controls"
+        class="hidden flex flex-col sm:flex-row justify-between items-center mb-6 bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
+        <p class="text-gray-700 font-medium mb-3 sm:mb-0">
+          Total: <span id="imageCount" class="bg-indigo-100 text-indigo-800 py-1 px-3 rounded-full font-bold">0</span>
+          foto
+        </p>
+        <button onclick="openModal('deleteModal')"
+          class="flex items-center gap-2 px-4 py-2 text-sm text-red-600 hover:bg-red-50 hover:text-red-700 rounded-lg font-medium transition-colors border border-transparent hover:border-red-200">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+          </svg>
+          Hapus Semua
+        </button>
+      </div>
+
+      <div id="imageList" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6"></div>
+      <div id="emptyState" class="text-center py-16 text-gray-400 flex flex-col items-center">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 mb-4 text-gray-300" fill="none" viewBox="0 0 24 24"
+          stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+            d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+        </svg>
+        <p class="text-lg">Belum ada foto yang dipilih</p>
+      </div>
+    </div>
+
+    <div id="tool-pdf-merge" class="hidden">
+      <div id="pdfDropZone"
+        class="bg-white rounded-xl shadow-sm p-8 mb-8 text-center border-2 border-dashed border-red-300 hover:border-red-500 hover:bg-red-50 transition-all cursor-pointer"
+        onclick="document.getElementById('pdfInput').click()">
+        <input type="file" id="pdfInput" multiple accept=".pdf" class="hidden" onchange="handlePdfFiles(event)" />
+        <p class="text-lg font-semibold text-gray-700">Pilih atau Tarik File PDF ke sini</p>
+        <p class="text-sm text-gray-500">Urutan PDF dapat disesuaikan otomatis dari pemilihan file.</p>
+      </div>
+      <div id="pdfList" class="space-y-3 mb-6"></div>
+    </div>
+
+    <div id="tool-ppt-tools" class="hidden space-y-6">
+      <div id="pptMergeBtn"
+        class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm text-center cursor-pointer hover:bg-gray-50 border-2 border-dashed hover:border-orange-500"
+        onclick="triggerPptFeature('Merge PPT')">
+        <h3 class="text-xl font-bold text-orange-600 mb-2">Satukan PPT (Merge)</h3>
+        <p class="text-gray-500 text-sm">Tarik file ke sini atau klik untuk menggabungkan presentasi.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div id="pptToPdfBtn"
+          class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm text-center cursor-pointer hover:bg-gray-50 border-2 border-dashed hover:border-blue-500"
+          onclick="triggerPptFeature('PPT ke PDF')">
+          <h3 class="text-lg font-bold text-blue-600 mb-2">PPT to PDF</h3>
+          <p class="text-gray-500 text-sm">Tarik file ke sini atau klik untuk konversi.</p>
+        </div>
+        <div id="pdfToPptBtn"
+          class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm text-center cursor-pointer hover:bg-gray-50 border-2 border-dashed hover:border-green-500"
+          onclick="triggerPptFeature('PDF ke PPT')">
+          <h3 class="text-lg font-bold text-green-600 mb-2">PDF to PPT</h3>
+          <p class="text-gray-500 text-sm">Tarik file PDF ke sini untuk diubah ke Slide.</p>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer
+    class="fixed bottom-0 w-full text-center py-6 text-gray-400 text-sm font-medium border-t border-gray-200 bg-gray-100 z-10">
+    &copy; 2025 Riyan. All Rights Reserved.
+  </footer>
+
+  <div
+    class="fixed bottom-0 left-0 w-full bg-white/95 backdrop-blur border-t shadow-[0_-4px_10px_rgba(0,0,0,0.05)] pt-3 pb-3 z-50 transform translate-y-full transition-transform duration-300"
+    id="actionFooter">
+    <div class="container mx-auto max-w-5xl px-4 flex flex-col items-center justify-center">
+      <div class="flex w-full justify-center" id="footerButtons">
+
+        <div id="btnGroupImage" class="grid grid-cols-3 gap-2 w-full md:w-auto md:flex md:gap-4">
+          <button onclick="generateExcel()"
+            class="flex flex-col md:flex-row items-center justify-center gap-1 md:gap-2 p-2 md:px-6 md:py-3 bg-green-600 hover:bg-green-700 text-white rounded-xl font-semibold shadow-sm transition">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 md:h-5 md:w-5" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            <span class="text-xs md:text-base">Excel</span>
+          </button>
+
+          <button onclick="generateWord()"
+            class="flex flex-col md:flex-row items-center justify-center gap-1 md:gap-2 p-2 md:px-6 md:py-3 bg-blue-700 hover:bg-blue-800 text-white rounded-xl font-semibold shadow-sm transition">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 md:h-5 md:w-5" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            <span class="text-xs md:text-base">Word</span>
+          </button>
+
+          <button onclick="generateImageToPdf()"
+            class="flex flex-col md:flex-row items-center justify-center gap-1 md:gap-2 p-2 md:px-6 md:py-3 bg-red-600 hover:bg-red-700 text-white rounded-xl font-semibold shadow-sm transition">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 md:h-5 md:w-5" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+            </svg>
+            <span class="text-xs md:text-base">PDF</span>
+          </button>
+        </div>
+
+        <button onclick="processMergePdf()" id="btnMergePdf"
+          class="hidden w-full md:w-auto flex flex-col md:flex-row items-center justify-center gap-1 md:gap-2 p-2 md:px-6 md:py-3 bg-red-600 hover:bg-red-700 text-white rounded-xl font-semibold shadow-sm transition">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 md:h-5 md:w-5" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" />
+          </svg>
+          <span class="text-xs md:text-base">Satukan PDF</span>
+        </button>
+
+      </div>
+    </div>
+  </div>
+
+  <div id="deleteModal"
+    class="hidden fixed inset-0 z-[60] flex items-center justify-center transition-opacity duration-300"
+    aria-labelledby="modal-title" role="dialog" aria-modal="true">
+    <div class="absolute inset-0 bg-gray-900 bg-opacity-50 backdrop-blur-sm"></div>
+    <div
+      class="relative bg-white rounded-2xl shadow-xl transform transition-all sm:max-w-sm w-[calc(100%-2rem)] mx-auto p-6 text-center">
+      <div class="mx-auto flex items-center justify-center h-14 w-14 rounded-full bg-red-100 mb-4">
+        <svg class="h-8 w-8 text-red-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+          stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+        </svg>
+      </div>
+      <h3 class="text-lg leading-6 font-bold text-gray-900" id="modal-title">
+        Hapus Semua Foto?
+      </h3>
+      <div class="mt-2">
+        <p class="text-sm text-gray-500">
+          Tindakan ini akan menghapus semua foto yang telah diupload dari
+          daftar. Tidak dapat dibatalkan.
+        </p>
+      </div>
+      <div class="mt-6 flex gap-3 justify-center">
+        <button type="button" onclick="closeModal('deleteModal')"
+          class="w-full inline-flex justify-center rounded-lg border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+          Batal
+        </button>
+        <button type="button" onclick="confirmDelete()"
+          class="w-full inline-flex justify-center rounded-lg border border-transparent shadow-sm px-4 py-2 bg-red-600 text-base font-medium text-white hover:bg-red-700 transition-colors">
+          Ya, Hapus
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="loadingModal"
+    class="hidden fixed inset-0 z-[70] flex items-center justify-center transition-opacity duration-300">
+    <div class="absolute inset-0 bg-gray-900 bg-opacity-60 backdrop-blur-sm"></div>
+    <div class="relative flex flex-col items-center justify-center p-6 w-[calc(100%-2rem)] max-w-sm mx-auto">
+      <span class="spinner mb-4"></span>
+      <p id="loadingText"
+        class="text-center text-white text-lg font-semibold tracking-wide shadow-black drop-shadow-md">
+        Memproses...
+      </p>
+    </div>
+  </div>
+
+  <div id="infoModal"
+    class="hidden fixed inset-0 z-[60] flex items-center justify-center transition-opacity duration-300">
+    <div class="absolute inset-0 bg-gray-900 bg-opacity-40 backdrop-blur-sm"></div>
+    <div
+      class="relative bg-white rounded-2xl shadow-xl transform transition-all sm:max-w-sm w-[calc(100%-2rem)] mx-auto p-6 text-center">
+      <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-blue-100 mb-4 text-blue-600">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+      <h3 class="text-lg font-bold text-gray-900 mb-2">Informasi</h3>
+      <p id="infoText" class="text-gray-600 mb-6">Pesan informasi disini.</p>
+      <button onclick="closeModal('infoModal')"
+        class="w-full bg-indigo-600 text-white rounded-lg px-4 py-2 hover:bg-indigo-700 transition">
+        Tutup
+      </button>
+    </div>
+  </div>
+
+  <div id="appInfoModal"
+    class="hidden fixed inset-0 z-[60] flex items-center justify-center transition-opacity duration-300">
+    <div class="absolute inset-0 bg-gray-900 bg-opacity-50 backdrop-blur-sm" onclick="closeModal('appInfoModal')"></div>
+    <div
+      class="relative bg-white rounded-2xl shadow-2xl transform transition-all max-w-md w-[calc(100%-2rem)] mx-auto overflow-hidden">
+      <div class="bg-indigo-700 px-6 py-4 flex justify-between items-center">
+        <h3 class="text-lg font-bold text-white">Tentang Website</h3>
+        <button onclick="closeModal('appInfoModal')" class="text-white hover:text-gray-200 focus:outline-none">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="p-6">
+        <p class="text-gray-700 mb-4 leading-relaxed">
+          Website ini dibuat untuk memudahkan Anda mengubah kumpulan foto
+          menjadi dokumen siap cetak atau tabel Excel dengan rapi dan
+          otomatis.
+        </p>
+        <div class="bg-blue-50 border-l-4 border-blue-500 p-4 mb-4 rounded-r">
+          <p class="font-bold text-blue-800 text-sm mb-1">
+            Catatan Pemrosesan:
+          </p>
+          <p class="text-sm text-blue-700">
+            Lamanya proses download dan penyusunan dokumen bergantung pada
+            <b>jumlah foto</b> dan <b>resolusi foto</b> yang Anda unggah.
+          </p>
+        </div>
+        <p class="text-xs text-gray-500 mt-2">
+          *Untuk hasil PDF, silakan download versi Word lalu gunakan fitur
+          "Save as PDF" di aplikasi Word Anda.
+        </p>
+      </div>
+      <div class="bg-gray-50 px-6 py-3 flex justify-end">
+        <button onclick="closeModal('appInfoModal')"
+          class="px-4 py-2 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300 font-medium text-sm transition">
+          Mengerti
+        </button>
+      </div>
+    </div>
+  </div>
+  <div id="confirmMergeModal"
+    class="hidden fixed inset-0 z-[60] flex items-center justify-center transition-opacity duration-300">
+    <div class="absolute inset-0 bg-gray-900 bg-opacity-50 backdrop-blur-sm" onclick="closeModal('confirmMergeModal')">
+    </div>
+    <div
+      class="relative bg-white rounded-2xl shadow-xl transform transition-all sm:max-w-md w-[calc(100%-2rem)] mx-auto p-6 text-center">
+      <div class="mx-auto flex items-center justify-center h-14 w-14 rounded-full bg-orange-100 mb-4">
+        <svg class="h-8 w-8 text-orange-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" />
+        </svg>
+      </div>
+      <h3 class="text-lg leading-6 font-bold text-gray-900 mb-2">Konversi & Satukan File?</h3>
+      <p class="text-sm text-gray-500 mb-4">Anda memasukkan lebih dari 1 file. File berikut akan dikonversi sekaligus
+        disatukan menjadi 1 file:</p>
+
+      <div id="confirmMergeFileList"
+        class="text-left bg-gray-50 p-3 rounded-lg max-h-40 overflow-y-auto text-sm text-gray-700 mb-6 space-y-1 border border-gray-200">
+      </div>
+
+      <div class="flex gap-3 justify-center">
+        <button onclick="closeModal('confirmMergeModal')"
+          class="w-full inline-flex justify-center rounded-lg border border-gray-300 px-4 py-2 bg-white text-gray-700 hover:bg-gray-50 font-medium transition">Batal</button>
+        <button onclick="executePendingMergeAction()"
+          class="w-full inline-flex justify-center rounded-lg border border-transparent px-4 py-2 bg-orange-600 text-white hover:bg-orange-700 font-medium transition">Ya,
+          Satukan!</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker
+          .register("./sw.js")
+          .then((registration) => {
+            console.log("PWA ServiceWorker registered: ", registration.scope);
+          })
+          .catch((err) => {
+            console.log("PWA ServiceWorker registration failed: ", err);
+          });
+      });
+    }
+  </script>
+  <script src="script.js"></script>
+</body>
+
+</html>

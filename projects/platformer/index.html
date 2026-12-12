@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Simple Platformer Game</title>
+	<style>
+		canvas {
+			border: 1px solid black;
+		}
+	</style>
+</head>
+<body>
+	<canvas id="canvas" width="400" height="300"></canvas>
+	<script>
+		// Inisiasi canvas
+		let canvas = document.getElementById("canvas");
+		let ctx = canvas.getContext("2d");
+
+		// Buat objek player
+		let player = {
+			x: 50,
+			y: 50,
+			width: 20,
+			height: 20,
+			xVelocity: 0,
+			yVelocity: 0
+		}
+
+		// Buat objek platform
+		let platform = {
+			x: 120,
+			y: 200,
+			width: 150,
+			height: 20,
+			color: "brown"
+		}
+
+		// Fungsi untuk menggambar objek player dan platform pada canvas
+		function draw() {
+			// Bersihkan canvas
+			ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+			// Gambar player
+			ctx.fillStyle = "blue";
+			ctx.fillRect(player.x, player.y, player.width, player.height);
+
+			// Gambar platform
+			ctx.fillStyle = platform.color;
+			ctx.fillRect(platform.x, platform.y, platform.width, platform.height);
+		}
+
+		// Fungsi untuk menggerakkan objek player
+		function movePlayer() {
+			// Gerakan objek player pada sumbu x
+			player.x += player.xVelocity;
+
+			// Gerakan objek player pada sumbu y
+			player.y += player.yVelocity;
+
+			// Gravitasi pada objek player
+			player.yVelocity += 0.5;
+
+			// Jika objek player menabrak platform
+			if (player.y + player.height > platform.y && player.y < platform.y + platform.height &&
+				player.x + player.width > platform.x && player.x < platform.x + platform.width) {
+				player.yVelocity = 0;
+				player.y = platform.y - player.height;
+			}
+
+			// Jika objek player melewati batas kiri kanan canvas
+			if (player.x < 0) {
+				player.x = 0;
+			} else if (player.x + player.width > canvas.width) {
+				player.x = canvas.width - player.width;
+			}
+
+			// Jika objek player jatuh ke luar canvas
+			if (player.y + player.height > canvas.height) {
+				player.y = canvas.height - player.height;
+				player.yVelocity = 0;
+			}
+		}
+
+		// Fungsi untuk menggerakkan objek player ke kiri
+		function moveLeft() {
+			player.xVelocity -= 2;
+		}
+
+		// Fungsi untuk menggerakkan objek player ke kanan
+		function moveRight() {
+			player.xVelocity += 2;
+		}
+
+		// Fungsi untuk menggerakkan objek player ke atas
+		function jump() {
+			player.yVelocity -= 10;
+		}
+
+		// Event listener untuk keyboard
+		document.addEventListener("keydown", function(event) {
+			if (event.key === "ArrowLeft") {
+				moveLeft();
+			} else if (event.key === "ArrowRight") {
+				moveRight();
+			} else if (event.key === "ArrowUp") {
+				jump();
+			}
+		});
+
+		// Looping game
+		setInterval(function() {
+			movePlayer();
+			draw();
+		}, 1000 / 60);
+	</script>
+</body>
+</html>
+Kode di atas akan menghasilkan sebuah game platformer sederhana yang memiliki objek player dan objek platform. Player dapat digerakkan ke kiri, kanan, dan melompat dengan menggunakan tombol keyboard. Jika player menabrak platform, ia akan berhenti dan tidak jatuh ke bawah. Namun, jika player jatuh ke luar canvas, ia akan kembali ke posisi awal.

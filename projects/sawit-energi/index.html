@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kuis Sawit & Energi Terbarukan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+        overscroll-behavior: none;
+      }
+      #quiz-container {
+        background-image: url("bg.png");
+        background-size: cover;
+        background-position: center;
+      }
+      .option-btn {
+        transition: background-color 0.3s, transform 0.2s;
+      }
+      .loader {
+        border: 5px solid #f3f3f3;
+        border-top: 5px solid #3498db;
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        animation: spin 1.5s linear infinite;
+      }
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+      #timer-bar-inner {
+        transition: width 1s linear;
+      }
+      .overlay,
+      .modal {
+        background-color: rgba(0, 0, 0, 0.75);
+        backdrop-filter: blur(8px);
+      }
+      #share-content img {
+        max-width: 100%;
+        height: auto;
+        margin: 0 auto;
+      }
+      #share-content {
+        max-height: 80vh;
+        overflow-y: auto;
+        padding: 1rem;
+      }
+      #quiz-content main {
+        padding-bottom: 100px;
+      }
+      .option-btn {
+        min-height: 60px;
+        display: flex;
+        align-items: center;
+      }
+      @media (max-width: 640px) {
+        #image-container {
+          max-height: 150px;
+        }
+        #quiz-content main {
+          padding-bottom: 120px;
+        }
+      }
+      /* Notification styles */
+      .notification {
+        position: fixed;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 12px 24px;
+        border-radius: 8px;
+        color: white;
+        font-weight: bold;
+        z-index: 100;
+        animation: fadeInOut 2.5s ease-in-out;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+      @keyframes fadeInOut {
+        0%,
+        100% {
+          opacity: 0;
+          transform: translateX(-50%) translateY(-20px);
+        }
+        10%,
+        90% {
+          opacity: 1;
+          transform: translateX(-50%) translateY(0);
+        }
+      }
+      /* --- PERUBAHAN CSS --- */
+      /* Menghapus properti posisi absolut dari tombol suara */
+      #sound-toggle {
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s;
+        flex-shrink: 0; /* Mencegah tombol menyusut */
+      }
+      #sound-toggle:hover {
+        background: rgba(255, 255, 255, 0.3);
+      }
+      #sound-toggle i {
+        color: white;
+        font-size: 20px;
+      }
+      /* Copyright footer */
+      .copyright {
+        position: absolute;
+        bottom: 60px;
+        left: 50%; /* Tambahkan ini */
+        transform: translateX(-50%); /* Tambahkan ini */
+        width: auto; /* Ubah dari 100% ke auto */
+        text-align: center;
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.8rem;
+        padding: 0 1rem;
+        z-index: 5;
+      }
+      /* Warning modal */
+      #warning-modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.7);
+        z-index: 1000;
+        justify-content: center;
+        align-items: center;
+      }
+      .warning-content {
+        background-color: white;
+        padding: 20px;
+        border-radius: 10px;
+        max-width: 90%;
+        width: 400px;
+        text-align: center;
+      }
+      .warning-icon {
+        font-size: 3rem;
+        color: #f59e0b;
+        margin-bottom: 15px;
+      }
+    </style>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+  </head>
+  <body
+    class="bg-gray-800 flex items-center justify-center h-screen overflow-hidden"
+  >
+    <!-- Tombol Suara dipindahkan ke dalam Header Kuis -->
+
+    <div
+      id="quiz-container"
+      class="w-full max-w-2xl h-full sm:h-auto sm:max-h-[95vh] bg-white rounded-lg shadow-2xl flex flex-col relative overflow-hidden"
+    >
+      <!-- Audio Elements -->
+      <audio id="backsound-main" src="bagsoound real.mp3" loop></audio>
+      <audio id="backsound-game" src="waktu.mp3" loop></audio>
+      <audio id="correct-sound" src="jawaban bener.mp3"></audio>
+      <audio id="wrong-sound" src="salah.mp3"></audio>
+      <audio id="finish-sound" src="kuis selesai.mp3"></audio>
+
+      <!-- Notification Elements -->
+      <div id="correct-notification" class="notification hidden bg-green-500">
+        Jawaban Benar! +10 Poin
+      </div>
+      <div id="wrong-notification" class="notification hidden bg-red-500">
+        Jawaban Salah! -5 Poin
+      </div>
+      <div id="timeout-notification" class="notification hidden bg-orange-500">
+        Waktu Habis! -5 Poin
+      </div>
+
+      <!-- Start Screen -->
+      <div
+        id="start-screen"
+        class="flex flex-col items-center justify-center text-center p-8 h-full text-white relative"
+      >
+        <h1 class="text-3xl sm:text-4xl font-bold mb-4 drop-shadow-lg">
+          Kuis Sawit & Energi
+        </h1>
+        <p class="mb-8 drop-shadow-md">
+          Uji wawasanmu tentang kelapa sawit dan teknologi energi terbarukan!
+        </p>
+        <button
+          id="start-btn"
+          class="bg-yellow-500 text-slate-900 font-bold py-3 px-10 rounded-full text-xl shadow-lg transform hover:scale-105 transition-transform duration-300 mb-4"
+        >
+          Mulai Kuis!
+        </button>
+        <button
+          id="info-btn-start"
+          class="bg-gray-200 bg-opacity-80 text-gray-800 font-bold py-2 px-6 rounded-full text-md transform hover:scale-105 transition-transform duration-300"
+        >
+          Informasi Game
+        </button>
+        <!-- Copyright Footer -->
+        <div class="copyright">&copy; Copyright by Riyan 2025</div>
+      </div>
+
+      <!-- Quiz Screen -->
+      <div id="quiz-screen" class="hidden h-full flex flex-col relative">
+        <div
+          id="loading-state"
+          class="flex flex-col items-center justify-center text-center p-8 h-full text-white"
+        >
+          <div class="loader mb-4"></div>
+          <p class="text-lg drop-shadow-md">Mempersiapkan soal kuis...</p>
+          <!-- Copyright Footer -->
+          <div class="copyright absolute bottom-4">
+            &copy; Copyright by Riyan 2025
+          </div>
+        </div>
+        <div
+          id="quiz-content"
+          class="hidden h-full flex flex-col min-h-0 overflow-hidden relative"
+        >
+          <div id="timer-bar" class="w-full bg-gray-300 h-2.5">
+            <div
+              id="timer-bar-inner"
+              class="bg-yellow-400 h-2.5"
+              style="width: 100%"
+            ></div>
+          </div>
+          <header
+            class="p-4 flex justify-between items-center border-b border-white/20 flex-shrink-0 bg-black/20 text-white drop-shadow-lg"
+          >
+            <div id="question-counter" class="text-lg font-semibold">
+              Soal 1/20
+            </div>
+            <div class="text-lg font-semibold">
+              Waktu: <span id="timer-display">20</span>
+            </div>
+            <!-- --- PERUBAHAN HTML --- -->
+            <!-- Wrapper untuk Skor dan Tombol Suara -->
+            <div class="flex items-center gap-3">
+              <div id="score-display" class="text-lg font-semibold">
+                Skor: 0
+              </div>
+              <!-- Tombol Suara sekarang ada di sini -->
+              <div id="sound-toggle" title="Toggle Sound">
+                <i class="fas fa-volume-up"></i>
+              </div>
+            </div>
+          </header>
+          <main class="p-4 sm:p-6 flex-1 overflow-y-auto min-h-0">
+            <div
+              id="image-container"
+              class="w-full max-h-48 bg-gray-100 rounded-lg mb-4 flex items-center justify-center overflow-hidden hidden"
+            ></div>
+            <h2
+              id="question-text"
+              class="text-xl sm:text-2xl font-semibold text-white mb-6 text-center drop-shadow-lg bg-black/20 p-4 rounded-lg"
+            ></h2>
+            <div
+              id="options-container"
+              class="grid grid-cols-1 sm:grid-cols-2 gap-4 pb-4"
+            ></div>
+          </main>
+          <!-- Copyright Footer -->
+          <div class="copyright">&copy; Copyright by Riyan 2025</div>
+        </div>
+      </div>
+
+      <!-- End Screen -->
+      <div
+        id="end-screen"
+        class="hidden flex-col items-center justify-center text-center p-8 h-full text-white relative"
+      >
+        <h1 class="text-4xl font-bold mb-2 drop-shadow-lg">Kuis Selesai!</h1>
+        <p class="mb-4 text-xl drop-shadow-md">Skor Akhir Anda:</p>
+        <p
+          id="final-score"
+          class="text-7xl font-bold text-yellow-400 mb-8 drop-shadow-lg"
+        >
+          0
+        </p>
+        <div class="flex flex-col items-center gap-4 w-full">
+          <div class="flex flex-col sm:flex-row gap-4 w-full justify-center">
+            <button
+              id="restart-btn"
+              class="bg-blue-500 text-white font-bold py-3 px-8 rounded-full text-xl shadow-lg transform hover:scale-105 transition-transform duration-300"
+            >
+              Coba Lagi
+            </button>
+            <button
+              id="share-btn"
+              class="bg-green-500 text-white font-bold py-3 px-8 rounded-full text-xl shadow-lg transform hover:scale-105 transition-transform duration-300"
+            >
+              Bagikan Skor
+            </button>
+          </div>
+          <!-- Warning Button - now below share button with same style -->
+          <button
+            id="warning-btn"
+            class="bg-yellow-500 text-white font-bold py-3 px-8 rounded-full text-xl shadow-lg transform hover:scale-105 transition-transform duration-300"
+          >
+            <i class="fas fa-exclamation-triangle mr-2"></i>Penting!
+          </button>
+        </div>
+        <!-- Copyright Footer -->
+        <div class="copyright">&copy; Copyright by Riyan 2025</div>
+      </div>
+
+      <!-- Info Modal -->
+      <div
+        id="info-modal"
+        class="modal absolute inset-0 items-center justify-center z-30 hidden"
+      >
+        <div
+          class="bg-white rounded-2xl shadow-xl p-6 m-4 max-w-md text-center relative flex flex-col max-h-[80vh]"
+        >
+          <h2 class="text-2xl font-bold text-slate-800 mb-4 flex-shrink-0">
+            Cara Bermain
+          </h2>
+          <div class="overflow-y-auto">
+            <ul class="text-left text-gray-600 space-y-2 p-2">
+              <li>
+                ✔️ Jawab <strong>20 pertanyaan</strong> seputar sawit dan energi
+                terbarukan.
+              </li>
+              <li>
+                ✔️ Waktu untuk setiap soal adalah <strong>20 detik</strong>.
+              </li>
+              <li>✔️ Jawaban benar mendapat <strong>+10 poin</strong>.</li>
+              <li>
+                ✔️ Jawaban salah mendapat <strong>-5 poin</strong> (skor tidak
+                akan kurang dari 0).
+              </li>
+              <li>✔️ Jika waktu habis, jawaban dianggap salah.</li>
+              <li>
+                ✔️ Beberapa soal akan menampilkan gambar sebagai petunjuk
+                visual.
+              </li>
+              <li>
+                ✔️ Bagikan skor akhirmu ke teman-teman melalui media sosial!
+              </li>
+            </ul>
+          </div>
+          <button
+            id="close-info-modal"
+            class="mt-4 bg-blue-500 text-white font-bold py-2 px-6 rounded-full w-full"
+          >
+            Mengerti
+          </button>
+        </div>
+      </div>
+
+      <!-- Share Modal -->
+      <div
+        id="share-modal"
+        class="modal absolute inset-0 items-center justify-center z-30 hidden"
+      >
+        <div
+          id="share-content-wrapper"
+          class="bg-white rounded-2xl shadow-xl p-8 m-4 max-w-md text-center relative"
+        >
+          <button
+            id="close-share-modal"
+            class="absolute top-2 right-4 text-3xl font-bold text-gray-500 hover:text-gray-800"
+          >
+            &times;
+          </button>
+          <div id="share-content">
+            <div class="loader"></div>
+            <p>Membuat gambar skor...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Warning Modal -->
+      <div id="warning-modal">
+        <div class="warning-content">
+          <div class="warning-icon">
+            <i class="fas fa-exclamation-triangle"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-4">Perhatian Penting!</h3>
+          <p class="mb-4 text-gray-700">
+            Soal-soal dalam kuis ini mungkin mengandung beberapa kesalahan atau
+            perbedaan dengan makna sebenarnya. Kami menyarankan untuk tidak
+            mempercayai 100% jawaban dari kuis ini dan selalu mendalami
+            kebenarannya melalui sumber-sumber terpercaya.
+          </p>
+          <button
+            id="close-warning-modal"
+            class="bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-2 px-6 rounded-full transition-colors"
+          >
+            Saya Mengerti
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Sisa kode JavaScript tidak perlu diubah sama sekali dan akan tetap berfungsi
+      const imageList = [
+        "Sumber Energi Alternatif.png",
+        "bioenergi.png",
+        "terbarukan.png",
+        "bisomasa.png",
+        "limbah.png",
+        "panen.png",
+        "bibit.png",
+        "turunan.png",
+        "manfaat.png",
+        "Solar Panel.png",
+      ];
+      const startScreen = document.getElementById("start-screen");
+      const quizScreen = document.getElementById("quiz-screen");
+      const endScreen = document.getElementById("end-screen");
+      const loadingState = document.getElementById("loading-state");
+      const quizContent = document.getElementById("quiz-content");
+      const infoModal = document.getElementById("info-modal");
+      const shareModal = document.getElementById("share-modal");
+      const soundToggle = document.getElementById("sound-toggle");
+      const warningModal = document.getElementById("warning-modal");
+      const warningBtn = document.getElementById("warning-btn");
+      const closeWarningModal = document.getElementById("close-warning-modal");
+      const correctNotification = document.getElementById(
+        "correct-notification"
+      );
+      const wrongNotification = document.getElementById("wrong-notification");
+      const timeoutNotification = document.getElementById(
+        "timeout-notification"
+      );
+      const startBtn = document.getElementById("start-btn");
+      const restartBtn = document.getElementById("restart-btn");
+      const infoBtnStart = document.getElementById("info-btn-start");
+      const shareBtn = document.getElementById("share-btn");
+      const closeInfoModalBtn = document.getElementById("close-info-modal");
+      const closeShareModalBtn = document.getElementById("close-share-modal");
+      const questionCounter = document.getElementById("question-counter");
+      const scoreDisplay = document.getElementById("score-display");
+      const imageContainer = document.getElementById("image-container");
+      const questionText = document.getElementById("question-text");
+      const optionsContainer = document.getElementById("options-container");
+      const finalScore = document.getElementById("final-score");
+      const timerBarInner = document.getElementById("timer-bar-inner");
+      const timerDisplay = document.getElementById("timer-display");
+      const shareContent = document.getElementById("share-content");
+      const backsoundMain = document.getElementById("backsound-main");
+      const backsoundGame = document.getElementById("backsound-game");
+      const correctSound = document.getElementById("correct-sound");
+      const wrongSound = document.getElementById("wrong-sound");
+      const finishSound = document.getElementById("finish-sound");
+      let questions = [];
+      let currentQuestionIndex = 0;
+      let score = 0;
+      let timeLeft = 20;
+      let timerInterval;
+      let isSoundOn = true;
+      function playSound(sound, loop = false) {
+        if (!isSoundOn) return;
+        sound.currentTime = 0;
+        sound.loop = loop;
+        const promise = sound.play();
+        if (promise !== undefined) {
+          promise.catch((error) =>
+            console.error("Audio playback failed:", error)
+          );
+        }
+      }
+      function stopSound(sound) {
+        sound.pause();
+        sound.currentTime = 0;
+      }
+      function toggleSound() {
+        isSoundOn = !isSoundOn;
+        const icon = soundToggle.querySelector("i");
+        if (isSoundOn) {
+          icon.classList.remove("fa-volume-mute");
+          icon.classList.add("fa-volume-up");
+          if (
+            startScreen.classList.contains("hidden") &&
+            endScreen.classList.contains("hidden")
+          ) {
+            playSound(backsoundGame, true);
+          } else {
+            playSound(backsoundMain, true);
+          }
+        } else {
+          icon.classList.remove("fa-volume-up");
+          icon.classList.add("fa-volume-mute");
+          stopSound(backsoundMain);
+          stopSound(backsoundGame);
+          stopSound(correctSound);
+          stopSound(wrongSound);
+          stopSound(finishSound);
+        }
+      }
+      function showNotification(type) {
+        const notifications = {
+          correct: correctNotification,
+          wrong: wrongNotification,
+          timeout: timeoutNotification,
+        };
+        const notification = notifications[type];
+        if (!notification) return;
+        notification.classList.remove("hidden");
+        setTimeout(() => {
+          notification.classList.add("hidden");
+        }, 2500);
+      }
+      async function startGame() {
+        stopSound(backsoundMain);
+        startScreen.classList.add("hidden");
+        endScreen.classList.add("hidden");
+        quizScreen.classList.remove("hidden");
+        loadingState.style.display = "flex";
+        quizContent.classList.add("hidden");
+        questions = [];
+        currentQuestionIndex = 0;
+        score = 0;
+        scoreDisplay.textContent = "Skor: 0";
+        await generateQuestions();
+      }
+      async function generateQuestions() {
+        const prompt = `Buatkan 20 soal kuis pilihan ganda (a, b, c, d) yang bervariasi tentang "kelapa sawit" dan "teknologi energi terbarukan". Pastikan jawabannya valid dan beragam. Jangan tambahkan prompt gambar.`;
+        const generationConfig = {
+          responseMimeType: "application/json",
+          responseSchema: {
+            type: "ARRAY",
+            items: {
+              type: "OBJECT",
+              properties: {
+                question: { type: "STRING" },
+                options: {
+                  type: "ARRAY",
+                  items: { type: "STRING" },
+                  minItems: 4,
+                  maxItems: 4,
+                },
+                correctAnswerIndex: { type: "INTEGER" },
+              },
+              required: ["question", "options", "correctAnswerIndex"],
+            },
+            minItems: 20,
+            maxItems: 20,
+          },
+        };
+        try {
+          const result = await callGemini(prompt, generationConfig);
+          questions = result;
+          const shuffledImages = [...imageList].sort(() => 0.5 - Math.random());
+          for (let i = 0; i < 7; i++) {
+            const randomQuestionIndex = Math.floor(
+              Math.random() * questions.length
+            );
+            if (!questions[randomQuestionIndex].image && shuffledImages[i]) {
+              questions[randomQuestionIndex].image = shuffledImages[i];
+            }
+          }
+          loadingState.style.display = "none";
+          quizContent.classList.remove("hidden");
+          displayQuestion();
+        } catch (error) {
+          console.error("Error generating questions:", error);
+          loadingState.innerHTML =
+            '<p class="text-red-500">Gagal memuat soal. Silakan coba lagi.</p>';
+        }
+      }
+      async function displayQuestion() {
+        if (currentQuestionIndex >= questions.length) {
+          endGame();
+          return;
+        }
+        stopSound(backsoundGame);
+        playSound(backsoundGame, true);
+        resetTimer();
+        const q = questions[currentQuestionIndex];
+        questionCounter.textContent = `Soal ${currentQuestionIndex + 1}/${
+          questions.length
+        }`;
+        questionText.textContent = q.question;
+        optionsContainer.innerHTML = "";
+        if (q.image) {
+          imageContainer.classList.remove("hidden");
+          imageContainer.innerHTML = `<img src="${q.image}" alt="Petunjuk Kuis" class="w-full h-full object-contain">`;
+        } else {
+          imageContainer.classList.add("hidden");
+        }
+        q.options.forEach((option, index) => {
+          const button = document.createElement("button");
+          button.className =
+            "option-btn w-full bg-white border border-gray-300 rounded-lg p-4 text-left hover:bg-gray-100";
+          button.textContent = `${String.fromCharCode(97 + index)}. ${option}`;
+          button.onclick = () => selectAnswer(index, button);
+          optionsContainer.appendChild(button);
+        });
+        startTimer();
+      }
+      function selectAnswer(selectedIndex, button) {
+        clearInterval(timerInterval);
+        stopSound(backsoundGame);
+        Array.from(optionsContainer.children).forEach(
+          (btn) => (btn.disabled = true)
+        );
+        const correctIndex = questions[currentQuestionIndex].correctAnswerIndex;
+        if (selectedIndex === correctIndex) {
+          score += 10;
+          button.classList.remove(
+            "bg-white",
+            "border-gray-300",
+            "hover:bg-gray-100"
+          );
+          button.classList.add(
+            "bg-green-500",
+            "text-white",
+            "border-green-500"
+          );
+          playSound(correctSound);
+          showNotification("correct");
+        } else {
+          score = Math.max(0, score - 5);
+          button.classList.remove(
+            "bg-white",
+            "border-gray-300",
+            "hover:bg-gray-100"
+          );
+          button.classList.add("bg-red-500", "text-white", "border-red-500");
+          const correctButton = optionsContainer.children[correctIndex];
+          correctButton.classList.remove(
+            "bg-white",
+            "border-gray-300",
+            "hover:bg-gray-100"
+          );
+          correctButton.classList.add(
+            "bg-green-500",
+            "text-white",
+            "border-green-500"
+          );
+          playSound(wrongSound);
+          showNotification("wrong");
+        }
+        scoreDisplay.textContent = `Skor: ${score}`;
+        setTimeout(() => {
+          currentQuestionIndex++;
+          displayQuestion();
+        }, 1500);
+      }
+      function resetTimer() {
+        clearInterval(timerInterval);
+        timeLeft = 20;
+        timerDisplay.textContent = timeLeft;
+        timerBarInner.style.transition = "none";
+        timerBarInner.style.width = "100%";
+        setTimeout(() => {
+          timerBarInner.style.transition = "width 1s linear";
+        }, 50);
+      }
+      function startTimer() {
+        timerInterval = setInterval(() => {
+          timeLeft--;
+          timerDisplay.textContent = timeLeft;
+          timerBarInner.style.width = `${(timeLeft / 20) * 100}%`;
+          if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+            handleTimeUp();
+          }
+        }, 1000);
+      }
+      function handleTimeUp() {
+        stopSound(backsoundGame);
+        playSound(wrongSound);
+        showNotification("timeout");
+        Array.from(optionsContainer.children).forEach(
+          (btn) => (btn.disabled = true)
+        );
+        score = Math.max(0, score - 5);
+        scoreDisplay.textContent = `Skor: ${score}`;
+        const correctButton =
+          optionsContainer.children[
+            questions[currentQuestionIndex].correctAnswerIndex
+          ];
+        correctButton.classList.remove(
+          "bg-white",
+          "border-gray-300",
+          "hover:bg-gray-100"
+        );
+        correctButton.classList.add(
+          "bg-green-500",
+          "text-white",
+          "border-green-500"
+        );
+        setTimeout(() => {
+          currentQuestionIndex++;
+          displayQuestion();
+        }, 1500);
+      }
+      function endGame() {
+        stopSound(backsoundGame);
+        playSound(finishSound);
+        playSound(backsoundMain, true);
+        quizScreen.classList.add("hidden");
+        endScreen.classList.remove("hidden");
+        finalScore.textContent = score;
+      }
+      async function generateAndShareScore() {
+        shareModal.style.display = "flex";
+        shareContent.innerHTML =
+          '<div class="loader"></div><p>Membuat gambar skor...</p>';
+        try {
+          const scoreCard = document.createElement("div");
+          scoreCard.className =
+            "p-6 rounded-lg text-white text-center shadow-2xl";
+          scoreCard.style.width = "350px";
+          scoreCard.style.height = "400px";
+          scoreCard.style.background =
+            "linear-gradient(135deg, #1e3a8a, #3b82f6)";
+          scoreCard.style.display = "flex";
+          scoreCard.style.flexDirection = "column";
+          scoreCard.style.justifyContent = "center";
+          scoreCard.style.alignItems = "center";
+          scoreCard.innerHTML = ` <h3 class="text-2xl font-bold mb-2">Kuis Sawit & Energi</h3> <p class="text-lg mb-6">Skor Akhir Saya</p> <p class="text-7xl font-bold my-4 animate-bounce">${score}</p> <p class="text-md mt-4">Ayo coba kalahkan skorku!</p>`;
+          const tempContainer = document.createElement("div");
+          tempContainer.style.position = "fixed";
+          tempContainer.style.left = "0";
+          tempContainer.style.top = "0";
+          tempContainer.style.width = "350px";
+          tempContainer.style.height = "400px";
+          tempContainer.style.zIndex = "-1000";
+          tempContainer.style.opacity = "0";
+          tempContainer.appendChild(scoreCard);
+          document.body.appendChild(tempContainer);
+          const canvas = await html2canvas(scoreCard, {
+            scale: 2,
+            logging: false,
+            useCORS: true,
+            allowTaint: true,
+            backgroundColor: null,
+          });
+          document.body.removeChild(tempContainer);
+          const blob = await new Promise((resolve) =>
+            canvas.toBlob(resolve, "image/png", 0.9)
+          );
+          const file = new File([blob], "skor-kuis.png", { type: "image/png" });
+          if (navigator.share && navigator.canShare({ files: [file] })) {
+            await navigator.share({
+              title: "Skor Kuis Saya",
+              text: `Wow, skorku ${score}! Ayo kalahkan skorku di Kuis Sawit & Energi!`,
+              files: [file],
+            });
+            shareModal.style.display = "none";
+          } else {
+            const imageUrl = canvas.toDataURL("image/png");
+            shareContent.innerHTML = ` <div class="max-w-md"> <h2 class="text-2xl font-bold text-slate-800 mb-4">Bagikan Skor Anda!</h2> <p class="mb-4 text-gray-600">Browser Anda tidak mendukung berbagi langsung. Silakan download gambar dan bagikan secara manual.</p> <img src="${imageUrl}" alt="Skor ${score}" class="rounded-lg mb-4 w-full border border-gray-200"/> <div class="flex flex-col sm:flex-row gap-4"> <a href="${imageUrl}" download="skor-kuis-sawit.png" class="flex-1 bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-full text-center transition-colors"> Download Gambar </a> <button onclick="copyImageLink('${imageUrl}')" class="flex-1 bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-full transition-colors"> Salin Link </button> </div> </div>`;
+          }
+        } catch (err) {
+          console.error("Error sharing score:", err);
+          shareContent.innerHTML = ` <div class="text-red-500"> <p class="font-bold">Gagal membuat gambar skor</p> <p class="mt-2">${err.message}</p> <button onclick="shareModal.style.display='none'" class="mt-4 bg-gray-500 text-white font-bold py-2 px-4 rounded-full"> Tutup </button> </div>`;
+        }
+      }
+      function copyImageLink(url) {
+        navigator.clipboard
+          .writeText(url)
+          .then(() => alert("Link gambar berhasil disalin!"))
+          .catch((err) => alert("Gagal menyalin link: " + err));
+      }
+      async function callGemini(prompt, generationConfig) {
+        const apiKey = "";
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`;
+        const payload = {
+          contents: [{ role: "user", parts: [{ text: prompt }] }],
+          generationConfig,
+        };
+        const response = await fetch(apiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        if (!response.ok) throw new Error(`API Error: ${response.status}`);
+        const result = await response.json();
+        return JSON.parse(result.candidates[0].content.parts[0].text);
+      }
+      document.addEventListener("DOMContentLoaded", () => {
+        playSound(backsoundMain, true);
+      });
+      startBtn.addEventListener("click", startGame);
+      restartBtn.addEventListener("click", () => {
+        stopSound(backsoundMain);
+        startGame();
+      });
+      infoBtnStart.addEventListener(
+        "click",
+        () => (infoModal.style.display = "flex")
+      );
+      closeInfoModalBtn.addEventListener(
+        "click",
+        () => (infoModal.style.display = "none")
+      );
+      shareBtn.addEventListener("click", generateAndShareScore);
+      closeShareModalBtn.addEventListener("click", () => {
+        shareModal.style.display = "none";
+        shareContent.innerHTML =
+          '<div class="loader"></div><p>Membuat gambar skor...</p>';
+      });
+      soundToggle.addEventListener("click", toggleSound);
+      warningBtn.addEventListener("click", () => {
+        warningModal.style.display = "flex";
+      });
+      closeWarningModal.addEventListener("click", () => {
+        warningModal.style.display = "none";
+      });
+      // Saya hapus event listener yang lama karena tidak lagi relevan
+    </script>
+  </body>
+</html>

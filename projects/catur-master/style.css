@@ -1,0 +1,1019 @@
+/* --- Font dan Variabel Global --- */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap");
+
+:root {
+  --bg-color: #f4f4f9;
+  --board-bg: #ffffff;
+  --light-square: #f0d9b5;
+  --dark-square: #b58863;
+  --text-color: #333;
+  --button-bg: #6a82fb;
+  --button-hover-bg: #5a72eb;
+  --highlight-color: rgba(46, 204, 113, 0.4);
+  --selected-color: rgba(241, 196, 15, 0.6);
+  --check-color: rgba(231, 76, 60, 0.6);
+  --last-move-color-from: rgba(108, 153, 247, 0.35);
+  --last-move-color-to: rgba(108, 153, 247, 0.55);
+  --border-radius: 12px;
+  --shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+body.dark-theme {
+  --bg-color: #2c2f33;
+  --board-bg: #23272a;
+  --light-square: #a9a9a9;
+  --dark-square: #696969;
+  --text-color: #f0f0f0;
+  --button-bg: #7289da;
+  --button-hover-bg: #99aab5;
+  --last-move-color-from: rgba(114, 137, 218, 0.3);
+  --last-move-color-to: rgba(114, 137, 218, 0.5);
+}
+
+body.green-theme {
+  --light-square: #eaefd4;
+  --dark-square: #7a945b;
+  --button-bg: #5a8a3a;
+  --button-hover-bg: #6fa84b;
+}
+
+body.blue-theme {
+  --light-square: #dee3e6;
+  --dark-square: #8ca2ad;
+  --button-bg: #4a759c;
+  --button-hover-bg: #6b96c0;
+}
+
+/* --- Pengaturan Dasar --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 1rem;
+  transition: background-color 0.3s, color 0.3s, background-image 0.5s ease;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* ===== STYLE BARU UNTUK MENU AWAL ===== */
+.start-menu {
+  background: var(--board-bg);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  max-width: 450px;
+  width: 100%;
+}
+.start-menu-content {
+  padding: 2.5rem;
+  text-align: center;
+}
+.start-menu h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--button-bg);
+  margin-bottom: 0.5rem;
+}
+.start-menu h1 .icon {
+  margin-right: 0.5rem;
+}
+.start-menu p {
+  font-size: 1rem;
+  color: var(--text-color);
+  opacity: 0.8;
+  margin-bottom: 1.5rem;
+}
+.menu-separator {
+  height: 2px;
+  background-color: var(--bg-color);
+  margin: 1.5rem 0;
+}
+.menu-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+}
+.menu-buttons button {
+  font-family: "Poppins", sans-serif;
+  padding: 0.8rem 1.5rem;
+  border: none;
+  background-color: var(--button-bg);
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: all 0.2s ease-in-out;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+.menu-buttons button:hover {
+  background-color: var(--button-hover-bg);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== KELAS UNTUK MENYEMBUNYIKAN ELEMEN ===== */
+.hidden {
+  display: none !important;
+}
+
+/* --- Kontainer Utama Game --- */
+.game-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 500px;
+  position: relative;
+  padding-top: 80px;
+}
+
+/* --- Papan Catur & Koordinat --- */
+.board-wrapper {
+  width: 100%;
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background-color: var(--board-bg);
+  padding: 3%;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  /* Tambahkan transisi agar putaran terlihat mulus */
+  transition: transform 0.6s ease-in-out;
+}
+
+/* Papan dibalik lewat urutan render; di sini cukup membalik huruf koordinat */
+.flipped .coord-files {
+  flex-direction: row-reverse;
+}
+.flipped .coord-ranks {
+  flex-direction: column-reverse;
+}
+.chess-board {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  width: 100%;
+  height: 100%;
+  border: 2px solid var(--dark-square);
+}
+.coordinates {
+  position: absolute;
+  top: 3%;
+  left: 3%;
+  right: 3%;
+  bottom: 3%;
+  pointer-events: none;
+}
+.coord-files,
+.coord-ranks {
+  display: flex;
+  font-size: clamp(0.6rem, 2.5vw, 0.8rem);
+  font-weight: 600;
+  color: var(--text-color);
+}
+.coord-files {
+  justify-content: space-around;
+  position: absolute;
+  width: 100%;
+  bottom: -3.8%;
+}
+.coord-ranks {
+  flex-direction: column;
+  justify-content: space-around;
+  height: 100%;
+  position: absolute;
+  left: -2.5%;
+}
+
+/* --- Kotak Papan & Bidak --- */
+.square {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: clamp(1.5rem, 8vw, 3rem);
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.2s;
+  min-width: 0;
+  min-height: 0;
+  line-height: 1;
+}
+.square.light {
+  background-color: var(--light-square);
+}
+.square.dark {
+  background-color: var(--dark-square);
+}
+.piece {
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* --- Highlight, Titik, dan Penanda --- */
+.square.selected {
+  background-color: var(--selected-color);
+}
+.square.check {
+  box-shadow: inset 0 0 0 5px var(--check-color);
+}
+.legal-move-dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 25%;
+  height: 25%;
+  background-color: var(--highlight-color);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 2;
+}
+.legal-move-dot.capture {
+  width: 88%;
+  height: 88%;
+  background: transparent;
+  border: 4px solid rgba(231, 76, 60, 0.75);
+}
+.square.last-move-from {
+  background-color: var(--last-move-color-from);
+}
+.square.last-move-to {
+  background-color: var(--last-move-color-to);
+}
+
+/* --- Bilah Status --- */
+.status-bar {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 2rem);
+  max-width: 400px;
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 600;
+  padding: 0.5rem;
+  background-color: var(--board-bg);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  z-index: 10;
+  animation: slideDown 0.5s ease-out;
+}
+@keyframes slideDown {
+  from {
+    top: -60px;
+    opacity: 0;
+  }
+  to {
+    top: 0;
+    opacity: 1;
+  }
+}
+
+/* --- Kontrol & Bidak Gugur --- */
+.controls {
+  width: 100%;
+  margin-top: 1rem;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: center; /* Untuk menyejajarkan menu container */
+}
+.controls button {
+  font-family: "Poppins", sans-serif;
+  padding: 0.75rem 1rem;
+  border: none;
+  background-color: var(--button-bg);
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow);
+  width: 50px;
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.controls button:hover {
+  background-color: var(--button-hover-bg);
+  transform: translateY(-2px);
+}
+/* ===== STYLE UNTUK TOMBOL DINONAKTIFKAN ===== */
+.controls button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+.controls button:disabled:hover {
+  background-color: #ccc;
+}
+.captured-pieces-container {
+  width: 100%;
+  max-width: 500px;
+  margin-top: 1rem;
+  padding: 0.5rem;
+  background-color: var(--board-bg);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 60px;
+}
+.captured-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem;
+  min-height: 25px;
+}
+.captured-list .piece {
+  font-size: 1.2rem;
+}
+
+/* --- Modal --- */
+.promotion-modal {
+  display: flex;
+  position: fixed;
+  z-index: 100;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  justify-content: center;
+  align-items: center;
+}
+.promotion-choices {
+  background-color: var(--bg-color);
+  padding: 1.5rem;
+  border-radius: var(--border-radius);
+  display: flex;
+  gap: 1rem;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+.promotion-piece {
+  font-size: 3rem;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.promotion-piece:hover {
+  transform: scale(1.1);
+}
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 3000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.modal-overlay:not(.hidden) {
+  opacity: 1;
+  pointer-events: auto;
+}
+.modal-content {
+  background: var(--board-bg);
+  padding: 2rem;
+  border-radius: var(--border-radius);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  max-width: 400px;
+  width: 90%;
+  transform: scale(0.95);
+  transition: transform 0.3s ease;
+}
+.modal-overlay:not(.hidden) .modal-content {
+  transform: scale(1);
+}
+.modal-content h2 {
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+  color: var(--button-bg);
+}
+.modal-content p {
+  margin-bottom: 1.5rem;
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+.modal-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+.modal-buttons-vertical {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+.modal-buttons button,
+.modal-buttons-vertical button {
+  font-family: "Poppins", sans-serif;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+.close-modal-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-color);
+  margin-top: 1rem;
+  font-weight: 600;
+  opacity: 0.6;
+  text-decoration: underline;
+  padding: 0.5rem 1rem;
+}
+.close-modal-btn:hover {
+  opacity: 1;
+}
+#play-again-btn,
+.ai-level-btn {
+  background-color: var(--button-bg);
+}
+#play-again-btn:hover,
+.ai-level-btn:hover {
+  background-color: var(--button-hover-bg);
+}
+#main-menu-btn {
+  background-color: #6c757d;
+}
+#main-menu-btn:hover {
+  background-color: #5a6268;
+}
+.check-popup {
+  color: white;
+  background-color: var(--check-color);
+  padding: 1.5rem 3rem;
+  border-radius: 100px;
+  font-size: 3rem;
+  font-weight: 700;
+  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+  animation: pulseCheck 1.5s ease-in-out;
+}
+@keyframes pulseCheck {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.swap-notification {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: rgba(0, 0, 0, 0.75);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 20px;
+  z-index: 4000;
+  animation: fadeInOut 2.5s ease-in-out forwards;
+}
+
+/* ===== STYLE UNTUK MENU DROPDOWN BARU ===== */
+.menu-container {
+  position: relative; /* Induk untuk menu dropdown */
+}
+
+#game-menu {
+  position: absolute;
+  bottom: 120%; /* Muncul di atas tombol */
+  right: 0;
+  background-color: var(--board-bg);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  z-index: 100;
+  width: 200px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--bg-color);
+}
+
+#game-menu button {
+  background-color: transparent;
+  color: var(--text-color);
+  width: 100%;
+  height: auto; /* Tinggi otomatis */
+  padding: 0.8rem 1.2rem;
+  font-size: 1rem; /* Ukuran font normal */
+  box-shadow: none;
+  border-radius: 0;
+  border-bottom: 1px solid var(--bg-color);
+  justify-content: flex-start; /* Teks rata kiri */
+  gap: 10px;
+}
+
+#game-menu button:last-child {
+  border-bottom: none;
+}
+
+#game-menu button:hover {
+  background-color: var(--bg-color);
+  transform: none; /* Hilangkan efek hover */
+}
+
+/* ===== TAMBAHKAN STYLE INI ===== */
+.color-indicator {
+  font-weight: 600;
+  opacity: 0.9;
+  margin-top: -1rem; /* Tarik sedikit ke atas */
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem !important; /* Paksa ukuran font lebih kecil */
+}
+
+/* Tambahkan di style.css */
+.copyright-footer {
+  position: fixed;
+  bottom: 2.5rem;
+  font-size: 0.8rem;
+  color: white;
+  opacity: 0.7;
+  z-index: 1000;
+}
+
+/* Tambahkan di bagian modal styles */
+/* Tambahkan ini di bagian modal styles */
+#game-over-modal .modal-content {
+  background-color: var(--board-bg);
+  opacity: 0.95;
+}
+
+.modal-overlay {
+  background-color: rgba(0, 0, 0, 0.7) !important;
+}
+body.dark-theme #game-over-modal .modal-content {
+  background-color: rgba(35, 39, 42, 0.9); /* Untuk dark theme */
+}
+
+/* Tambahkan animasi fade in yang lebih halus */
+#game-over-modal.modal-overlay {
+  transition: opacity 0.5s ease;
+  background-color: rgba(0, 0, 0, 0.5); /* Lebih transparan */
+}
+
+.game-mode-description {
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+  opacity: 0.7;
+  text-align: center;
+  width: 100%;
+}
+
+#share-btn {
+  background-color: #4caf50;
+}
+#share-btn:hover {
+  background-color: #45a049;
+}
+
+.share-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin: 1.5rem 0;
+}
+
+.share-options a {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.8rem;
+  background-color: var(--button-bg);
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+.share-options a:hover {
+  background-color: var(--button-hover-bg);
+}
+
+.share-options a i {
+  font-size: 1.2rem;
+}
+
+.close-share-modal {
+  background: transparent;
+  border: none;
+  color: var(--text-color);
+  margin-top: 1rem;
+  font-weight: 600;
+  opacity: 0.6;
+  text-decoration: underline;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+}
+
+.close-share-modal:hover {
+  opacity: 1;
+}
+
+@media (max-width: 600px) {
+  .modal-buttons {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .modal-buttons button {
+    width: 100%;
+    padding: 0.8rem;
+  }
+
+  #game-over-modal .modal-content {
+    padding: 1.5rem;
+  }
+
+  #game-over-title {
+    font-size: 1.5rem;
+  }
+
+  #game-over-message {
+    font-size: 1rem;
+  }
+}
+
+/* ===== Tampilan baru ===== */
+body {
+  --scene: radial-gradient(circle at 20% 15%, #7c3aed 0, transparent 45%),
+    radial-gradient(circle at 85% 80%, #db2777 0, transparent 45%), linear-gradient(160deg, #0f0c29, #302b63 55%, #12101f);
+  --edge: #6b4527;
+  flex-direction: column;
+  padding: 1rem;
+  background: #0f0c29;
+  overflow-x: hidden;
+}
+body.wood-theme {
+  --scene: linear-gradient(rgba(20, 10, 5, 0.35), rgba(20, 10, 5, 0.6)), url("assets/bg1.png") center / cover;
+}
+body.dark-theme {
+  --scene: radial-gradient(circle at 50% 0, #0ea5e9 0, transparent 45%),
+    radial-gradient(circle at 10% 90%, #22d3ee55 0, transparent 40%), #05070f;
+  --edge: #26282c;
+}
+body.green-theme {
+  --scene: radial-gradient(circle at 80% 10%, #84cc16 0, transparent 40%), linear-gradient(170deg, #052e16, #14532d 60%, #021a0d);
+  --edge: #3f5230;
+}
+body.blue-theme {
+  --scene: radial-gradient(circle at 30% 0, #38bdf8 0, transparent 45%), linear-gradient(180deg, #0c4a6e, #082f49 55%, #020617);
+  --edge: #2f4f66;
+}
+#scene {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--scene);
+  overflow: hidden;
+  pointer-events: none;
+}
+/* lantai kotak-kotak berperspektif */
+#scene::after {
+  content: "";
+  position: absolute;
+  inset: 60% -60% -10%;
+  background: repeating-conic-gradient(rgba(255, 255, 255, 0.09) 0 25%, transparent 0 50%) 0 0 / 90px 90px;
+  transform: perspective(300px) rotateX(55deg);
+  mask-image: linear-gradient(transparent, #000 60%);
+  -webkit-mask-image: linear-gradient(transparent, #000 60%);
+}
+#scene span {
+  position: absolute;
+  top: 100%;
+  color: rgba(255, 255, 255, 0.16);
+  animation: float linear infinite;
+}
+@keyframes float {
+  to {
+    transform: translateY(-125vh) rotate(360deg);
+  }
+}
+.icon {
+  width: 1.25em;
+  height: 1.25em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: -0.25em;
+  flex: none;
+}
+.start-menu,
+.modal-content {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 10px 0 rgba(0, 0, 0, 0.25), 0 25px 60px rgba(0, 0, 0, 0.5);
+}
+.start-menu {
+  animation: rise 0.5s ease-out;
+}
+.start-menu-content {
+  padding: 1.75rem;
+}
+.start-menu h1 {
+  color: var(--button-bg);
+  text-shadow: 0 1px 0 #4c3fb0, 0 2px 0 #43389d, 0 3px 0 #3a3089, 0 4px 0 #312975, 0 8px 12px rgba(0, 0, 0, 0.3);
+}
+.start-menu h1 .knight {
+  display: inline-block;
+  color: #f59e0b;
+  animation: sway 3s ease-in-out infinite alternate;
+}
+@keyframes sway {
+  from {
+    transform: perspective(200px) rotateY(-35deg);
+  }
+  to {
+    transform: perspective(200px) rotateY(35deg) translateY(-4px);
+  }
+}
+button.color-indicator {
+  font-family: inherit;
+  background: var(--bg-color);
+  color: var(--text-color);
+  border: none;
+  border-radius: 99px;
+  padding: 0.5rem 1rem;
+  margin: 0;
+  cursor: pointer;
+}
+/* tombol timbul 3D */
+.menu-buttons button,
+.controls > button,
+.menu-container > button,
+.modal-buttons button,
+.modal-buttons-vertical button {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0) 55%);
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.35), 0 9px 14px rgba(0, 0, 0, 0.25);
+}
+.menu-buttons button:active,
+.controls > button:active,
+.menu-container > button:active,
+.modal-buttons button:active,
+.modal-buttons-vertical button:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+}
+.menu-buttons button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6rem;
+}
+#continue-game-btn {
+  background-color: #ea580c;
+}
+#show-ai-levels-btn {
+  background-color: #db2777;
+}
+#guide-btn {
+  background-color: #d97706;
+}
+#install-btn {
+  background-color: #059669;
+}
+#swap-color-btn {
+  background-color: #db2777;
+}
+#undo-btn {
+  background-color: #ea580c;
+}
+#theme-btn {
+  background-color: #059669;
+}
+.controls .icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+.controls {
+  position: relative;
+  z-index: 20;
+}
+.game-mode-description {
+  margin: -0.6rem 0 0 !important;
+}
+.game-container {
+  padding-top: 70px;
+}
+.board-wrapper {
+  background: linear-gradient(145deg, var(--board-bg), var(--bg-color));
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.5);
+}
+/* ---- papan 3D ---- */
+/* Papan dimiringkan sebagai satu bidang (bukan preserve-3d, yang membuat ketukan meleset);
+   bidak ditinggikan supaya terlihat berdiri. */
+.three-d .board-wrapper {
+  transform: perspective(900px) rotateX(27deg);
+  box-shadow: 0 6px 0 var(--edge), 0 14px 0 var(--edge), 0 18px 0 rgba(0, 0, 0, 0.45), 0 40px 40px rgba(0, 0, 0, 0.55);
+}
+.three-d .chess-board .piece {
+  display: block;
+  position: relative;
+  transform-origin: 50% 85%;
+  transform: translateY(-10%) scale(1.08, 1.3);
+}
+.three-d .chess-board .square:has(.piece)::before {
+  content: "";
+  position: absolute;
+  inset: 62% 14% 6%;
+  border-radius: 50%;
+  background: radial-gradient(rgba(0, 0, 0, 0.5), transparent 70%);
+}
+.square {
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.25), inset -1px -1px 0 rgba(0, 0, 0, 0.15);
+}
+.piece {
+  font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", sans-serif;
+  line-height: 1.1;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.piece.white {
+  background-image: linear-gradient(175deg, #fff 30%, #fde9bd 55%, #c08a2e 95%);
+  filter: drop-shadow(1px 0 0 #4a2f08) drop-shadow(-1px 0 0 #4a2f08) drop-shadow(0 -1px 0 #4a2f08) drop-shadow(0 3px 0 #6b470f);
+}
+.piece.black {
+  background-image: linear-gradient(175deg, #a5b4fc 5%, #3730a3 40%, #0b0a1f 85%);
+  filter: drop-shadow(1px 0 0 #e0e7ff) drop-shadow(-1px 0 0 #05040f) drop-shadow(0 -1px 0 #e0e7ff) drop-shadow(0 3px 0 #05040f);
+}
+.square.selected .piece {
+  scale: 1.18;
+}
+.piece.slide {
+  animation: slide 0.3s ease-out;
+}
+@keyframes slide {
+  from {
+    translate: calc(var(--dx) * min(11vw, 58px)) calc(var(--dy) * min(11vw, 58px)) 0;
+  }
+  50% {
+    scale: 1.25;
+  }
+}
+.square.check {
+  background: radial-gradient(circle, #ef4444 30%, var(--check-color) 75%);
+  animation: alarm 0.7s ease-in-out infinite alternate;
+}
+@keyframes alarm {
+  to {
+    filter: brightness(1.35);
+  }
+}
+.bit {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  z-index: 5000;
+  pointer-events: none;
+}
+.trophy {
+  width: 84px;
+  height: 84px;
+  fill: #fde68a;
+  stroke: #b45309;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 14px #fbbf24);
+  animation: sway 1.5s ease-in-out infinite alternate;
+}
+.modal-content h2 .icon {
+  vertical-align: -0.2em;
+}
+.guide {
+  max-height: 85vh;
+  overflow-y: auto;
+  text-align: left;
+  padding: 1.25rem;
+}
+.guide h2 {
+  text-align: center;
+  font-size: 1.4rem;
+}
+.guide details {
+  background: var(--bg-color);
+  border-radius: 10px;
+  padding: 0.6rem 0.8rem;
+  margin-top: 0.6rem;
+}
+.guide summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+.guide p {
+  font-size: 0.9rem;
+  margin: 0.5rem 0 0;
+}
+.guide ul {
+  list-style: none;
+}
+.guide li {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+}
+.guide li b {
+  display: block;
+}
+.guide li .piece {
+  font-size: 2.2rem;
+  width: 2.4rem;
+  text-align: center;
+  flex: none;
+}
+.guide li .icon {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+.guide .close-modal-btn {
+  display: block;
+  margin: 0.8rem auto 0;
+  cursor: pointer;
+}
+#guide-modal {
+  z-index: 3500;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 20px;
+  }
+}
+.captured-list small {
+  width: 3rem;
+  font-weight: 600;
+  opacity: 0.7;
+}
+.captured-list b {
+  margin-left: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--button-bg);
+}
+.promotion-piece {
+  background: none;
+  border: none;
+  line-height: 1;
+}
+.copyright-footer {
+  position: static;
+  margin-top: 1.5rem;
+  text-shadow: 0 1px 3px #000;
+}
+/* tampilan sederhana saat dipotret untuk dibagikan (web) */
+.capturing .board-wrapper {
+  transform: none !important;
+}
+.capturing .piece {
+  background: none !important;
+  filter: none !important;
+  transform: none !important;
+}
+.capturing .piece.white {
+  color: #fff;
+  text-shadow: 0 0 3px #000;
+}
+.capturing .piece.black {
+  color: #111;
+}
