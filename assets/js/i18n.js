@@ -13,8 +13,6 @@ const I18N = [
   ['Mati', 'Off', 'متوقفة', '关闭', 'オフ'],
   ['Lihat Kontak', 'Show Contacts', 'عرض جهات الاتصال', '查看联系方式', '連絡先を表示'],
   ['Email', 'Email', 'البريد الإلكتروني', '电子邮箱', 'メール'],
-  ['Tanggal lahir', 'Date of birth', 'تاريخ الميلاد', '出生日期', '生年月日'],
-  ['10 Juni 2004', 'June 10, 2004', '10 يونيو 2004', '2004年6月10日', '2004年6月10日'],
   ['Lokasi', 'Location', 'الموقع', '所在地', '所在地'],
   ['Padang Lawas, Sumatera Utara, Indonesia', 'Padang Lawas, North Sumatra, Indonesia', 'بادانغ لاواس، سومطرة الشمالية، إندونيسيا', '印度尼西亚北苏门答腊省巴东拉瓦斯', 'インドネシア 北スマトラ州 パダン・ラワス'],
   ['Tentang', 'About', 'نبذة', '关于', '概要'],
