@@ -139,7 +139,12 @@ const I18N = [
   // contact
   ['Chat langsung', 'Chat directly', 'دردشة مباشرة', '直接聊天', '直接チャット'],
   ['Kirim surel', 'Send an email', 'أرسل بريدًا', '发送邮件', 'メールを送る'],
-  ['Kirim Pesan lewat WhatsApp', 'Send a Message via WhatsApp', 'أرسل رسالة عبر واتساب', '通过 WhatsApp 发消息', 'WhatsAppでメッセージを送る'],
+  ['Kirim Pesan', 'Send a Message', 'أرسل رسالة', '发送消息', 'メッセージを送る'],
+  ['Klik peta untuk menambahkan lokasimu (opsional)', 'Click the map to add your location (optional)', 'اضغط على الخريطة لإضافة موقعك (اختياري)', '点击地图添加你的位置（可选）', '地図をクリックして現在地を追加（任意）'],
+  ['Titik yang kamu klik dikirim ke OpenStreetMap untuk mencari alamatnya.', 'The point you click is sent to OpenStreetMap to look up its address.', 'تُرسل النقطة التي تضغطها إلى OpenStreetMap للبحث عن عنوانها.', '你点击的位置会发送到 OpenStreetMap 以查询地址。', 'クリックした地点は住所検索のためOpenStreetMapに送信されます。'],
+  ['Hapus lokasi', 'Remove location', 'إزالة الموقع', '移除位置', '位置情報を削除'],
+  ['Mencari alamat…', 'Looking up the address…', 'جارٍ البحث عن العنوان…', '正在查询地址…', '住所を検索中…'],
+  ['Alamat tidak ditemukan, hanya titik peta yang disertakan.', 'No address found, only the map point is included.', 'لم يُعثر على عنوان، ستُرفق نقطة الخريطة فقط.', '未找到地址，仅附上地图坐标。', '住所が見つからないため、地図の地点のみを添付します。'],
   ['Nama kamu', 'Your name', 'اسمك', '你的名字', 'お名前'],
   ['Mau ngobrol soal apa?', 'What would you like to talk about?', 'عمّ تريد أن نتحدث؟', '想聊什么？', 'ご相談の内容は？'],
   ['Website', 'Website', 'موقع ويب', '网站', 'ウェブサイト'],
@@ -147,10 +152,9 @@ const I18N = [
   ['Lainnya', 'Other', 'أخرى', '其他', 'その他'],
   ['Tulis pesanmu', 'Write your message', 'اكتب رسالتك', '写下你的留言', 'メッセージを入力'],
   ['Pratinjau pesan', 'Message preview', 'معاينة الرسالة', '消息预览', 'メッセージのプレビュー'],
-  ['Kirim ke WhatsApp', 'Send to WhatsApp', 'إرسال إلى واتساب', '发送到 WhatsApp', 'WhatsAppに送信'],
+  ['Kirim', 'Send', 'إرسال', '发送', '送信'],
   ['Halo Riyan, saya', 'Hello Riyan, I am', 'مرحبًا رِيان، أنا', '你好 Riyan，我是', 'こんにちはRiyanさん、私は'],
   ['Topik', 'Topic', 'الموضوع', '主题', '用件'],
-  ['Peta Padang Lawas', 'Map of Padang Lawas', 'خريطة بادانغ لاواس', '巴东拉瓦斯地图', 'パダン・ラワスの地図'],
 
   // project descriptions
   ['Catur 3D Android: 6 tingkat lawan komputer, mabar internet dan WiFi, jam catur, dan papan peringkat.', '3D chess for Android: 6 computer levels, online and Wi-Fi multiplayer, chess clock, and leaderboard.', 'شطرنج ثلاثي الأبعاد لأندرويد: 6 مستويات ضد الحاسوب، ولعب جماعي عبر الإنترنت وWi-Fi، وساعة شطرنج، ولوحة متصدرين.', '安卓 3D 国际象棋：6 档人机难度、互联网和 Wi-Fi 对战、棋钟和排行榜。', 'Android向け3Dチェス：CPU6段階、ネット・Wi-Fi対戦、対局時計、ランキング。'],

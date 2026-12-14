@@ -28,6 +28,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 </head>
 
 <body>
@@ -399,7 +400,7 @@
         </ul>
 
         <section class="contact-form">
-          <h3 class="h3 form-title">Kirim Pesan lewat WhatsApp</h3>
+          <h3 class="h3 form-title">Kirim Pesan</h3>
           <form id="contact-form">
             <input type="text" name="fullname" class="form-input" placeholder="Nama kamu" autocomplete="name" required>
 
@@ -412,6 +413,13 @@
               <label><input type="radio" name="topic" value="Lainnya"><span>Lainnya</span></label>
             </fieldset>
 
+            <div class="location">
+              <p class="location-label">Klik peta untuk menambahkan lokasimu (opsional)</p>
+              <div class="location-map" data-map></div>
+              <p class="location-note" data-loc-status aria-live="polite">Titik yang kamu klik dikirim ke OpenStreetMap untuk mencari alamatnya.</p>
+              <button type="button" class="service-link" data-loc-clear hidden>Hapus lokasi</button>
+            </div>
+
             <textarea name="message" class="form-input" placeholder="Tulis pesanmu" required></textarea>
 
             <div class="chat-preview" aria-hidden="true">
@@ -419,20 +427,12 @@
               <p class="chat-bubble notranslate" data-preview></p>
             </div>
 
-            <button class="form-btn wa-btn" type="submit">
-              <ion-icon name="logo-whatsapp"></ion-icon>
-              <span>Kirim ke WhatsApp</span>
+            <button class="form-btn" type="submit">
+              <ion-icon name="paper-plane"></ion-icon>
+              <span>Kirim</span>
             </button>
           </form>
-        </section>
-
-        <section class="mapbox">
-          <figure>
-            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d510592.7095204012!2d99.47180921797388!3d1.1565228112117418!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x302b86d7ffd04e3f%3A0xe091fd2d84182da0!2sPadang%20Lawas%20Regency%2C%20North%20Sumatra%2C%20Indonesia!5e0!3m2!1sen!2sbd!4v1687437565088!5m2!1sen!2sbd"
-              width="400" height="300" loading="lazy" title="Peta Padang Lawas"></iframe>
-          </figure>
-        </section>
-      </article>
+        </section>      </article>
 
     </div>
 
@@ -463,6 +463,7 @@
     <img id="popupImage" src="./assets/images/PP.jpg" alt="">
   </div>
 
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="./assets/js/i18n.js"></script>
   <script src="./assets/js/projects.js"></script>
   <script src="./assets/js/script.js"></script>

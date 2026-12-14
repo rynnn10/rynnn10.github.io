@@ -283,9 +283,11 @@ if (motion) setInterval(() => { if (!$('.quotes:hover')) showQuote(quote + 1); }
 const form = $('#contact-form');
 const preview = $('[data-preview]');
 
+let place = '';   // address picked on the map, empty when none
+
 const waText = () => {
   const data = new FormData(form);
-  return `${t('Halo Riyan, saya')} ${data.get('fullname') || '…'}.\n${t('Topik')}: ${t(data.get('topic'))}\n\n${data.get('message') || '…'}`;
+  return `${t('Halo Riyan, saya')} ${data.get('fullname') || '…'}.\n${t('Topik')}: ${t(data.get('topic'))}\n${place && `${t('Lokasi')}: ${place}\n`}\n${data.get('message') || '…'}`;
 };
 const updatePreview = () => { preview.textContent = waText(); };
 form.addEventListener('input', updatePreview);
@@ -295,6 +297,57 @@ form.addEventListener('submit', e => {
   e.preventDefault();
   window.open(`https://wa.me/6282275894842?text=${encodeURIComponent(waText())}`, '_blank', 'noopener');
 });
+
+
+/* ---------- location: click the map, the address goes into the message ---------- */
+
+if (window.L) {
+  const box = $('[data-map]');
+  const status = $('[data-loc-status]');
+  const clear = $('[data-loc-clear]');
+  const map = L.map(box, { scrollWheelZoom: false }).setView([-2.5, 118], 4);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+  }).addTo(map);
+  // the map is created while its page is hidden, so measure again when it shows
+  new ResizeObserver(() => map.invalidateSize()).observe(box);
+
+  const marker = L.circleMarker([0, 0], { radius: 9, color: '#e0a800', fillOpacity: 0.6 });
+  let request = 0;   // only the latest click may answer
+
+  const setPlace = (text, note) => {
+    place = text;
+    status.textContent = note;
+    clear.hidden = !text;
+    updatePreview();
+  };
+
+  map.on('click', async e => {
+    const { lat, lng } = e.latlng.wrap();
+    const id = ++request;
+    marker.setLatLng(e.latlng).addTo(map);
+    map.flyTo(e.latlng, Math.max(map.getZoom(), 11), { animate: motion });
+    setPlace('', t('Mencari alamat…'));
+
+    const link = `https://maps.google.com/?q=${lat.toFixed(5)},${lng.toFixed(5)}`;
+    let names = [];
+    try {
+      // OpenStreetMap answers with place names in the visitor's language
+      const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=14&lat=${lat}&lon=${lng}&accept-language=${lang === 'zh' ? 'zh-CN' : lang}`);
+      const a = (await res.json()).address || {};
+      names = [...new Set(['country', 'state', 'county', 'city', 'town', 'municipality', 'city_district', 'suburb', 'village', 'neighbourhood'].map(k => a[k]).filter(Boolean))];
+    } catch { /* offline or rate limited: the map link alone still works */ }
+    if (id !== request) return;
+    const address = names.join(', ');
+    setPlace(address ? `${address}\n${link}` : link, address || t('Alamat tidak ditemukan, hanya titik peta yang disertakan.'));
+  });
+
+  clear.addEventListener('click', () => {
+    request++;
+    marker.remove();
+    setPlace('', '');
+  });
+}
 
 
 /* ---------- photo popup, Esc and outside click ---------- */
