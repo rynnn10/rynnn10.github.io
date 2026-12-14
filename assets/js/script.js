@@ -147,8 +147,10 @@ const openProject = p => {
     if (href) a.href = href;
   });
 
+  $('[data-dialog-copy] span').textContent = t('Salin link');
+  history.replaceState(null, '', `#project/${p.id}`);
   translate(dialog);
-  dialog.showModal();
+  if (!dialog.open) dialog.showModal();
   if (motion) $('video', dialog)?.play().catch(() => {});
 };
 
@@ -168,7 +170,13 @@ dialog.addEventListener('click', e => {
   const r = dialog.getBoundingClientRect();
   if (e.target === dialog && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) dialog.close();
 });
-dialog.addEventListener('close', () => { $('[data-dialog-media]').innerHTML = ''; });
+dialog.addEventListener('close', () => {
+  $('[data-dialog-media]').innerHTML = '';
+  history.replaceState(null, '', `#${$('[data-page].active').dataset.page}`);
+});
+$('[data-dialog-copy]').addEventListener('click', () => {
+  navigator.clipboard.writeText(location.href).then(() => { $('[data-dialog-copy] span').textContent = t('Link disalin'); }).catch(() => {});
+});
 
 
 /* ---------- numbers and skills, both derived from the project list ---------- */
@@ -220,12 +228,27 @@ skillList.addEventListener('click', e => {
 const select = $('[data-select]');
 const filterBtns = $$('[data-filter-btn]');
 
+const search = $('[data-search]');
+let filter = 'all';
+
+// category buttons and the search box narrow the list together
+const applyFilter = () => {
+  const q = search.value.trim().toLowerCase();
+  featured.hidden = filter !== 'all' || q !== '';
+  $$('[data-filter-item]').forEach(item => {
+    const p = projects[$('[data-project]', item).dataset.project];
+    const text = `${p.title} ${p.tech} ${p.desc} ${t(p.desc)}`.toLowerCase();
+    item.classList.toggle('active', (filter === 'all' || p.cat === filter) && text.includes(q));
+  });
+  $('[data-empty]').hidden = !!$('.project-item.active');
+};
+search.addEventListener('input', applyFilter);
+
 const setFilter = value => {
-  featured.hidden = value !== 'all';
+  filter = value;
   filterBtns.forEach(b => b.classList.toggle('active', b.dataset.filterBtn === value));
   $('[data-select-value]').textContent = $(`[data-select-item="${value}"]`).textContent;
-  $$('[data-filter-item]').forEach(item =>
-    item.classList.toggle('active', value === 'all' || item.dataset.category === value));
+  applyFilter();
 };
 
 select.addEventListener('click', () => select.classList.toggle('active'));
@@ -243,10 +266,11 @@ const showPage = name => {
   navLinks.forEach(l => l.classList.toggle('active', l.dataset.navLink === name));
   window.scrollTo(0, 0);
 };
-navLinks.forEach(link => link.addEventListener('click', () => showPage(link.dataset.navLink)));
+navLinks.forEach(link => link.addEventListener('click', () => { location.hash = link.dataset.navLink; }));
 $$('[data-goto]').forEach(btn => btn.addEventListener('click', () => {
+  search.value = '';
   setFilter(btn.dataset.goto);
-  showPage('project');
+  location.hash = 'project';
 }));
 
 const sidebar = $('[data-sidebar]');
@@ -382,6 +406,19 @@ document.addEventListener('click', e => {
 translate(document.body);
 
 
+/* ---------- the address remembers the page and project: #resume, #project/<id> ---------- */
+
+const route = () => {
+  const [name, id] = location.hash.slice(1).split('/');
+  showPage([...pages].some(p => p.dataset.page === name) ? name : 'about');
+  const project = name === 'project' && PROJECTS.find(p => p.id === id);
+  if (project) openProject(project);
+  else if (dialog.open) dialog.close();
+};
+window.addEventListener('hashchange', route);
+route();
+
+
 /* ---------- GitHub: new repos tagged "portfolio" appear by themselves ---------- */
 
 const escapeHtml = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
@@ -410,6 +447,7 @@ fetch('https://api.github.com/users/rynnn10/repos?per_page=100&sort=pushed')
     renderNumbers();
     setFilter($('[data-filter-btn].active').dataset.filterBtn);
     translate($('.projects'));
+    if (!dialog.open && location.hash.includes('/')) route();   // a shared link to a new project
   })
   .catch(() => { /* offline or rate limited: the built-in list stays */ });
 

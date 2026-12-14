@@ -1802,6 +1802,17 @@ article.active { animation: pageIn 0.5s ease backwards; }
 
 
 /*-----------------------------------*\
+  #CALL TO ACTION, SEARCH
+\*-----------------------------------*/
+
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 35px; }
+.cta .form-btn { width: auto; flex: 1 1 170px; margin: 0; }
+.project-search { margin-bottom: 20px; }
+.no-result { color: var(--light-gray-70); font-size: var(--fs-6); margin-bottom: 20px; }
+
+
+
+/*-----------------------------------*\
   #LOCATION PICKER
 \*-----------------------------------*/
 

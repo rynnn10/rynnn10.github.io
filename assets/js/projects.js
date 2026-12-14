@@ -54,7 +54,7 @@ const PROJECTS = [
   { id: "monit-gulma", repo: "smart-sensus", story: {"problem": "Sensus di kebun (gulma, hama, pokok abnormal, produksi) dicatat manual lalu direkap ulang, padahal sinyal di blok sering hilang.", "solution": "Aplikasi Android dengan mode jalan per pokok, titik GPS, simpan tanpa sinyal lalu sinkron, peta TPH, dan ekspor Excel.", "result": "Dirilis sebagai APK versi 1.16.0 dengan pembaruan langsung dari dalam aplikasi."}, cat: "aplikasi", title: "SMART Sensus", tech: "Capacitor, Android, Apps Script", img: true, video: true,
     apk: "https://github.com/rynnn10/smart-sensus/releases/latest",
     desc: "Aplikasi sensus kebun dengan peta TPH dari GPS, jalur sensus, dan tren data." },
-  { id: "buku-interaktif", cat: "aplikasi", title: "Roda Siklus Kebun", tech: "Vite, React, Android",
+  { id: "buku-interaktif", cat: "aplikasi", title: "Roda Siklus Kebun", tech: "Vite, React, Android", img: true,
     desc: "Buku SOP interaktif kebun kelapa sawit dengan kuis dan progres tersimpan." },
   { id: "deteksi-tbs", repo: "apkdeteksitbs", cat: "aplikasi", title: "Deteksi Kematangan TBS", tech: "Python, Computer Vision",
     desc: "Eksperimen AI untuk menilai tingkat kematangan tandan buah sawit dari foto." },

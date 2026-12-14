@@ -161,6 +161,12 @@
           </p>
         </section>
 
+        <div class="cta">
+          <a class="form-btn" href="#project"><ion-icon name="grid-outline"></ion-icon><span>Lihat Project</span></a>
+          <a class="form-btn" href="#contact"><ion-icon name="chatbubble-outline"></ion-icon><span>Hubungi Saya</span></a>
+          <a class="form-btn" href="./assets/CV-Riyan.pdf" download><ion-icon name="document-text-outline"></ion-icon><span>Unduh CV</span></a>
+        </div>
+
         <ul class="stats">
           <li class="stat"><strong data-stat="total">0</strong><span>Project</span></li>
           <li class="stat"><strong data-stat="play">0</strong><span>Bisa dicoba di web</span></li>
@@ -235,6 +241,10 @@
           <h2 class="h2 article-title">Resume</h2>
         </header>
 
+        <div class="cta">
+          <a class="form-btn" href="./assets/CV-Riyan.pdf" download><ion-icon name="document-text-outline"></ion-icon><span>Unduh CV</span></a>
+        </div>
+
         <section class="timeline">
           <div class="title-wrapper">
             <div class="icon-box"><ion-icon name="book-outline"></ion-icon></div>
@@ -301,6 +311,8 @@
             <h3 class="h3 service-title">Semua Project</h3>
           </div>
 
+          <input type="search" class="form-input project-search" data-search placeholder="Cari project…" aria-label="Cari project">
+
           <ul class="filter-list">
             <li class="filter-item"><button class="active" data-filter-btn="all">Semua</button></li>
             <li class="filter-item"><button data-filter-btn="game">Game</button></li>
@@ -324,6 +336,7 @@
           </div>
 
           <ul class="project-list" data-project-list></ul>
+          <p class="no-result" data-empty hidden>Tidak ada project yang cocok.</p>
         </section>
       </article>
 
@@ -438,6 +451,9 @@
       <p class="project-dialog-desc" data-dialog-desc></p>
       <p class="project-dialog-tech" data-dialog-updated></p>
       <div class="project-dialog-actions">
+        <button type="button" class="form-btn" data-dialog-copy>
+          <ion-icon name="link-outline"></ion-icon><span>Salin link</span>
+        </button>
         <a class="form-btn" data-dialog-play target="_blank" rel="noopener">
           <ion-icon name="play"></ion-icon><span>Coba Sekarang</span>
         </a>
