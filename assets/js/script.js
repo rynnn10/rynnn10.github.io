@@ -134,6 +134,14 @@ if (motion) {
 
 const dialog = $('[data-project-dialog]');
 
+// GoatCounter: every page and project opened is its own view (does nothing when blocked)
+let counted = location.hash;
+const track = () => {
+  if (location.hash === counted) return;
+  counted = location.hash;
+  window.goatcounter?.count?.();
+};
+
 const openProject = p => {
   $('[data-dialog-media]').innerHTML = media(p, `controls ${motion ? 'autoplay' : ''}`);
   $('[data-dialog-title]').textContent = p.title;
@@ -149,6 +157,7 @@ const openProject = p => {
 
   $('[data-dialog-copy] span').textContent = t('Salin link');
   history.replaceState(null, '', `#project/${p.id}`);
+  track();
   translate(dialog);
   if (!dialog.open) dialog.showModal();
   if (motion) $('video', dialog)?.play().catch(() => {});
@@ -171,8 +180,10 @@ dialog.addEventListener('click', e => {
   if (e.target === dialog && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) dialog.close();
 });
 dialog.addEventListener('close', () => {
+  if (dialog.open) return;   // the event can arrive late, after another project opened
   $('[data-dialog-media]').innerHTML = '';
   history.replaceState(null, '', `#${$('[data-page].active').dataset.page}`);
+  counted = location.hash;
 });
 $('[data-dialog-copy]').addEventListener('click', () => {
   navigator.clipboard.writeText(location.href).then(() => { $('[data-dialog-copy] span').textContent = t('Link disalin'); }).catch(() => {});
@@ -416,6 +427,7 @@ const route = () => {
   else if (dialog.open) dialog.close();
 };
 window.addEventListener('hashchange', route);
+window.addEventListener('hashchange', track);
 route();
 
 
