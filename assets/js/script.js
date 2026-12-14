@@ -84,7 +84,7 @@ const media = (p, attrs) => {
 const projects = [...PROJECTS].sort((a, b) => !!b.video - !!a.video);
 
 const projectList = $('[data-project-list]');
-projectList.innerHTML = projects.map((p, i) => `
+const card = (p, i) => `
   <li class="project-item active" data-filter-item data-category="${p.cat}">
     <button class="project-card" data-project="${i}">
       <figure class="project-img">
@@ -96,7 +96,8 @@ projectList.innerHTML = projects.map((p, i) => `
       <h3 class="project-title notranslate">${p.title}</h3>
       <p class="project-category">${catLabel[p.cat]}</p>
     </button>
-  </li>`).join('');
+  </li>`;
+projectList.innerHTML = projects.map(card).join('');
 
 // featured: projects that carry a story (problem, solution, result)
 const featured = $('[data-featured]');
@@ -138,6 +139,7 @@ const openProject = p => {
   $('[data-dialog-title]').textContent = p.title;
   $('[data-dialog-tech]').textContent = p.tech;
   $('[data-dialog-desc]').textContent = p.desc;
+  $('[data-dialog-updated]').textContent = p.updated ? `${t('Diperbarui')}: ${new Date(p.updated).toLocaleDateString(lang, { dateStyle: 'medium' })}` : '';
 
   [['play', p.play && `./projects/${p.id}/index.html`], ['apk', p.apk], ['link', p.link]].forEach(([name, href]) => {
     const a = $(`[data-dialog-${name}]`);
@@ -156,8 +158,8 @@ featured.addEventListener('click', e => {
 });
 
 projectList.addEventListener('click', e => {
-  const card = e.target.closest('[data-project]');
-  if (card) openProject(projects[card.dataset.project]);
+  const btn = e.target.closest('[data-project]');
+  if (btn) openProject(projects[btn.dataset.project]);
 });
 
 $('[data-dialog-close]').addEventListener('click', () => dialog.close());
@@ -171,38 +173,41 @@ dialog.addEventListener('close', () => { $('[data-dialog-media]').innerHTML = ''
 
 /* ---------- numbers and skills, both derived from the project list ---------- */
 
-const stats = { total: PROJECTS.length, play: PROJECTS.filter(p => p.play).length, video: PROJECTS.filter(p => p.video).length };
-Object.keys(catLabel).forEach(cat => { stats[cat] = PROJECTS.filter(p => p.cat === cat).length; });
-$$('[data-stat]').forEach(el => { el.textContent = stats[el.dataset.stat]; });
-
-const skills = [
-  ['HTML, CSS & JavaScript', /HTML|JavaScript|Canvas/],
-  ['Android', /Android/],
-  ['ESP8266 & ESP32', /ESP|WeMos/],
-  ['MQTT, Telegram, Firebase & BLE', /MQTT|Telegram|Firebase|BLE|Bluetooth/],
-  ['PWA', /PWA/],
-  ['Tailwind CSS', /Tailwind/],
-  ['React & React Native', /React/],
-  ['Kotlin', /Kotlin/],
-  ['Google Apps Script', /Apps Script/],
-  ['Godot (GDScript)', /Godot/],
-  ['AI & Computer Vision', /Computer Vision|MediaPipe/],
-].map(([name, test]) => ({ name, list: PROJECTS.filter(p => test.test(p.tech)) }))
-  .filter(s => s.list.length)
-  .sort((a, b) => b.list.length - a.list.length);
-
 const skillList = $('[data-skills]');
-skillList.innerHTML = skills.map(s => `
-  <li class="skills-item">
-    <div class="title-wrapper">
-      <h5 class="h5">${s.name}</h5>
-      <data value="${s.list.length}">${s.list.length} ${t('project')}</data>
-    </div>
-    <div class="skill-progress-bg">
-      <div class="skill-progress-fill" style="width: ${s.list.length / skills[0].list.length * 100}%;"></div>
-    </div>
-    <p class="skill-proof notranslate">${s.list.map(p => `<button data-open="${p.id}">${p.title}</button>`).join('')}</p>
-  </li>`).join('');
+const renderNumbers = () => {
+  const stats = { total: PROJECTS.length, play: PROJECTS.filter(p => p.play).length, video: PROJECTS.filter(p => p.video).length };
+  Object.keys(catLabel).forEach(cat => { stats[cat] = PROJECTS.filter(p => p.cat === cat).length; });
+  $$('[data-stat]').forEach(el => { el.textContent = stats[el.dataset.stat]; });
+
+  const skills = [
+    ['HTML, CSS & JavaScript', /HTML|JavaScript|Canvas/],
+    ['Android', /Android/],
+    ['ESP8266 & ESP32', /ESP|WeMos/],
+    ['MQTT, Telegram, Firebase & BLE', /MQTT|Telegram|Firebase|BLE|Bluetooth/],
+    ['PWA', /PWA/],
+    ['Tailwind CSS', /Tailwind/],
+    ['React & React Native', /React/],
+    ['Kotlin', /Kotlin/],
+    ['Google Apps Script', /Apps Script/],
+    ['Godot (GDScript)', /Godot/],
+    ['AI & Computer Vision', /Computer Vision|MediaPipe/],
+  ].map(([name, test]) => ({ name, list: PROJECTS.filter(p => test.test(p.tech)) }))
+    .filter(s => s.list.length)
+    .sort((a, b) => b.list.length - a.list.length);
+
+  skillList.innerHTML = skills.map(s => `
+    <li class="skills-item">
+      <div class="title-wrapper">
+        <h5 class="h5">${s.name}</h5>
+        <data value="${s.list.length}">${s.list.length} ${t('project')}</data>
+      </div>
+      <div class="skill-progress-bg">
+        <div class="skill-progress-fill" style="width: ${s.list.length / skills[0].list.length * 100}%;"></div>
+      </div>
+      <p class="skill-proof notranslate">${s.list.map(p => `<button data-open="${p.id}">${p.title}</button>`).join('')}</p>
+    </li>`).join('');
+};
+renderNumbers();
 
 skillList.addEventListener('click', e => {
   const btn = e.target.closest('[data-open]');
@@ -261,6 +266,15 @@ const showQuote = n => {
 };
 [...dots.children].forEach((d, i) => d.addEventListener('click', () => showQuote(i)));
 showQuote(0);
+const stage = $('.quote-stage');
+let swipeStart = null;
+stage.addEventListener('pointerdown', e => { swipeStart = e.clientX; stage.setPointerCapture(e.pointerId); });
+stage.addEventListener('pointerup', e => {
+  const dx = e.clientX - swipeStart;
+  if (swipeStart !== null && Math.abs(dx) > 40) showQuote(quote + ((dx < 0) === (root.dir !== 'rtl') ? 1 : -1));
+  swipeStart = null;
+});
+stage.addEventListener('pointercancel', () => { swipeStart = null; });
 if (motion) setInterval(() => { if (!$('.quotes:hover')) showQuote(quote + 1); }, 6000);
 
 
@@ -313,6 +327,38 @@ document.addEventListener('click', e => {
 
 // everything static and rendered is in place now
 translate(document.body);
+
+
+/* ---------- GitHub: new repos tagged "portfolio" appear by themselves ---------- */
+
+const escapeHtml = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+
+const fromRepo = r => {
+  const releases = r.name.endsWith('-rilis') || r.topics.includes('apk');
+  return {
+    id: r.name, repo: r.name, title: escapeHtml(r.name.replace(/-rilis$/, '').replace(/[-_]+/g, ' ')),
+    cat: Object.keys(catLabel).find(c => r.topics.includes(c)) || 'web',
+    tech: r.language || 'GitHub', desc: r.description || '', updated: r.pushed_at,
+    img: `https://opengraph.githubassets.com/1/rynnn10/${r.name}`,
+    apk: releases && `${r.html_url}/releases/latest`,
+    link: !releases && (r.homepage || (r.has_pages ? `https://rynnn10.github.io/${r.name}/` : r.html_url)),
+  };
+};
+
+fetch('https://api.github.com/users/rynnn10/repos?per_page=100&sort=pushed')
+  .then(res => res.ok ? res.json() : Promise.reject(res.status))
+  .then(repos => {
+    repos.forEach(r => PROJECTS.filter(p => p.repo === r.name).forEach(p => { p.updated = r.pushed_at; }));
+    const known = new Set(PROJECTS.map(p => p.repo));
+    const added = repos.filter(r => r.topics.includes('portfolio') && !known.has(r.name)).map(fromRepo);
+    if (!added.length) return;
+    const html = added.map(p => { PROJECTS.push(p); return card(p, projects.push(p) - 1); }).join('');
+    projectList.insertAdjacentHTML('afterbegin', html);
+    renderNumbers();
+    setFilter($('[data-filter-btn].active').dataset.filterBtn);
+    translate($('.projects'));
+  })
+  .catch(() => { /* offline or rate limited: the built-in list stays */ });
 
 
 /* ---------- animations ---------- */

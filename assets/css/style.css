@@ -1705,7 +1705,8 @@ article.active { animation: pageIn 0.5s ease backwards; }
 .service-link span, .service-link b { display: inline; }
 @media (min-width: 580px) { .service-link { margin-inline-start: 0; } }
 
-.quote-stage { display: grid; }
+.quote-stage { display: grid; touch-action: pan-y; cursor: grab; user-select: none; }
+.quote-stage:active { cursor: grabbing; }
 .quote {
   grid-area: 1 / 1;
   display: flex;
