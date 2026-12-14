@@ -1762,13 +1762,6 @@ article.active { animation: pageIn 0.5s ease backwards; }
   #CONTACT
 \*-----------------------------------*/
 
-.contact-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 30px; }
-.contact-card { display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; padding: 20px 10px; text-align: center; border: 1px solid var(--jet); border-radius: 16px; background: var(--eerie-black-1); color: var(--white-2); }
-.contact-card ion-icon { font-size: 30px; color: var(--orange-yellow-crayola); }
-.contact-card.wa ion-icon { color: #25d366; }
-.contact-card:hover { border-color: var(--orange-yellow-crayola); }
-.contact-card span { color: var(--light-gray-70); font-size: 12px; }
-@media (min-width: 768px) { .contact-cards { grid-template-columns: repeat(4, 1fr); } }
 
 #contact-form { display: grid; gap: 18px; }
 #contact-form textarea { min-height: 110px; resize: vertical; }

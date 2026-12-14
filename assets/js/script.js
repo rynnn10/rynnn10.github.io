@@ -433,12 +433,12 @@ if (motion) {
     });
   }, { threshold: 0.1 });
 
-  $$('.stat, .service-item, .timeline-item, .skills-item, .feature, .project-item, .road-item, .gallery-list li, .contact-cards li')
+  $$('.stat, .service-item, .timeline-item, .skills-item, .feature, .project-item, .road-item, .gallery-list li')
     .forEach(el => { el.classList.add('reveal'); revealer.observe(el); });
 
   // 3D tilt + glow following the cursor
   if (window.matchMedia('(hover: hover)').matches) {
-    $$('.service-item, .project-card, .contact-card').forEach(card => {
+    $$('.service-item, .project-card').forEach(card => {
       card.classList.add('tilt');
       card.addEventListener('pointermove', e => {
         const r = card.getBoundingClientRect();

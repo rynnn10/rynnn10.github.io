@@ -137,8 +137,6 @@ const I18N = [
   ['Langit merah muda di pagi hari', 'A pink morning sky', 'سماء الصباح الوردية', '清晨的粉色天空', 'ピンク色の朝の空'],
 
   // contact
-  ['Chat langsung', 'Chat directly', 'دردشة مباشرة', '直接聊天', '直接チャット'],
-  ['Kirim surel', 'Send an email', 'أرسل بريدًا', '发送邮件', 'メールを送る'],
   ['Kirim Pesan', 'Send a Message', 'أرسل رسالة', '发送消息', 'メッセージを送る'],
   ['Klik peta untuk menambahkan lokasimu (opsional)', 'Click the map to add your location (optional)', 'اضغط على الخريطة لإضافة موقعك (اختياري)', '点击地图添加你的位置（可选）', '地図をクリックして現在地を追加（任意）'],
   ['Titik yang kamu klik dikirim ke OpenStreetMap untuk mencari alamatnya.', 'The point you click is sent to OpenStreetMap to look up its address.', 'تُرسل النقطة التي تضغطها إلى OpenStreetMap للبحث عن عنوانها.', '你点击的位置会发送到 OpenStreetMap 以查询地址。', 'クリックした地点は住所検索のためOpenStreetMapに送信されます。'],
