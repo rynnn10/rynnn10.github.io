@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.riyan.kartukilat",
+    "sha256_cert_fingerprints": ["95:F6:68:F1:C6:22:0B:23:F8:40:5A:4F:16:5E:F8:93:FB:91:39:FB:44:BD:F1:2F:18:B0:D6:B0:D5:EC:87:B3"]
+  }
+}]

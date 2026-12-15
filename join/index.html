@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ajakan main UCard</title>
+<style>body{margin:0;background:#1b1650;color:#fff;font-family:sans-serif;text-align:center;padding:28px 18px}
+h1{color:#ffd166}.c{font-size:44px;letter-spacing:6px;background:#2b2756;border:3px solid #f5b932;border-radius:16px;padding:12px;margin:18px auto;max-width:320px}
+a{display:block;margin:12px auto;max-width:340px;padding:16px;border-radius:14px;color:#fff;text-decoration:none;font-size:18px;font-weight:bold;background:#e8a317}p{color:#c9d2ff;line-height:1.5}</style></head>
+<body><h1>Ayo main UCard!</h1>
+<p>Kamu diajak masuk room mabar. Kode room:</p><div class="c" id="c">------</div>
+<a id="dl" href="https://github.com/rynnn10/UCard/releases/latest/download/UCard.apk">Unduh UCard</a>
+<p>Kalau unduhan tidak mulai sendiri, tekan tombol di atas. Setelah terpasang, buka lagi tautan undangan ini dan kamu langsung masuk ke room.</p>
+<script>
+var c = (new URLSearchParams(location.search).get("c") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6);
+document.getElementById("c").textContent = c || "------";
+// halaman ini hanya tampil kalau aplikasi belum terpasang (kalau sudah, Android membuka aplikasinya langsung)
+setTimeout(function () { location.href = document.getElementById("dl").href; }, 1500);
+</script></body></html>
