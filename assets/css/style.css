@@ -1821,6 +1821,8 @@ article.active { animation: pageIn 0.5s ease backwards; }
 .location-label { margin-bottom: 8px; }
 .location-note { margin-top: 8px; white-space: pre-line; }
 .location [hidden] { display: none; }
+.location-actions { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 6px; }
+.location-actions .service-link { margin: 0; }
 .location-map { height: 280px; border: 1px solid var(--jet); border-radius: 14px; isolation: isolate; direction: ltr; cursor: crosshair; }
 .location-map .leaflet-control-attribution a, .location-map .leaflet-control-attribution span { display: inline; }
 [data-theme="dark"] .location-map .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.95) contrast(0.9); }

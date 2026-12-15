@@ -276,6 +276,7 @@ const showPage = name => {
   pages.forEach(page => page.classList.toggle('active', page.dataset.page === name));
   navLinks.forEach(l => l.classList.toggle('active', l.dataset.navLink === name));
   window.scrollTo(0, 0);
+  if (name === 'contact') document.dispatchEvent(new Event('contact-open'));
 };
 navLinks.forEach(link => link.addEventListener('click', () => { location.hash = link.dataset.navLink; }));
 $$('[data-goto]').forEach(btn => btn.addEventListener('click', () => {
@@ -357,11 +358,11 @@ if (window.L) {
     updatePreview();
   };
 
-  map.on('click', async e => {
-    const { lat, lng } = e.latlng.wrap();
+  const pick = async (latlng, zoom) => {
+    const { lat, lng } = latlng.wrap();
     const id = ++request;
-    marker.setLatLng(e.latlng).addTo(map);
-    map.flyTo(e.latlng, Math.max(map.getZoom(), 11), { animate: motion });
+    marker.setLatLng(latlng).addTo(map);
+    map.flyTo(latlng, zoom, { animate: motion });
     setPlace('', t('Mencari alamat…'));
 
     const link = `https://maps.google.com/?q=${lat.toFixed(5)},${lng.toFixed(5)}`;
@@ -375,7 +376,22 @@ if (window.L) {
     if (id !== request) return;
     const address = names.join(', ');
     setPlace(address ? `${address}\n${link}` : link, address || t('Alamat tidak ditemukan, hanya titik peta yang disertakan.'));
-  });
+  };
+
+  map.on('click', e => pick(e.latlng, Math.max(map.getZoom(), 11)));
+
+  // the browser's own position; a click on the map in the meantime wins
+  const locate = () => {
+    const before = request;
+    status.textContent = t('Mencari lokasimu…');
+    navigator.geolocation?.getCurrentPosition(
+      ({ coords }) => { if (request === before) pick(L.latLng(coords.latitude, coords.longitude), 15); },
+      () => { if (request === before) status.textContent = t('Izin lokasi ditolak atau tidak tersedia. Klik peta untuk memilih sendiri.'); },
+      { timeout: 10000, maximumAge: 60000 });
+    if (!navigator.geolocation) status.textContent = t('Izin lokasi ditolak atau tidak tersedia. Klik peta untuk memilih sendiri.');
+  };
+  $('[data-loc-here]').addEventListener('click', locate);
+  document.addEventListener('contact-open', locate, { once: true });
 
   clear.addEventListener('click', () => {
     request++;

@@ -145,8 +145,11 @@ const I18N = [
 
   // contact
   ['Kirim Pesan', 'Send a Message', 'أرسل رسالة', '发送消息', 'メッセージを送る'],
-  ['Klik peta untuk menambahkan lokasimu (opsional)', 'Click the map to add your location (optional)', 'اضغط على الخريطة لإضافة موقعك (اختياري)', '点击地图添加你的位置（可选）', '地図をクリックして現在地を追加（任意）'],
-  ['Titik yang kamu klik dikirim ke OpenStreetMap untuk mencari alamatnya.', 'The point you click is sent to OpenStreetMap to look up its address.', 'تُرسل النقطة التي تضغطها إلى OpenStreetMap للبحث عن عنوانها.', '你点击的位置会发送到 OpenStreetMap 以查询地址。', 'クリックした地点は住所検索のためOpenStreetMapに送信されます。'],
+  ['Lokasimu (opsional): terdeteksi otomatis, atau klik peta untuk memilih sendiri', 'Your location (optional): detected automatically, or click the map to choose', 'موقعك (اختياري): يُحدَّد تلقائيًا، أو اضغط على الخريطة لتختاره بنفسك', '你的位置（可选）：自动检测，或点击地图自行选择', '現在地（任意）：自動で検出されます。地図をクリックして選ぶこともできます'],
+  ['Lokasi yang dipilih dikirim ke OpenStreetMap untuk mencari alamatnya.', 'The chosen location is sent to OpenStreetMap to look up its address.', 'يُرسل الموقع المختار إلى OpenStreetMap للبحث عن عنوانه.', '所选位置会发送到 OpenStreetMap 以查询地址。', '選択した場所は住所検索のためOpenStreetMapに送信されます。'],
+  ['Gunakan lokasi saya', 'Use my location', 'استخدم موقعي', '使用我的位置', '現在地を使う'],
+  ['Mencari lokasimu…', 'Finding your location…', 'جارٍ تحديد موقعك…', '正在定位…', '現在地を取得中…'],
+  ['Izin lokasi ditolak atau tidak tersedia. Klik peta untuk memilih sendiri.', 'Location permission denied or unavailable. Click the map to choose yourself.', 'تم رفض إذن الموقع أو أنه غير متاح. اضغط على الخريطة لتختاره بنفسك.', '位置权限被拒绝或不可用。请点击地图自行选择。', '位置情報の許可がないか利用できません。地図をクリックして選んでください。'],
   ['Hapus lokasi', 'Remove location', 'إزالة الموقع', '移除位置', '位置情報を削除'],
   ['Mencari alamat…', 'Looking up the address…', 'جارٍ البحث عن العنوان…', '正在查询地址…', '住所を検索中…'],
   ['Alamat tidak ditemukan, hanya titik peta yang disertakan.', 'No address found, only the map point is included.', 'لم يُعثر على عنوان، ستُرفق نقطة الخريطة فقط.', '未找到地址，仅附上地图坐标。', '住所が見つからないため、地図の地点のみを添付します。'],

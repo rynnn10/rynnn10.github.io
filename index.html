@@ -405,10 +405,13 @@
             </fieldset>
 
             <div class="location">
-              <p class="location-label">Klik peta untuk menambahkan lokasimu (opsional)</p>
+              <p class="location-label">Lokasimu (opsional): terdeteksi otomatis, atau klik peta untuk memilih sendiri</p>
               <div class="location-map" data-map></div>
-              <p class="location-note" data-loc-status aria-live="polite">Titik yang kamu klik dikirim ke OpenStreetMap untuk mencari alamatnya.</p>
-              <button type="button" class="service-link" data-loc-clear hidden>Hapus lokasi</button>
+              <p class="location-note" data-loc-status aria-live="polite">Lokasi yang dipilih dikirim ke OpenStreetMap untuk mencari alamatnya.</p>
+              <div class="location-actions">
+                <button type="button" class="service-link" data-loc-here>Gunakan lokasi saya</button>
+                <button type="button" class="service-link" data-loc-clear hidden>Hapus lokasi</button>
+              </div>
             </div>
 
             <textarea name="message" class="form-input" placeholder="Tulis pesanmu" required></textarea>
