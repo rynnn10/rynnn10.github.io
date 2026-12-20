@@ -152,6 +152,8 @@ const card = (p, i) => `
       </figure>
       <h3 class="project-title notranslate">${p.title}</h3>
       <p class="project-category">${catLabel[p.cat]}</p>
+      <p class="project-tech notranslate">${p.tech.split(',').slice(0, 3).join(', ')}</p>
+      ${p.previewOnly ? '<p class="card-status"><span class="preview-chip">Preview Saja</span></p>' : ''}
       ${p.archived ? '<p class="device-tags"><span>Arsip</span></p>' : ''}
       ${p.device ? `<p class="device-tags">${devices(p)}</p>` : ''}
     </button>
@@ -251,9 +253,11 @@ thumbs.addEventListener('click', e => {
   if (btn) showSlide(Number(btn.dataset.slide));
 });
 dialog.addEventListener('keydown', e => {
-  if (e.target.tagName === 'VIDEO') return;   // arrows seek there
-  if (e.key === 'ArrowRight') showSlide(slide + forward());
-  if (e.key === 'ArrowLeft') showSlide(slide - forward());
+  if (e.target.matches('video, input, textarea, select')) return;   // arrows mean something else there
+  if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+  const step = (e.key === 'ArrowRight' ? 1 : -1) * forward();
+  if (slides.length && !e.shiftKey) showSlide(slide + step);
+  else stepProject(step);
 });
 let slideStart = null;
 mediaBox.addEventListener('pointerdown', e => { slideStart = e.clientX; });
@@ -284,6 +288,22 @@ dialog.addEventListener('click', e => {
   dialog.scrollTop = 0;
 });
 
+// neighbours follow what the list shows now, in the order it shows it
+const stepProject = step => {
+  let cards = [...$$('.project-item.active [data-project]')];
+  if (!cards.some(b => projects[b.dataset.project] === shared)) cards = [...$$('[data-project]', projectList)];
+  const at = cards.findIndex(b => projects[b.dataset.project] === shared);
+  const next = projects[cards[(at + step + cards.length) % cards.length].dataset.project];
+  runViewTransition(() => { openProject(next); dialog.scrollTop = 0; });
+};
+dialog.addEventListener('click', e => {
+  const btn = e.target.closest('[data-step-project]');
+  if (btn) stepProject(Number(btn.dataset.stepProject));
+});
+
+let zoomList = [];
+$('[data-expand]').addEventListener('click', () => openPhotos(zoomList, Math.max(0, slide - (shared.img ? 0 : 1))));
+
 const openProject = p => {
   showMedia(p);
   $('[data-dialog-title]').textContent = p.title;
@@ -302,6 +322,8 @@ const openProject = p => {
   $('[data-dialog-share]').hidden = !navigator.share;
   $('[data-dialog-share]').dataset.event = `share/${p.id}`;
   shared = p;
+  zoomList = (p.video && !p.gallery?.length ? [] : [p.img && poster(p), ...(p.gallery || [])]).filter(Boolean).map(src => ({ src, alt: p.title }));
+  $('[data-expand]').hidden = !zoomList.length;
   $('[data-dialog-updated]').textContent = p.updated ? `${t('Diperbarui')}: ${new Date(p.updated).toLocaleDateString(lang, { dateStyle: 'medium' })}` : '';
 
   [['play', p.play && `./projects/${p.id}/index.html`], ['apk', p.apk], ['link', p.link]].forEach(([name, href]) => {
@@ -445,11 +467,45 @@ const sortCards = () => [...projectList.children]
   })
   .forEach(item => projectList.append(item));
 
+// quick chips: what a project offers, plus the six most used technologies
+const techsOf = p => p.tech.split(',').map(x => x.trim());
+const chipTests = new Map([
+  ['play', [t('Bisa dicoba'), p => !!p.play && !p.previewOnly]],
+  ['apk', [t('Ada APK'), p => !!p.apk]],
+  ['video', [t('Ada Video'), p => !!p.video]],
+  ['preview', [t('Preview IoT'), p => !!p.previewOnly]],
+]);
+const techCount = new Map();
+PROJECTS.forEach(p => new Set(techsOf(p)).forEach(x => techCount.set(x, (techCount.get(x) || 0) + 1)));
+[...techCount].sort((a, b) => b[1] - a[1]).slice(0, 6).forEach(([name]) => chipTests.set(`tech:${name}`, [name, p => techsOf(p).includes(name)]));
+const chips = new Set();
+const chipBox = $('[data-chips]');
+chipBox.innerHTML = [...chipTests].map(([id, [label]]) => `<button type="button" class="quick-chip notranslate" data-chip="${escapeHtml(id)}" aria-pressed="false">${escapeHtml(label)}</button>`).join('');
+chipBox.addEventListener('click', e => {
+  const btn = e.target.closest('[data-chip]');
+  if (!btn) return;
+  if (!chips.delete(btn.dataset.chip)) chips.add(btn.dataset.chip);
+  runViewTransition(applyFilter);
+});
+
+let layout = 'grid';
+const layoutBtns = $$('[data-layout]');
+const setLayout = value => {
+  layout = value === 'list' ? 'list' : 'grid';
+  projectList.classList.toggle('list', layout === 'list');
+  layoutBtns.forEach(b => {
+    b.classList.toggle('active', b.dataset.layout === layout);
+    b.setAttribute('aria-pressed', b.dataset.layout === layout);
+  });
+};
+layoutBtns.forEach(b => b.addEventListener('click', () => runViewTransition(() => { setLayout(b.dataset.layout); applyFilter(); })));
+
 // category buttons, the search box and the view narrow the list together
 const applyFilter = () => {
   const q = search.value.trim().toLowerCase();
   const wanted = SKILLS.find(([name]) => name === skill)?.[1];
-  featured.hidden = filter !== 'all' || q !== '' || view === 'pick' || !!wanted;
+  featured.hidden = filter !== 'all' || q !== '' || view === 'pick' || !!wanted || chips.size > 0 || layout === 'list';
+  $$('[data-chip]', chipBox).forEach(b => b.setAttribute('aria-pressed', chips.has(b.dataset.chip)));
   viewBtns.forEach(b => {
     b.classList.toggle('active', b.dataset.view === view);
     b.setAttribute('aria-pressed', b.dataset.view === view);
@@ -457,17 +513,17 @@ const applyFilter = () => {
   $$('[data-filter-item]').forEach(item => {
     const p = projectOf(item);
     const text = `${p.title} ${p.tech} ${p.desc} ${t(p.desc)}`.toLowerCase();
-    item.classList.toggle('active', (filter === 'all' || p.cat === filter) && (view === 'all' || isPick(p)) && (!wanted || wanted.test(p.tech)) && text.includes(q));
+    item.classList.toggle('active', (filter === 'all' || p.cat === filter) && (view === 'all' || isPick(p)) && (!wanted || wanted.test(p.tech)) && [...chips].every(id => chipTests.get(id)[1](p)) && text.includes(q));
   });
   const shown = $$('.project-item.active').length;
   $('[data-count]').textContent = t('Menampilkan {n} dari {total} project').replace('{n}', shown).replace('{total}', PROJECTS.length) + (wanted ? ` · ${skill}` : '');
   $('[data-empty]').hidden = !!shown;
-  $('[data-reset]').hidden = shown > 0 && !wanted;
+  $('[data-reset]').hidden = shown > 0 && !wanted && !chips.size;
   saveList();
 };
 // filter and sort survive a reload within the same tab; the URL stays free for deep links
 const saveList = () => {
-  try { sessionStorage.setItem('project-list', JSON.stringify({ filter, view, skill, q: search.value, sort: sortSelect.value })); } catch { /* storage blocked */ }
+  try { sessionStorage.setItem('project-list', JSON.stringify({ filter, view, skill, q: search.value, sort: sortSelect.value, layout, chips: [...chips] })); } catch { /* storage blocked */ }
 };
 // searching or choosing a category always looks through every project
 search.addEventListener('input', () => { view = 'all'; skill = ''; applyFilter(); });
@@ -492,6 +548,7 @@ const setFilter = (value, keepView) => {
 
 const resetList = () => {
   search.value = '';
+  chips.clear();
   setFilter('all');
   $('[data-select-value]').textContent = t('Pilih kategori');
 };
@@ -510,6 +567,8 @@ let saved = {};
 try { saved = JSON.parse(sessionStorage.getItem('project-list')) || {}; } catch { /* none */ }
 if (sorters[saved.sort]) sortSelect.value = saved.sort;
 search.value = saved.q || '';
+(saved.chips || []).filter(id => chipTests.has(id)).forEach(id => chips.add(id));
+setLayout(saved.layout);
 if (saved.filter && saved.filter !== 'all' && $(`[data-select-item="${CSS.escape(saved.filter)}"]`)) setFilter(saved.filter);
 view = saved.view === 'pick' ? 'pick' : 'all';
 skill = saved.skill || '';
@@ -560,6 +619,7 @@ const showPage = name => {
 navLinks.forEach(link => link.addEventListener('click', () => { location.hash = link.dataset.navLink; }));
 $$('[data-goto]').forEach(btn => btn.addEventListener('click', () => {
   search.value = '';
+  chips.clear();
   setFilter(btn.dataset.goto);
   location.hash = 'project';
 }));

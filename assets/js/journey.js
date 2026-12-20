@@ -11,15 +11,23 @@ const showPhoto = n => {
   shown = (n + album.length) % album.length;
   lightboxImage.src = album[shown].src;
   lightboxImage.alt = album[shown].alt;
+  lightbox.classList.remove('zoomed');
+  $('[data-lb-count]').textContent = album.length > 1 ? `${shown + 1} / ${album.length}` : '';
+};
+
+// also used by the project dialog
+const openPhotos = (list, at) => {
+  album = list;
+  $$('[data-lb]').forEach(b => { b.hidden = album.length < 2; });
+  showPhoto(at);
+  lightbox.showModal();
 };
 
 $$('[data-zoom]').forEach(img => {
   const open = () => {
     // photos of one gallery can be paged through; the profile photo stands alone
-    album = img.closest('.gallery-list') ? [...$$('.gallery-list [data-zoom]')] : [img];
-    $$('[data-lb]').forEach(b => { b.hidden = album.length < 2; });
-    showPhoto(album.indexOf(img));
-    lightbox.showModal();
+    const list = img.closest('.gallery-list') ? [...$$('.gallery-list [data-zoom]')] : [img];
+    openPhotos(list, list.indexOf(img));
   };
   img.tabIndex = 0;
   img.setAttribute('role', 'button');
@@ -33,6 +41,7 @@ $$('[data-zoom]').forEach(img => {
 lightbox.addEventListener('click', e => {
   const step = e.target.closest('[data-lb]');
   if (step) showPhoto(shown + Number(step.dataset.lb));
+  else if (e.target.closest('[data-lb-zoom]')) lightbox.classList.toggle('zoomed');
   else if (e.target === lightbox || e.target.closest('[data-lb-close]')) lightbox.close();
 });
 lightbox.addEventListener('keydown', e => {
@@ -43,7 +52,7 @@ let photoStart = null;
 lightboxImage.addEventListener('pointerdown', e => { photoStart = e.clientX; });
 lightboxImage.addEventListener('pointerup', e => {
   const dx = e.clientX - photoStart;
-  if (photoStart !== null && Math.abs(dx) > 40) showPhoto(shown + (dx < 0 ? forward() : -forward()));
+  if (photoStart !== null && Math.abs(dx) > 40 && !lightbox.classList.contains('zoomed')) showPhoto(shown + (dx < 0 ? forward() : -forward()));
   photoStart = null;
 });
 

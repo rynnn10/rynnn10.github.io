@@ -135,18 +135,18 @@ const lum = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255)
   .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
 const contrast = (a, b) => (Math.max(lum(a), lum(b)) + 0.05) / (Math.min(lum(a), lum(b)) + 0.05);
 let palettes = 0;
-for (const [, selector, body] of read('assets/css/style.css').matchAll(/^(:root[^{\n]*)\{([^}\n]*--accent: #[^}\n]*)\}/gm)) {
+for (const [, selector, body] of read('assets/css/accent.css').matchAll(/^(:root[^{\n]*)\{([^}\n]*--accent: #[^}\n]*)\}/gm)) {
   const get = name => body.match(new RegExp(`--${name}: (#[0-9a-f]{6})`, 'i'))?.[1];
   const light = selector.includes('light');
   const card = light ? '#f9fafc' : '#1e1e1f';
   const ink = light ? '#ffffff' : '#17181d';
   for (const [name, on] of [['accent', card], ['accent', ink], ['accent-2', ink]]) {
     const ratio = contrast(get(name), on);
-    if (ratio < 4.5) errors.push(`style.css ${selector.trim()}: --${name} kontras ${ratio.toFixed(2)} terhadap ${on}`);
+    if (ratio < 4.5) errors.push(`accent.css ${selector.trim()}: --${name} kontras ${ratio.toFixed(2)} terhadap ${on}`);
   }
   palettes++;
 }
-if (palettes !== 8) errors.push(`style.css: seharusnya 8 palet aksen, terbaca ${palettes}`);
+if (palettes !== 8) errors.push(`accent.css: seharusnya 8 palet aksen, terbaca ${palettes}`);
 
 /* ---------- icons come from the local sprite ---------- */
 const sprite = read('assets/images/icons.svg');

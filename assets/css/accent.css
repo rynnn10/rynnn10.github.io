@@ -1,0 +1,12 @@
+/*-----------------------------------*\
+  #ACCENT PALETTES (contrast is checked by scripts/check-site.mjs)
+\*-----------------------------------*/
+
+:root { --accent: #ffdb70; --accent-2: #ffb35c; --on-accent: #17181d; }
+:root[data-accent="emerald"] { --accent: #5fe0a4; --accent-2: #38c6b4; }
+:root[data-accent="blue"] { --accent: #6fd3ff; --accent-2: #7fa8ff; }
+:root[data-accent="coral"] { --accent: #ff9c86; --accent-2: #ff8fb4; }
+:root[data-theme="light"] { --accent: #8f4e04; --accent-2: #a34400; --on-accent: #ffffff; }
+:root[data-theme="light"][data-accent="emerald"] { --accent: #0a6b45; --accent-2: #0b6a66; }
+:root[data-theme="light"][data-accent="blue"] { --accent: #07608f; --accent-2: #2a4fb8; }
+:root[data-theme="light"][data-accent="coral"] { --accent: #a8361d; --accent-2: #a82d58; }

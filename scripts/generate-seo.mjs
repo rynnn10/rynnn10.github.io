@@ -63,6 +63,7 @@ ${alternates}<meta property="og:type" content="website">
 <script>
 var s = {}; try { s = JSON.parse(localStorage.getItem('settings')) || {}; } catch (e) {}
 document.documentElement.dataset.theme = s.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+if (['emerald', 'blue', 'coral'].indexOf(s.accent) > -1) document.documentElement.dataset.accent = s.accent;
 </script>
 <link rel="stylesheet" href="/assets/css/detail.css">
 </head>
