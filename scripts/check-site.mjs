@@ -86,6 +86,20 @@ for (const file of tracked) {
   });
 }
 
+/* ---------- asset sizes ---------- */
+const sizes = tracked.filter(f => existsSync(join(ROOT, f))).map(f => [f, statSync(join(ROOT, f)).size]).sort((a, b) => b[1] - a[1]);
+const mb = n => `${(n / 1048576).toFixed(2)} MB`;
+console.log('10 file terbesar:');
+for (const [f, n] of sizes.slice(0, 10)) console.log(`  ${mb(n).padStart(10)}  ${f}`);
+for (const dir of ['assets/images/', 'assets/videos/', 'projects/']) console.log(`total ${dir.padEnd(15)} ${mb(sizes.filter(([f]) => f.startsWith(dir)).reduce((t, [, n]) => t + n, 0))}`);
+for (const [f, n] of sizes) {
+  if (n > 90 * 1048576) errors.push(`file di atas 90 MB: ${f}`);
+  else if (n > 20 * 1048576) warnings.push(`file di atas 20 MB: ${f}`);
+}
+for (const f of tracked.filter(f => /^projects\/[^/]+\/index\.html$/.test(f))) {
+  if (!/<meta[^>]+name=["']viewport["']/i.test(read(f))) warnings.push(`${f}: tidak punya meta viewport`);
+}
+
 for (const w of warnings) console.log(`peringatan  ${w}`);
 for (const e of errors) console.log(`SALAH       ${e}`);
 console.log(`\n${PROJECTS.length} project, ${strings.size} teks UI, ${tracked.length} file dipindai: ${errors.length} kesalahan, ${warnings.length} peringatan`);

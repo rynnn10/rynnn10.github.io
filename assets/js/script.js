@@ -147,13 +147,6 @@ if (motion) {
     else target.pause();
   }), { threshold: 0.6 });
   $$('.projects video').forEach(v => watcher.observe(v));
-} else {
-  $$('.project-card, .feature').forEach(card => {
-    const video = $('video', card);
-    if (!video) return;
-    card.addEventListener('pointerenter', () => video.play().catch(() => {}));
-    card.addEventListener('pointerleave', () => video.pause());
-  });
 }
 
 const dialog = $('[data-project-dialog]');
@@ -186,7 +179,7 @@ const showSlide = n => {
   [...thumbs.children].forEach((b, i) => b.setAttribute('aria-current', i === slide));
 };
 const showMedia = p => {
-  const main = media(p, `controls ${motion ? 'autoplay' : 'preload="none"'}`);
+  const main = media(p, `controls preload="none" ${motion ? 'autoplay' : ''}`);
   slides = [];
   thumbs.hidden = !p.gallery?.length;
   thumbs.innerHTML = '';
