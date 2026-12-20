@@ -71,7 +71,7 @@ const want = (text, where) => {
 };
 // names and fixed labels that stay the same in every language
 const SAME = new Set(['Riyan', 'GitHub', 'Instagram', 'YouTube', 'Facebook', 'Programmer', 'Game Developer', 'IoT Maker', 'Web Developer',
-  'Coba', 'bbgriyanaza@gmail.com', 'OpenStreetMap', 'Bahasa / Language', 'Computing Machinery and Intelligence, 1950',
+  'Coba', 'MQTT, Firebase, BLE', 'RTC, LittleFS', 'bbgriyanaza@gmail.com', 'OpenStreetMap', 'Bahasa / Language', 'Computing Machinery and Intelligence, 1950',
   'Politeknik LPP Yogyakarta', 'SMKN 1 Sosa', 'SMPN 1 Hutaraja Tinggi', 'SDN 0715 Ujung Batu IV']);
 
 // index.html: text and labels, skipping anything inside .notranslate, quotes, scripts
@@ -96,7 +96,7 @@ catch (e) { errors.push(`skrip halaman: ${e.message}`); }
 for (const [, s] of script.matchAll(/\bt\('([^']+)'\)/g)) want(s, 'skrip');
 for (const [, s] of script.matchAll(/>([^<>${}`\n()=;&|]+)</g)) want(s, 'skrip');
 for (const [, s] of script.matchAll(/aria-label="([^"$]+)"/g)) want(s, 'skrip');
-for (const p of PROJECTS) for (const s of [p.desc, ...Object.values(p.story || {})]) want(s, `projects.js ${p.id}`);
+for (const p of PROJECTS) for (const s of [p.desc, ...Object.values(p.story || {}), p.previewNote, ...(p.specs || []).flatMap(x => [x.label, x.value])]) want(s, `projects.js ${p.id}`);
 for (const x of EXPERIENCE) for (const s of [x.role, x.period, x.summary, ...x.details]) want(s, 'resume-data.js');
 
 for (const [s, where] of strings) if (!keys.has(s) && !SAME.has(s)) errors.push(`belum diterjemahkan (${where}): ${s}`);

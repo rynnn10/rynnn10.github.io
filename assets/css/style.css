@@ -1811,6 +1811,24 @@ article.active { animation: pageIn 0.5s ease backwards; }
 
 
 /*-----------------------------------*\
+  #SPECS, RELATED, ARCHIVED
+\*-----------------------------------*/
+
+.specs { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 12px 0; font-size: var(--fs-7); }
+.specs[hidden], .related-chips[hidden] { display: none; }
+.specs dt { color: var(--orange-yellow-crayola); }
+.specs dd { color: var(--light-gray); }
+.related-chips { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--jet); }
+.related-chips h4 { margin-bottom: 8px; color: var(--white-2); font-size: var(--fs-6); }
+.related-chips div { display: flex; flex-wrap: wrap; gap: 8px; }
+.related-chips button { padding: 6px 14px; border: 1px solid var(--jet); border-radius: 20px; color: var(--light-gray); font-size: var(--fs-7); text-align: start; }
+.related-chips button:hover { border-color: var(--orange-yellow-crayola); color: var(--orange-yellow-crayola); }
+.project-item.archived { opacity: .7; }
+.project-item.archived:hover, .project-item.archived:focus-within { opacity: 1; }
+
+
+
+/*-----------------------------------*\
   #PREVIEW ONLY
 \*-----------------------------------*/
 

@@ -65,6 +65,8 @@ const page = p => {
 <dt>Hasil</dt><dd>${esc(p.story.result)}</dd>
 </dl>` : '';
 
+  const specs = p.specs?.length ? `<dl>\n${p.specs.map(x => `<dt>${esc(x.label)}</dt><dd>${esc(x.value)}</dd>`).join('\n')}\n</dl>` : '';
+
   return `<!DOCTYPE html>
 <html lang="id">
 <head>
@@ -101,6 +103,7 @@ ${p.device ? `<ul class="badges" aria-label="Perangkat">${p.device.map(d => `<li
 <p>${esc(p.desc)}</p>
 ${p.previewOnly ? `<p class="preview-note"><strong>Preview Saja</strong> ${esc(p.previewNote || 'Hanya preview tampilan — tidak terhubung ke perangkat IoT asli dan tidak menjalankan kontrol live.')}</p>` : ''}
 ${story}
+${specs}
 <div class="actions">
 ${actions.join('\n')}
 <button type="button" data-share data-event="copy/${esc(p.id)}">${icon('link-outline')}<span>Bagikan</span></button>

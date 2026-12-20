@@ -6,6 +6,7 @@
 //           year (urutan Terbaru bila tidak ada tanggal GitHub), gallery: ['./assets/images/projects/<id>-2.webp', ...]
 //           device: ['mobile', 'desktop', 'keyboard', 'camera', 'offline'] — isi hanya yang sudah diuji
 //           previewOnly: true = hanya pratinjau (tidak ada kontrol live; semua project iot), previewNote: teks banner khusus
+//           specs: [{ label, value }] alur dan spesifikasi singkat; isi hanya fakta yang ada di repo
 // Otomatis: repo publik bertopik "portfolio" masuk sendiri (lihat script.js).
 const PROJECTS = [
   { id: "catur-master", cat: "game", title: "Catur Master", tech: "Godot, GDScript, Android", video: true, img: true, repo: "Catur-Master",
@@ -75,18 +76,18 @@ const PROJECTS = [
   { id: "hand-tracker", year: 2025, device: ["camera"], cat: "web", title: "AI Hand Tracker", tech: "MediaPipe Hands, JavaScript", img: true, play: true,
     desc: "Hitung jari lewat kamera secara real-time. Butuh izin kamera." },
 
-  { id: "ngengat", year: 2026, cat: "iot", previewOnly: true, title: "Dashboard Tangkapan Ngengat", tech: "ESP8266, DHT22, RTC, Telegram, Android, JavaScript", img: true,
+  { id: "ngengat", specs: [{ label: "Alur", value: "Sensor IR dan DHT22 → ESP8266 → dashboard" }, { label: "Aktuator", value: "Lampu UV dan relay terjadwal" }, { label: "Integrasi", value: "RTC, Telegram, pemantauan baterai" }], year: 2026, cat: "iot", previewOnly: true, title: "Dashboard Tangkapan Ngengat", tech: "ESP8266, DHT22, RTC, Telegram, Android, JavaScript", img: true,
     desc: "Monitoring real-time light trap penangkap ngengat: sensor IR, lampu UV, relay terjadwal, dan baterai." },
-  { id: "sanyo-dashboard", year: 2026, repo: "Smart-Sanyo-Control", story: {"problem": "Pompa air harus dinyalakan dan dimatikan manual, dan isi tandon tidak kelihatan dari jauh.", "solution": "WeMos D1 Mini dengan sensor ultrasonik mengukur air dan mengatur relay, dikendalikan lewat MQTT dari aplikasi Android atau web, dengan tombol fisik sebagai cadangan.", "result": "Firmware versi 2.8.1, aplikasi Android 3.6.0, dan dashboard web yang bisa diakses online."}, cat: "iot", previewOnly: true, title: "Smart Sanyo Control", tech: "WeMos D1 Mini, MQTT, Android, Kotlin", img: true,
+  { id: "sanyo-dashboard", specs: [{ label: "Alur", value: "Sensor ultrasonik → WeMos D1 Mini → MQTT → aplikasi Android atau web" }, { label: "Aktuator", value: "Relay pompa air" }, { label: "Cadangan", value: "Tombol fisik" }], year: 2026, repo: "Smart-Sanyo-Control", story: {"problem": "Pompa air harus dinyalakan dan dimatikan manual, dan isi tandon tidak kelihatan dari jauh.", "solution": "WeMos D1 Mini dengan sensor ultrasonik mengukur air dan mengatur relay, dikendalikan lewat MQTT dari aplikasi Android atau web, dengan tombol fisik sebagai cadangan.", "result": "Firmware versi 2.8.1, aplikasi Android 3.6.0, dan dashboard web yang bisa diakses online."}, cat: "iot", previewOnly: true, title: "Smart Sanyo Control", tech: "WeMos D1 Mini, MQTT, Android, Kotlin", img: true,
     desc: "Monitoring level tandon dan kontrol otomatis pompa air dari web atau aplikasi Android." },
-  { id: "laser-kipas", cat: "iot", previewOnly: true, title: "Keamanan Laser & Kontrol Kipas", tech: "ESP32, Telegram, MQTT, Firebase, BLE", img: true,
+  { id: "laser-kipas", specs: [{ label: "Alur", value: "Sensor laser pintu → ESP32 → notifikasi Telegram" }, { label: "Kontrol", value: "Kipas jarak jauh" }, { label: "Integrasi", value: "MQTT, Firebase, BLE" }], cat: "iot", previewOnly: true, title: "Keamanan Laser & Kontrol Kipas", tech: "ESP32, Telegram, MQTT, Firebase, BLE", img: true,
     desc: "Sensor laser pintu dengan notifikasi Telegram dan kendali kipas jarak jauh." },
-  { id: "esp8266-dashboard", cat: "iot", previewOnly: true, title: "IoT Dashboard", tech: "ESP8266, Android, Bluetooth LE, PWA", video: true, img: true,
+  { id: "esp8266-dashboard", specs: [{ label: "Alur", value: "ESP8266 dan perangkat Bluetooth → aplikasi Android atau PWA" }, { label: "Keamanan", value: "Dikunci PIN" }], cat: "iot", previewOnly: true, title: "IoT Dashboard", tech: "ESP8266, Android, Bluetooth LE, PWA", video: true, img: true,
     desc: "Satu aplikasi untuk memantau dan mengendalikan perangkat ESP8266 serta alat Bluetooth, dikunci PIN." },
-  { id: "iot-logger", cat: "iot", previewOnly: true, img: "assets/images/projects/iot-logger.svg", title: "Wemos IoT Logger", tech: "ESP8266, RTC, DHT, IR, LittleFS",
+  { id: "iot-logger", specs: [{ label: "Alur", value: "Sensor DHT dan IR → ESP8266 → penyimpanan lokal → HTTPS" }, { label: "Integrasi", value: "RTC, LittleFS" }], cat: "iot", previewOnly: true, img: "assets/images/projects/iot-logger.svg", title: "Wemos IoT Logger", tech: "ESP8266, RTC, DHT, IR, LittleFS",
     desc: "Perekam data sensor yang menyimpan lokal dan mengirim lewat HTTPS." },
-  { id: "suhu-kulkas", cat: "iot", previewOnly: true, img: "assets/images/projects/suhu-kulkas.svg", title: "Suhu Kulkas Mini", tech: "WeMos D1 Mini, DHT, MQTT",
+  { id: "suhu-kulkas", specs: [{ label: "Alur", value: "Sensor DHT → WeMos D1 Mini → MQTT" }, { label: "Jaringan", value: "Banyak jaringan Wi-Fi" }], cat: "iot", previewOnly: true, img: "assets/images/projects/suhu-kulkas.svg", title: "Suhu Kulkas Mini", tech: "WeMos D1 Mini, DHT, MQTT",
     desc: "Pemantau suhu kulkas mini lewat MQTT dengan dukungan banyak jaringan Wi-Fi." },
-  { id: "car-wifi", cat: "iot", previewOnly: true, img: "assets/images/projects/car-wifi.svg", title: "Car Wi-Fi", tech: "ESP8266",
+  { id: "car-wifi", specs: [{ label: "Alur", value: "Halaman web → Wi-Fi → ESP8266 → mobil mainan" }], cat: "iot", previewOnly: true, img: "assets/images/projects/car-wifi.svg", title: "Car Wi-Fi", tech: "ESP8266",
     desc: "Mobil mainan yang dikendalikan dari halaman web lewat Wi-Fi." },
 ];

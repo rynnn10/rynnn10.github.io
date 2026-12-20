@@ -34,6 +34,11 @@ document.documentElement.dataset.theme = s.theme || (matchMedia('(prefers-color-
 <p>Monitoring real-time light trap penangkap ngengat: sensor IR, lampu UV, relay terjadwal, dan baterai.</p>
 <p class="preview-note"><strong>Preview Saja</strong> Hanya preview tampilan — tidak terhubung ke perangkat IoT asli dan tidak menjalankan kontrol live.</p>
 
+<dl>
+<dt>Alur</dt><dd>Sensor IR dan DHT22 → ESP8266 → dashboard</dd>
+<dt>Aktuator</dt><dd>Lampu UV dan relay terjadwal</dd>
+<dt>Integrasi</dt><dd>RTC, Telegram, pemantauan baterai</dd>
+</dl>
 <div class="actions">
 <a href="/#project/ngengat"><svg aria-hidden="true"><use href="/assets/images/icons.svg#eye-outline"></use></svg><span>Buka di Portofolio Interaktif</span></a>
 <button type="button" data-share data-event="copy/ngengat"><svg aria-hidden="true"><use href="/assets/images/icons.svg#link-outline"></use></svg><span>Bagikan</span></button>

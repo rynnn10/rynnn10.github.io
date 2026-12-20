@@ -114,7 +114,7 @@ const actions = p => [
   `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" data-event="${event}/${escapeHtml(p.id)}"><svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#${icon}"></use></svg><span>${label}</span></a>`).join('');
 
 const card = (p, i) => `
-  <li class="project-item active" data-filter-item data-category="${p.cat}">
+  <li class="project-item active${p.archived ? ' archived' : ''}" data-filter-item data-category="${p.cat}">
     <button class="project-card" data-project="${i}">
       <figure class="project-img">
         <div class="project-item-icon-box"><svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#eye-outline"></use></svg></div>
@@ -125,6 +125,7 @@ const card = (p, i) => `
       </figure>
       <h3 class="project-title notranslate">${p.title}</h3>
       <p class="project-category">${catLabel[p.cat]}</p>
+      ${p.archived ? '<p class="device-tags"><span>Arsip</span></p>' : ''}
       ${p.device ? `<p class="device-tags">${devices(p)}</p>` : ''}
     </button>
     <div class="card-actions">${actions(p)}</div>
@@ -233,12 +234,29 @@ $('[data-dialog-share]').addEventListener('click', () => {
   navigator.share({ title: shared.title, url }).catch(() => { /* closed by the visitor */ });
 });
 
+// the next three of the same category, the same walk the static pages use
+const relatedTo = p => {
+  const same = PROJECTS.filter(x => x.cat === p.cat);
+  return [1, 2, 3].map(n => same[(same.indexOf(p) + n) % same.length]).filter((x, i, list) => x && x !== p && list.indexOf(x) === i);
+};
+dialog.addEventListener('click', e => {
+  const btn = e.target.closest('[data-related]');
+  if (!btn) return;
+  openProject(PROJECTS.find(p => p.id === btn.dataset.related));
+  dialog.scrollTop = 0;
+});
+
 const openProject = p => {
   showMedia(p);
   $('[data-dialog-title]').textContent = p.title;
   $('[data-dialog-tech]').textContent = p.tech;
   $('[data-dialog-desc]').textContent = p.desc;
   $('[data-dialog-device]').innerHTML = devices(p);
+  $('[data-dialog-specs]').hidden = !p.specs?.length;
+  $('[data-dialog-specs]').innerHTML = (p.specs || []).map(x => `<dt>${escapeHtml(x.label)}</dt><dd>${escapeHtml(x.value)}</dd>`).join('');
+  const near = relatedTo(p);
+  $('[data-dialog-related]').hidden = !near.length;
+  $('[data-dialog-related] div').innerHTML = near.map(x => `<button type="button" class="notranslate" data-related="${x.id}">${x.title}</button>`).join('');
   $('[data-dialog-preview]').hidden = !p.previewOnly;
   $('[data-dialog-preview-note]').textContent = p.previewNote || PREVIEW_NOTE;
   $('[data-dialog-play] span').textContent = p.previewOnly ? 'Lihat Preview' : 'Coba Sekarang';

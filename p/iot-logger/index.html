@@ -34,6 +34,10 @@ document.documentElement.dataset.theme = s.theme || (matchMedia('(prefers-color-
 <p>Perekam data sensor yang menyimpan lokal dan mengirim lewat HTTPS.</p>
 <p class="preview-note"><strong>Preview Saja</strong> Hanya preview tampilan — tidak terhubung ke perangkat IoT asli dan tidak menjalankan kontrol live.</p>
 
+<dl>
+<dt>Alur</dt><dd>Sensor DHT dan IR → ESP8266 → penyimpanan lokal → HTTPS</dd>
+<dt>Integrasi</dt><dd>RTC, LittleFS</dd>
+</dl>
 <div class="actions">
 <a href="/#project/iot-logger"><svg aria-hidden="true"><use href="/assets/images/icons.svg#eye-outline"></use></svg><span>Buka di Portofolio Interaktif</span></a>
 <button type="button" data-share data-event="copy/iot-logger"><svg aria-hidden="true"><use href="/assets/images/icons.svg#link-outline"></use></svg><span>Bagikan</span></button>
