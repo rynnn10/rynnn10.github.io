@@ -66,3 +66,7 @@ APK tidak disimpan di repo ini; taruh di GitHub Releases.
 3. Membersihkan riwayat bersifat tambahan dan tidak menggantikan langkah 1.
 
 Pemindai hanya mengenali pola umum (Google API key, token GitHub, private key, AWS, bot Telegram, `sk-`). Password biasa tidak terdeteksi.
+
+## Halaman statis dan project IoT
+
+`generate-seo.mjs` menulis `p/`, `p/<id>/`, dan `en/p/<id>/` (teks saja, kecil) dari `projects.js` dan `i18n.js`. Project IoT hanya pratinjau (gambar atau video); jangan menaruh salinan dashboard yang tersambung ke perangkat di `projects/`.

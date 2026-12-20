@@ -36,7 +36,7 @@ assets/videos/          video pendek project (<id>.mp4)
 assets/cv/              sumber CV (cv.html + foto.jpg)
 assets/CV-Riyan.pdf     CV yang diunduh pengunjung
 projects/<id>/          salinan project web/game yang bisa dimainkan
-p/<id>/, sitemap.xml    halaman detail statis per project (dibuat otomatis, jangan diedit)
+p/, en/p/, sitemap.xml  katalog dan halaman detail statis, Indonesia dan Inggris (dibuat otomatis, jangan diedit)
 assets/js/detail.js     tombol dan statistik di halaman p/<id>/ (gaya: assets/css/detail.css)
 assets/images/og/       gambar pratinjau sosial per project (1200×630)
 scripts/                generate-seo, generate-og, check-site, smoke-test (Node, tanpa dependency)
@@ -75,7 +75,7 @@ Lima bagian dalam satu `index.html`, hanya satu yang tampil. Alamat memakai hash
 | `#contact` | Kontak |
 | `#project/<id>` | Project dengan detail satu project terbuka (bisa dibagikan) |
 
-Tambahan: `?lang=id|en|ar|zh|ja` memilih bahasa untuk kunjungan itu saja (tidak disimpan). `p/<id>/` adalah halaman detail statis berbahasa Indonesia tanpa redirect: media, galeri, teknologi, story, tombol aksi, Bagikan, project terkait, tautan bahasa ke portofolio, JSON-LD. Tema mengikuti pengaturan pengunjung.
+Tambahan: `?lang=id|en|ar|zh|ja` memilih bahasa untuk kunjungan itu saja (tidak disimpan). `p/` adalah katalog statis semua project per kategori. `en/p/<id>/` adalah versi Inggris, dibuat hanya bila semua teks project sudah diterjemahkan di `i18n.js`, dan berpasangan dengan `p/<id>/` lewat `hreflang`. `p/<id>/` adalah halaman detail statis berbahasa Indonesia tanpa redirect: media, galeri, teknologi, story, tombol aksi, Bagikan, project terkait, tautan bahasa ke portofolio, JSON-LD. Tema mengikuti pengaturan pengunjung.
 
 `route()` di `script.js` membaca hash saat muat dan saat berubah, jadi refresh dan tombol Back berfungsi.
 
@@ -96,12 +96,22 @@ Pendidikan, prestasi, Unduh CV, keahlian, Pengalaman, dan Sertifikat (dari `resu
 - **Cari:** nama, teknologi, dan deskripsi (termasuk terjemahannya). Tombol `/` langsung ke kotak cari. Ada jumlah hasil dan tombol Reset Filter.
 - **Kategori:** Semua, Game, Aplikasi, Web, IoT. Berlaku bersama kotak cari.
 - **Tombol langsung di bawah kartu:** Coba (main di browser), Buka (web live), Unduh APK.
-- **Detail (dialog):** media (galeri bila ada `gallery`), teknologi, deskripsi, badge perangkat, tanggal diperbarui, tombol aksi, Bagikan (bila browser mendukung Web Share), Salin link.
-- **Video:** hanya diputar saat terlihat di layar. Kalau animasi dimatikan, tidak diputar sendiri.
+- **Detail (dialog):** media (galeri bila ada `gallery`), teknologi, deskripsi, badge perangkat, blok `specs`, Project terkait (maksimal 3, kategori sama), tanggal diperbarui, tombol aksi, Bagikan (bila browser mendukung Web Share), Salin link.
+- **Video:** hanya diputar saat terlihat di layar. Kalau animasi dimatikan atau browser dalam mode hemat data (`saveData`), tidak diputar sendiri.
 - **Tanpa gambar:** project baru tanpa `img` mendapat ilustrasi sesuai kategori.
 
+- **Arsip:** project `archived` diberi label Arsip, sedikit redup, dan ditaruh paling belakang.
+
+### Project IoT hanya pratinjau
+Semua project IoT ditandai `previewOnly: true`: ada badge **Preview Saja** dan catatan bahwa halaman ini tidak terhubung ke perangkat asli. Tidak ada tombol ke dashboard kontrol. Aturannya:
+
+- Jangan menaruh `link` ke dashboard yang bisa mengendalikan alat, alamat broker, `ws://`, `wss://`, `mqtt://`, endpoint Apps Script atau Firebase di `projects.js`, halaman `p/`, atau `projects/`. `check-site.mjs` menolak pola ini.
+- Repo GitHub baru bertopik `iot` otomatis mengikuti aturan yang sama.
+- Demo IoT yang boleh: gambar, video, atau halaman statis dengan data simulasi.
+- `previewNote` mengganti teks catatan bawaan (tambahkan terjemahannya di `i18n.js`).
+
 ### 5.5 Perjalanan
-Lini masa (teks tetap di `index.html`, disusun dari riwayat upload GitHub), **Aktivitas GitHub Terbaru** (maksimal 6 repo milik project di situs ini, dari cache `gh-repos`; tersembunyi bila kosong), dan galeri foto dengan lightbox: panah, geser, Escape.
+Lini masa (teks tetap di `index.html`, disusun dari riwayat upload GitHub), **Aktivitas GitHub Terbaru** (maksimal 6 repo milik project di situs ini, dari cache `gh-repos`; tersembunyi bila kosong; project pratinjau tanpa tautan Kode), dan galeri foto dengan lightbox: panah, geser, Escape.
 
 ### 5.6 Kontak
 Form: nama, topik, lokasi (opsional), templat pesan cepat, pesan, dan pratinjau. Templat tidak menimpa ketikan tanpa konfirmasi. Tombol **Kirim** membuka WhatsApp dengan teks siap kirim; pengunjung yang menekan kirim. Tidak ada data yang disimpan di web ini.
@@ -166,6 +176,9 @@ Satu objek di `assets/js/projects.js`:
 | `year` | urutan Terbaru bila tidak ada tanggal dari GitHub |
 | `gallery` | daftar path gambar tambahan untuk dialog dan `p/<id>/` |
 | `device` | `['mobile','desktop','keyboard','camera','offline']`; isi hanya yang sudah diuji |
+| `previewOnly` | hanya pratinjau; wajib untuk `iot` |
+| `previewNote` | teks catatan pratinjau khusus |
+| `specs` | `[{label, value}]` alur dan spesifikasi singkat; isi hanya fakta yang benar |
 
 ### Menambah project tanpa mengubah kode
 Di repo GitHub yang publik: isi **Description**, tambah topic `portfolio`, dan salah satu `game` / `aplikasi` / `web` / `iot`. Project muncul sendiri (tanpa video dan cerita). Kalau nama repo berakhiran `-rilis` atau bertopik `apk`, tombolnya menuju halaman rilis.
@@ -207,7 +220,9 @@ Mencetak ulang CV setelah mengubah `assets/cv/cv.html` (Git Bash, dari folder ut
   --print-to-pdf="$(cygpath -w "$PWD/assets/CV-Riyan.pdf")" "file:///$(cygpath -m "$PWD/assets/cv/cv.html")"
 ```
 
-Tes browser otomatis: `node scripts/smoke-test.mjs` (butuh Node 22+ dan Chrome; lokasi lain lewat `CHROME`), sekitar 1,5 menit, semua layanan luar diblokir. Workflow `smoke.yml` menjalankannya di GitHub. Peta, GitHub API, dan perilaku di HP nyata tetap harus dicek manual.
+Tes browser otomatis: `node scripts/smoke-test.mjs` (butuh Node 22+ dan Chrome; lokasi lain lewat `CHROME`), beberapa menit, semua layanan luar diblokir. Tes dibagi tiga kelompok paralel (`situs`, `rtl`, `halaman`; bisa dijalankan satu per satu lewat argumen) dan mencakup katalog, pratinjau IoT tanpa koneksi luar, Project terkait, Salin Email, dan Bagikan. Workflow `smoke.yml` menjalankannya di GitHub.
+
+`node scripts/check-site.mjs --todo` mencetak daftar kekurangan konten menurut prioritas. Peta, GitHub API, dan perilaku di HP nyata tetap harus dicek manual.
 
 Menambah ikon: salin isi SVG dari [Ionicons](https://ionic.io/ionicons) sebagai `<symbol id="nama">` di `assets/images/icons.svg`, lalu pakai `<svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#nama"></use></svg>`.
 
@@ -215,7 +230,9 @@ Menambah ikon: salin isi SVG dari [Ionicons](https://ionic.io/ionicons) sebagai 
 
 - Tidak ada server: tidak bisa login, unggah file dari web, komentar, atau menyimpan pesan.
 - Konten diubah lewat kode atau GitHub, belum ada halaman admin.
-- Halaman `p/<id>/` hanya berbahasa Indonesia; bahasa lain tidak terindeks terpisah.
+- Halaman statis hanya Indonesia dan Inggris; Arab, Mandarin, Jepang tidak terindeks terpisah. Katalog `p/` hanya Indonesia.
+- Judul project tidak diterjemahkan, termasuk yang berbahasa Indonesia.
+- Gambar pratinjau sosial berteks Indonesia, juga untuk halaman Inggris.
 - Semua gambar dan video ada di repo, jadi ukuran repo terus bertambah (`projects/` paling besar).
 - Tujuh project belum punya screenshot asli; sebagian besar belum punya `story`, `gallery`, `year`, atau `device` (daftarnya dicetak `check-site.mjs`).
 - Project di `projects/` adalah salinan; perubahan di folder asli tidak ikut sendiri.
