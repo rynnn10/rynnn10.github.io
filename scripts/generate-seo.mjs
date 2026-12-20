@@ -37,8 +37,8 @@ const page = p => {
   const media = p.video ? `<video class="media" src="/assets/videos/${p.id}.mp4"${poster} controls muted playsinline preload="none"></video>`
     : file ? `<img class="media" src="${esc(local(file))}" alt="${esc(p.title)}">` : '';
   const actions = [
-    [p.play && `/projects/${p.id}/index.html`, 'play', 'Coba di Browser', 'play'],
-    [p.link, 'open-outline', 'Buka Web Live', 'open'],
+    [p.play && `/projects/${p.id}/index.html`, 'play', p.previewOnly ? 'Lihat Preview' : 'Coba di Browser', 'play'],
+    [p.link, 'open-outline', p.previewOnly ? 'Lihat Preview' : 'Buka Web Live', 'open'],
     [p.apk, 'download-outline', 'Unduh APK', 'apk'],
     [`/#project/${p.id}`, 'eye-outline', 'Buka di Portofolio Interaktif'],
   ].filter(([href]) => href).map(([href, name, label, event]) =>
@@ -99,6 +99,7 @@ ${p.gallery?.length ? `<div class="gallery">${p.gallery.map((src, i) => `<img sr
 <ul class="badges" aria-label="Teknologi">${p.tech.split(',').map(x => `<li>${esc(x.trim())}</li>`).join('')}</ul>
 ${p.device ? `<ul class="badges" aria-label="Perangkat">${p.device.map(d => `<li>${esc(deviceLabel[d] || d)}</li>`).join('')}</ul>` : ''}
 <p>${esc(p.desc)}</p>
+${p.previewOnly ? `<p class="preview-note"><strong>Preview Saja</strong> ${esc(p.previewNote || 'Hanya preview tampilan — tidak terhubung ke perangkat IoT asli dan tidak menjalankan kontrol live.')}</p>` : ''}
 ${story}
 <div class="actions">
 ${actions.join('\n')}

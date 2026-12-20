@@ -107,8 +107,8 @@ const projects = [...PROJECTS].sort((a, b) => !!b.video - !!a.video);
 const projectList = $('[data-project-list]');
 // direct actions under each card, so nothing needs the dialog to be opened or downloaded
 const actions = p => [
-  [p.play && `./projects/${p.id}/index.html`, 'play-outline', 'Coba', 'play'],
-  [p.link, 'open-outline', 'Buka', 'open'],
+  [p.play && `./projects/${p.id}/index.html`, 'play-outline', p.previewOnly ? 'Lihat Preview' : 'Coba', 'play'],
+  [p.link, 'open-outline', p.previewOnly ? 'Lihat Preview' : 'Buka', 'open'],
   [p.apk, 'download-outline', 'Unduh APK', 'apk'],
 ].filter(([href]) => href).map(([href, icon, label, event]) =>
   `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" data-event="${event}/${escapeHtml(p.id)}"><svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#${icon}"></use></svg><span>${label}</span></a>`).join('');
@@ -120,7 +120,8 @@ const card = (p, i) => `
         <div class="project-item-icon-box"><svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#eye-outline"></use></svg></div>
         ${media(p, 'preload="none"')}
         ${p.video ? '<span class="project-badge video-badge">▶ Video</span>' : ''}
-        ${p.play ? '<span class="project-badge play-badge">Bisa dicoba</span>' : ''}
+        ${p.previewOnly ? '<span class="project-badge play-badge preview-badge">Preview Saja</span>' : ''}
+        ${p.play && !p.previewOnly ? '<span class="project-badge play-badge">Bisa dicoba</span>' : ''}
       </figure>
       <h3 class="project-title notranslate">${p.title}</h3>
       <p class="project-category">${catLabel[p.cat]}</p>
@@ -138,6 +139,7 @@ $('[data-featured-list]').innerHTML = PROJECTS.filter(p => p.story).sort((a, b) 
     <div class="feature-body">
       <h4 class="h4 notranslate">${p.title}</h4>
       <p class="project-dialog-tech notranslate">${p.tech}</p>
+      ${p.previewOnly ? '<p><span class="preview-chip">Preview Saja</span></p>' : ''}
       <dl>
         <dt>Masalah</dt><dd>${p.story.problem}</dd>
         <dt>Solusi</dt><dd>${p.story.solution}</dd>
@@ -222,6 +224,8 @@ mediaBox.addEventListener('pointerup', e => {
   slideStart = null;
 });
 
+const PREVIEW_NOTE = 'Hanya preview tampilan — tidak terhubung ke perangkat IoT asli dan tidak menjalankan kontrol live.';
+
 // the static page has its own preview card, so that is the link worth sharing
 let shared;
 $('[data-dialog-share]').addEventListener('click', () => {
@@ -235,6 +239,10 @@ const openProject = p => {
   $('[data-dialog-tech]').textContent = p.tech;
   $('[data-dialog-desc]').textContent = p.desc;
   $('[data-dialog-device]').innerHTML = devices(p);
+  $('[data-dialog-preview]').hidden = !p.previewOnly;
+  $('[data-dialog-preview-note]').textContent = p.previewNote || PREVIEW_NOTE;
+  $('[data-dialog-play] span').textContent = p.previewOnly ? 'Lihat Preview' : 'Coba Sekarang';
+  $('[data-dialog-link] span').textContent = p.previewOnly ? 'Lihat Preview' : 'Lihat Live';
   $('[data-dialog-share]').hidden = !navigator.share;
   $('[data-dialog-share]').dataset.event = `share/${p.id}`;
   shared = p;
@@ -302,7 +310,7 @@ const SKILLS = [
   ['AI & Computer Vision', /Computer Vision|MediaPipe/],
 ];
 const renderNumbers = () => {
-  const stats = { total: PROJECTS.length, play: PROJECTS.filter(p => p.play).length, video: PROJECTS.filter(p => p.video).length };
+  const stats = { total: PROJECTS.length, play: PROJECTS.filter(p => p.play && !p.previewOnly).length, video: PROJECTS.filter(p => p.video).length };
   Object.keys(catLabel).forEach(cat => { stats[cat] = PROJECTS.filter(p => p.cat === cat).length; });
   $$('[data-stat]').forEach(el => { el.textContent = stats[el.dataset.stat]; });
 
@@ -551,7 +559,7 @@ route();
 
 const fromRepo = r => {
   const releases = r.name.endsWith('-rilis') || r.topics.includes('apk');
-  return {
+  const repo = {
     auto: true, id: r.name, repo: r.name, title: escapeHtml(r.name.replace(/-rilis$/, '').replace(/[-_]+/g, ' ')),
     cat: Object.keys(catLabel).find(c => r.topics.includes(c)) || 'web',
     tech: r.language || 'GitHub', desc: r.description || '', updated: r.pushed_at,
@@ -559,6 +567,7 @@ const fromRepo = r => {
     apk: releases && `${r.html_url}/releases/latest`,
     link: !releases && ((/^https?:\/\//.test(r.homepage) && r.homepage) || (r.has_pages ? `https://rynnn10.github.io/${r.name}/` : r.html_url)),
   };
+  return repo.cat === 'iot' ? { ...repo, previewOnly: true, link: undefined } : repo;
 };
 
 // cached for 2 hours: the API allows only 60 requests an hour per visitor

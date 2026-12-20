@@ -40,6 +40,7 @@ ${image ? `<image href="${esc(image)}" x="640" y="140" width="490" height="350" 
 <text x="80" y="130" font-size="28" font-weight="600" fill="#ffdb70">${esc(catName[p.cat])}${p.year ? `  ·  ${p.year}` : ''}</text>
 ${lines.map((line, i) => `<text x="80" y="${230 + i * 72}" font-size="56" font-weight="700" fill="#fafafa">${esc(line)}</text>`).join('\n')}
 <text x="80" y="${250 + lines.length * 72}" font-size="24" fill="#c9c9c9">${esc(tech.length > 46 ? `${tech.slice(0, 45)}…` : tech)}</text>
+${p.previewOnly ? '<rect x="80" y="460" width="220" height="42" rx="21" fill="none" stroke="#ffdb70" stroke-width="2"/><text x="190" y="489" font-size="22" font-weight="600" text-anchor="middle" fill="#ffdb70">PREVIEW SAJA</text>' : ''}
 <text x="80" y="545" font-size="26" fill="#d6b55b">rynnn10.github.io  —  Riyan</text>
 </svg>`;
 };

@@ -62,7 +62,7 @@ reposReady.then(repos => {
     <li>
       <a href="#project/${escapeHtml(project.id)}" class="notranslate">${project.title}</a>
       <span class="notranslate">${new Date(repo.pushed_at).toLocaleDateString(lang, { dateStyle: 'medium' })}</span>
-      <a href="${escapeHtml(repo.html_url)}" target="_blank" rel="noopener noreferrer">Kode</a>
+      ${project.previewOnly ? '' : `<a href="${escapeHtml(repo.html_url)}" target="_blank" rel="noopener noreferrer">Kode</a>`}
     </li>`).join('');
   $('[data-activity]').hidden = false;
   translate($('[data-activity]'));
