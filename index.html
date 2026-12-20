@@ -96,6 +96,7 @@
             <div class="contact-info">
               <p class="contact-title">Email</p>
               <a href="mailto:bbgriyanaza@gmail.com" class="contact-link notranslate">bbgriyanaza@gmail.com</a>
+              <button type="button" class="copy-email" data-copy-email>Salin Email</button>
             </div>
           </li>
           <li class="contact-item">
@@ -490,8 +491,12 @@
       <h3 class="h3 notranslate" id="dialog-title" data-dialog-title></h3>
       <p class="project-dialog-tech notranslate" data-dialog-tech></p>
       <p class="project-dialog-desc" data-dialog-desc></p>
+      <p class="device-tags" data-dialog-device></p>
       <p class="project-dialog-tech" data-dialog-updated></p>
       <div class="project-dialog-actions">
+        <button type="button" class="form-btn" data-dialog-share hidden>
+          <svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#open-outline"></use></svg><span>Bagikan</span>
+        </button>
         <button type="button" class="form-btn" data-dialog-copy>
           <svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#link-outline"></use></svg><span>Salin link</span>
         </button>
@@ -507,6 +512,8 @@
       </div>
     </dialog>
   </main>
+
+  <div class="update-toast" data-toast role="status" hidden></div>
 
   <div class="update-toast" data-update role="status" hidden>
       <span>Versi baru tersedia</span>

@@ -4,6 +4,7 @@
 // play: true = projects/<id>/index.html   link: web live   apk: halaman unduh   repo: nama repo GitHub
 // Opsional: featured (masuk tampilan Pilihan; project ber-story sudah otomatis), archived (ditaruh paling belakang),
 //           year (urutan Terbaru bila tidak ada tanggal GitHub), gallery: ['./assets/images/projects/<id>-2.webp', ...]
+//           device: ['mobile', 'desktop', 'keyboard', 'camera', 'offline'] — isi hanya yang sudah diuji
 // Otomatis: repo publik bertopik "portfolio" masuk sendiri (lihat script.js).
 const PROJECTS = [
   { id: "catur-master", cat: "game", title: "Catur Master", tech: "Godot, GDScript, Android", video: true, img: true, repo: "Catur-Master",
@@ -70,7 +71,7 @@ const PROJECTS = [
 
   { id: "magic-converter", cat: "web", title: "Magic Converter", tech: "JavaScript, Tailwind, Apps Script", video: true, img: true, play: true,
     desc: "Ubah gambar ke Word/Excel, gabung PDF, dan alat PPT." },
-  { id: "hand-tracker", year: 2025, cat: "web", title: "AI Hand Tracker", tech: "MediaPipe Hands, JavaScript", img: true, play: true,
+  { id: "hand-tracker", year: 2025, device: ["camera"], cat: "web", title: "AI Hand Tracker", tech: "MediaPipe Hands, JavaScript", img: true, play: true,
     desc: "Hitung jari lewat kamera secara real-time. Butuh izin kamera." },
 
   { id: "ngengat", year: 2026, cat: "iot", title: "Dashboard Tangkapan Ngengat", tech: "ESP8266, DHT22, RTC, Telegram, Android, JavaScript", img: true,

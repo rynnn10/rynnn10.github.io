@@ -87,6 +87,9 @@ const placeholder = cat => `<span class="project-placeholder ${cat}"><svg viewBo
 
 const poster = p => p.img === true ? `./assets/images/projects/${p.id}.webp` : p.img;
 
+const deviceLabel = { mobile: 'HP', desktop: 'Komputer', keyboard: 'Keyboard', camera: 'Butuh kamera', offline: 'Bisa offline' };
+const devices = p => (p.device || []).map(d => `<span>${deviceLabel[d] || escapeHtml(d)}</span>`).join('');
+
 const media = (p, attrs) => {
   if (p.video) return `<video src="./assets/videos/${p.id}.mp4" ${p.img ? `poster="${poster(p)}"` : ''} muted loop playsinline ${attrs}></video>`;
   if (p.img) return `<img src="${poster(p)}" alt="${p.title}" loading="lazy" decoding="async" data-cat="${p.cat}">`;
@@ -121,6 +124,7 @@ const card = (p, i) => `
       </figure>
       <h3 class="project-title notranslate">${p.title}</h3>
       <p class="project-category">${catLabel[p.cat]}</p>
+      ${p.device ? `<p class="device-tags">${devices(p)}</p>` : ''}
     </button>
     <div class="card-actions">${actions(p)}</div>
   </li>`;
@@ -218,11 +222,22 @@ mediaBox.addEventListener('pointerup', e => {
   slideStart = null;
 });
 
+// the static page has its own preview card, so that is the link worth sharing
+let shared;
+$('[data-dialog-share]').addEventListener('click', () => {
+  const url = shared.auto ? location.href : new URL(`p/${shared.id}/`, location.href.split(/[?#]/)[0]).href;
+  navigator.share({ title: shared.title, url }).catch(() => { /* closed by the visitor */ });
+});
+
 const openProject = p => {
   showMedia(p);
   $('[data-dialog-title]').textContent = p.title;
   $('[data-dialog-tech]').textContent = p.tech;
   $('[data-dialog-desc]').textContent = p.desc;
+  $('[data-dialog-device]').innerHTML = devices(p);
+  $('[data-dialog-share]').hidden = !navigator.share;
+  $('[data-dialog-share]').dataset.event = `share/${p.id}`;
+  shared = p;
   $('[data-dialog-updated]').textContent = p.updated ? `${t('Diperbarui')}: ${new Date(p.updated).toLocaleDateString(lang, { dateStyle: 'medium' })}` : '';
 
   [['play', p.play && `./projects/${p.id}/index.html`], ['apk', p.apk], ['link', p.link]].forEach(([name, href]) => {
@@ -574,7 +589,18 @@ const setPlace = (text, note) => {
   updatePreview();
 };
 
-const places = new Map();   // answers by rounded point (about 100 m), kept only while the page is open
+// answers by rounded point (about 100 m): memory first, sessionStorage keeps them for an hour across reloads
+const places = new Map();
+const recall = key => {
+  let hit = places.get(key);
+  try { hit ||= JSON.parse(sessionStorage.getItem(`geo:${key}`)); } catch { /* storage blocked */ }
+  return hit && Date.now() - hit.at < 3600e3 ? hit.names : undefined;
+};
+const remember = (key, names) => {
+  const hit = { at: Date.now(), names };
+  places.set(key, hit);
+  try { sessionStorage.setItem(`geo:${key}`, JSON.stringify(hit)); } catch { /* memory only */ }
+};
 
 const pick = async (lat, lng, zoom) => {
   const id = ++request;
@@ -584,7 +610,7 @@ const pick = async (lat, lng, zoom) => {
 
   const link = `https://maps.google.com/?q=${lat.toFixed(5)},${lng.toFixed(5)}`;
   const key = `${lang}:${lat.toFixed(3)},${lng.toFixed(3)}`;
-  let names = places.get(key);
+  let names = recall(key);
   if (!names) {
     // wait a moment, so quick clicks in a row ask OpenStreetMap only once
     await new Promise(done => setTimeout(done, 600));
@@ -595,7 +621,7 @@ const pick = async (lat, lng, zoom) => {
       if (!res.ok) throw new Error(res.status);
       const a = (await res.json()).address || {};
       names = [...new Set(['country', 'state', 'county', 'city', 'town', 'municipality', 'city_district', 'suburb', 'village', 'neighbourhood'].map(k => a[k]).filter(Boolean))];
-      places.set(key, names);
+      remember(key, names);
     } catch { names = []; /* offline or rate limited: the map link alone still works */ }
   }
   if (id !== request) return;
@@ -725,7 +751,7 @@ route();
 const fromRepo = r => {
   const releases = r.name.endsWith('-rilis') || r.topics.includes('apk');
   return {
-    id: r.name, repo: r.name, title: escapeHtml(r.name.replace(/-rilis$/, '').replace(/[-_]+/g, ' ')),
+    auto: true, id: r.name, repo: r.name, title: escapeHtml(r.name.replace(/-rilis$/, '').replace(/[-_]+/g, ' ')),
     cat: Object.keys(catLabel).find(c => r.topics.includes(c)) || 'web',
     tech: r.language || 'GitHub', desc: r.description || '', updated: r.pushed_at,
     img: `https://opengraph.githubassets.com/1/rynnn10/${r.name}`,
@@ -880,6 +906,27 @@ if (motion) {
     requestAnimationFrame(animate);
   })();
 }
+
+
+/* ---------- copy email ---------- */
+
+const note = $('[data-toast]');
+let noteTimer;
+const showNote = text => {
+  note.textContent = text;
+  note.hidden = false;
+  clearTimeout(noteTimer);
+  noteTimer = setTimeout(() => { note.hidden = true; }, 4000);
+};
+$('[data-copy-email]').addEventListener('click', async () => {
+  const email = $('.contacts-list a[href^="mailto:"]').textContent.trim();
+  try {
+    await navigator.clipboard.writeText(email);
+    showNote(t('Email disalin'));
+  } catch {
+    showNote(`${t('Salin manual')}: ${email}`);   // no clipboard: show it to select by hand
+  }
+});
 
 
 /* ---------- offline support ---------- */

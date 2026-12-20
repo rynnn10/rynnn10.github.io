@@ -22,6 +22,7 @@ for (const p of PROJECTS) {
   seen.add(p.id);
   for (const field of ['id', 'cat', 'title', 'tech', 'desc']) if (!p[field]) errors.push(`${who}: field "${field}" kosong`);
   if (!['game', 'aplikasi', 'web', 'iot'].includes(p.cat)) errors.push(`${who}: cat tidak dikenal`);
+  for (const d of p.device || []) if (!['mobile', 'desktop', 'keyboard', 'camera', 'offline'].includes(d)) errors.push(`${who}: device tidak dikenal: ${d}`);
   if (p.img) need(p.img === true ? `assets/images/projects/${p.id}.webp` : p.img, who);
   if (p.video) need(`assets/videos/${p.id}.mp4`, who);
   if (p.play) need(`projects/${p.id}/index.html`, who);

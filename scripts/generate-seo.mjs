@@ -17,6 +17,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
 const absolute = path => new URL(path.replace(/^\.\//, ''), SITE).href;
 
 const catName = { game: 'Game', aplikasi: 'Aplikasi', web: 'Web', iot: 'IoT' };
+const deviceLabel = { mobile: 'HP', desktop: 'Komputer', keyboard: 'Keyboard', camera: 'Butuh kamera', offline: 'Bisa offline' };
 const local = path => '/' + path.replace(/^\.\//, '');
 const icon = name => `<svg aria-hidden="true"><use href="/assets/images/icons.svg#${name}"></use></svg>`;
 const thumb = p => p.img === true ? `assets/images/projects/${p.id}.webp` : p.img;
@@ -96,6 +97,7 @@ ${p.gallery?.length ? `<div class="gallery">${p.gallery.map((src, i) => `<img sr
 <h1>${esc(p.title)}</h1>
 <p class="meta">${[catName[p.cat], p.year].filter(Boolean).join(' · ')}</p>
 <ul class="badges" aria-label="Teknologi">${p.tech.split(',').map(x => `<li>${esc(x.trim())}</li>`).join('')}</ul>
+${p.device ? `<ul class="badges" aria-label="Perangkat">${p.device.map(d => `<li>${esc(deviceLabel[d] || d)}</li>`).join('')}</ul>` : ''}
 <p>${esc(p.desc)}</p>
 ${story}
 <div class="actions">
