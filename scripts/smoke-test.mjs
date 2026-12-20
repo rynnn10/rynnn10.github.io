@@ -83,6 +83,7 @@ const open = async path => {
 };
 for (const d of ['Page', 'Runtime', 'Network']) await send(`${d}.enable`);
 await send('Network.setBypassServiceWorker', { bypass: true });
+await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
 await send('Network.setBlockedURLs', { urls: ['*unpkg.com*', '*nominatim*', '*openstreetmap*', '*goatcounter*', '*gc.zgo.at*', '*api.github.com*', '*fonts.googleapis*', '*fonts.gstatic*'] });
 const size = (width, height, mobile = false) => send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile });
 await size(1366, 850);

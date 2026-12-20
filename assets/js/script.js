@@ -6,6 +6,15 @@ const root = document.documentElement;
 const motion = root.dataset.motion === 'on';
 
 
+// a soft cross-fade around a change; straight away when animation is off or unsupported
+const runViewTransition = fn => {
+  if (!motion || !document.startViewTransition) return fn();
+  const transition = document.startViewTransition(fn);
+  transition.ready.catch(() => {});      // skipped when another one starts
+  transition.finished.catch(() => {});
+};
+
+
 /* ---------- settings: theme, animation, language ---------- */
 
 const saveSetting = (key, value) => {
@@ -43,7 +52,7 @@ const setAccent = value => {
 let accent = '';
 const readAccent = () => { accent = getComputedStyle(root).getPropertyValue('--orange-yellow-crayola').trim(); };
 
-$$('[data-theme-btn]').forEach(btn => btn.addEventListener('click', () => setTheme(btn.dataset.themeBtn)));
+$$('[data-theme-btn]').forEach(btn => btn.addEventListener('click', () => runViewTransition(() => setTheme(btn.dataset.themeBtn))));
 $$('[data-accent-btn]').forEach(btn => btn.addEventListener('click', () => setAccent(btn.dataset.accentBtn)));
 
 $$('[data-motion-btn]').forEach(btn => btn.addEventListener('click', () => {
@@ -166,6 +175,16 @@ $('[data-featured-list]').innerHTML = PROJECTS.filter(p => p.story).sort((a, b) 
       </dl>
       <button class="service-link" data-open="${p.id}">Lihat detail</button>
     </div>
+  </li>`).join('');
+
+// the first page shows the strongest work right away
+$('[data-picks]').innerHTML = PROJECTS.filter(p => p.featured || p.story).sort((a, b) => !!b.featured - !!a.featured).slice(0, 4).map(p => `
+  <li>
+    <button type="button" class="pick" data-open="${p.id}">
+      <span class="pick-media">${media(p, 'preload="none"')}</span>
+      <span class="pick-title notranslate">${p.title}</span>
+      <span class="pick-meta"><span>${catLabel[p.cat]}</span>${p.previewOnly ? '<span class="preview-chip">Preview Saja</span>' : ''}</span>
+    </button>
   </li>`).join('');
 
 // preview videos play only while on screen, and never by themselves when the visitor saves data
@@ -301,17 +320,17 @@ const openProject = p => {
   if (autoplay) $('video', dialog)?.play().catch(() => {});
 };
 
-featured.addEventListener('click', e => {
+[featured, $('[data-picks]')].forEach(box => box.addEventListener('click', e => {
   const btn = e.target.closest('[data-open]');
-  if (btn) openProject(PROJECTS.find(p => p.id === btn.dataset.open));
-});
+  if (btn) runViewTransition(() => openProject(PROJECTS.find(p => p.id === btn.dataset.open)));
+}));
 
 projectList.addEventListener('click', e => {
   const btn = e.target.closest('[data-project]');
-  if (btn) openProject(projects[btn.dataset.project]);
+  if (btn) runViewTransition(() => openProject(projects[btn.dataset.project]));
 });
 
-$('[data-dialog-close]').addEventListener('click', () => dialog.close());
+$('[data-dialog-close]').addEventListener('click', () => runViewTransition(() => dialog.close()));
 // a click on the backdrop targets the dialog itself, outside its box
 dialog.addEventListener('click', e => {
   const r = dialog.getBoundingClientRect();
@@ -349,7 +368,7 @@ const SKILLS = [
 const renderNumbers = () => {
   const stats = { total: PROJECTS.length, play: PROJECTS.filter(p => p.play && !p.previewOnly).length, video: PROJECTS.filter(p => p.video).length };
   Object.keys(catLabel).forEach(cat => { stats[cat] = PROJECTS.filter(p => p.cat === cat).length; });
-  $$('[data-stat]').forEach(el => { el.textContent = stats[el.dataset.stat]; });
+  $$('[data-stat]').forEach(el => { el.textContent = el.dataset.value = stats[el.dataset.stat]; });
 
   const skills = SKILLS.map(([name, test]) => ({ name, list: PROJECTS.filter(p => test.test(p.tech)) }))
     .filter(s => s.list.length)
@@ -452,13 +471,13 @@ const saveList = () => {
 };
 // searching or choosing a category always looks through every project
 search.addEventListener('input', () => { view = 'all'; skill = ''; applyFilter(); });
-sortSelect.addEventListener('change', () => { sortCards(); saveList(); });
-viewBtns.forEach(b => b.addEventListener('click', () => {
+sortSelect.addEventListener('change', () => runViewTransition(() => { sortCards(); saveList(); }));
+viewBtns.forEach(b => b.addEventListener('click', () => runViewTransition(() => {
   view = b.dataset.view;
   skill = '';
   if (view === 'pick') { search.value = ''; setFilter('all', true); }
   else applyFilter();
-}));
+})));
 
 const setFilter = (value, keepView) => {
   filter = value;
@@ -513,10 +532,19 @@ $$('[data-select-item]').forEach(btn => btn.addEventListener('click', () => {
   select.classList.remove('active');
   setFilter(btn.dataset.selectItem);
 }));
-filterBtns.forEach(btn => btn.addEventListener('click', () => setFilter(btn.dataset.filterBtn)));
+filterBtns.forEach(btn => btn.addEventListener('click', () => runViewTransition(() => setFilter(btn.dataset.filterBtn))));
 
 const navLinks = $$('[data-nav-link]');
 const pages = $$('[data-page]');
+
+const pill = $('.nav-pill');
+const movePill = () => {
+  const link = $('.navbar-link.active');
+  pill.style.width = `${link.offsetWidth}px`;
+  pill.style.transform = `translateX(${link.offsetLeft}px)`;
+};
+// font loading, rotation and language change the width of the tabs
+new ResizeObserver(movePill).observe($('.navbar-list'));
 
 const showPage = name => {
   pages.forEach(page => page.classList.toggle('active', page.dataset.page === name));
@@ -525,6 +553,7 @@ const showPage = name => {
     if (l.dataset.navLink === name) l.setAttribute('aria-current', 'page');
     else l.removeAttribute('aria-current');
   });
+  movePill();
   window.scrollTo(0, 0);
   if (name === 'contact') document.dispatchEvent(new Event('contact-open'));
 };
@@ -545,16 +574,25 @@ const quotes = $$('.quote');
 const dots = $('[data-quote-dots]');
 dots.innerHTML = [...quotes].map((_, i) => `<button aria-label="${t('Kutipan')} ${i + 1}"></button>`).join('');
 let quote = 0;
-const showQuote = n => {
-  quote = (n + quotes.length) % quotes.length;
-  quotes.forEach((q, i) => q.classList.toggle('active', i === quote));
-  [...dots.children].forEach((d, i) => d.classList.toggle('active', i === quote));
-};
-[...dots.children].forEach((d, i) => d.addEventListener('click', () => showQuote(i)));
-showQuote(0);
 const stage = $('.quote-stage');
+const markQuote = n => {
+  quote = n;
+  [...dots.children].forEach((d, i) => d.classList.toggle('active', i === n));
+};
+// scroll by the visible offset, which also works right to left
+const showQuote = n => {
+  const next = (n + quotes.length) % quotes.length;
+  stage.scrollBy({ left: quotes[next].getBoundingClientRect().left - stage.getBoundingClientRect().left, behavior: motion ? 'smooth' : 'auto' });
+};
+const quoteWatch = new IntersectionObserver(entries => entries.forEach(e => {
+  if (e.isIntersecting) markQuote([...quotes].indexOf(e.target));
+}), { root: stage, threshold: 0.6 });
+quotes.forEach(q => quoteWatch.observe(q));
+[...dots.children].forEach((d, i) => d.addEventListener('click', () => showQuote(i)));
+markQuote(0);
+// fingers scroll natively; a mouse can still drag
 let swipeStart = null;
-stage.addEventListener('pointerdown', e => { swipeStart = e.clientX; stage.setPointerCapture(e.pointerId); });
+stage.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') { swipeStart = e.clientX; stage.setPointerCapture(e.pointerId); } });
 stage.addEventListener('pointerup', e => {
   const dx = e.clientX - swipeStart;
   if (swipeStart !== null && Math.abs(dx) > 40) showQuote(quote + ((dx < 0) === (root.dir !== 'rtl') ? 1 : -1));
@@ -587,7 +625,7 @@ const route = () => {
   if (project) openProject(project);
   else if (dialog.open) dialog.close();
 };
-window.addEventListener('hashchange', route);
+window.addEventListener('hashchange', () => runViewTransition(route));
 window.addEventListener('hashchange', track);
 route();
 
@@ -683,6 +721,18 @@ if (motion) {
       });
     });
   }
+
+  // count up, always ending on the real number
+  new IntersectionObserver((entries, watcher) => {
+    if (!entries[0].isIntersecting) return;
+    watcher.disconnect();
+    const start = performance.now();
+    (function step(now) {
+      const k = Math.min(1, Math.max(0, (now - start) / 900));
+      $$('.stat [data-stat]').forEach(el => { el.textContent = Math.round(el.dataset.value * (1 - (1 - k) ** 3)); });
+      if (k < 1) requestAnimationFrame(step);
+    })(start);
+  }).observe($('.stats'));
 
   // typing effect
   const typing = $('[data-typing]');

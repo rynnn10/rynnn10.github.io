@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Riyan — Profil & Pusat Project</title>
   <meta name="description" content="Portofolio Riyan, mahasiswa Pengelolaan Perkebunan Politeknik LPP Yogyakarta: aplikasi kebun sawit, IoT, game, dan web.">
   <meta property="og:type" content="website">
@@ -142,11 +142,12 @@
 
       <nav class="navbar">
         <ul class="navbar-list">
-          <li class="navbar-item"><button class="navbar-link active" data-nav-link="about">Tentang</button></li>
-          <li class="navbar-item"><button class="navbar-link" data-nav-link="resume">Resume</button></li>
-          <li class="navbar-item"><button class="navbar-link" data-nav-link="project">Project</button></li>
-          <li class="navbar-item"><button class="navbar-link" data-nav-link="journey">Perjalanan</button></li>
-          <li class="navbar-item"><button class="navbar-link" data-nav-link="contact">Kontak</button></li>
+          <li class="nav-pill" aria-hidden="true"></li>
+          <li class="navbar-item"><button class="navbar-link active" data-nav-link="about"><svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#person-outline"></use></svg><span>Tentang</span></button></li>
+          <li class="navbar-item"><button class="navbar-link" data-nav-link="resume"><svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#document-text-outline"></use></svg><span>Resume</span></button></li>
+          <li class="navbar-item"><button class="navbar-link" data-nav-link="project"><svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#grid-outline"></use></svg><span>Project</span></button></li>
+          <li class="navbar-item"><button class="navbar-link" data-nav-link="journey"><svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#trail-outline"></use></svg><span>Perjalanan</span></button></li>
+          <li class="navbar-item"><button class="navbar-link" data-nav-link="contact"><svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#chatbubble-outline"></use></svg><span>Kontak</span></button></li>
         </ul>
       </nav>
 
@@ -156,6 +157,8 @@
           <h2 class="h2 article-title">Tentang Saya</h2>
         </header>
 
+        <div class="bento">
+        <div class="hero">
         <section class="about-text">
           <p>
             Saya Riyan, mahasiswa semester 7 jurusan Pengelolaan Perkebunan di Politeknik LPP Yogyakarta, asal
@@ -174,12 +177,22 @@
           <a class="form-btn" href="#contact"><svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#chatbubble-outline"></use></svg><span>Hubungi Saya</span></a>
           <a class="form-btn" href="./assets/CV-Riyan.pdf" download data-event="cv"><svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#document-text-outline"></use></svg><span>Unduh CV</span></a>
         </div>
+        </div>
 
         <ul class="stats">
           <li class="stat"><strong data-stat="total">0</strong><span>Project</span></li>
           <li class="stat"><strong data-stat="play">0</strong><span>Bisa dicoba di web</span></li>
           <li class="stat"><strong data-stat="video">0</strong><span>Video demo</span></li>
         </ul>
+        </div>
+
+        <section class="picks">
+          <div class="picks-head">
+            <h3 class="h3 service-title">Karya Pilihan</h3>
+            <a class="service-link" href="#project">Lihat Semua Project</a>
+          </div>
+          <ul class="picks-list" data-picks></ul>
+        </section>
 
         <section class="service">
           <h3 class="h3 service-title">Yang Saya Kerjakan</h3>
