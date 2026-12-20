@@ -140,6 +140,10 @@ const actions = p => [
 ].filter(([href]) => href).map(([href, icon, label, event]) =>
   `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" data-event="${event}/${escapeHtml(p.id)}"><svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#${icon}"></use></svg><span>${label}</span></a>`).join('');
 
+// bookmarked projects, kept in this browser only
+let favs = new Set();
+try { favs = new Set((JSON.parse(localStorage.getItem('favorites')) || []).filter(id => PROJECTS.some(p => p.id === id))); } catch { /* storage blocked or damaged */ }
+
 const card = (p, i) => `
   <li class="project-item active${p.archived ? ' archived' : ''}" data-filter-item data-category="${p.cat}">
     <button class="project-card" data-project="${i}">
@@ -157,7 +161,7 @@ const card = (p, i) => `
       ${p.archived ? '<p class="device-tags"><span>Arsip</span></p>' : ''}
       ${p.device ? `<p class="device-tags">${devices(p)}</p>` : ''}
     </button>
-    <div class="card-actions">${actions(p)}</div>
+    <div class="card-actions">${actions(p)}<button type="button" class="fav-btn" data-fav="${p.id}" aria-pressed="false" aria-label="Favorit" title="Favorit"><svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#bookmark-outline"></use></svg></button></div>
   </li>`;
 projectList.innerHTML = projects.map(card).join('');
 
@@ -322,6 +326,7 @@ const openProject = p => {
   $('[data-dialog-share]').hidden = !navigator.share;
   $('[data-dialog-share]').dataset.event = `share/${p.id}`;
   shared = p;
+  $('[data-dialog-fav]').setAttribute('aria-pressed', favs.has(p.id));
   zoomList = (p.video && !p.gallery?.length ? [] : [p.img && poster(p), ...(p.gallery || [])]).filter(Boolean).map(src => ({ src, alt: p.title }));
   $('[data-expand]').hidden = !zoomList.length;
   $('[data-dialog-updated]').textContent = p.updated ? `${t('Diperbarui')}: ${new Date(p.updated).toLocaleDateString(lang, { dateStyle: 'medium' })}` : '';
@@ -470,6 +475,7 @@ const sortCards = () => [...projectList.children]
 // quick chips: what a project offers, plus the six most used technologies
 const techsOf = p => p.tech.split(',').map(x => x.trim());
 const chipTests = new Map([
+  ['fav', [t('Favorit'), p => favs.has(p.id)]],
   ['play', [t('Bisa dicoba'), p => !!p.play && !p.previewOnly]],
   ['apk', [t('Ada APK'), p => !!p.apk]],
   ['video', [t('Ada Video'), p => !!p.video]],
@@ -486,6 +492,23 @@ chipBox.addEventListener('click', e => {
   if (!btn) return;
   if (!chips.delete(btn.dataset.chip)) chips.add(btn.dataset.chip);
   runViewTransition(applyFilter);
+});
+
+const markFavs = () => {
+  $$('[data-fav]').forEach(b => b.setAttribute('aria-pressed', favs.has(b.dataset.fav)));
+  $('[data-dialog-fav]').setAttribute('aria-pressed', favs.has(shared?.id));
+  $('[data-chip="fav"]').textContent = `${t('Favorit')} (${favs.size})`;
+};
+const toggleFav = id => {
+  if (!favs.delete(id)) favs.add(id);
+  try { localStorage.setItem('favorites', JSON.stringify([...favs])); } catch { /* kept until reload */ }
+  markFavs();
+  if (chips.has('fav')) applyFilter();
+  document.dispatchEvent(new Event('favs-change'));
+};
+document.addEventListener('click', e => {
+  const btn = e.target.closest('[data-fav], [data-dialog-fav]');
+  if (btn) toggleFav(btn.dataset.fav || shared.id);
 });
 
 let layout = 'grid';
@@ -671,6 +694,8 @@ document.addEventListener('click', e => {
   if (!select.contains(e.target)) select.classList.remove('active');
 });
 
+
+markFavs();
 
 // everything static and rendered is in place now
 translate(document.body);

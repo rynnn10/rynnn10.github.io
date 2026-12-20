@@ -148,6 +148,7 @@
           <li class="navbar-item"><button class="navbar-link" data-nav-link="project"><svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#grid-outline"></use></svg><span>Project</span></button></li>
           <li class="navbar-item"><button class="navbar-link" data-nav-link="journey"><svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#trail-outline"></use></svg><span>Perjalanan</span></button></li>
           <li class="navbar-item"><button class="navbar-link" data-nav-link="contact"><svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#chatbubble-outline"></use></svg><span>Kontak</span></button></li>
+          <li class="navbar-item"><button type="button" class="navbar-link" data-palette-open aria-keyshortcuts="Control+K Meta+K"><svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#search-outline"></use></svg><span>Cari</span></button></li>
         </ul>
       </nav>
 
@@ -499,6 +500,7 @@
               <button type="button" class="pill-btn" data-template="job">Tawaran kerja/magang</button>
               <button type="button" class="pill-btn" data-template="collab">Kolaborasi project</button>
               <button type="button" class="pill-btn" data-template="tech">Tanya teknis</button>
+              <button type="button" class="pill-btn" data-insert-fav hidden>Sisipkan project favorit ke pesan</button>
             </div>
 
             <textarea name="message" class="form-input" placeholder="Tulis pesanmu" required></textarea>
@@ -537,6 +539,9 @@
       <div class="project-dialog-actions">
         <button type="button" class="form-btn" data-dialog-share hidden>
           <svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#open-outline"></use></svg><span>Bagikan</span>
+        </button>
+        <button type="button" class="form-btn" data-dialog-fav aria-pressed="false">
+          <svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#bookmark-outline"></use></svg><span>Favorit</span>
         </button>
         <button type="button" class="form-btn" data-dialog-copy>
           <svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#link-outline"></use></svg><span>Salin link</span>
@@ -582,6 +587,25 @@
   </dialog>
   </div>
 
+  <dialog class="palette" id="palette" aria-label="Cari halaman, project, dan aksi">
+    <input type="text" class="form-input" data-palette-input role="combobox" aria-expanded="true" aria-controls="palette-list" placeholder="Cari halaman, project, dan aksi" autocomplete="off" spellcheck="false">
+    <ul id="palette-list" role="listbox" data-palette-list></ul>
+    <p class="no-result" data-palette-empty hidden>Tidak ada yang cocok.</p>
+  </dialog>
+
+  <dialog class="palette" id="shortcuts" aria-labelledby="shortcuts-title">
+    <h3 class="h3" id="shortcuts-title">Pintasan keyboard</h3>
+    <dl class="keys">
+        <dt><kbd class="notranslate">Ctrl / ⌘ + K</kbd></dt><dd>Cari halaman, project, dan aksi</dd>
+        <dt><kbd class="notranslate">/</kbd></dt><dd>Kotak cari di halaman Project</dd>
+        <dt><kbd class="notranslate">← →</kbd></dt><dd>Ganti gambar atau project</dd>
+        <dt><kbd class="notranslate">Shift + ← →</kbd></dt><dd>Ganti project saat ada galeri</dd>
+        <dt><kbd class="notranslate">?</kbd></dt><dd>Pintasan keyboard</dd>
+        <dt><kbd class="notranslate">Esc</kbd></dt><dd>Tutup</dd>
+    </dl>
+    <button type="button" class="pill-btn" data-close>Tutup</button>
+  </dialog>
+
   <script src="./assets/js/i18n.js"></script>
   <!-- visitor statistics, no cookies: https://rynnn10.goatcounter.com -->
   <script>window.goatcounter = { path: () => location.pathname + location.hash };</script>
@@ -591,6 +615,7 @@
   <script src="./assets/js/script.js"></script>
   <script src="./assets/js/contact.js"></script>
   <script src="./assets/js/journey.js"></script>
+  <script src="./assets/js/palette.js"></script>
 
 </body>
 

@@ -227,6 +227,25 @@ const I18N = [
   ['Project sebelumnya', 'Previous project', 'المشروع السابق', '上一个项目', '前のプロジェクト'],
   ['Project berikutnya', 'Next project', 'المشروع التالي', '下一个项目', '次のプロジェクト'],
 
+  // palette dan favorit (ar/zh/ja belum dicek penutur asli)
+  ['Cari', 'Search', 'بحث', '搜索', '検索'],
+  ['Cari halaman, project, dan aksi', 'Search pages, projects and actions', 'ابحث في الصفحات والمشاريع والإجراءات', '搜索页面、项目和操作', 'ページ・プロジェクト・操作を検索'],
+  ['Tidak ada yang cocok.', 'Nothing matches.', 'لا توجد نتائج مطابقة.', '没有匹配项。', '一致する項目はありません。'],
+  ['Pintasan keyboard', 'Keyboard shortcuts', 'اختصارات لوحة المفاتيح', '键盘快捷键', 'キーボードショートカット'],
+  ['Kotak cari di halaman Project', 'Search box on the Project page', 'مربع البحث في صفحة المشاريع', '项目页面的搜索框', 'プロジェクトページの検索欄'],
+  ['Ganti gambar atau project', 'Change picture or project', 'تغيير الصورة أو المشروع', '切换图片或项目', '画像またはプロジェクトを切り替え'],
+  ['Ganti project saat ada galeri', 'Change project when there is a gallery', 'تغيير المشروع عند وجود معرض صور', '有图库时切换项目', 'ギャラリーがあるときにプロジェクトを切り替え'],
+  ['Katalog project (halaman statis)', 'Project catalogue (static pages)', 'فهرس المشاريع (صفحات ثابتة)', '项目目录（静态页面）', 'プロジェクト一覧（静的ページ）'],
+  ['Ganti ke tema gelap', 'Switch to dark theme', 'التبديل إلى المظهر الداكن', '切换到深色主题', 'ダークテーマに切り替え'],
+  ['Ganti ke tema terang', 'Switch to light theme', 'التبديل إلى المظهر الفاتح', '切换到浅色主题', 'ライトテーマに切り替え'],
+  ['Matikan animasi', 'Turn animation off', 'إيقاف الحركة', '关闭动画', 'アニメーションをオフ'],
+  ['Nyalakan animasi', 'Turn animation on', 'تشغيل الحركة', '开启动画', 'アニメーションをオン'],
+  ['Bahasa', 'Language', 'اللغة', '语言', '言語'],
+  ['Lihat daftar favorit', 'Show favourites', 'عرض المفضلة', '查看收藏', 'お気に入りを表示'],
+  ['Favorit', 'Favourites', 'المفضلة', '收藏', 'お気に入り'],
+  ['Sisipkan project favorit ke pesan', 'Add favourite projects to the message', 'أضف المشاريع المفضلة إلى الرسالة', '将收藏的项目插入消息', 'お気に入りのプロジェクトをメッセージに追加'],
+  ['Project favorit', 'Favourite projects', 'المشاريع المفضلة', '收藏的项目', 'お気に入りのプロジェクト'],
+
   // featured stories
   ['Sensus di kebun (gulma, hama, pokok abnormal, produksi) dicatat manual lalu direkap ulang, padahal sinyal di blok sering hilang.', 'Estate censuses (weeds, pests, abnormal palms, production) were written down by hand and then retyped, while signal in the blocks often drops.', 'كانت إحصاءات المزرعة (الأعشاب الضارة والآفات والنخيل غير الطبيعي والإنتاج) تُسجَّل يدويًا ثم يُعاد إدخالها، مع انقطاع الإشارة كثيرًا في القطع.', '园区普查（杂草、病虫害、异常植株、产量）靠手工记录后再重新汇总，而地块里经常没有信号。', '農園の調査（雑草、病害虫、異常樹、生産量）は手書きで記録して後で入力し直していましたが、圃場では電波がよく途切れます。'],
   ['Aplikasi Android dengan mode jalan per pokok, titik GPS, simpan tanpa sinyal lalu sinkron, peta TPH, dan ekspor Excel.', 'An Android app with a palm-by-palm walking mode, GPS points, offline saving with later sync, a collection-point map, and Excel export.', 'تطبيق أندرويد بوضع تجوّل لكل نخلة، ونقاط GPS، وحفظ دون إشارة ثم مزامنة، وخريطة نقاط التجميع، وتصدير إلى Excel.', '安卓应用：逐株巡查模式、GPS 定位点、离线保存后同步、集果点地图和 Excel 导出。', '1本ごとに巡回するモード、GPS記録、オフライン保存と後からの同期、集荷場の地図、Excel出力を備えたAndroidアプリ。'],

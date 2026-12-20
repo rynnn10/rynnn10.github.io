@@ -37,6 +37,20 @@ $$('[data-template]').forEach(btn => btn.addEventListener('click', () => {
 }));
 
 
+// bookmarked projects go under whatever is already typed
+const favButton = $('[data-insert-fav]');
+const showFavButton = () => { favButton.hidden = !favs.size; };
+document.addEventListener('favs-change', showFavButton);
+showFavButton();
+favButton.addEventListener('click', () => {
+  const box = form.elements.message;
+  const base = `${location.origin}${location.pathname.replace(/[^/]*$/, '')}${lang === 'id' ? '' : 'en/'}p/`;
+  const lines = PROJECTS.filter(p => favs.has(p.id) && !box.value.includes(`${base}${p.id}/`)).map(p => `- ${p.title}: ${base}${p.id}/`);
+  if (!lines.length) return;
+  box.value = [box.value.trimEnd(), `${t('Project favorit')}:\n${lines.join('\n')}`].filter(Boolean).join('\n\n');
+  updatePreview();
+});
+
 /* ---------- location: own position or a click on the map goes into the message ---------- */
 
 // Leaflet loads only when Kontak is opened, so the rest of the site never waits for unpkg
