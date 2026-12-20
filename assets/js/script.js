@@ -645,22 +645,25 @@ locClear.addEventListener('click', () => {
 });
 
 
-/* ---------- photo popup, Esc and outside click ---------- */
+/* ---------- photo lightbox, Esc and outside click ---------- */
 
-const popup = $('#popup');
-const popupImage = $('#popupImage');
+const lightbox = $('#popup');
+const lightboxImage = $('#popupImage');
+let album = [], shown = 0;
 
-const closePopup = () => {
-  popup.style.display = 'none';
-  popupImage.style.display = 'none';
+const showPhoto = n => {
+  shown = (n + album.length) % album.length;
+  lightboxImage.src = album[shown].src;
+  lightboxImage.alt = album[shown].alt;
 };
 
 $$('[data-zoom]').forEach(img => {
   const open = () => {
-    popupImage.src = img.src;
-    popupImage.alt = img.alt;
-    popupImage.style.display = 'block';
-    popup.style.display = 'block';
+    // photos of one gallery can be paged through; the profile photo stands alone
+    album = img.closest('.gallery-list') ? [...$$('.gallery-list [data-zoom]')] : [img];
+    $$('[data-lb]').forEach(b => { b.hidden = album.length < 2; });
+    showPhoto(album.indexOf(img));
+    lightbox.showModal();
   };
   img.tabIndex = 0;
   img.setAttribute('role', 'button');
@@ -669,12 +672,27 @@ $$('[data-zoom]').forEach(img => {
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
   });
 });
-popup.addEventListener('click', closePopup);
+
+// Escape and returning focus to the photo come with <dialog>
+lightbox.addEventListener('click', e => {
+  const step = e.target.closest('[data-lb]');
+  if (step) showPhoto(shown + Number(step.dataset.lb));
+  else if (e.target === lightbox || e.target.closest('[data-lb-close]')) lightbox.close();
+});
+lightbox.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') showPhoto(shown + forward());
+  if (e.key === 'ArrowLeft') showPhoto(shown - forward());
+});
+let photoStart = null;
+lightboxImage.addEventListener('pointerdown', e => { photoStart = e.clientX; });
+lightboxImage.addEventListener('pointerup', e => {
+  const dx = e.clientX - photoStart;
+  if (photoStart !== null && Math.abs(dx) > 40) showPhoto(shown + (dx < 0 ? forward() : -forward()));
+  photoStart = null;
+});
 
 document.addEventListener('keydown', e => {
-  if (e.key !== 'Escape') return;
-  closePopup();
-  select.classList.remove('active');
+  if (e.key === 'Escape') select.classList.remove('active');
 });
 document.addEventListener('click', e => {
   if (!select.contains(e.target)) select.classList.remove('active');

@@ -416,12 +416,12 @@
         <section class="gallery">
           <h3 class="h3 service-title">Di Luar Ngoding: Fotografi</h3>
           <ul class="gallery-list">
-            <li><img src="./assets/images/blog-1.jpg" alt="Matahari terbenam di Sumatera" loading="lazy" data-zoom></li>
-            <li><img src="./assets/images/blog-2.jpg" alt="Masjid di malam hari" loading="lazy" data-zoom></li>
-            <li><img src="./assets/images/blog-3.jpg" alt="Tempat wisata di Sumatera" loading="lazy" data-zoom></li>
-            <li><img src="./assets/images/blog-4.jpg" alt="Senja di pantai" loading="lazy" data-zoom></li>
-            <li><img src="./assets/images/blog-5.jpg" alt="Suasana kota di malam hari" loading="lazy" data-zoom></li>
-            <li><img src="./assets/images/blog-6.jpg" alt="Langit merah muda di pagi hari" loading="lazy" data-zoom></li>
+            <li><img src="./assets/images/blog-1.jpg" alt="Matahari terbenam di Sumatera" loading="lazy" decoding="async" data-zoom></li>
+            <li><img src="./assets/images/blog-2.jpg" alt="Masjid di malam hari" loading="lazy" decoding="async" data-zoom></li>
+            <li><img src="./assets/images/blog-3.jpg" alt="Tempat wisata di Sumatera" loading="lazy" decoding="async" data-zoom></li>
+            <li><img src="./assets/images/blog-4.jpg" alt="Senja di pantai" loading="lazy" decoding="async" data-zoom></li>
+            <li><img src="./assets/images/blog-5.jpg" alt="Suasana kota di malam hari" loading="lazy" decoding="async" data-zoom></li>
+            <li><img src="./assets/images/blog-6.jpg" alt="Langit merah muda di pagi hari" loading="lazy" decoding="async" data-zoom></li>
           </ul>
         </section>
       </article>
@@ -511,9 +511,12 @@
       <button type="button" class="toast-close" data-update-close aria-label="Tutup">×</button>
     </div>
 
-  <div class="popup" id="popup">
+  <dialog class="lightbox" id="popup" aria-label="Foto">
+    <button type="button" class="lightbox-close" data-lb-close aria-label="Tutup">×</button>
+    <button type="button" class="slide-btn prev" data-lb="-1" aria-label="Gambar sebelumnya">‹</button>
     <img id="popupImage" src="./assets/images/PP.jpg" alt="">
-  </div>
+    <button type="button" class="slide-btn next" data-lb="1" aria-label="Gambar berikutnya">›</button>
+  </dialog>
 
   <script src="./assets/js/i18n.js"></script>
   <!-- visitor statistics, no cookies: https://rynnn10.goatcounter.com -->
