@@ -19,17 +19,32 @@ const saveSetting = (key, value) => {
 const markSettings = () => {
   $$('[data-theme-btn]').forEach(b => b.classList.toggle('active', b.dataset.themeBtn === root.dataset.theme));
   $$('[data-motion-btn]').forEach(b => b.classList.toggle('active', b.dataset.motionBtn === root.dataset.motion));
+  $$('[data-accent-btn]').forEach(b => {
+    const on = b.dataset.accentBtn === (root.dataset.accent || 'gold');
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', on);
+  });
+};
+
+const setTheme = value => {
+  root.dataset.theme = value;
+  saveSetting('theme', value);
+  $('meta[name="theme-color"]').content = value === 'light' ? '#e6e9ef' : '#121212';
+  markSettings();
+  readAccent();
+};
+const setAccent = value => {
+  root.dataset.accent = value;
+  saveSetting('accent', value);
+  markSettings();
+  readAccent();
 };
 
 let accent = '';
 const readAccent = () => { accent = getComputedStyle(root).getPropertyValue('--orange-yellow-crayola').trim(); };
 
-$$('[data-theme-btn]').forEach(btn => btn.addEventListener('click', () => {
-  root.dataset.theme = btn.dataset.themeBtn;
-  saveSetting('theme', btn.dataset.themeBtn);
-  markSettings();
-  readAccent();
-}));
+$$('[data-theme-btn]').forEach(btn => btn.addEventListener('click', () => setTheme(btn.dataset.themeBtn)));
+$$('[data-accent-btn]').forEach(btn => btn.addEventListener('click', () => setAccent(btn.dataset.accentBtn)));
 
 $$('[data-motion-btn]').forEach(btn => btn.addEventListener('click', () => {
   saveSetting('motion', btn.dataset.motionBtn);
@@ -739,6 +754,13 @@ if (motion) {
     requestAnimationFrame(animate);
   })();
 }
+
+
+/* ---------- back to top ---------- */
+
+const toTop = $('[data-to-top]');
+window.addEventListener('scroll', () => { toTop.hidden = scrollY < 600; }, { passive: true });
+toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: motion ? 'smooth' : 'auto' }));
 
 
 /* ---------- copy email ---------- */

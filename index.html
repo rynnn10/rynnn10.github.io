@@ -28,6 +28,8 @@
       var d = document.documentElement, s = {};
       try { s = JSON.parse(localStorage.getItem('settings')) || {}; } catch (e) {}
       d.dataset.theme = s.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      if (['emerald', 'blue', 'coral'].indexOf(s.accent) > -1) d.dataset.accent = s.accent;
+      if (d.dataset.theme === 'light') document.querySelector('meta[name="theme-color"]').content = '#e6e9ef';
       var q = new URLSearchParams(location.search).get('lang');
       var l = ['id', 'en', 'ar', 'zh', 'ja'].indexOf(q) > -1 ? q : s.lang;
       if (['en', 'ar', 'zh', 'ja'].indexOf(l) > -1) { d.lang = l; d.dir = l === 'ar' ? 'rtl' : 'ltr'; }
@@ -44,6 +46,8 @@
 <body>
 
   <canvas id="bg" aria-hidden="true"></canvas>
+  <div class="progress" aria-hidden="true"></div>
+  <button type="button" class="to-top" data-to-top aria-label="Kembali ke atas" hidden><svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#chevron-down"></use></svg></button>
 
   <!-- settings -->
   <button class="settings-btn" popovertarget="settings" aria-label="Pengaturan">
@@ -55,6 +59,13 @@
     <div class="segmented">
       <button data-theme-btn="dark"><svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#moon-outline"></use></svg><span>Gelap</span></button>
       <button data-theme-btn="light"><svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#sunny-outline"></use></svg><span>Terang</span></button>
+    </div>
+    <p class="settings-label">Warna aksen</p>
+    <div class="swatches">
+      <button type="button" data-accent-btn="gold" style="--c: #ffb93c" aria-label="Emas" title="Emas"></button>
+      <button type="button" data-accent-btn="emerald" style="--c: #2fbf85" aria-label="Zamrud" title="Zamrud"></button>
+      <button type="button" data-accent-btn="blue" style="--c: #35a9e8" aria-label="Biru" title="Biru"></button>
+      <button type="button" data-accent-btn="coral" style="--c: #f4735a" aria-label="Koral" title="Koral"></button>
     </div>
     <p class="settings-label">Animasi</p>
     <div class="segmented">
@@ -524,6 +535,7 @@
     </dialog>
   </main>
 
+  <div class="toasts">
   <div class="update-toast" data-toast role="status" hidden></div>
 
   <div class="update-toast" data-update role="status" hidden>
@@ -538,6 +550,7 @@
     <img id="popupImage" src="./assets/images/PP.jpg" alt="">
     <button type="button" class="slide-btn next" data-lb="1" aria-label="Gambar berikutnya">›</button>
   </dialog>
+  </div>
 
   <script src="./assets/js/i18n.js"></script>
   <!-- visitor statistics, no cookies: https://rynnn10.goatcounter.com -->
