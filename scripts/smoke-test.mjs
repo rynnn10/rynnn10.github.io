@@ -13,6 +13,20 @@ const CHROME = process.env.CHROME || (process.platform === 'win32' ? 'C:/Program
 const PROJECTS = new Function(`${readFileSync(join(ROOT, 'assets/js/projects.js'), 'utf8')}\nreturn PROJECTS;`)();
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
+/* ---------- without an argument: run all parts at once, each with its own server and Chrome ---------- */
+const PART = process.argv[2];
+if (!PART) {
+  const codes = await Promise.all(['situs', 'rtl', 'halaman'].map(part => new Promise(done => {
+    let out = '';
+    const child = spawn(process.execPath, [fileURLToPath(import.meta.url), part]);
+    for (const stream of [child.stdout, child.stderr]) stream.on('data', d => { out += d; });
+    child.on('close', code => { process.stdout.write(out); done(code); });
+  })));
+  const ok = codes.every(c => c === 0);
+  console.log(ok ? '\nsemua pemeriksaan lolos' : '\nada pemeriksaan gagal');
+  process.exit(ok ? 0 : 1);
+}
+
 /* ---------- static server ---------- */
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.mp4': 'video/mp4', '.mp3': 'audio/mpeg' };
 const server = createServer((req, res) => {
@@ -42,6 +56,8 @@ await new Promise(r => ws.onopen = r);
 
 let id = 0;
 const waiting = new Map(), errors = [];
+// every request that left the site, and every WebSocket: a preview-only project must cause none of its own
+const outside = [], sockets = [];
 ws.onmessage = ({ data }) => {
   const m = JSON.parse(data);
   if (m.id) return waiting.get(m.id)(m);
@@ -49,6 +65,8 @@ ws.onmessage = ({ data }) => {
   if (m.method === 'Runtime.exceptionThrown') errors.push((p.exceptionDetails.exception?.description || p.exceptionDetails.text).split('\n')[0]);
   if (m.method === 'Runtime.consoleAPICalled' && p.type === 'error') errors.push('console: ' + p.args.map(a => a.value ?? a.description).join(' '));
   if (m.method === 'Network.responseReceived' && p.response.status >= 400 && p.response.url.startsWith(BASE) && !p.response.url.endsWith('favicon.ico')) errors.push(`${p.response.status} ${p.response.url}`);
+  if (m.method === 'Network.requestWillBeSent' && /^(https?|wss?|mqtts?):/.test(p.request.url) && !p.request.url.startsWith(BASE)) outside.push(new URL(p.request.url).hostname);
+  if (m.method === 'Network.webSocketCreated') sockets.push(new URL(p.url).hostname);
   if (m.method === 'Page.javascriptDialogOpening') send('Page.handleJavaScriptDialog', { accept: false });
 };
 const send = (method, params = {}) => new Promise(r => { waiting.set(++id, r); ws.send(JSON.stringify({ id, method, params })); });
@@ -61,7 +79,7 @@ const open = async path => {
   await send('Page.navigate', { url: 'about:blank' });
   await send('Page.navigate', { url: `${BASE}/${path}` });
   const app = path === '' || path.startsWith('?') || path.startsWith('#');
-  await until(app ? `document.readyState === 'complete' && document.querySelectorAll('.project-card').length > 0` : `document.readyState === 'complete'`, 20000);
+  await until(app ? `location.href !== 'about:blank' && document.readyState !== 'loading' && document.querySelectorAll('.project-card').length > 0` : `document.readyState === 'complete'`, 20000);
 };
 for (const d of ['Page', 'Runtime', 'Network']) await send(`${d}.enable`);
 await send('Network.setBypassServiceWorker', { bypass: true });
@@ -76,6 +94,7 @@ const check = (name, ok, detail = '') => {
   console.log(`${ok ? 'ok    ' : 'GAGAL '} ${name}${ok || !detail ? '' : `  -> ${JSON.stringify(detail)}`}`);
 };
 
+if (PART === 'situs') {
 for (const tab of ['about', 'resume', 'project', 'journey', 'contact']) {
   errors.length = 0;
   await open(`#${tab}`);
@@ -114,7 +133,9 @@ await js(`document.querySelector('[data-template="job"]').click()`);
 check('pratinjau WhatsApp dan templat tanpa layanan luar', await js(`/magang/.test(document.querySelector('[data-preview]').textContent)`));
 check('peta gagal dengan pesan yang jelas', await until(`document.querySelector('[data-map]').textContent.includes('Peta gagal dimuat')`));
 
+} else if (PART === 'rtl') {
 await size(375, 740, true);
+await open('');
 for (const theme of ['dark', 'light']) {
   await js(`localStorage.setItem('settings', JSON.stringify({ theme: '${theme}', motion: 'off' }))`);
   const overflow = [];
@@ -125,7 +146,51 @@ for (const theme of ['dark', 'light']) {
   check(`?lang=ar 375px tema ${theme}: rtl, tanpa meluber`, await js(`document.documentElement.dir === 'rtl' && document.documentElement.dataset.theme === '${theme}'`) && overflow.every(o => o <= 4), overflow);
 }
 
-for (const path of ['offline.html', 'manifest.webmanifest']) check(`${path} 200`, (await fetch(`${BASE}/${path}`)).status === 200);
+} else {
+const stubClipboard = `Object.defineProperty(navigator, 'share', { value: undefined, configurable: true }); Object.defineProperty(navigator, 'clipboard', { value: { writeText: async () => {} }, configurable: true })`;
+// hosts the site itself uses on every page
+const KNOWN = /(^|\.)(fonts\.googleapis\.com|fonts\.gstatic\.com|gc\.zgo\.at|goatcounter\.com|api\.github\.com|githubassets\.com)$/;
 
-console.log(failed ? `\n${failed} pemeriksaan gagal` : '\nsemua pemeriksaan lolos');
+errors.length = 0;
+await open('p/');
+const links = await js(`[...document.querySelectorAll('.catalog a')].map(a => a.getAttribute('href'))`);
+check('katalog p/ memuat semua project', (await fetch(`${BASE}/p/`)).status === 200 && PROJECTS.every(x => links.includes(`/p/${x.id}/`)) && !errors.length, errors);
+
+const iot = PROJECTS.filter(x => x.previewOnly);
+check('semua project iot pratinjau saja', PROJECTS.every(x => x.cat !== 'iot' || x.previewOnly));
+for (const x of [iot.find(x => x.id === 'sanyo-dashboard'), iot.find(x => x.id === 'ngengat')].filter(Boolean)) {
+  outside.length = sockets.length = 0;
+  await open(`#project/${x.id}`);
+  await sleep(1500);
+  const dialogOk = await js(`!document.querySelector('[data-dialog-preview]').hidden && document.querySelector('[data-dialog-preview]').textContent.includes('Preview Saja') && document.querySelector('[data-dialog-link]').hidden && document.querySelector('[data-dialog-play]').hidden`);
+  await open(`p/${x.id}/`);
+  await sleep(1500);
+  const pageOk = await js(`/Preview Saja/.test(document.querySelector('.preview-note')?.textContent) && ![...document.querySelectorAll('.actions a')].some(a => /^https?:/.test(a.getAttribute('href')))`);
+  check(`${x.id}: badge dan banner pratinjau, tanpa tombol live`, dialogOk && pageOk, { dialogOk, pageOk });
+  const strange = outside.filter(h => !KNOWN.test(h));
+  check(`${x.id}: tanpa koneksi ke perangkat atau API luar`, !strange.length && !sockets.length, [...strange, ...sockets]);
+}
+
+await open('#project/panen');
+const before = await js(`location.hash`);
+await js(`document.querySelector('[data-related]').click()`);
+check('Project terkait berpindah detail', await until(`location.hash !== '${before}' && document.querySelector('[data-project-dialog]').open && document.querySelector('[data-dialog-title]').textContent !== ''`, 5000));
+
+await open('#about');
+await js(`${stubClipboard}; document.querySelector('[data-copy-email]').click()`);
+check('Salin Email', await until(`document.querySelector('[data-toast]').textContent === 'Email disalin'`, 5000));
+
+errors.length = 0;
+await open('en/p/panen/');
+await js(`${stubClipboard}; document.querySelector('[data-share]').click()`);
+check('detail.js: Bagikan menyalin link (halaman Inggris)', await until(`document.querySelector('[data-share]').textContent.trim() === 'Link copied'`, 5000) && !errors.length, errors);
+
+await size(375, 740, true);
+await open('?lang=ar#project/sanyo-dashboard');
+check('?lang=ar 375px dialog: rtl, tanpa meluber', await js(`document.documentElement.dir === 'rtl' && (d => d.scrollWidth - d.clientWidth <= 4)(document.querySelector('[data-project-dialog]'))`));
+}
+
+for (const path of PART === 'halaman' ? ['offline.html', 'manifest.webmanifest', 'sw.js', 'assets/css/detail.css'] : []) check(`${path} 200`, (await fetch(`${BASE}/${path}`)).status === 200);
+
+if (failed) console.log(`${failed} pemeriksaan gagal (${PART})`);
 stop(failed ? 1 : 0);
