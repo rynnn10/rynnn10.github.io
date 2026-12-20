@@ -108,13 +108,13 @@ const actions = p => [
   [p.link, 'open-outline', 'Buka', 'open'],
   [p.apk, 'download-outline', 'Unduh APK', 'apk'],
 ].filter(([href]) => href).map(([href, icon, label, event]) =>
-  `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" data-event="${event}/${escapeHtml(p.id)}"><ion-icon name="${icon}"></ion-icon><span>${label}</span></a>`).join('');
+  `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" data-event="${event}/${escapeHtml(p.id)}"><svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#${icon}"></use></svg><span>${label}</span></a>`).join('');
 
 const card = (p, i) => `
   <li class="project-item active" data-filter-item data-category="${p.cat}">
     <button class="project-card" data-project="${i}">
       <figure class="project-img">
-        <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
+        <div class="project-item-icon-box"><svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#eye-outline"></use></svg></div>
         ${media(p, 'preload="none"')}
         ${p.video ? '<span class="project-badge video-badge">▶ Video</span>' : ''}
         ${p.play ? '<span class="project-badge play-badge">Bisa dicoba</span>' : ''}

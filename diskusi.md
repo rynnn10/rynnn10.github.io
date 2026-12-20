@@ -29,7 +29,7 @@ assets/js/projects.js   data project (satu array)
 assets/js/resume-data.js      data Pengalaman dan Sertifikat
 assets/js/script.js     semua logika
 assets/js/i18n.js       terjemahan
-assets/images/          foto, ikon, gambar project, og-cover (pratinjau sosial)
+assets/images/          foto, ikon (icons.svg: sprite Ionicons, MIT), gambar project, og-cover (pratinjau sosial)
 assets/videos/          video pendek project (<id>.mp4)
 assets/cv/              sumber CV (cv.html + foto.jpg)
 assets/CV-Riyan.pdf     CV yang diunduh pengunjung
@@ -41,14 +41,13 @@ join/ , .well-known/    halaman undangan room UCard dan verifikasi app link Andr
 .nojekyll               mematikan Jekyll supaya folder .well-known ikut terbit
 ```
 
-Urutan script di `index.html`: `i18n.js`, GoatCounter, `projects.js`, `resume-data.js`, `script.js`, Ionicons. Leaflet tidak ada di urutan itu: dimuat oleh `script.js` saat tab Kontak dibuka.
+Urutan script di `index.html`: `i18n.js`, GoatCounter, `projects.js`, `resume-data.js`, `script.js`. Leaflet tidak ada di urutan itu: dimuat oleh `script.js` saat tab Kontak dibuka.
 
 ## 3. Layanan luar
 
 | Layanan | Dipakai untuk | Kalau gagal |
 |---|---|---|
 | Google Fonts (Poppins) | huruf | pakai huruf bawaan |
-| Ionicons 7.1.0 (unpkg) | ikon | ikon hilang (satu-satunya CDN yang masih memengaruhi tampilan awal) |
 | Leaflet 1.9.4 (unpkg, dengan integrity hash) | peta di Kontak | peta tidak muncul, form tetap jalan |
 | Tile OpenStreetMap | gambar peta | peta kosong |
 | Nominatim (OpenStreetMap) | koordinat menjadi nama tempat | pesan hanya berisi link titik peta |
@@ -201,10 +200,11 @@ Mencetak ulang CV setelah mengubah `assets/cv/cv.html` (Git Bash, dari folder ut
 
 Tes browser otomatis belum ada di repo. Pemeriksaan manual: lima halaman terbuka, console tanpa error, kategori dan cari, satu game dari `projects/`, form kontak, ganti bahasa, lebar 375 px.
 
+Menambah ikon: salin isi SVG dari [Ionicons](https://ionic.io/ionicons) sebagai `<symbol id="nama">` di `assets/images/icons.svg`, lalu pakai `<svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#nama"></use></svg>`.
+
 ## 8. Keterbatasan
 
 - Tidak ada server: tidak bisa login, unggah file dari web, komentar, atau menyimpan pesan.
-- Ikon masih dari CDN Ionicons.
 - Konten diubah lewat kode atau GitHub, belum ada halaman admin.
 - Halaman `p/<id>/` langsung mengalihkan, jadi manfaat SEO-nya terbatas; bahasa lain tidak terindeks terpisah.
 - Gambar pratinjau per project memakai og-cover umum untuk project yang gambarnya SVG.
@@ -218,7 +218,6 @@ Tes browser otomatis belum ada di repo. Pemeriksaan manual: lima halaman terbuka
 
 | Ide | Kesulitan | Catatan |
 |---|---|---|
-| Ikon SVG lokal pengganti Ionicons | mudah | satu CDN berkurang |
 | Screenshot asli dan `gallery` per project | mudah | butuh gambar |
 | Halaman project dengan isi penuh (tanpa redirect) | sedang | diperluas di `generate-seo.mjs` |
 | Halaman admin untuk menambah project | sulit | butuh backend (misalnya Supabase) |

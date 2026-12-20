@@ -96,6 +96,20 @@ for (const [, json] of read('index.html').matchAll(/<script type="application\/l
   try { JSON.parse(json); } catch (e) { errors.push(`index.html: JSON-LD tidak valid: ${e.message}`); }
 }
 
+/* ---------- icons come from the local sprite ---------- */
+const sprite = read('assets/images/icons.svg');
+for (const file of ['index.html', 'assets/js/script.js']) {
+  const source = read(file);
+  if (source.includes('<ion-icon')) errors.push(`${file}: masih memakai <ion-icon>`);
+  for (const [, name] of source.matchAll(/icons\.svg#([a-z0-9-]+)/g)) {
+    if (!sprite.includes(`<symbol id="${name}"`)) errors.push(`${file}: ikon tidak ada di icons.svg: ${name}`);
+  }
+}
+// card buttons pick their icon by name
+for (const [, name] of read('assets/js/script.js').matchAll(/'([a-z]+(?:-outline)?)', '(?:Coba|Buka|Unduh APK)'/g)) {
+  if (!sprite.includes(`<symbol id="${name}"`)) errors.push(`script.js: ikon tidak ada di icons.svg: ${name}`);
+}
+
 /* ---------- secrets: report file and line only, never the value ---------- */
 const PATTERNS = [
   ['Google API key', /AIza[0-9A-Za-z_-]{35}/],
