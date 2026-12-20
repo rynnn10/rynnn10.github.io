@@ -481,6 +481,20 @@ form.addEventListener('submit', e => {
   window.open(`https://wa.me/6282275894842?text=${encodeURIComponent(waText())}`, '_blank', 'noopener');
 });
 
+// quick drafts; text the visitor typed is only replaced after asking
+const drafts = {
+  job: t('Saya ingin menawarkan kesempatan kerja atau magang. Boleh kita diskusikan lebih lanjut?'),
+  collab: t('Saya tertarik mengajak kolaborasi sebuah project. Apakah ada waktu untuk membahasnya?'),
+  tech: t('Saya ingin bertanya soal teknis salah satu projectmu. Boleh dibantu?'),
+};
+$$('[data-template]').forEach(btn => btn.addEventListener('click', () => {
+  const box = form.elements.message;
+  const typed = box.value.trim() && !Object.values(drafts).includes(box.value);
+  if (typed && !confirm(t('Ganti pesan yang sudah kamu tulis dengan templat?'))) return;
+  box.value = drafts[btn.dataset.template];
+  updatePreview();
+}));
+
 
 /* ---------- location: own position or a click on the map goes into the message ---------- */
 
@@ -516,6 +530,8 @@ const setPlace = (text, note) => {
   updatePreview();
 };
 
+const places = new Map();   // answers by rounded point (about 100 m), kept only while the page is open
+
 const pick = async (lat, lng, zoom) => {
   const id = ++request;
   point = [lat, lng];
@@ -523,13 +539,21 @@ const pick = async (lat, lng, zoom) => {
   setPlace('', t('Mencari alamat…'));
 
   const link = `https://maps.google.com/?q=${lat.toFixed(5)},${lng.toFixed(5)}`;
-  let names = [];
-  try {
-    // OpenStreetMap answers with place names in the visitor's language
-    const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=14&lat=${lat}&lon=${lng}&accept-language=${lang === 'zh' ? 'zh-CN' : lang}`, { signal: AbortSignal.timeout?.(8000) });
-    const a = (await res.json()).address || {};
-    names = [...new Set(['country', 'state', 'county', 'city', 'town', 'municipality', 'city_district', 'suburb', 'village', 'neighbourhood'].map(k => a[k]).filter(Boolean))];
-  } catch { /* offline or rate limited: the map link alone still works */ }
+  const key = `${lang}:${lat.toFixed(3)},${lng.toFixed(3)}`;
+  let names = places.get(key);
+  if (!names) {
+    // wait a moment, so quick clicks in a row ask OpenStreetMap only once
+    await new Promise(done => setTimeout(done, 600));
+    if (id !== request) return;
+    try {
+      // OpenStreetMap answers with place names in the visitor's language
+      const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=14&lat=${lat}&lon=${lng}&accept-language=${lang === 'zh' ? 'zh-CN' : lang}`, { signal: AbortSignal.timeout?.(8000) });
+      if (!res.ok) throw new Error(res.status);
+      const a = (await res.json()).address || {};
+      names = [...new Set(['country', 'state', 'county', 'city', 'town', 'municipality', 'city_district', 'suburb', 'village', 'neighbourhood'].map(k => a[k]).filter(Boolean))];
+      places.set(key, names);
+    } catch { names = []; /* offline or rate limited: the map link alone still works */ }
+  }
   if (id !== request) return;
   const address = names.join(', ');
   setPlace(address ? `${address}\n${link}` : link, address || t('Alamat tidak ditemukan, hanya titik peta yang disertakan.'));

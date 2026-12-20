@@ -131,6 +131,16 @@ const I18N = [
   ['Coba lagi', 'Try again', 'حاول مرة أخرى', '重试', '再試行'],
   ['Ke beranda', 'Back to home', 'الصفحة الرئيسية', '返回首页', 'ホームへ'],
 
+  // templat pesan cepat (ar/zh/ja belum dicek penutur asli)
+  ['Templat cepat', 'Quick templates', 'قوالب سريعة', '快捷模板', '定型文'],
+  ['Tawaran kerja/magang', 'Job or internship offer', 'عرض عمل أو تدريب', '工作/实习邀约', '仕事・インターンのご相談'],
+  ['Kolaborasi project', 'Project collaboration', 'تعاون في مشروع', '项目合作', 'プロジェクトの協力'],
+  ['Tanya teknis', 'Technical question', 'سؤال تقني', '技术咨询', '技術的な質問'],
+  ['Saya ingin menawarkan kesempatan kerja atau magang. Boleh kita diskusikan lebih lanjut?', 'I would like to offer you a job or internship opportunity. Could we discuss it further?', 'أود أن أعرض عليك فرصة عمل أو تدريب. هل يمكننا مناقشتها؟', '我想向你提供一个工作或实习机会，可以进一步聊聊吗？', '仕事またはインターンの機会をご提案したいです。詳しくお話しできますか？'],
+  ['Saya tertarik mengajak kolaborasi sebuah project. Apakah ada waktu untuk membahasnya?', 'I am interested in collaborating on a project. Do you have time to talk about it?', 'يهمني التعاون معك في مشروع. هل لديك وقت لمناقشته؟', '我想邀请你合作一个项目，有时间聊聊吗？', 'プロジェクトでご一緒したいと考えています。お話しする時間はありますか？'],
+  ['Saya ingin bertanya soal teknis salah satu projectmu. Boleh dibantu?', 'I have a technical question about one of your projects. Could you help?', 'لدي سؤال تقني حول أحد مشاريعك. هل يمكنك المساعدة؟', '我想请教你某个项目的技术问题，可以帮忙吗？', 'あなたのプロジェクトについて技術的な質問があります。教えていただけますか？'],
+  ['Ganti pesan yang sudah kamu tulis dengan templat?', 'Replace the message you typed with the template?', 'هل تريد استبدال رسالتك المكتوبة بالقالب؟', '要用模板替换你已输入的消息吗？', '入力したメッセージを定型文に置き換えますか？'],
+
   // featured stories
   ['Sensus di kebun (gulma, hama, pokok abnormal, produksi) dicatat manual lalu direkap ulang, padahal sinyal di blok sering hilang.', 'Estate censuses (weeds, pests, abnormal palms, production) were written down by hand and then retyped, while signal in the blocks often drops.', 'كانت إحصاءات المزرعة (الأعشاب الضارة والآفات والنخيل غير الطبيعي والإنتاج) تُسجَّل يدويًا ثم يُعاد إدخالها، مع انقطاع الإشارة كثيرًا في القطع.', '园区普查（杂草、病虫害、异常植株、产量）靠手工记录后再重新汇总，而地块里经常没有信号。', '農園の調査（雑草、病害虫、異常樹、生産量）は手書きで記録して後で入力し直していましたが、圃場では電波がよく途切れます。'],
   ['Aplikasi Android dengan mode jalan per pokok, titik GPS, simpan tanpa sinyal lalu sinkron, peta TPH, dan ekspor Excel.', 'An Android app with a palm-by-palm walking mode, GPS points, offline saving with later sync, a collection-point map, and Excel export.', 'تطبيق أندرويد بوضع تجوّل لكل نخلة، ونقاط GPS، وحفظ دون إشارة ثم مزامنة، وخريطة نقاط التجميع، وتصدير إلى Excel.', '安卓应用：逐株巡查模式、GPS 定位点、离线保存后同步、集果点地图和 Excel 导出。', '1本ごとに巡回するモード、GPS記録、オフライン保存と後からの同期、集荷場の地図、Excel出力を備えたAndroidアプリ。'],
