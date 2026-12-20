@@ -25,8 +25,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node scripts/check-site.mjs
       - run: node scripts/generate-seo.mjs
+      - run: node scripts/check-site.mjs
       - name: Commit hanya bila berubah
         env:
           GH_TOKEN: ${{ github.token }}

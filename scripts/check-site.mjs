@@ -8,6 +8,33 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = path => readFileSync(join(ROOT, path), 'utf8').replace(/\r\n/g, '\n');
 const load = (path, names) => new Function(`${read(path)}\nreturn { ${names} };`)();
 
+const PATTERNS = [
+  ['Google API key', /AIza[0-9A-Za-z_-]{35}/],
+  ['token GitHub', /gh[pousr]_[0-9A-Za-z]{36}|github_pat_[0-9A-Za-z_]{40,}/],
+  ['secret key', /\bsk-[A-Za-z0-9_-]{32,}/],
+  ['private key', /-----BEGIN [A-Z ]*PRIVATE KEY-----/],
+  ['AWS access key', /\bAKIA[0-9A-Z]{16}\b/],
+  ['token bot Telegram', /\b\d{8,10}:AA[0-9A-Za-z_-]{33}\b/],
+];
+
+/* ---------- audit riwayat git: node scripts/check-site.mjs --history[=<dari>..<sampai>] ---------- */
+const history = process.argv.find(a => a.startsWith('--history'));
+if (history) {
+  const range = history.split('=')[1];
+  const log = execFileSync('git', ['log', '-p', '--no-color', '--unified=0', '--format=%x01%h', ...(range ? [range] : ['--all'])], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1024 ** 3 });
+  const found = new Set();
+  let commit, file;
+  for (const line of log.split('\n')) {
+    if (line.startsWith('\x01')) commit = line.slice(1);
+    else if (line.startsWith('+++ ')) file = line.slice(6);
+    else if (line.startsWith('+')) for (const [name, pattern] of PATTERNS) if (pattern.test(line)) found.add(`${commit}  ${file}  (${name})`);
+  }
+  // never print the matching text itself
+  for (const hit of found) console.log(`rahasia?  ${hit}`);
+  console.log(found.size ? `${found.size} temuan. Ganti (rotasi) kuncinya dulu; menghapus dari riwayat tidak cukup.` : 'riwayat git: tidak ada pola rahasia');
+  process.exit(found.size ? 1 : 0);
+}
+
 const errors = [], warnings = [];
 const { PROJECTS } = load('assets/js/projects.js', 'PROJECTS');
 const { I18N, LANGUAGES } = load('assets/js/i18n.js', 'I18N, LANGUAGES');
@@ -116,14 +143,6 @@ for (const [, name] of read('assets/js/script.js').matchAll(/'([a-z]+(?:-outline
 }
 
 /* ---------- secrets: report file and line only, never the value ---------- */
-const PATTERNS = [
-  ['Google API key', /AIza[0-9A-Za-z_-]{35}/],
-  ['token GitHub', /gh[pousr]_[0-9A-Za-z]{36}|github_pat_[0-9A-Za-z_]{40,}/],
-  ['secret key', /\bsk-[A-Za-z0-9_-]{32,}/],
-  ['private key', /-----BEGIN [A-Z ]*PRIVATE KEY-----/],
-  ['AWS access key', /\bAKIA[0-9A-Z]{16}\b/],
-  ['token bot Telegram', /\b\d{8,10}:AA[0-9A-Za-z_-]{33}\b/],
-];
 const tracked = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', '-z'], { cwd: ROOT, encoding: 'utf8' }).split('\0').filter(Boolean);
 for (const file of tracked) {
   if (/\.(jks|keystore|p12|pfx|pem)$|(^|\/)\.env(\.|$)/i.test(file)) errors.push(`rahasia? file berisiko: ${file}`);
@@ -134,12 +153,42 @@ for (const file of tracked) {
   });
 }
 
+/* ---------- generated project pages ---------- */
+for (const p of PROJECTS) {
+  const path = `p/${p.id}/index.html`;
+  if (!existsSync(join(ROOT, path))) { warnings.push(`${path} belum ada: jalankan node scripts/generate-seo.mjs`); continue; }
+  const html = read(path);
+  if (!/<h1>[^<]+<\/h1>/.test(html) || />undefined<|\[object |="undefined"/.test(html)) errors.push(`${path}: ada isi kosong`);
+  const image = html.match(/property="og:image" content="https:\/\/rynnn10\.github\.io\/([^"]+)"/)?.[1];
+  if (!image || image.endsWith('.svg')) errors.push(`${path}: og:image harus file raster`);
+  else need(image, path);
+}
+
+/* ---------- content completeness (information only) ---------- */
+const without = test => PROJECTS.filter(p => !test(p)).map(p => p.id);
+const list = (label, ids) => console.log(`  ${label} (${ids.length}): ${ids.join(', ') || '-'}`);
+console.log('Kelengkapan konten, project yang belum punya:');
+list('screenshot asli', without(p => p.video || (p.img && !String(p.img).endsWith('.svg'))));
+list('year', without(p => p.year));
+list('story', without(p => p.story));
+list('gallery', without(p => p.gallery?.length));
+list('device', without(p => p.device?.length));
+console.log(`  resume-data.js: ${CERTIFICATES.length} sertifikat, ${EXPERIENCE.filter(x => x.role && x.details.length).length}/${EXPERIENCE.length} pengalaman lengkap`);
+
 /* ---------- asset sizes ---------- */
 const sizes = tracked.filter(f => existsSync(join(ROOT, f))).map(f => [f, statSync(join(ROOT, f)).size]).sort((a, b) => b[1] - a[1]);
 const mb = n => `${(n / 1048576).toFixed(2)} MB`;
 console.log('10 file terbesar:');
 for (const [f, n] of sizes.slice(0, 10)) console.log(`  ${mb(n).padStart(10)}  ${f}`);
 for (const dir of ['assets/images/', 'assets/videos/', 'projects/']) console.log(`total ${dir.padEnd(15)} ${mb(sizes.filter(([f]) => f.startsWith(dir)).reduce((t, [, n]) => t + n, 0))}`);
+const perProject = new Map();
+for (const [f, n] of sizes) {
+  const id = f.match(/^projects\/([^/]+)\//)?.[1];
+  if (id) perProject.set(id, (perProject.get(id) || 0) + n);
+  if (/^assets\/images\/projects\/.+\.(webp|png|jpe?g)$/.test(f) && n > 150 * 1024) warnings.push(`thumbnail di atas 150 KB: ${f} (${mb(n)})`);
+}
+console.log('ukuran per game/web di projects/:');
+for (const [id, n] of [...perProject].sort((a, b) => b[1] - a[1])) console.log(`  ${mb(n).padStart(10)}  ${id}`);
 for (const [f, n] of sizes) {
   if (n > 90 * 1048576) errors.push(`file di atas 90 MB: ${f}`);
   else if (n > 20 * 1048576) warnings.push(`file di atas 20 MB: ${f}`);
