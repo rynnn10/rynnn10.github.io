@@ -474,6 +474,7 @@
         <section class="contact-form">
           <h3 class="h3 form-title">Kirim Pesan</h3>
           <form id="contact-form">
+            <div class="contact-main">
             <input type="text" name="fullname" class="form-input" placeholder="Nama kamu" autocomplete="name" required>
 
             <fieldset class="chips">
@@ -485,6 +486,18 @@
               <label><input type="radio" name="topic" value="Lainnya"><span>Lainnya</span></label>
             </fieldset>
 
+            <div class="templates">
+              <p class="location-label">Templat cepat</p>
+              <button type="button" class="pill-btn" data-template="job">Tawaran kerja/magang</button>
+              <button type="button" class="pill-btn" data-template="collab">Kolaborasi project</button>
+              <button type="button" class="pill-btn" data-template="tech">Tanya teknis</button>
+              <button type="button" class="pill-btn" data-insert-fav hidden>Sisipkan project favorit ke pesan</button>
+            </div>
+
+            <textarea name="message" class="form-input" placeholder="Tulis pesanmu" required></textarea>
+            </div>
+
+            <div class="contact-side">
             <div class="location">
               <p class="location-label">Lokasimu (opsional): terdeteksi otomatis, atau klik peta untuk memilih sendiri</p>
               <div class="location-map" data-map></div>
@@ -495,25 +508,23 @@
               </div>
             </div>
 
-            <div class="templates">
-              <p class="location-label">Templat cepat</p>
-              <button type="button" class="pill-btn" data-template="job">Tawaran kerja/magang</button>
-              <button type="button" class="pill-btn" data-template="collab">Kolaborasi project</button>
-              <button type="button" class="pill-btn" data-template="tech">Tanya teknis</button>
-              <button type="button" class="pill-btn" data-insert-fav hidden>Sisipkan project favorit ke pesan</button>
-            </div>
-
-            <textarea name="message" class="form-input" placeholder="Tulis pesanmu" required></textarea>
-
             <div class="chat-preview" aria-hidden="true">
               <p class="chat-label">Pratinjau pesan</p>
               <p class="chat-bubble notranslate" data-preview></p>
             </div>
+            </div>
 
+            <p class="ready-note" data-ready aria-live="polite"></p>
+            <div class="contact-actions">
             <button class="form-btn" type="submit">
               <svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#paper-plane"></use></svg>
               <span>Kirim</span>
             </button>
+              <button type="button" class="form-btn" data-copy-wa>
+                <svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#document-text-outline"></use></svg>
+                <span>Salin Pesan</span>
+              </button>
+            </div>
           </form>
         </section>      </article>
 

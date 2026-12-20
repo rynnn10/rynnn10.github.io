@@ -246,6 +246,13 @@ const I18N = [
   ['Sisipkan project favorit ke pesan', 'Add favourite projects to the message', 'أضف المشاريع المفضلة إلى الرسالة', '将收藏的项目插入消息', 'お気に入りのプロジェクトをメッセージに追加'],
   ['Project favorit', 'Favourite projects', 'المشاريع المفضلة', '收藏的项目', 'お気に入りのプロジェクト'],
 
+  // kontak (ar/zh/ja belum dicek penutur asli)
+  ['Salin Pesan', 'Copy message', 'نسخ الرسالة', '复制消息', 'メッセージをコピー'],
+  ['Pesan disalin', 'Message copied', 'تم نسخ الرسالة', '消息已复制', 'メッセージをコピーしました'],
+  ['Gagal menyalin, pilih teks di pratinjau.', 'Could not copy, select the text in the preview.', 'تعذر النسخ، حدد النص في المعاينة.', '复制失败，请在预览中选择文字。', 'コピーできません。プレビューの文章を選択してください。'],
+  ['Pesan siap dikirim.', 'Message is ready to send.', 'الرسالة جاهزة للإرسال.', '消息已可发送。', '送信の準備ができました。'],
+  ['Isi nama dan pesan dulu.', 'Fill in your name and message first.', 'أدخل اسمك ورسالتك أولاً.', '请先填写姓名和消息。', 'まず名前とメッセージを入力してください。'],
+
   // featured stories
   ['Sensus di kebun (gulma, hama, pokok abnormal, produksi) dicatat manual lalu direkap ulang, padahal sinyal di blok sering hilang.', 'Estate censuses (weeds, pests, abnormal palms, production) were written down by hand and then retyped, while signal in the blocks often drops.', 'كانت إحصاءات المزرعة (الأعشاب الضارة والآفات والنخيل غير الطبيعي والإنتاج) تُسجَّل يدويًا ثم يُعاد إدخالها، مع انقطاع الإشارة كثيرًا في القطع.', '园区普查（杂草、病虫害、异常植株、产量）靠手工记录后再重新汇总，而地块里经常没有信号。', '農園の調査（雑草、病害虫、異常樹、生産量）は手書きで記録して後で入力し直していましたが、圃場では電波がよく途切れます。'],
   ['Aplikasi Android dengan mode jalan per pokok, titik GPS, simpan tanpa sinyal lalu sinkron, peta TPH, dan ekspor Excel.', 'An Android app with a palm-by-palm walking mode, GPS points, offline saving with later sync, a collection-point map, and Excel export.', 'تطبيق أندرويد بوضع تجوّل لكل نخلة، ونقاط GPS، وحفظ دون إشارة ثم مزامنة، وخريطة نقاط التجميع، وتصدير إلى Excel.', '安卓应用：逐株巡查模式、GPS 定位点、离线保存后同步、集果点地图和 Excel 导出。', '1本ごとに巡回するモード、GPS記録、オフライン保存と後からの同期、集荷場の地図、Excel出力を備えたAndroidアプリ。'],

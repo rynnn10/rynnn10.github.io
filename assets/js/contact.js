@@ -12,7 +12,13 @@ const waText = () => {
   const data = new FormData(form);
   return `${t('Halo Riyan, saya')} ${data.get('fullname') || '…'}.\n${t('Topik')}: ${t(data.get('topic'))}\n${place && `${t('Lokasi')}: ${place}\n`}\n${data.get('message') || '…'}`;
 };
-const updatePreview = () => { preview.textContent = waText(); };
+const updatePreview = () => {
+  preview.textContent = waText();
+  const ready = form.elements.fullname.value.trim() && form.elements.message.value.trim();
+  const line = $('[data-ready]');
+  line.textContent = t(ready ? 'Pesan siap dikirim.' : 'Isi nama dan pesan dulu.');
+  line.classList.toggle('ok', !!ready);
+};
 form.addEventListener('input', updatePreview);
 updatePreview();
 
@@ -20,6 +26,17 @@ form.addEventListener('submit', e => {
   e.preventDefault();
   trackEvent('/event/whatsapp', 'whatsapp');
   window.open(`https://wa.me/6282275894842?text=${encodeURIComponent(waText())}`, '_blank', 'noopener');
+});
+
+// for visitors without WhatsApp on this device
+$('[data-copy-wa]').addEventListener('click', async () => {
+  if (!form.reportValidity()) return;
+  try {
+    await navigator.clipboard.writeText(waText());
+    showNote(t('Pesan disalin'));
+  } catch {
+    showNote(t('Gagal menyalin, pilih teks di pratinjau.'));
+  }
 });
 
 // quick drafts; text the visitor typed is only replaced after asking
@@ -74,7 +91,7 @@ let request = 0;   // only the latest choice may answer
 
 const showPoint = zoom => {
   if (!map || !point) return;
-  marker.setLatLng(point).addTo(map);
+  marker.setStyle({ color: accent }).setLatLng(point).addTo(map);
   map.flyTo(point, zoom, { animate: motion });
 };
 
@@ -134,7 +151,7 @@ const initMap = () => {
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
     }).addTo(map);
-    marker = L.circleMarker([0, 0], { radius: 9, color: '#e0a800', fillOpacity: 0.6 });
+    marker = L.circleMarker([0, 0], { radius: 9, fillOpacity: 0.6 });
     // the page can be hidden while the map is built, so measure again when it shows
     new ResizeObserver(() => map.invalidateSize()).observe(mapBox);
     map.on('click', e => {

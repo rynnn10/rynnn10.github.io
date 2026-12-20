@@ -1811,7 +1811,7 @@ article.active { animation: pageIn 0.5s ease backwards; }
 .navbar-link .ion { flex: none; font-size: 20px; }
 .navbar-link.active { color: var(--accent); }
 .nav-pill { position: absolute; top: 0; bottom: 0; left: 0; width: 0; border-radius: 14px; background: var(--accent-soft); transition: transform 0.26s ease, width 0.26s ease; pointer-events: none; }
-main { margin-bottom: calc(80px + env(safe-area-inset-bottom)); }
+main { margin-bottom: calc(120px + env(safe-area-inset-bottom)); }
 @media (min-width: 769px) {
   .navbar { position: sticky; inset: auto; top: 12px; width: max-content; max-width: 100%; margin: 0 auto 14px; padding: 5px; border: 1px solid var(--glass-line); border-radius: 999px; box-shadow: var(--shadow-2); }
   .navbar-link { flex-direction: row; gap: 8px; min-height: 0; padding: 9px 16px; font-size: 14px; font-weight: var(--fw-500); white-space: nowrap; }
@@ -1938,6 +1938,35 @@ main { margin-bottom: calc(80px + env(safe-area-inset-bottom)); }
 .fav-btn { display: grid; place-items: center; width: 30px; height: 30px; margin-inline-start: auto; border: 1px solid var(--jet); border-radius: 30px; color: var(--light-gray); }
 .fav-btn[aria-pressed="true"], [data-dialog-fav][aria-pressed="true"] { border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent); }
 @media (min-width: 769px) { .navbar-link[data-palette-open] span { display: none; } }
+
+
+
+/*-----------------------------------*\
+  #RESUME, JOURNEY, CONTACT POLISH
+\*-----------------------------------*/
+
+.timeline-item, .skills-list { border: 1px solid var(--glass-line); border-radius: 14px; background: var(--eerie-black-1); }
+.timeline-item { padding: 14px 16px; transition: border-color var(--transition-1); }
+.timeline-item:hover { border-color: var(--accent); }
+.timeline-item::after { top: 20px; }
+.activity-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr)); gap: 12px; }
+.activity-list li { align-content: space-between; padding: 14px; border: 1px solid var(--glass-line); border-radius: 14px; background: var(--eerie-black-1); }
+.activity-list li:hover { border-color: var(--accent); }
+.activity-list a:first-child { flex-basis: 100%; font-weight: var(--fw-500); }
+.lightbox .slide-btn { opacity: 0.6; }
+.lightbox .slide-btn:hover, .lightbox .slide-btn:focus-visible { opacity: 1; }
+
+.contact-main, .contact-side { min-width: 0; }
+.ready-note { margin-bottom: 12px; color: var(--light-gray-70); font-size: var(--fs-7); }
+.ready-note.ok { color: var(--accent); }
+.contact-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
+.contact-actions .form-btn { width: auto; margin: 0; flex: 1 1 160px; }
+@media (min-width: 1024px) {
+  #contact-form { display: grid; grid-template-columns: 1fr 1fr; column-gap: 22px; align-items: start; }
+  #contact-form .ready-note, .contact-actions { grid-column: 1 / -1; }
+}
+.location-map .leaflet-control-attribution, .location-map .leaflet-bar a { background: var(--eerie-black-2); color: var(--light-gray); border-color: var(--jet); }
+.location-map .leaflet-control-attribution a { color: var(--accent); }
 
 
 
