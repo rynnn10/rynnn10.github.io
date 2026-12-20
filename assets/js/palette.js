@@ -49,6 +49,15 @@
   const render = () => {
     const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
     shown = items.filter(([label, , extra = '']) => words.every(w => `${label} ${extra}`.toLowerCase().includes(w)));
+    // with nothing typed, what was opened last comes first
+    const recent = words.length ? [] : recentIds().map(id => PROJECTS.find(p => p.id === id));
+    if (recent.length) {
+      shown = [
+        ...recent.map(p => [p.title, go(`project/${p.id}`), '', t('Terakhir dilihat')]),
+        [t('Hapus riwayat'), () => { try { localStorage.removeItem('recent-projects'); } catch { /* nothing kept */ } }],
+        ...shown,
+      ];
+    }
     list.innerHTML = shown.map(([label, , , note], i) => `<li role="option" id="palette-${i}" data-at="${i}" class="notranslate"><span>${escapeHtml(label)}</span>${note ? `<small>${escapeHtml(note)}</small>` : ''}</li>`).join('');
     $('[data-palette-empty]').hidden = shown.length > 0;
     at = 0;
@@ -60,6 +69,7 @@
     items = commands();
     input.value = '';
     box.showModal();   // traps focus and gives it back on close
+    if (view) fit();
     render();
   };
 
@@ -69,6 +79,17 @@
     $$('dialog[open]').forEach(d => d.close());
     setTimeout(action, 60);   // let the close handlers of those dialogs finish first
   };
+
+  // the on-screen keyboard shrinks only the visual viewport: keep the box above it
+  const view = window.visualViewport;
+  const fit = () => {
+    const phone = box.open && matchMedia('(max-width: 768px)').matches;
+    box.style.marginTop = phone ? `${view.offsetTop + 8}px` : '';
+    box.style.maxHeight = phone ? `${view.height - 16}px` : '';
+  };
+  view?.addEventListener('resize', fit);
+  view?.addEventListener('scroll', fit);
+  box.addEventListener('close', fit);
 
   input.addEventListener('input', render);
   input.addEventListener('keydown', e => {

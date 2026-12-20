@@ -2081,6 +2081,16 @@ p, dd { text-wrap: pretty; }
 
 
 /*-----------------------------------*\
+  #SHARE THE LIST
+\*-----------------------------------*/
+
+.filter-share { display: flex; flex-wrap: wrap; gap: 8px; }
+.filter-share button { margin-bottom: 12px; }
+.filter-share [hidden] { display: none; }
+
+
+
+/*-----------------------------------*\
   #RIGHT TO LEFT (Arabic)
 \*-----------------------------------*/
 

@@ -61,8 +61,7 @@ document.addEventListener('favs-change', showFavButton);
 showFavButton();
 favButton.addEventListener('click', () => {
   const box = form.elements.message;
-  const base = `${location.origin}${location.pathname.replace(/[^/]*$/, '')}${lang === 'id' ? '' : 'en/'}p/`;
-  const lines = PROJECTS.filter(p => favs.has(p.id) && !box.value.includes(`${base}${p.id}/`)).map(p => `- ${p.title}: ${base}${p.id}/`);
+  const lines = PROJECTS.filter(p => favs.has(p.id) && !box.value.includes(pageUrl(p.id))).map(p => `- ${p.title}: ${pageUrl(p.id)}`);
   if (!lines.length) return;
   box.value = [box.value.trimEnd(), `${t('Project favorit')}:\n${lines.join('\n')}`].filter(Boolean).join('\n\n');
   updatePreview();

@@ -308,7 +308,15 @@ dialog.addEventListener('click', e => {
 let zoomList = [];
 $('[data-expand]').addEventListener('click', () => openPhotos(zoomList, Math.max(0, slide - (shared.img ? 0 : 1))));
 
+const recentIds = () => {
+  try { return JSON.parse(localStorage.getItem('recent-projects')).filter(id => PROJECTS.some(p => p.id === id)).slice(0, 5); } catch { return []; }
+};
+const remind = id => {
+  try { localStorage.setItem('recent-projects', JSON.stringify([id, ...recentIds().filter(x => x !== id)].slice(0, 5))); } catch { /* not kept */ }
+};
+
 const openProject = p => {
+  remind(p.id);
   showMedia(p);
   $('[data-dialog-title]').textContent = p.title;
   $('[data-dialog-tech]').textContent = p.tech;
@@ -498,11 +506,15 @@ const markFavs = () => {
   $('[data-dialog-fav]').setAttribute('aria-pressed', favs.has(shared?.id));
   $('[data-chip="fav"]').textContent = `${t('Favorit')} (${favs.size})`;
 };
+// static pages in the visitor's language: Indonesian or English
+const pageUrl = id => `${location.origin}${location.pathname.replace(/[^/]*$/, '')}${lang === 'id' ? '' : 'en/'}p/${id}/`;
+const favList = () => `${t('Project favorit')}:\n${PROJECTS.filter(p => favs.has(p.id)).map(p => `- ${p.title}: ${pageUrl(p.id)}`).join('\n')}`;
 const toggleFav = id => {
   if (!favs.delete(id)) favs.add(id);
   try { localStorage.setItem('favorites', JSON.stringify([...favs])); } catch { /* kept until reload */ }
   markFavs();
   if (chips.has('fav')) applyFilter();
+  else showShare();
   document.dispatchEvent(new Event('favs-change'));
 };
 document.addEventListener('click', e => {
@@ -521,6 +533,18 @@ const setLayout = value => {
   });
 };
 layoutBtns.forEach(b => b.addEventListener('click', () => runViewTransition(() => { setLayout(b.dataset.layout); applyFilter(); })));
+
+// sharing: a link to the filtered list, or the favourites as text
+const copyText = (text, done) => navigator.clipboard.writeText(text).then(() => showNote(t(done)), () => showNote(`${t('Salin manual')}: ${text}`));
+const showShare = () => {
+  const favShown = chips.has('fav') && favs.size > 0;
+  $('[data-copy-link]').hidden = !activeFilters().length;
+  $('[data-copy-favs]').hidden = !favShown;
+  $('[data-send-favs]').hidden = !(favShown && navigator.share);
+};
+$('[data-copy-link]').addEventListener('click', () => copyText(filterLink(), 'Link disalin'));
+$('[data-copy-favs]').addEventListener('click', () => copyText(favList(), 'Daftar favorit disalin'));
+$('[data-send-favs]').addEventListener('click', () => navigator.share({ text: favList() }).catch(() => {}));
 
 // category buttons, the search box and the view narrow the list together
 // everything switched on, each with a way to switch it off
@@ -556,6 +580,7 @@ const applyFilter = () => {
   const shown = $$('.project-item.active').length;
   $('[data-count]').textContent = t('Menampilkan {n} dari {total} project').replace('{n}', shown).replace('{total}', PROJECTS.length) + (wanted ? ` · ${skill}` : '');
   $('[data-empty]').hidden = !!shown;
+  showShare();
   const on = activeFilters();
   $('[data-filter-count]').textContent = on.length ? `(${on.length})` : '';
   activeBox.hidden = !on.length;
@@ -774,8 +799,34 @@ translate(document.body);
 
 /* ---------- the address remembers the page and project: #resume, #project/<id> ---------- */
 
+// #project?cat=iot&q=…&view=featured&fav=1&chip=apk,video&skill=… opens the list already narrowed
+const applyLink = query => {
+  const p = new URLSearchParams(query);
+  search.value = p.get('q') || '';
+  chips.clear();
+  [...(p.get('chip') || '').split(','), p.get('fav') === '1' && 'fav'].forEach(id => { if (chipTests.has(id)) chips.add(id); });
+  filter = catLabel[p.get('cat')] ? p.get('cat') : 'all';
+  view = p.get('view') === 'featured' ? 'pick' : 'all';
+  skill = SKILLS.some(([name]) => name === p.get('skill')) ? p.get('skill') : '';
+  setFilter(filter, true);
+  history.replaceState(null, '', '#project');   // from here the list is the visitor's own
+};
+const filterLink = () => {
+  const p = new URLSearchParams();
+  if (filter !== 'all') p.set('cat', filter);
+  if (search.value.trim()) p.set('q', search.value.trim());
+  if (view === 'pick') p.set('view', 'featured');
+  if (chips.has('fav')) p.set('fav', '1');
+  const rest = [...chips].filter(id => id !== 'fav');
+  if (rest.length) p.set('chip', rest.join(','));
+  if (skill) p.set('skill', skill);
+  return `${location.origin}${location.pathname}#project?${p}`;
+};
+
 const route = () => {
-  const [name, id] = location.hash.slice(1).split('/');
+  const [path, query] = location.hash.slice(1).split('?');
+  const [name, id] = path.split('/');
+  if (name === 'project' && query) applyLink(query);
   showPage([...pages].some(p => p.dataset.page === name) ? name : 'about');
   const project = name === 'project' && PROJECTS.find(p => p.id === id);
   if (project) openProject(project);
