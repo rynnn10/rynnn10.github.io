@@ -445,7 +445,6 @@ fill('certificates', CERTIFICATES, c => `
 
 /* ---------- filters, navigation ---------- */
 
-const select = $('[data-select]');
 const filterBtns = $$('[data-filter-btn]');
 
 const search = $('[data-search]');
@@ -524,6 +523,22 @@ const setLayout = value => {
 layoutBtns.forEach(b => b.addEventListener('click', () => runViewTransition(() => { setLayout(b.dataset.layout); applyFilter(); })));
 
 // category buttons, the search box and the view narrow the list together
+// everything switched on, each with a way to switch it off
+const activeFilters = () => [
+  filter !== 'all' && [catLabel[filter], () => setFilter('all', true)],
+  view === 'pick' && [t('Pilihan'), () => { view = 'all'; }],
+  skill && [skill, () => { skill = ''; }],
+  ...[...chips].map(id => [chipTests.get(id)[0], () => chips.delete(id)]),
+  search.value.trim() && [`“${search.value.trim()}”`, () => { search.value = ''; }],
+].filter(Boolean);
+const activeBox = $('[data-active-filters]');
+activeBox.addEventListener('click', e => {
+  const btn = e.target.closest('[data-off]');
+  if (!btn) return;
+  activeFilters()[btn.dataset.off][1]();
+  applyFilter();
+});
+
 const applyFilter = () => {
   const q = search.value.trim().toLowerCase();
   const wanted = SKILLS.find(([name]) => name === skill)?.[1];
@@ -541,6 +556,10 @@ const applyFilter = () => {
   const shown = $$('.project-item.active').length;
   $('[data-count]').textContent = t('Menampilkan {n} dari {total} project').replace('{n}', shown).replace('{total}', PROJECTS.length) + (wanted ? ` · ${skill}` : '');
   $('[data-empty]').hidden = !!shown;
+  const on = activeFilters();
+  $('[data-filter-count]').textContent = on.length ? `(${on.length})` : '';
+  activeBox.hidden = !on.length;
+  activeBox.innerHTML = on.map(([label], i) => `<button type="button" class="quick-chip notranslate" data-off="${i}" aria-label="${escapeHtml(t('Hapus saringan'))}: ${escapeHtml(label)}">${escapeHtml(label)} ×</button>`).join('');
   $('[data-reset]').hidden = shown > 0 && !wanted && !chips.size;
   saveList();
 };
@@ -565,7 +584,6 @@ const setFilter = (value, keepView) => {
     b.classList.toggle('active', b.dataset.filterBtn === value);
     b.setAttribute('aria-pressed', b.dataset.filterBtn === value);
   });
-  $('[data-select-value]').textContent = $(`[data-select-item="${value}"]`).textContent;
   applyFilter();
 };
 
@@ -573,7 +591,6 @@ const resetList = () => {
   search.value = '';
   chips.clear();
   setFilter('all');
-  $('[data-select-value]').textContent = t('Pilih kategori');
 };
 $('[data-reset]').addEventListener('click', resetList);
 skillList.addEventListener('click', e => {
@@ -592,7 +609,7 @@ if (sorters[saved.sort]) sortSelect.value = saved.sort;
 search.value = saved.q || '';
 (saved.chips || []).filter(id => chipTests.has(id)).forEach(id => chips.add(id));
 setLayout(saved.layout);
-if (saved.filter && saved.filter !== 'all' && $(`[data-select-item="${CSS.escape(saved.filter)}"]`)) setFilter(saved.filter);
+if (saved.filter && saved.filter !== 'all' && $(`[data-filter-btn="${CSS.escape(saved.filter)}"]`)) setFilter(saved.filter);
 view = saved.view === 'pick' ? 'pick' : 'all';
 skill = saved.skill || '';
 sortCards();
@@ -608,12 +625,6 @@ document.addEventListener('keydown', e => {
   search.focus();
 });
 
-select.setAttribute('aria-expanded', 'false');
-select.addEventListener('click', () => select.setAttribute('aria-expanded', select.classList.toggle('active')));
-$$('[data-select-item]').forEach(btn => btn.addEventListener('click', () => {
-  select.classList.remove('active');
-  setFilter(btn.dataset.selectItem);
-}));
 filterBtns.forEach(btn => btn.addEventListener('click', () => runViewTransition(() => setFilter(btn.dataset.filterBtn))));
 
 const navLinks = $$('[data-nav-link]');
@@ -674,6 +685,50 @@ const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform 
 $('[data-ios-hint]').hidden = !(ios && !/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent) && !navigator.standalone && !matchMedia('(display-mode: standalone)').matches);
 
 const sidebar = $('[data-sidebar]');
+
+/* ---------- pull the project sheet down to close it (phones) ---------- */
+const grip = $('[data-grip]');
+let pullFrom = null;
+grip.addEventListener('pointerdown', e => {
+  pullFrom = e.clientY;
+  grip.setPointerCapture(e.pointerId);
+  dialog.style.transition = 'none';
+});
+grip.addEventListener('pointermove', e => {
+  if (pullFrom !== null) dialog.style.translate = `0 ${Math.max(0, e.clientY - pullFrom)}px`;
+});
+const endPull = e => {
+  if (pullFrom === null) return;
+  const far = e.type === 'pointerup' && e.clientY - pullFrom > 110;
+  pullFrom = null;
+  dialog.style.transition = dialog.style.translate = '';
+  if (far) dialog.close();
+};
+grip.addEventListener('pointerup', endPull);
+grip.addEventListener('pointercancel', endPull);
+
+/* ---------- a gentle word before opening a desktop-only game on a phone ---------- */
+const deskWarn = $('#desk-warn');
+let deskProject;
+const needsDesktop = p => !!p?.device?.some(d => d === 'desktop' || d === 'keyboard') && !p.device.includes('mobile');
+document.addEventListener('click', e => {
+  const link = e.target.closest('a[href*="projects/"]');
+  if (!link || deskWarn.contains(link) || !matchMedia('(max-width: 768px), (pointer: coarse)').matches) return;
+  const id = link.getAttribute('href').match(/projects\/([^/]+)\//)?.[1];
+  const p = PROJECTS.find(x => x.id === id);
+  if (!needsDesktop(p)) return;
+  e.preventDefault();
+  deskProject = p;
+  $('[data-desk-go]').href = link.href;
+  deskWarn.showModal();
+});
+deskWarn.addEventListener('click', e => {
+  if (e.target === deskWarn || e.target.closest('[data-desk-close], [data-desk-go]')) deskWarn.close();
+  if (!e.target.closest('[data-desk-copy]')) return;
+  const url = `${location.origin}${location.pathname}#project/${deskProject.id}`;
+  deskWarn.close();
+  navigator.clipboard.writeText(url).then(() => showNote(t('Link disalin')), () => showNote(`${t('Salin manual')}: ${url}`));
+});
 $('[data-sidebar-btn]').addEventListener('click', () => sidebar.classList.toggle('active'));
 
 
@@ -709,16 +764,6 @@ stage.addEventListener('pointerup', e => {
 });
 stage.addEventListener('pointercancel', () => { swipeStart = null; });
 if (motion) setInterval(() => { if (!$('.quotes:hover')) showQuote(quote + 1); }, 6000);
-
-
-/* ---------- Esc and outside click close the category list ---------- */
-
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') select.classList.remove('active');
-});
-document.addEventListener('click', e => {
-  if (!select.contains(e.target)) select.classList.remove('active');
-});
 
 
 markFavs();

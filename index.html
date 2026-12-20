@@ -365,14 +365,19 @@
 
           <input type="search" class="form-input project-search" data-search placeholder="Cari project…" aria-label="Cari project">
 
+          <div class="filter-row">
+            <button type="button" class="pill-btn filter-open" popovertarget="filters"><span>Filter</span> <span class="notranslate" data-filter-count></span></button>
+            <div class="segmented" role="group" aria-label="Bentuk daftar">
+              <button type="button" class="active" data-layout="grid" aria-pressed="true">Kisi</button>
+              <button type="button" data-layout="list" aria-pressed="false">Ringkas</button>
+            </div>
+          </div>
+
+          <div class="filters" id="filters" popover>
           <div class="project-tools">
             <div class="segmented" role="group" aria-label="Tampilan project">
               <button type="button" class="active" data-view="all" aria-pressed="true">Semua</button>
               <button type="button" data-view="pick" aria-pressed="false">Pilihan</button>
-            </div>
-            <div class="segmented" role="group" aria-label="Bentuk daftar">
-              <button type="button" class="active" data-layout="grid" aria-pressed="true">Kisi</button>
-              <button type="button" data-layout="list" aria-pressed="false">Ringkas</button>
             </div>
             <label class="sort-box"><span>Urutkan</span>
               <select class="form-input" data-sort>
@@ -391,25 +396,18 @@
             <li class="filter-item"><button data-filter-btn="iot">IoT</button></li>
           </ul>
 
-          <div class="filter-select-box">
-            <button class="filter-select" data-select>
-              <div class="select-value" data-select-value>Pilih kategori</div>
-              <div class="select-icon"><svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#chevron-down"></use></svg></div>
-            </button>
-            <ul class="select-list">
-              <li class="select-item"><button data-select-item="all">Semua</button></li>
-              <li class="select-item"><button data-select-item="game">Game</button></li>
-              <li class="select-item"><button data-select-item="aplikasi">Aplikasi</button></li>
-              <li class="select-item"><button data-select-item="web">Web</button></li>
-              <li class="select-item"><button data-select-item="iot">IoT</button></li>
-            </ul>
+          <div class="quick" role="group" aria-label="Saring cepat" data-chips></div>
+            <button type="button" class="form-btn filters-done" popovertarget="filters" popovertargetaction="hide">Tampilkan hasil</button>
           </div>
 
-          <div class="quick" role="group" aria-label="Saring cepat" data-chips></div>
+          <div class="active-filters" data-active-filters hidden></div>
 
           <p class="result-count" data-count role="status"></p>
           <ul class="project-list" data-project-list></ul>
-          <p class="no-result" data-empty hidden>Tidak ada project yang cocok.</p>
+          <div class="empty-state" data-empty hidden>
+            <svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#search-outline"></use></svg>
+            <p>Tidak ada project yang cocok.</p>
+          </div>
           <button type="button" class="pill-btn reset-btn" data-reset hidden>Reset Filter</button>
         </section>
       </article>
@@ -546,6 +544,7 @@
       <button class="modal-close-btn" data-dialog-close aria-label="Tutup">
         <svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#close-outline"></use></svg>
       </button>
+      <div class="sheet-grip" data-grip aria-hidden="true"></div>
       <div class="dialog-side">
         <div class="project-dialog-media" data-dialog-media></div>
         <button type="button" class="expand-btn" data-expand aria-label="Perbesar">⤢</button>
@@ -609,6 +608,14 @@
     <button type="button" class="slide-btn next" data-lb="1" aria-label="Gambar berikutnya">›</button>
   </dialog>
   </div>
+
+  <dialog class="palette" id="desk-warn" aria-labelledby="desk-warn-title">
+    <h3 class="h3" id="desk-warn-title">Lebih nyaman di laptop</h3>
+    <p>Project ini dibuat untuk layar besar atau keyboard.</p>
+    <a class="form-btn" data-desk-go target="_blank" rel="noopener noreferrer">Tetap Coba</a>
+    <button type="button" class="form-btn" data-desk-copy>Salin link</button>
+    <button type="button" class="pill-btn" data-desk-close>Tutup</button>
+  </dialog>
 
   <dialog class="palette" id="palette" aria-label="Cari halaman, project, dan aksi">
     <input type="text" class="form-input" data-palette-input role="combobox" aria-expanded="true" aria-controls="palette-list" placeholder="Cari halaman, project, dan aksi" autocomplete="off" spellcheck="false">
