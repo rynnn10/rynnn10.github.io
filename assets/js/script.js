@@ -647,6 +647,32 @@ $$('[data-goto]').forEach(btn => btn.addEventListener('click', () => {
   location.hash = 'project';
 }));
 
+// the phone top bar steps aside while reading down and returns on the way up
+const topbar = $('[data-topbar]');
+let lastScroll = 0;
+window.addEventListener('scroll', () => {
+  topbar.classList.toggle('away', scrollY > 80 && scrollY > lastScroll);
+  lastScroll = scrollY;
+}, { passive: true });
+
+/* ---------- install as an app, only when the visitor asks for it ---------- */
+const installBtn = $('[data-install]');
+let installPrompt;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  installPrompt = e;
+  installBtn.hidden = false;
+});
+installBtn.addEventListener('click', () => {
+  installPrompt?.prompt();
+  installPrompt = null;
+  installBtn.hidden = true;
+});
+window.addEventListener('appinstalled', () => { installBtn.hidden = true; });
+// iOS has no prompt event: Safari users get one line of instructions instead
+const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+$('[data-ios-hint]').hidden = !(ios && !/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent) && !navigator.standalone && !matchMedia('(display-mode: standalone)').matches);
+
 const sidebar = $('[data-sidebar]');
 $('[data-sidebar-btn]').addEventListener('click', () => sidebar.classList.toggle('active'));
 

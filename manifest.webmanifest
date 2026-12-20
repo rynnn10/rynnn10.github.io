@@ -2,6 +2,7 @@
   "name": "Riyan — Profil & Pusat Project",
   "short_name": "Riyan",
   "lang": "id",
+  "id": "/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -17,6 +18,12 @@
       "src": "./assets/images/icon-512.png",
       "sizes": "512x512",
       "type": "image/png"
+    },
+    {
+      "src": "./assets/images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ],
   "shortcuts": [

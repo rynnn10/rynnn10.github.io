@@ -49,6 +49,13 @@
   <div class="progress" aria-hidden="true"></div>
   <button type="button" class="to-top" data-to-top aria-label="Kembali ke atas" hidden><svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#chevron-down"></use></svg></button>
 
+  <div class="topbar" data-topbar>
+    <img src="./assets/images/PP.jpg" alt="" width="32" height="32">
+    <span class="notranslate">RIYAN</span>
+    <button type="button" data-palette-open aria-label="Cari"><svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#search-outline"></use></svg></button>
+    <button type="button" popovertarget="settings" aria-label="Pengaturan"><svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#settings-outline"></use></svg></button>
+  </div>
+
   <!-- settings -->
   <button class="settings-btn" popovertarget="settings" aria-label="Pengaturan">
     <svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#settings-outline"></use></svg>
@@ -74,6 +81,9 @@
     </div>
     <label class="settings-label" for="lang">Bahasa / Language</label>
     <select id="lang" class="form-input notranslate"></select>
+    <button type="button" class="form-btn install" data-install hidden><span>Pasang Aplikasi</span></button>
+    <p class="install-hint" data-ios-hint hidden>Pasang di iPhone: Bagikan, lalu Tambahkan ke Layar Utama.</p>
+    <button type="button" class="pill-btn settings-close" popovertarget="settings" popovertargetaction="hide">Tutup</button>
   </div>
 
   <main>
@@ -99,6 +109,7 @@
       </div>
 
       <div class="sidebar-info_more">
+        <div class="info-inner">
         <div class="separator"></div>
 
         <ul class="contacts-list">
@@ -135,6 +146,7 @@
             <a href="https://www.facebook.com/riyangmng" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#logo-facebook"></use></svg></a>
           </li>
         </ul>
+        </div>
       </div>
     </aside>
 

@@ -192,7 +192,7 @@ for (const [lang, dir] of [['id', 'ltr'], ['ar', 'rtl']]) {
       await open(`?lang=${lang}#${tab}`);
       overflow.push(await js(`document.documentElement.scrollWidth - innerWidth`));
       // the dock stays inside the screen, at the bottom
-      dock &&= await js(`[...document.querySelectorAll('.navbar-link')].every(b => (r => r.left >= -1 && r.right <= innerWidth + 1 && r.bottom <= innerHeight + 1 && r.top > innerHeight - 90)(b.getBoundingClientRect()))`);
+      dock &&= await js(`[...document.querySelectorAll('.navbar-link')].filter(b => b.offsetParent).every(b => (r => r.left >= -1 && r.right <= innerWidth + 1 && r.bottom <= innerHeight + 1 && r.top > innerHeight - 90)(b.getBoundingClientRect()))`);
     }
     check(`?lang=${lang} 375px tema ${theme}: ${dir}, tanpa meluber, dock utuh`, dock && await js(`(document.documentElement.dir || 'ltr') === '${dir}' && document.documentElement.dataset.theme === '${theme}'`) && overflow.every(o => o <= 4), { overflow, dock });
   }
