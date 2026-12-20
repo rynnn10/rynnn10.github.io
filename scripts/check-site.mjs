@@ -55,8 +55,10 @@ for (const [, close, tag, attrs, text] of read('index.html').replace(/<!--[\s\S]
   else if (!VOID.has(name)) stack.push({ name, skip: /notranslate/.test(attrs) || ['script', 'style', 'blockquote', 'head', 'svg'].includes(name) });
   if (stack.some(s => s.skip)) continue;
   want(text, 'index.html');
-  if (!close) for (const [, value] of attrs.matchAll(/(?:placeholder|aria-label|alt)="([^"]*)"/g)) want(value, 'index.html');
+  if (!close) for (const [, value] of attrs.matchAll(/(?:placeholder|aria-label|alt|title)="([^"]*)"/g)) want(value, 'index.html');
 }
+// offline.html: its own short texts
+for (const [, s] of read('offline.html').split('<body>')[1].split('<script')[0].matchAll(/>([^<>]+)</g)) want(s, 'offline.html');
 // script.js: t('...') calls and labels inside templates
 const script = read('assets/js/script.js');
 for (const [, s] of script.matchAll(/\bt\('([^']+)'\)/g)) want(s, 'script.js');
@@ -66,6 +68,33 @@ for (const p of PROJECTS) for (const s of [p.desc, ...Object.values(p.story || {
 for (const x of EXPERIENCE) for (const s of [x.role, x.period, x.summary, ...x.details]) want(s, 'resume-data.js');
 
 for (const [s, where] of strings) if (!keys.has(s) && !SAME.has(s)) errors.push(`belum diterjemahkan (${where}): ${s}`);
+
+// project titles are product names and stay as written; counted so the choice stays visible
+const titles = PROJECTS.filter(p => !keys.has(p.title)).length;
+
+/* ---------- manifest, service worker, social preview, structured data ---------- */
+try {
+  const manifest = JSON.parse(read('manifest.webmanifest'));
+  for (const field of ['name', 'short_name', 'start_url', 'icons']) if (!manifest[field]?.length) errors.push(`manifest.webmanifest: "${field}" kosong`);
+  for (const icon of manifest.icons || []) need(icon.src, 'manifest.webmanifest');
+} catch (e) { errors.push(`manifest.webmanifest tidak valid: ${e.message}`); }
+
+const sw = read('sw.js');
+if (!/^const CACHE = 'rynnn-v\d{8}-\d+';/m.test(sw)) errors.push('sw.js: CACHE harus berformat rynnn-vYYYYMMDD-n');
+const offline = sw.match(/const OFFLINE = \[([^\]]*)\]/)?.[1] || '';
+if (!offline.includes('/offline.html')) errors.push('sw.js: offline.html tidak ada di daftar OFFLINE');
+for (const [, path] of offline.matchAll(/'\/([^']+)'/g)) need(path, 'sw.js');
+
+const og = join(ROOT, 'assets/images/og-cover.png');
+if (!existsSync(og)) errors.push('og-cover.png tidak ada');
+else {
+  const header = readFileSync(og).subarray(16, 24);
+  const [w, h] = [header.readUInt32BE(0), header.readUInt32BE(4)];
+  if (w !== 1200 || h !== 630) errors.push(`og-cover.png berukuran ${w}x${h}, seharusnya 1200x630`);
+}
+for (const [, json] of read('index.html').matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+  try { JSON.parse(json); } catch (e) { errors.push(`index.html: JSON-LD tidak valid: ${e.message}`); }
+}
 
 /* ---------- secrets: report file and line only, never the value ---------- */
 const PATTERNS = [
@@ -100,6 +129,7 @@ for (const f of tracked.filter(f => /^projects\/[^/]+\/index\.html$/.test(f))) {
   if (!/<meta[^>]+name=["']viewport["']/i.test(read(f))) warnings.push(`${f}: tidak punya meta viewport`);
 }
 
+console.log(`info: ${titles} judul project tidak diterjemahkan (nama produk)`);
 for (const w of warnings) console.log(`peringatan  ${w}`);
 for (const e of errors) console.log(`SALAH       ${e}`);
 console.log(`\n${PROJECTS.length} project, ${strings.size} teks UI, ${tracked.length} file dipindai: ${errors.length} kesalahan, ${warnings.length} peringatan`);

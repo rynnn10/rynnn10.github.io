@@ -63,6 +63,9 @@ langSelect.innerHTML = LANGUAGES.map(([code, name]) => `<option value="${code}">
 langSelect.value = lang;
 langSelect.addEventListener('change', () => {
   saveSetting('lang', langSelect.value);
+  const url = new URL(location.href);
+  url.searchParams.delete('lang');   // the choice in the panel beats the link
+  history.replaceState(null, '', url);
   location.reload();
 });
 

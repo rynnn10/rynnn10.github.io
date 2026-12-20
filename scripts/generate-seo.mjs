@@ -29,6 +29,9 @@ const page = p => {
     [p.apk, 'Unduh APK'],
     [app, 'Lihat di portofolio'],
   ].filter(([href]) => href);
+  // the next three of the same category, so every stub gets linked from somewhere
+  const same = PROJECTS.filter(x => x.cat === p.cat);
+  const related = [1, 2, 3].map(n => same[(same.indexOf(p) + n) % same.length]).filter((x, i, list) => x !== p && list.indexOf(x) === i);
   const software = p.cat === 'game' || p.cat === 'aplikasi';
   const data = {
     '@context': 'https://schema.org',
@@ -63,6 +66,8 @@ ${MARK}
 <p>${esc(p.desc)}</p>
 <p>${esc(p.tech)}</p>
 ${actions.map(([href, label]) => `<a href="${esc(href)}">${label}</a>`).join('\n')}
+<h2>Project terkait</h2>
+${related.map(x => `<a href="${SITE}p/${x.id}/">${esc(x.title)}</a>`).join('\n')}
 </body>
 </html>
 `;

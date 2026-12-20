@@ -17,6 +17,7 @@
   <meta property="og:locale" content="id_ID">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://rynnn10.github.io/">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Riyan", "url": "https://rynnn10.github.io/", "image": "https://rynnn10.github.io/assets/images/PP.jpg", "jobTitle": "Programmer", "affiliation": {"@type": "CollegeOrUniversity", "name": "Politeknik LPP Yogyakarta"}, "address": {"@type": "PostalAddress", "addressLocality": "Padang Lawas", "addressRegion": "Sumatera Utara", "addressCountry": "ID"}, "sameAs": ["https://github.com/rynnn10", "https://instagram.com/rynnn_10", "https://youtube.com/@rynnnnn10", "https://www.facebook.com/riyangmng"]}</script>
   <link rel="manifest" href="./manifest.webmanifest">
   <meta name="theme-color" content="#121212">
   <link rel="shortcut icon" href="./assets/images/my-avatar.png" type="image/x-icon">
@@ -27,7 +28,9 @@
       var d = document.documentElement, s = {};
       try { s = JSON.parse(localStorage.getItem('settings')) || {}; } catch (e) {}
       d.dataset.theme = s.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-      if (['en', 'ar', 'zh', 'ja'].indexOf(s.lang) > -1) { d.lang = s.lang; d.dir = s.lang === 'ar' ? 'rtl' : 'ltr'; }
+      var q = new URLSearchParams(location.search).get('lang');
+      var l = ['id', 'en', 'ar', 'zh', 'ja'].indexOf(q) > -1 ? q : s.lang;
+      if (['en', 'ar', 'zh', 'ja'].indexOf(l) > -1) { d.lang = l; d.dir = l === 'ar' ? 'rtl' : 'ltr'; }
       d.dataset.motion = s.motion || (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'on');
     })();
   </script>

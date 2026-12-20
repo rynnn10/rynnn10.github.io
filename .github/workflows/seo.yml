@@ -35,6 +35,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "chore: regenerate SEO pages"
+          # someone may have pushed meanwhile
+          git pull --rebase origin main
           git push
           # pushes made with GITHUB_TOKEN do not start a Pages build by themselves
           gh api -X POST "repos/${{ github.repository }}/pages/builds"

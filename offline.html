@@ -10,7 +10,9 @@
       var d = document.documentElement, s = {};
       try { s = JSON.parse(localStorage.getItem('settings')) || {}; } catch (e) {}
       d.dataset.theme = s.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-      if (['en', 'ar', 'zh', 'ja'].indexOf(s.lang) > -1) { d.lang = s.lang; d.dir = s.lang === 'ar' ? 'rtl' : 'ltr'; }
+      var q = new URLSearchParams(location.search).get('lang');
+      var l = ['id', 'en', 'ar', 'zh', 'ja'].indexOf(q) > -1 ? q : s.lang;
+      if (['en', 'ar', 'zh', 'ja'].indexOf(l) > -1) { d.lang = l; d.dir = l === 'ar' ? 'rtl' : 'ltr'; }
     })();
   </script>
   <link rel="stylesheet" href="/assets/css/style.css">
