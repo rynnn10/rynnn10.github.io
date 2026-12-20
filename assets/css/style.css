@@ -1796,6 +1796,21 @@ article.active { animation: pageIn 0.5s ease backwards; }
 
 
 /*-----------------------------------*\
+  #GITHUB ACTIVITY
+\*-----------------------------------*/
+
+.activity { margin-bottom: 30px; }
+.activity[hidden] { display: none; }
+.activity .service-title { margin-bottom: 15px; }
+.activity-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding: 10px 0; border-bottom: 1px solid var(--jet); font-size: var(--fs-6); }
+.activity-list a:first-child { color: var(--white-2); flex: 1 1 180px; }
+.activity-list a:first-child:hover { color: var(--orange-yellow-crayola); }
+.activity-list span { color: var(--light-gray-70); font-size: var(--fs-7); }
+.activity-list a:last-child { color: var(--orange-yellow-crayola); font-size: var(--fs-7); }
+
+
+
+/*-----------------------------------*\
   #DEVICE TAGS, COPY EMAIL
 \*-----------------------------------*/
 

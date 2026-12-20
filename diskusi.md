@@ -27,7 +27,9 @@ sw.js, manifest.webmanifest   PWA: bisa dipasang dan dibuka offline
 assets/css/style.css    semua gaya
 assets/js/projects.js   data project (satu array)
 assets/js/resume-data.js      data Pengalaman dan Sertifikat
-assets/js/script.js     semua logika
+assets/js/script.js     logika utama: pengaturan, project, navigasi
+assets/js/contact.js    halaman Kontak (WhatsApp, peta)
+assets/js/journey.js    lightbox foto dan aktivitas GitHub
 assets/js/i18n.js       terjemahan
 assets/images/          foto, ikon (icons.svg: sprite Ionicons, MIT), gambar project, og-cover (pratinjau sosial)
 assets/videos/          video pendek project (<id>.mp4)

@@ -60,11 +60,15 @@ for (const [, close, tag, attrs, text] of read('index.html').replace(/<!--[\s\S]
 }
 // offline.html: its own short texts
 for (const [, s] of read('offline.html').split('<body>')[1].split('<script')[0].matchAll(/>([^<>]+)</g)) want(s, 'offline.html');
-// script.js: t('...') calls and labels inside templates
-const script = read('assets/js/script.js');
-for (const [, s] of script.matchAll(/\bt\('([^']+)'\)/g)) want(s, 'script.js');
-for (const [, s] of script.matchAll(/>([^<>${}`\n()=;&|]+)</g)) want(s, 'script.js');
-for (const [, s] of script.matchAll(/aria-label="([^"$]+)"/g)) want(s, 'script.js');
+// the app scripts: t('...') calls and labels inside templates
+const APP = ['assets/js/script.js', 'assets/js/contact.js', 'assets/js/journey.js'];
+const script = APP.map(read).join('\n');
+// classic scripts share one scope: parsing them together catches a name declared twice
+try { new Function(['assets/js/i18n.js', 'assets/js/projects.js', 'assets/js/resume-data.js', ...APP].map(read).join('\n').replaceAll("'use strict';", '')); }
+catch (e) { errors.push(`skrip halaman: ${e.message}`); }
+for (const [, s] of script.matchAll(/\bt\('([^']+)'\)/g)) want(s, 'skrip');
+for (const [, s] of script.matchAll(/>([^<>${}`\n()=;&|]+)</g)) want(s, 'skrip');
+for (const [, s] of script.matchAll(/aria-label="([^"$]+)"/g)) want(s, 'skrip');
 for (const p of PROJECTS) for (const s of [p.desc, ...Object.values(p.story || {})]) want(s, `projects.js ${p.id}`);
 for (const x of EXPERIENCE) for (const s of [x.role, x.period, x.summary, ...x.details]) want(s, 'resume-data.js');
 
@@ -99,7 +103,7 @@ for (const [, json] of read('index.html').matchAll(/<script type="application\/l
 
 /* ---------- icons come from the local sprite ---------- */
 const sprite = read('assets/images/icons.svg');
-for (const file of ['index.html', 'assets/js/script.js']) {
+for (const file of ['index.html', ...APP]) {
   const source = read(file);
   if (source.includes('<ion-icon')) errors.push(`${file}: masih memakai <ion-icon>`);
   for (const [, name] of source.matchAll(/icons\.svg#([a-z0-9-]+)/g)) {
