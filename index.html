@@ -515,7 +515,10 @@
             <div class="contact-side">
             <div class="location">
               <p class="location-label">Lokasimu (opsional): terdeteksi otomatis, atau klik peta untuk memilih sendiri</p>
-              <div class="location-map" data-map></div>
+              <div class="map-frame">
+                <div class="location-map" data-map></div>
+                <button type="button" class="map-lock" data-map-lock aria-pressed="false" hidden></button>
+              </div>
               <p class="location-note" data-loc-status aria-live="polite">Lokasi yang dipilih dikirim ke OpenStreetMap untuk mencari alamatnya.</p>
               <div class="location-actions">
                 <button type="button" class="service-link" data-loc-here>Gunakan lokasi saya</button>

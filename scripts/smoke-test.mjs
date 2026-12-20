@@ -188,8 +188,11 @@ for (const [lang, dir] of [['id', 'ltr'], ['ar', 'rtl']]) {
     await js(`localStorage.setItem('settings', JSON.stringify({ theme: '${theme}', motion: 'off' }))`);
     const overflow = [];
     let dock = true;
+    // one load per language and theme; switching tabs by hash is what a visitor does, and much faster
+    await open(`?lang=${lang}`);
     for (const tab of ['about', 'resume', 'project', 'journey', 'contact']) {
-      await open(`?lang=${lang}#${tab}`);
+      await js(`location.hash = '${tab}'`);
+      await until(`document.querySelector('article.active').dataset.page === '${tab}'`, 3000);
       overflow.push(await js(`document.documentElement.scrollWidth - innerWidth`));
       // the dock stays inside the screen, at the bottom
       dock &&= await js(`[...document.querySelectorAll('.navbar-link')].filter(b => b.offsetParent).every(b => (r => r.left >= -1 && r.right <= innerWidth + 1 && r.bottom <= innerHeight + 1 && r.top > innerHeight - 90)(b.getBoundingClientRect()))`);

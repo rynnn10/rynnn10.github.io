@@ -88,6 +88,16 @@ const locClear = $('[data-loc-clear]');
 let map, marker, point, mapStarted;
 let request = 0;   // only the latest choice may answer
 
+// on touch screens the map starts locked, so a finger scrolls the page past it
+const lockBtn = $('[data-map-lock]');
+let mapUnlocked = false;
+const applyMapLock = () => {
+  [map.dragging, map.touchZoom].forEach(h => h[mapUnlocked ? 'enable' : 'disable']());
+  lockBtn.textContent = t(mapUnlocked ? 'Kunci Peta' : 'Aktifkan Geser Peta');
+  lockBtn.setAttribute('aria-pressed', mapUnlocked);
+};
+lockBtn.addEventListener('click', () => { mapUnlocked = !mapUnlocked; applyMapLock(); });
+
 const showPoint = zoom => {
   if (!map || !point) return;
   marker.setStyle({ color: accent }).setLatLng(point).addTo(map);
@@ -150,6 +160,10 @@ const initMap = () => {
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
     }).addTo(map);
+    if (matchMedia('(max-width: 768px), (pointer: coarse)').matches) {
+      lockBtn.hidden = false;
+      applyMapLock();
+    }
     marker = L.circleMarker([0, 0], { radius: 9, fillOpacity: 0.6 });
     // the page can be hidden while the map is built, so measure again when it shows
     new ResizeObserver(() => map.invalidateSize()).observe(mapBox);
