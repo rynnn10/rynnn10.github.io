@@ -84,6 +84,14 @@ const media = (p, attrs) => {
 const projects = [...PROJECTS].sort((a, b) => !!b.video - !!a.video);
 
 const projectList = $('[data-project-list]');
+// direct actions under each card, so nothing needs the dialog to be opened or downloaded
+const actions = p => [
+  [p.play && `./projects/${p.id}/index.html`, 'play-outline', 'Coba'],
+  [p.link, 'open-outline', 'Buka'],
+  [p.apk, 'download-outline', 'Unduh APK'],
+].filter(([href]) => href).map(([href, icon, label]) =>
+  `<a href="${href}" target="_blank" rel="noopener noreferrer"><ion-icon name="${icon}"></ion-icon><span>${label}</span></a>`).join('');
+
 const card = (p, i) => `
   <li class="project-item active" data-filter-item data-category="${p.cat}">
     <button class="project-card" data-project="${i}">
@@ -96,6 +104,7 @@ const card = (p, i) => `
       <h3 class="project-title notranslate">${p.title}</h3>
       <p class="project-category">${catLabel[p.cat]}</p>
     </button>
+    <div class="card-actions">${actions(p)}</div>
   </li>`;
 projectList.innerHTML = projects.map(card).join('');
 

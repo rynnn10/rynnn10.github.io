@@ -1813,6 +1813,17 @@ article.active { animation: pageIn 0.5s ease backwards; }
 
 
 /*-----------------------------------*\
+  #CARD ACTIONS
+\*-----------------------------------*/
+
+.hub-intro { color: var(--light-gray); font-size: var(--fs-6); font-weight: var(--fw-300); line-height: 1.6; margin-bottom: 20px; }
+.card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 10px 0; }
+.card-actions a { display: flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid var(--jet); border-radius: 30px; color: var(--orange-yellow-crayola); font-size: 12px; transition: var(--transition-1); }
+.card-actions a:hover, .card-actions a:focus-visible { border-color: var(--orange-yellow-crayola); }
+
+
+
+/*-----------------------------------*\
   #LOCATION PICKER
 \*-----------------------------------*/
 
