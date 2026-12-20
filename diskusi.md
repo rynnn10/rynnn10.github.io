@@ -36,14 +36,17 @@ assets/videos/          video pendek project (<id>.mp4)
 assets/cv/              sumber CV (cv.html + foto.jpg)
 assets/CV-Riyan.pdf     CV yang diunduh pengunjung
 projects/<id>/          salinan project web/game yang bisa dimainkan
-p/<id>/, sitemap.xml    halaman SEO per project (dibuat otomatis, jangan diedit)
-scripts/                generate-seo.mjs dan check-site.mjs (Node, tanpa dependency)
-.github/workflows/      check.yml (cek tiap push/PR), seo.yml (buat ulang p/ dan sitemap)
+p/<id>/, sitemap.xml    halaman detail statis per project (dibuat otomatis, jangan diedit)
+assets/js/detail.js     tombol dan statistik di halaman p/<id>/ (gaya: assets/css/detail.css)
+assets/images/og/       gambar pratinjau sosial per project (1200×630)
+scripts/                generate-seo, generate-og, check-site, smoke-test (Node, tanpa dependency)
+docs/ASSET_STRATEGY.md  ukuran aset, kompresi, memindahkan game, rahasia di riwayat git
+.github/workflows/      check.yml, smoke.yml (tes browser), secret-scan.yml, seo.yml (buat ulang p/ dan sitemap)
 join/ , .well-known/    halaman undangan room UCard dan verifikasi app link Android
 .nojekyll               mematikan Jekyll supaya folder .well-known ikut terbit
 ```
 
-Urutan script di `index.html`: `i18n.js`, GoatCounter, `projects.js`, `resume-data.js`, `script.js`. Leaflet tidak ada di urutan itu: dimuat oleh `script.js` saat tab Kontak dibuka.
+Urutan script di `index.html`: `i18n.js`, GoatCounter, `projects.js`, `resume-data.js`, `script.js`, `contact.js`, `journey.js` (skrip klasik berbagi satu scope; `check-site.mjs` menolak nama yang dideklarasikan dua kali). Leaflet tidak ada di urutan itu: dimuat oleh `contact.js` saat tab Kontak dibuka.
 
 ## 3. Layanan luar
 
@@ -72,14 +75,14 @@ Lima bagian dalam satu `index.html`, hanya satu yang tampil. Alamat memakai hash
 | `#contact` | Kontak |
 | `#project/<id>` | Project dengan detail satu project terbuka (bisa dibagikan) |
 
-Tambahan: `?lang=id|en|ar|zh|ja` memilih bahasa untuk kunjungan itu saja (tidak disimpan). `p/<id>/` adalah halaman ringan untuk mesin pencari yang langsung mengalihkan ke `#project/<id>`.
+Tambahan: `?lang=id|en|ar|zh|ja` memilih bahasa untuk kunjungan itu saja (tidak disimpan). `p/<id>/` adalah halaman detail statis berbahasa Indonesia tanpa redirect: media, galeri, teknologi, story, tombol aksi, Bagikan, project terkait, tautan bahasa ke portofolio, JSON-LD. Tema mengikuti pengaturan pengunjung.
 
 `route()` di `script.js` membaca hash saat muat dan saat berubah, jadi refresh dan tombol Back berfungsi.
 
 ## 5. Fitur
 
 ### 5.1 Sidebar
-Foto (bisa diperbesar), nama beranimasi, teks mengetik (Programmer, Game Developer, IoT Maker, Web Developer), email, lokasi, link GitHub, Instagram, YouTube, Facebook. Di HP, detailnya dilipat.
+Foto (bisa diperbesar), nama beranimasi, teks mengetik (Programmer, Game Developer, IoT Maker, Web Developer), email (dengan tombol Salin Email dan notifikasi), lokasi, link GitHub, Instagram, YouTube, Facebook. Di HP, detailnya dilipat.
 
 ### 5.2 Tentang
 Perkenalan; tombol Lihat Project, Hubungi Saya, Unduh CV; tiga angka (jumlah project, bisa dicoba, video) yang dihitung dari data; empat kartu bidang yang langsung menyaring project; kutipan tokoh yang bisa digeser (jari atau mouse), punya titik navigasi, dan berganti otomatis tiap 6 detik.
@@ -93,12 +96,12 @@ Pendidikan, prestasi, Unduh CV, keahlian, Pengalaman, dan Sertifikat (dari `resu
 - **Cari:** nama, teknologi, dan deskripsi (termasuk terjemahannya). Tombol `/` langsung ke kotak cari. Ada jumlah hasil dan tombol Reset Filter.
 - **Kategori:** Semua, Game, Aplikasi, Web, IoT. Berlaku bersama kotak cari.
 - **Tombol langsung di bawah kartu:** Coba (main di browser), Buka (web live), Unduh APK.
-- **Detail (dialog):** media (galeri bila ada `gallery`), teknologi, deskripsi, tanggal diperbarui, tombol aksi, Salin link.
+- **Detail (dialog):** media (galeri bila ada `gallery`), teknologi, deskripsi, badge perangkat, tanggal diperbarui, tombol aksi, Bagikan (bila browser mendukung Web Share), Salin link.
 - **Video:** hanya diputar saat terlihat di layar. Kalau animasi dimatikan, tidak diputar sendiri.
 - **Tanpa gambar:** project baru tanpa `img` mendapat ilustrasi sesuai kategori.
 
 ### 5.5 Perjalanan
-Lini masa (teks tetap di `index.html`, disusun dari riwayat upload GitHub) dan galeri foto dengan lightbox: panah, geser, Escape.
+Lini masa (teks tetap di `index.html`, disusun dari riwayat upload GitHub), **Aktivitas GitHub Terbaru** (maksimal 6 repo milik project di situs ini, dari cache `gh-repos`; tersembunyi bila kosong), dan galeri foto dengan lightbox: panah, geser, Escape.
 
 ### 5.6 Kontak
 Form: nama, topik, lokasi (opsional), templat pesan cepat, pesan, dan pratinjau. Templat tidak menimpa ketikan tanpa konfirmasi. Tombol **Kirim** membuka WhatsApp dengan teks siap kirim; pengunjung yang menekan kirim. Tidak ada data yang disimpan di web ini.
@@ -117,7 +120,7 @@ Lokasi:
 - Saat Kontak pertama kali dibuka, browser meminta izin lokasi. Kalau diizinkan, peta menuju posisi itu dan alamat terisi.
 - Klik peta untuk memilih titik lain. Klik manual mengalahkan hasil GPS yang terlambat.
 - Tombol "Gunakan lokasi saya" mengulang; "Hapus lokasi" membuangnya dari pesan.
-- Hasil alamat disimpan sementara di memori per titik (dibulatkan sekitar 100 m), dan klik beruntun hanya mencari sekali.
+- Hasil alamat disimpan di memori dan `sessionStorage` selama 1 jam per titik (dibulatkan sekitar 100 m), dan klik beruntun hanya mencari sekali.
 - Koordinat dikirim ke Nominatim untuk mendapat nama tempat, dan ini tertulis di bawah peta.
 - Geolocation hanya jalan di HTTPS atau localhost.
 
@@ -136,8 +139,11 @@ Indonesia (teks asli), English, العربية (kanan ke kiri), 中文, 日本�
 ### 5.9 Animasi
 Partikel di latar (canvas), elemen muncul saat digulir (IntersectionObserver), kartu miring 3D dengan cahaya mengikuti kursor, teks mengetik, nama berkedip. Semua kecuali nama mati kalau animasi dimatikan.
 
-### 5.10 Statistik
-GoatCounter menghitung kunjungan dan tiap halaman atau project yang dibuka (`/#resume`, `/#project/monit-gulma`), serta klik `/event/{play,open,apk,copy}/<id>`, `/event/cv`, dan `/event/whatsapp`. Buka `/#toggle-goatcounter` sekali untuk tidak menghitung perangkat sendiri.
+### 5.10 Cetak dan pintasan aplikasi
+Mencetak halaman (misalnya Resume) menyembunyikan partikel, navigasi, tombol, video, dan peta, dengan teks hitam di kertas putih. Kalau dipasang sebagai aplikasi, ikonnya punya pintasan Project, Resume, dan Kontak.
+
+### 5.11 Statistik
+GoatCounter menghitung kunjungan dan tiap halaman atau project yang dibuka (`/#resume`, `/#project/monit-gulma`), serta klik `/event/{play,open,apk,copy,share}/<id>`, `/event/cv`, dan `/event/whatsapp`. Halaman `p/<id>/` dihitung sebagai kunjungan halaman biasa. Buka `/#toggle-goatcounter` sekali untuk tidak menghitung perangkat sendiri.
 
 ## 6. Data project
 
@@ -158,7 +164,8 @@ Satu objek di `assets/js/projects.js`:
 | `featured` | masuk tampilan Pilihan |
 | `archived` | ditaruh paling belakang |
 | `year` | urutan Terbaru bila tidak ada tanggal dari GitHub |
-| `gallery` | daftar path gambar tambahan untuk dialog |
+| `gallery` | daftar path gambar tambahan untuk dialog dan `p/<id>/` |
+| `device` | `['mobile','desktop','keyboard','camera','offline']`; isi hanya yang sudah diuji |
 
 ### Menambah project tanpa mengubah kode
 Di repo GitHub yang publik: isi **Description**, tambah topic `portfolio`, dan salah satu `game` / `aplikasi` / `web` / `iot`. Project muncul sendiri (tanpa video dan cerita). Kalau nama repo berakhiran `-rilis` atau bertopik `apk`, tombolnya menuju halaman rilis.
@@ -169,7 +176,7 @@ Di repo GitHub yang publik: isi **Description**, tambah topic `portfolio`, dan s
 3. Opsional: video pendek tanpa suara `assets/videos/<id>.mp4`.
 4. Opsional: salin game ke `projects/<id>/`. **Periksa dulu tidak ada API key, keystore, atau data pribadi.**
 5. Tambah terjemahan `desc` di `i18n.js`.
-6. Jalankan `node scripts/generate-seo.mjs` dan `node scripts/check-site.mjs`.
+6. Jalankan `node scripts/generate-og.mjs`, `node scripts/generate-seo.mjs`, dan `node scripts/check-site.mjs`. Kalau judul, teknologi, atau gambar project lama berubah, pakai `generate-og.mjs --force`.
 
 ### Aturan penyimpanan
 - APK disimpan di **GitHub Releases** repo masing-masing, bukan di repo web ini. Kalau nama file APK tetap (misalnya `CaturMaster.apk`), pakai link `.../releases/latest/download/CaturMaster.apk` supaya selalu versi terbaru. Kalau nama file berganti tiap versi, pakai `.../releases/latest`.
@@ -191,7 +198,7 @@ git push origin main
 
 `git pull` dulu, karena repo ini juga diubah dari tempat lain (halaman `join/`, commit otomatis `seo.yml`). Jangan pernah `git push --force`.
 
-`check-site.mjs` memeriksa data project dan file yang dirujuk, terjemahan yang kurang, manifest/`sw.js`/og-cover, ukuran aset (error bila di atas 90 MB), meta viewport game, dan pola rahasia (hanya file dan nomor baris). Riwayat git tidak dipindai.
+`check-site.mjs` memeriksa data project dan file yang dirujuk, terjemahan yang kurang, manifest/`sw.js`/og-cover, ukuran aset (error bila di atas 90 MB), meta viewport game, dan pola rahasia (hanya file dan nomor baris), isi halaman `p/<id>/`, dan mencetak laporan kelengkapan konten serta ukuran tiap folder di `projects/`. Riwayat git dipindai dengan `--history` atau workflow **Secret scan**.
 
 Mencetak ulang CV setelah mengubah `assets/cv/cv.html` (Git Bash, dari folder utama):
 
@@ -200,7 +207,7 @@ Mencetak ulang CV setelah mengubah `assets/cv/cv.html` (Git Bash, dari folder ut
   --print-to-pdf="$(cygpath -w "$PWD/assets/CV-Riyan.pdf")" "file:///$(cygpath -m "$PWD/assets/cv/cv.html")"
 ```
 
-Tes browser otomatis belum ada di repo. Pemeriksaan manual: lima halaman terbuka, console tanpa error, kategori dan cari, satu game dari `projects/`, form kontak, ganti bahasa, lebar 375 px.
+Tes browser otomatis: `node scripts/smoke-test.mjs` (butuh Node 22+ dan Chrome; lokasi lain lewat `CHROME`), sekitar 1,5 menit, semua layanan luar diblokir. Workflow `smoke.yml` menjalankannya di GitHub. Peta, GitHub API, dan perilaku di HP nyata tetap harus dicek manual.
 
 Menambah ikon: salin isi SVG dari [Ionicons](https://ionic.io/ionicons) sebagai `<symbol id="nama">` di `assets/images/icons.svg`, lalu pakai `<svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#nama"></use></svg>`.
 
@@ -208,10 +215,9 @@ Menambah ikon: salin isi SVG dari [Ionicons](https://ionic.io/ionicons) sebagai 
 
 - Tidak ada server: tidak bisa login, unggah file dari web, komentar, atau menyimpan pesan.
 - Konten diubah lewat kode atau GitHub, belum ada halaman admin.
-- Halaman `p/<id>/` langsung mengalihkan, jadi manfaat SEO-nya terbatas; bahasa lain tidak terindeks terpisah.
-- Gambar pratinjau per project memakai og-cover umum untuk project yang gambarnya SVG.
+- Halaman `p/<id>/` hanya berbahasa Indonesia; bahasa lain tidak terindeks terpisah.
 - Semua gambar dan video ada di repo, jadi ukuran repo terus bertambah (`projects/` paling besar).
-- Enam project memakai ilustrasi SVG, belum screenshot asli.
+- Tujuh project belum punya screenshot asli; sebagian besar belum punya `story`, `gallery`, `year`, atau `device` (daftarnya dicetak `check-site.mjs`).
 - Project di `projects/` adalah salinan; perubahan di folder asli tidak ikut sendiri.
 - Terjemahan belum diperiksa penutur asli.
 - Kamera (Hand Tracker) dan sebagian game belum diuji di banyak HP.
@@ -221,13 +227,12 @@ Menambah ikon: salin isi SVG dari [Ionicons](https://ionic.io/ionicons) sebagai 
 | Ide | Kesulitan | Catatan |
 |---|---|---|
 | Screenshot asli dan `gallery` per project | mudah | butuh gambar |
-| Halaman project dengan isi penuh (tanpa redirect) | sedang | diperluas di `generate-seo.mjs` |
 | Halaman admin untuk menambah project | sulit | butuh backend (misalnya Supabase) |
 | Domain sendiri | mudah, berbayar | diarahkan ke GitHub Pages; ganti `SITE` di `generate-seo.mjs` |
 
 ## 10. Pertanyaan untuk didiskusikan
 
-1. Tetap satu halaman tanpa build, atau pindah ke generator statis (Astro, Eleventy) supaya tiap project punya halaman sendiri?
+1. Tetap tanpa build (halaman `p/<id>/` dibuat skrip sendiri), atau pindah ke generator statis (Astro, Eleventy)?
 2. Data project tetap di file JS, dipindah ke JSON, atau dibaca seluruhnya dari GitHub?
 3. Apakah 34 project terlalu banyak untuk perekrut? Apa yang sebaiknya disembunyikan atau diarsipkan?
 4. Salinan game di `projects/` tetap di repo ini, atau tiap game di repo sendiri dan cukup ditautkan?
