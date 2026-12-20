@@ -36,6 +36,7 @@ if (history) {
 }
 
 const errors = [], warnings = [];
+const todo = process.argv.includes('--todo');
 const { PROJECTS } = load('assets/js/projects.js', 'PROJECTS');
 const { I18N, LANGUAGES } = load('assets/js/i18n.js', 'I18N, LANGUAGES');
 const { EXPERIENCE, CERTIFICATES } = load('assets/js/resume-data.js', 'EXPERIENCE, CERTIFICATES');
@@ -164,6 +165,37 @@ for (const p of PROJECTS) {
   else need(image, path);
 }
 
+/* ---------- IoT is preview only: nothing may connect to real hardware ---------- */
+const LIVE = [['alamat MQTT/WebSocket', /\b(mqtts?|wss?):\/\//i], ['endpoint Apps Script', /script\.google\.com\/macros/i], ['endpoint Firebase', /firebaseio\.com/i]];
+for (const p of PROJECTS.filter(p => p.cat === 'iot' || p.previewOnly)) {
+  const who = `projects.js "${p.id}"`;
+  if (p.cat === 'iot' && !p.previewOnly) errors.push(`${who}: project iot harus previewOnly: true`);
+  if (p.link || p.play) warnings.push(`${who}: punya link/play, pastikan hanya pratinjau statis`);
+  const files = [`p/${p.id}/index.html`, `en/p/${p.id}/index.html`, ...tracked.filter(f => f.startsWith(`projects/${p.id}/`) && /\.(html?|js|json)$/.test(f))];
+  for (const [where, text] of [[who, JSON.stringify(p)], ...files.filter(f => existsSync(join(ROOT, f))).map(f => [f, read(f)])]) {
+    for (const [name, pattern] of LIVE) if (pattern.test(text)) errors.push(`${where}: ${name} pada project pratinjau`);
+  }
+}
+
+/* ---------- the catalogue and generated pages are current ---------- */
+if (!existsSync(join(ROOT, 'p/index.html'))) errors.push('p/index.html tidak ada: jalankan node scripts/generate-seo.mjs');
+try { execFileSync(process.execPath, [join(ROOT, 'scripts/generate-seo.mjs'), '--check'], { stdio: 'ignore' }); }
+catch { warnings.push('halaman p/ atau sitemap belum mutakhir: jalankan node scripts/generate-seo.mjs'); }
+
+/* ---------- --todo: what is still missing, most visible first ---------- */
+if (todo) {
+  const missing = test => PROJECTS.filter(p => !test(p)).map(p => p.id);
+  // rows under an i18n.js comment that says no native speaker has checked them
+  const unreviewed = [...read('assets/js/i18n.js').matchAll(/\/\/[^\n]*belum dicek[^\n]*\n((?:\s*\[[^\n]*\n)+)/g)]
+    .flatMap(m => [...m[1].matchAll(/\[\s*'((?:[^'\\]|\\.)*)'/g)].map(x => x[1]));
+  [['screenshot asli', missing(p => p.video || (p.img && !String(p.img).endsWith('.svg')))],
+    ['story', missing(p => p.story)], ['year', missing(p => p.year)], ['specs', missing(p => p.specs?.length)],
+    ['device', missing(p => p.device?.length)], ['gallery', missing(p => p.gallery?.length)],
+  ].forEach(([label, ids], i) => console.log(`${i + 1}. belum punya ${label} (${ids.length}): ${ids.join(', ') || '-'}`));
+  console.log(`7. terjemahan ar/zh/ja perlu penutur asli (${unreviewed.length} baris ditandai):\n   ${unreviewed.map(s => s.length > 40 ? `${s.slice(0, 40)}…` : s).join(' | ')}`);
+  process.exit(0);
+}
+
 /* ---------- content completeness (information only) ---------- */
 const without = test => PROJECTS.filter(p => !test(p)).map(p => p.id);
 const list = (label, ids) => console.log(`  ${label} (${ids.length}): ${ids.join(', ') || '-'}`);
@@ -186,6 +218,11 @@ for (const [f, n] of sizes) {
   const id = f.match(/^projects\/([^/]+)\//)?.[1];
   if (id) perProject.set(id, (perProject.get(id) || 0) + n);
   if (/^assets\/images\/projects\/.+\.(webp|png|jpe?g)$/.test(f) && n > 150 * 1024) warnings.push(`thumbnail di atas 150 KB: ${f} (${mb(n)})`);
+}
+// soft budgets: only a reminder to look at docs/ASSET_STRATEGY.md
+for (const [dir, limit] of [['projects/', 60], ['assets/videos/', 10], ['assets/images/', 8]]) {
+  const total = sizes.filter(([f]) => f.startsWith(dir)).reduce((t, [, n]) => t + n, 0);
+  if (total > limit * 1048576) warnings.push(`${dir} ${mb(total)} melewati anggaran ${limit} MB`);
 }
 console.log('ukuran per game/web di projects/:');
 for (const [id, n] of [...perProject].sort((a, b) => b[1] - a[1])) console.log(`  ${mb(n).padStart(10)}  ${id}`);

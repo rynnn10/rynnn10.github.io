@@ -101,6 +101,9 @@ document.addEventListener('error', e => {
   if (e.target.tagName === 'IMG' && e.target.dataset.cat) e.target.outerHTML = placeholder(e.target.dataset.cat);
 }, true);
 
+// the loading shimmer stops once the picture is there
+document.addEventListener('load', e => { if (e.target.tagName === 'IMG') e.target.classList.add('ready'); }, true);
+
 // projects with a video first, order otherwise kept
 const projects = [...PROJECTS].sort((a, b) => !!b.video - !!a.video);
 
@@ -150,8 +153,9 @@ $('[data-featured-list]').innerHTML = PROJECTS.filter(p => p.story).sort((a, b) 
     </div>
   </li>`).join('');
 
-// preview videos play only while on screen
-if (motion) {
+// preview videos play only while on screen, and never by themselves when the visitor saves data
+const autoplay = motion && !navigator.connection?.saveData;
+if (autoplay) {
   const watcher = new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting }) => {
     if (isIntersecting) target.play().catch(() => {});
     else target.pause();
@@ -189,7 +193,7 @@ const showSlide = n => {
   [...thumbs.children].forEach((b, i) => b.setAttribute('aria-current', i === slide));
 };
 const showMedia = p => {
-  const main = media(p, `controls preload="none" ${motion ? 'autoplay' : ''}`);
+  const main = media(p, `controls preload="none" ${autoplay ? 'autoplay' : ''}`);
   slides = [];
   thumbs.hidden = !p.gallery?.length;
   thumbs.innerHTML = '';
@@ -279,7 +283,7 @@ const openProject = p => {
   track();
   translate(dialog);
   if (!dialog.open) dialog.showModal();
-  if (motion) $('video', dialog)?.play().catch(() => {});
+  if (autoplay) $('video', dialog)?.play().catch(() => {});
 };
 
 featured.addEventListener('click', e => {

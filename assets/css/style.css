@@ -1811,6 +1811,18 @@ article.active { animation: pageIn 0.5s ease backwards; }
 
 
 /*-----------------------------------*\
+  #LOADING SHIMMER
+\*-----------------------------------*/
+
+.project-img img:not(.ready), .gallery-list img:not(.ready), .feature-media img:not(.ready) {
+  background: linear-gradient(100deg, var(--onyx) 40%, var(--jet) 50%, var(--onyx) 60%) 0 0 / 300% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+@keyframes shimmer { from { background-position: 100% 0; } to { background-position: -50% 0; } }
+
+
+
+/*-----------------------------------*\
   #SPECS, RELATED, ARCHIVED
 \*-----------------------------------*/
 
