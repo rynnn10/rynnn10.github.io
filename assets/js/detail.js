@@ -19,8 +19,8 @@ share.addEventListener('click', async () => {
   }
   try {
     await navigator.clipboard.writeText(url);
-    label.textContent = 'Link disalin';
+    label.textContent = share.dataset.copied;
   } catch {
-    prompt('Salin link ini:', url);
+    prompt(share.dataset.ask, url);
   }
 });

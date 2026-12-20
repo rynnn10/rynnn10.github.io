@@ -193,6 +193,16 @@ const I18N = [
   ['Banyak jaringan Wi-Fi', 'Multiple Wi-Fi networks', 'عدة شبكات Wi-Fi', '多个 Wi-Fi 网络', '複数のWi-Fiネットワーク'],
   ['Halaman web → Wi-Fi → ESP8266 → mobil mainan', 'Web page → Wi-Fi → ESP8266 → toy car', 'صفحة ويب ← Wi-Fi ← ESP8266 ← سيارة لعبة', '网页 → Wi-Fi → ESP8266 → 玩具车', 'ウェブページ → Wi-Fi → ESP8266 → おもちゃの車'],
 
+  // halaman statis p/ (ar/zh/ja belum dicek penutur asli)
+  ['Beranda', 'Home', 'الرئيسية', '首页', 'ホーム'],
+  ['Teknologi', 'Technology', 'التقنيات', '技术', '技術'],
+  ['Perangkat', 'Devices', 'الأجهزة', '设备', '対応機器'],
+  ['Coba di Browser', 'Try in browser', 'جرّب في المتصفح', '在浏览器中试用', 'ブラウザで試す'],
+  ['Buka Web Live', 'Open live site', 'فتح الموقع المباشر', '打开在线网站', '公開サイトを開く'],
+  ['Buka di Portofolio Interaktif', 'Open in the interactive portfolio', 'افتح في المعرض التفاعلي', '在互动作品集中打开', 'インタラクティブ版で開く'],
+  ['Buka di portofolio:', 'Open in the portfolio:', 'افتح في المعرض:', '在作品集中打开：', 'ポートフォリオで開く：'],
+  ['Salin link ini:', 'Copy this link:', 'انسخ هذا الرابط:', '复制此链接：', 'このリンクをコピー：'],
+
   // featured stories
   ['Sensus di kebun (gulma, hama, pokok abnormal, produksi) dicatat manual lalu direkap ulang, padahal sinyal di blok sering hilang.', 'Estate censuses (weeds, pests, abnormal palms, production) were written down by hand and then retyped, while signal in the blocks often drops.', 'كانت إحصاءات المزرعة (الأعشاب الضارة والآفات والنخيل غير الطبيعي والإنتاج) تُسجَّل يدويًا ثم يُعاد إدخالها، مع انقطاع الإشارة كثيرًا في القطع.', '园区普查（杂草、病虫害、异常植株、产量）靠手工记录后再重新汇总，而地块里经常没有信号。', '農園の調査（雑草、病害虫、異常樹、生産量）は手書きで記録して後で入力し直していましたが、圃場では電波がよく途切れます。'],
   ['Aplikasi Android dengan mode jalan per pokok, titik GPS, simpan tanpa sinyal lalu sinkron, peta TPH, dan ekspor Excel.', 'An Android app with a palm-by-palm walking mode, GPS points, offline saving with later sync, a collection-point map, and Excel export.', 'تطبيق أندرويد بوضع تجوّل لكل نخلة، ونقاط GPS، وحفظ دون إشارة ثم مزامنة، وخريطة نقاط التجميع، وتصدير إلى Excel.', '安卓应用：逐株巡查模式、GPS 定位点、离线保存后同步、集果点地图和 Excel 导出。', '1本ごとに巡回するモード、GPS記録、オフライン保存と後からの同期、集荷場の地図、Excel出力を備えたAndroidアプリ。'],

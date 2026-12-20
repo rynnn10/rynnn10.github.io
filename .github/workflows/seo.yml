@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - assets/js/projects.js
+      - assets/js/i18n.js
       - scripts/generate-seo.mjs
       - assets/images/og/**
 
@@ -31,7 +32,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add p sitemap.xml
+          git add -A p en sitemap.xml
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

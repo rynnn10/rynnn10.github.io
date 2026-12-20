@@ -1,6 +1,6 @@
 // Offline ringan. Hanya menyentuh file milik situs ini (allowlist), sehingga API luar, peta,
 // join/, .well-known/, projects/, dan situs repo lain di domain yang sama tidak pernah lewat cache.
-const CACHE = 'rynnn-v20261220-13';
+const CACHE = 'rynnn-v20261220-14';
 const FONTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
 const OFFLINE = ['/offline.html', '/assets/css/style.css', '/assets/js/i18n.js', '/assets/images/my-avatar.png', '/assets/images/icons.svg'];
@@ -49,7 +49,7 @@ self.addEventListener('fetch', event => {
 
   const path = url.pathname;
   if (request.mode === 'navigate') {
-    if (path === '/' || path === '/index.html' || path.startsWith('/p/')) event.respondWith(networkFirst(request));
+    if (path === '/' || path === '/index.html' || path.startsWith('/p/') || path.startsWith('/en/p/')) event.respondWith(networkFirst(request));
   } else if (/^\/(assets\/(js|css)\/|manifest\.webmanifest)/.test(path)) {
     event.respondWith(networkFirst(request));
   } else if (path.startsWith('/assets/images/')) {
