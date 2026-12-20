@@ -10,7 +10,15 @@
   <meta property="og:url" content="https://rynnn10.github.io/">
   <meta property="og:title" content="Riyan — Profil & Pusat Project">
   <meta property="og:description" content="Game, aplikasi, web, dan project IoT. Sebagian bisa langsung dimainkan.">
-  <meta property="og:image" content="https://rynnn10.github.io/assets/images/PP.jpg">
+  <meta property="og:image" content="https://rynnn10.github.io/assets/images/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Riyan — programmer game, aplikasi, web, dan IoT">
+  <meta property="og:locale" content="id_ID">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://rynnn10.github.io/">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="theme-color" content="#121212">
   <link rel="shortcut icon" href="./assets/images/my-avatar.png" type="image/x-icon">
 
   <!-- apply saved settings before first paint -->
@@ -28,7 +36,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 </head>
 
 <body>
@@ -150,7 +157,7 @@
         <div class="cta">
           <a class="form-btn" href="#project"><ion-icon name="grid-outline"></ion-icon><span>Lihat Project</span></a>
           <a class="form-btn" href="#contact"><ion-icon name="chatbubble-outline"></ion-icon><span>Hubungi Saya</span></a>
-          <a class="form-btn" href="./assets/CV-Riyan.pdf" download><ion-icon name="document-text-outline"></ion-icon><span>Unduh CV</span></a>
+          <a class="form-btn" href="./assets/CV-Riyan.pdf" download data-event="cv"><ion-icon name="document-text-outline"></ion-icon><span>Unduh CV</span></a>
         </div>
 
         <ul class="stats">
@@ -228,7 +235,7 @@
         </header>
 
         <div class="cta">
-          <a class="form-btn" href="./assets/CV-Riyan.pdf" download><ion-icon name="document-text-outline"></ion-icon><span>Unduh CV</span></a>
+          <a class="form-btn" href="./assets/CV-Riyan.pdf" download data-event="cv"><ion-icon name="document-text-outline"></ion-icon><span>Unduh CV</span></a>
         </div>
 
         <section class="timeline">
@@ -260,6 +267,14 @@
           </ol>
         </section>
 
+        <section class="timeline" data-experience hidden>
+          <div class="title-wrapper">
+            <div class="icon-box"><ion-icon name="briefcase-outline"></ion-icon></div>
+            <h3 class="h3">Pengalaman</h3>
+          </div>
+          <ol class="timeline-list" data-experience-list></ol>
+        </section>
+
         <section class="timeline">
           <div class="title-wrapper">
             <div class="icon-box"><ion-icon name="trophy-outline"></ion-icon></div>
@@ -275,6 +290,14 @@
               <p class="timeline-text">Masuk sepuluh besar</p>
             </li>
           </ol>
+        </section>
+
+        <section class="timeline" data-certificates hidden>
+          <div class="title-wrapper">
+            <div class="icon-box"><ion-icon name="ribbon-outline"></ion-icon></div>
+            <h3 class="h3">Sertifikat</h3>
+          </div>
+          <ol class="timeline-list" data-certificate-list></ol>
         </section>
 
         <section class="skill">
@@ -300,6 +323,20 @@
           </div>
 
           <input type="search" class="form-input project-search" data-search placeholder="Cari project…" aria-label="Cari project">
+
+          <div class="project-tools">
+            <div class="segmented" role="group" aria-label="Tampilan project">
+              <button type="button" class="active" data-view="all" aria-pressed="true">Semua</button>
+              <button type="button" data-view="pick" aria-pressed="false">Pilihan</button>
+            </div>
+            <label class="sort-box"><span>Urutkan</span>
+              <select class="form-input" data-sort>
+                <option value="pick">Unggulan</option>
+                <option value="new">Terbaru</option>
+                <option value="az">A–Z</option>
+              </select>
+            </label>
+          </div>
 
           <ul class="filter-list">
             <li class="filter-item"><button class="active" data-filter-btn="all">Semua</button></li>
@@ -432,12 +469,13 @@
 
     </div>
 
-    <dialog class="project-dialog" data-project-dialog>
+    <dialog class="project-dialog" data-project-dialog aria-labelledby="dialog-title">
       <button class="modal-close-btn" data-dialog-close aria-label="Tutup">
         <ion-icon name="close-outline"></ion-icon>
       </button>
       <div class="project-dialog-media" data-dialog-media></div>
-      <h3 class="h3 notranslate" data-dialog-title></h3>
+      <div class="slide-thumbs" data-dialog-thumbs hidden></div>
+      <h3 class="h3 notranslate" id="dialog-title" data-dialog-title></h3>
       <p class="project-dialog-tech notranslate" data-dialog-tech></p>
       <p class="project-dialog-desc" data-dialog-desc></p>
       <p class="project-dialog-tech" data-dialog-updated></p>
@@ -445,7 +483,7 @@
         <button type="button" class="form-btn" data-dialog-copy>
           <ion-icon name="link-outline"></ion-icon><span>Salin link</span>
         </button>
-        <a class="form-btn" data-dialog-play target="_blank" rel="noopener">
+        <a class="form-btn" data-dialog-play target="_blank" rel="noopener noreferrer">
           <ion-icon name="play"></ion-icon><span>Coba Sekarang</span>
         </a>
         <a class="form-btn" data-dialog-apk target="_blank" rel="noopener noreferrer">
@@ -462,12 +500,12 @@
     <img id="popupImage" src="./assets/images/PP.jpg" alt="">
   </div>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="./assets/js/i18n.js"></script>
   <!-- visitor statistics, no cookies: https://rynnn10.goatcounter.com -->
   <script>window.goatcounter = { path: () => location.pathname + location.hash };</script>
   <script data-goatcounter="https://rynnn10.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   <script src="./assets/js/projects.js"></script>
+  <script src="./assets/js/resume-data.js"></script>
   <script src="./assets/js/script.js"></script>
   <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
   <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>

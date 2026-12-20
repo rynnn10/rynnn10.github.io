@@ -1,0 +1,92 @@
+// Pemeriksaan sebelum push: node scripts/check-site.mjs   (exit 1 bila ada kesalahan)
+import { execFileSync } from 'node:child_process';
+import { existsSync, readFileSync, statSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const read = path => readFileSync(join(ROOT, path), 'utf8').replace(/\r\n/g, '\n');
+const load = (path, names) => new Function(`${read(path)}\nreturn { ${names} };`)();
+
+const errors = [], warnings = [];
+const { PROJECTS } = load('assets/js/projects.js', 'PROJECTS');
+const { I18N, LANGUAGES } = load('assets/js/i18n.js', 'I18N, LANGUAGES');
+const { EXPERIENCE, CERTIFICATES } = load('assets/js/resume-data.js', 'EXPERIENCE, CERTIFICATES');
+
+/* ---------- project data and referenced files ---------- */
+const seen = new Set();
+const need = (path, who) => { if (!existsSync(join(ROOT, path.replace(/^\.\//, '')))) errors.push(`${who}: file tidak ada: ${path}`); };
+for (const p of PROJECTS) {
+  const who = `projects.js "${p.id}"`;
+  if (seen.has(p.id)) errors.push(`${who}: id ganda`);
+  seen.add(p.id);
+  for (const field of ['id', 'cat', 'title', 'tech', 'desc']) if (!p[field]) errors.push(`${who}: field "${field}" kosong`);
+  if (!['game', 'aplikasi', 'web', 'iot'].includes(p.cat)) errors.push(`${who}: cat tidak dikenal`);
+  if (p.img) need(p.img === true ? `assets/images/projects/${p.id}.webp` : p.img, who);
+  if (p.video) need(`assets/videos/${p.id}.mp4`, who);
+  if (p.play) need(`projects/${p.id}/index.html`, who);
+  for (const path of p.gallery || []) need(path, who);
+  if (!p.img && !p.video) warnings.push(`${who}: belum ada gambar (memakai ilustrasi kategori)`);
+}
+for (const x of EXPERIENCE) if (!x.role || !x.details.length) warnings.push(`resume-data.js "${x.place}": role/details belum diisi`);
+if (!CERTIFICATES.length) warnings.push('resume-data.js: belum ada sertifikat (bagiannya tersembunyi)');
+
+/* ---------- every Indonesian UI string has a translation ---------- */
+const keys = new Set(I18N.map(row => row[0]));
+for (const row of I18N) if (row.length !== LANGUAGES.length || row.some(x => !x)) errors.push(`i18n.js: baris tidak lengkap: ${row[0]}`);
+if (keys.size !== I18N.length) errors.push('i18n.js: ada kunci ganda');
+
+const strings = new Map();   // text -> where it came from
+const want = (text, where) => {
+  const s = String(text ?? '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+  if (/\p{L}{2}/u.test(s) && !strings.has(s)) strings.set(s, where);
+};
+// names and fixed labels that stay the same in every language
+const SAME = new Set(['Riyan', 'GitHub', 'Instagram', 'YouTube', 'Facebook', 'Programmer', 'Game Developer', 'IoT Maker', 'Web Developer',
+  'Coba', 'bbgriyanaza@gmail.com', 'OpenStreetMap', 'Bahasa / Language', 'Computing Machinery and Intelligence, 1950',
+  'Politeknik LPP Yogyakarta', 'SMKN 1 Sosa', 'SMPN 1 Hutaraja Tinggi', 'SDN 0715 Ujung Batu IV']);
+
+// index.html: text and labels, skipping anything inside .notranslate, quotes, scripts
+const VOID = new Set(['meta', 'link', 'img', 'input', 'br', 'hr', 'source']);
+const stack = [];
+for (const [, close, tag, attrs, text] of read('index.html').replace(/<!--[\s\S]*?-->/g, '').matchAll(/<(\/?)([a-zA-Z][\w-]*)((?:"[^"]*"|[^>"])*)>([^<]*)/g)) {
+  const name = tag.toLowerCase();
+  if (close) stack.splice(stack.map(s => s.name).lastIndexOf(name), 1);
+  else if (!VOID.has(name)) stack.push({ name, skip: /notranslate/.test(attrs) || ['script', 'style', 'blockquote', 'head', 'svg'].includes(name) });
+  if (stack.some(s => s.skip)) continue;
+  want(text, 'index.html');
+  if (!close) for (const [, value] of attrs.matchAll(/(?:placeholder|aria-label|alt)="([^"]*)"/g)) want(value, 'index.html');
+}
+// script.js: t('...') calls and labels inside templates
+const script = read('assets/js/script.js');
+for (const [, s] of script.matchAll(/\bt\('([^']+)'\)/g)) want(s, 'script.js');
+for (const [, s] of script.matchAll(/>([^<>${}`\n()=;&|]+)</g)) want(s, 'script.js');
+for (const [, s] of script.matchAll(/aria-label="([^"$]+)"/g)) want(s, 'script.js');
+for (const p of PROJECTS) for (const s of [p.desc, ...Object.values(p.story || {})]) want(s, `projects.js ${p.id}`);
+for (const x of EXPERIENCE) for (const s of [x.role, x.period, x.summary, ...x.details]) want(s, 'resume-data.js');
+
+for (const [s, where] of strings) if (!keys.has(s) && !SAME.has(s)) errors.push(`belum diterjemahkan (${where}): ${s}`);
+
+/* ---------- secrets: report file and line only, never the value ---------- */
+const PATTERNS = [
+  ['Google API key', /AIza[0-9A-Za-z_-]{35}/],
+  ['token GitHub', /gh[pousr]_[0-9A-Za-z]{36}|github_pat_[0-9A-Za-z_]{40,}/],
+  ['secret key', /\bsk-[A-Za-z0-9_-]{32,}/],
+  ['private key', /-----BEGIN [A-Z ]*PRIVATE KEY-----/],
+  ['AWS access key', /\bAKIA[0-9A-Z]{16}\b/],
+  ['token bot Telegram', /\b\d{8,10}:AA[0-9A-Za-z_-]{33}\b/],
+];
+const tracked = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', '-z'], { cwd: ROOT, encoding: 'utf8' }).split('\0').filter(Boolean);
+for (const file of tracked) {
+  if (/\.(jks|keystore|p12|pfx|pem)$|(^|\/)\.env(\.|$)/i.test(file)) errors.push(`rahasia? file berisiko: ${file}`);
+  const full = join(ROOT, file);
+  if (/\.(png|jpe?g|webp|gif|mp3|mp4|wav|ogg|ico|pdf|apk|woff2?|ttf)$/i.test(file) || !existsSync(full) || statSync(full).size > 5e6) continue;
+  readFileSync(full, 'utf8').split('\n').forEach((line, i) => {
+    for (const [name, pattern] of PATTERNS) if (pattern.test(line)) errors.push(`rahasia? ${name}: ${file}:${i + 1}`);
+  });
+}
+
+for (const w of warnings) console.log(`peringatan  ${w}`);
+for (const e of errors) console.log(`SALAH       ${e}`);
+console.log(`\n${PROJECTS.length} project, ${strings.size} teks UI, ${tracked.length} file dipindai: ${errors.length} kesalahan, ${warnings.length} peringatan`);
+process.exit(errors.length ? 1 : 0);

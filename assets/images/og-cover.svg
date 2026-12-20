@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" font-family="Poppins, 'Segoe UI', Arial, sans-serif">
+  <!-- Sumber og-cover.png. Perintah render ulang ada di diskusi.md. -->
+  <defs>
+    <linearGradient id="gold" x1="0" x2="1">
+      <stop offset="0" stop-color="#ffdb70"/>
+      <stop offset="1" stop-color="#ffb95c"/>
+    </linearGradient>
+    <clipPath id="photo"><rect x="800" y="115" width="320" height="400" rx="32"/></clipPath>
+  </defs>
+  <rect width="1200" height="630" fill="#121212"/>
+  <rect x="28" y="28" width="1144" height="574" rx="32" fill="#1e1e1f" stroke="#383838" stroke-width="2"/>
+  <g stroke="#ffdb70" stroke-opacity="0.25" fill="#ffdb70">
+    <path fill="none" d="M620 70L700 130L760 60M620 70L760 60M90 560L170 520L250 580M700 130L780 100"/>
+    <circle cx="620" cy="70" r="4"/><circle cx="700" cy="130" r="5"/><circle cx="760" cy="60" r="3"/>
+    <circle cx="90" cy="560" r="3"/><circle cx="170" cy="520" r="5"/><circle cx="250" cy="580" r="4"/>
+  </g>
+  <image href="PP.jpg" x="760" y="115" width="400" height="400" clip-path="url(#photo)" preserveAspectRatio="xMidYMid slice"/>
+  <rect x="800" y="115" width="320" height="400" rx="32" fill="none" stroke="url(#gold)" stroke-width="5"/>
+  <text x="90" y="215" font-size="110" font-weight="700" letter-spacing="10" fill="url(#gold)">RIYAN</text>
+  <text x="92" y="285" font-size="38" font-weight="600" fill="#fafafa">Profil &amp; Pusat Project</text>
+  <text x="92" y="340" font-size="26" fill="#c9c9c9">Mahasiswa Pengelolaan Perkebunan</text>
+  <text x="92" y="376" font-size="26" fill="#c9c9c9">Politeknik LPP Yogyakarta</text>
+  <g font-size="24" font-weight="600" fill="#1b1c22">
+    <rect x="90" y="420" width="110" height="52" rx="26" fill="url(#gold)"/><text x="145" y="454" text-anchor="middle">Game</text>
+    <rect x="214" y="420" width="140" height="52" rx="26" fill="url(#gold)"/><text x="284" y="454" text-anchor="middle">Android</text>
+    <rect x="368" y="420" width="100" height="52" rx="26" fill="url(#gold)"/><text x="418" y="454" text-anchor="middle">Web</text>
+    <rect x="482" y="420" width="90" height="52" rx="26" fill="url(#gold)"/><text x="527" y="454" text-anchor="middle">IoT</text>
+  </g>
+  <text x="92" y="545" font-size="26" fill="#d6b55b">rynnn10.github.io</text>
+</svg>

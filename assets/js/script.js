@@ -70,15 +70,30 @@ langSelect.addEventListener('change', () => {
 /* ---------- projects ---------- */
 
 const catLabel = { game: 'Game', aplikasi: 'Aplikasi', web: 'Web', iot: 'IoT' };
-const catIcon = { game: 'game-controller-outline', aplikasi: 'phone-portrait-outline', web: 'globe-outline', iot: 'hardware-chip-outline' };
+
+const escapeHtml = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+
+// drawn inline, so a missing image never depends on a CDN
+const catArt = {
+  game: '<rect x="5" y="14" width="38" height="21" rx="10"/><path d="M15 20v9M10.500 24.500h9M31 22h.01M36 28h.01"/>',
+  aplikasi: '<rect x="13" y="5" width="22" height="38" rx="4"/><path d="M21 37h6"/>',
+  web: '<circle cx="24" cy="24" r="18"/><path d="M6 24h36M24 6c9 10 9 26 0 36M24 6c-9 10-9 26 0 36"/>',
+  iot: '<rect x="13" y="13" width="22" height="22" rx="3"/><path d="M19 13V6M29 13V6M19 42v-7M29 42v-7M13 19H6M13 29H6M42 19h-7M42 29h-7"/>',
+};
+const placeholder = cat => `<span class="project-placeholder ${cat}"><svg viewBox="0 0 48 48" aria-hidden="true">${catArt[cat] || catArt.web}</svg></span>`;
 
 const poster = p => p.img === true ? `./assets/images/projects/${p.id}.webp` : p.img;
 
 const media = (p, attrs) => {
-  if (p.video) return `<video src="./assets/videos/${p.id}.mp4" poster="${poster(p)}" muted loop playsinline ${attrs}></video>`;
-  if (p.img) return `<img src="${poster(p)}" alt="${p.title}" loading="lazy">`;
-  return `<span class="project-placeholder ${p.cat}"><ion-icon name="${catIcon[p.cat]}"></ion-icon></span>`;
+  if (p.video) return `<video src="./assets/videos/${p.id}.mp4" ${p.img ? `poster="${poster(p)}"` : ''} muted loop playsinline ${attrs}></video>`;
+  if (p.img) return `<img src="${poster(p)}" alt="${p.title}" loading="lazy" decoding="async" data-cat="${p.cat}">`;
+  return placeholder(p.cat);
 };
+
+// an image that fails to load turns into the category drawing
+document.addEventListener('error', e => {
+  if (e.target.tagName === 'IMG' && e.target.dataset.cat) e.target.outerHTML = placeholder(e.target.dataset.cat);
+}, true);
 
 // projects with a video first, order otherwise kept
 const projects = [...PROJECTS].sort((a, b) => !!b.video - !!a.video);
@@ -86,11 +101,11 @@ const projects = [...PROJECTS].sort((a, b) => !!b.video - !!a.video);
 const projectList = $('[data-project-list]');
 // direct actions under each card, so nothing needs the dialog to be opened or downloaded
 const actions = p => [
-  [p.play && `./projects/${p.id}/index.html`, 'play-outline', 'Coba'],
-  [p.link, 'open-outline', 'Buka'],
-  [p.apk, 'download-outline', 'Unduh APK'],
-].filter(([href]) => href).map(([href, icon, label]) =>
-  `<a href="${href}" target="_blank" rel="noopener noreferrer"><ion-icon name="${icon}"></ion-icon><span>${label}</span></a>`).join('');
+  [p.play && `./projects/${p.id}/index.html`, 'play-outline', 'Coba', 'play'],
+  [p.link, 'open-outline', 'Buka', 'open'],
+  [p.apk, 'download-outline', 'Unduh APK', 'apk'],
+].filter(([href]) => href).map(([href, icon, label, event]) =>
+  `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" data-event="${event}/${escapeHtml(p.id)}"><ion-icon name="${icon}"></ion-icon><span>${label}</span></a>`).join('');
 
 const card = (p, i) => `
   <li class="project-item active" data-filter-item data-category="${p.cat}">
@@ -151,8 +166,64 @@ const track = () => {
   window.goatcounter?.count?.();
 };
 
+// custom events; silently nothing when the counter is blocked or not loaded yet
+const trackEvent = (path, title) => {
+  if (window.goatcounter && typeof window.goatcounter.count === 'function') window.goatcounter.count({ path, title, event: true });
+};
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-event]');
+  if (el) trackEvent(`/event/${el.dataset.event}`, el.dataset.event);
+});
+
+// gallery: only for projects with extra images, otherwise the single media as before
+let slides = [], slide = 0;
+const mediaBox = $('[data-dialog-media]');
+const thumbs = $('[data-dialog-thumbs]');
+const showSlide = n => {
+  if (!slides.length) return;
+  slide = (n + slides.length) % slides.length;
+  $('.slide', mediaBox).innerHTML = slides[slide];
+  [...thumbs.children].forEach((b, i) => b.setAttribute('aria-current', i === slide));
+};
+const showMedia = p => {
+  const main = media(p, `controls ${motion ? 'autoplay' : 'preload="none"'}`);
+  slides = [];
+  thumbs.hidden = !p.gallery?.length;
+  thumbs.innerHTML = '';
+  if (!p.gallery?.length) { mediaBox.innerHTML = main; return; }
+
+  slides = [main, ...p.gallery.map((src, i) => `<img src="${src}" alt="${p.title} ${i + 2}" decoding="async" data-cat="${p.cat}">`)];
+  mediaBox.innerHTML = `<div class="slide"></div>
+    <button type="button" class="slide-btn prev" data-step="-1" aria-label="Gambar sebelumnya">‹</button>
+    <button type="button" class="slide-btn next" data-step="1" aria-label="Gambar berikutnya">›</button>`;
+  thumbs.innerHTML = [p.img && poster(p), ...p.gallery].map((src, i) =>
+    `<button type="button" data-slide="${i}" aria-label="${t('Gambar')} ${i + 1}">${src ? `<img src="${src}" alt="" loading="lazy">` : i + 1}</button>`).join('');
+  showSlide(0);
+};
+const forward = () => root.dir === 'rtl' ? -1 : 1;
+mediaBox.addEventListener('click', e => {
+  const btn = e.target.closest('[data-step]');
+  if (btn) showSlide(slide + Number(btn.dataset.step));
+});
+thumbs.addEventListener('click', e => {
+  const btn = e.target.closest('[data-slide]');
+  if (btn) showSlide(Number(btn.dataset.slide));
+});
+dialog.addEventListener('keydown', e => {
+  if (e.target.tagName === 'VIDEO') return;   // arrows seek there
+  if (e.key === 'ArrowRight') showSlide(slide + forward());
+  if (e.key === 'ArrowLeft') showSlide(slide - forward());
+});
+let slideStart = null;
+mediaBox.addEventListener('pointerdown', e => { slideStart = e.clientX; });
+mediaBox.addEventListener('pointerup', e => {
+  const dx = e.clientX - slideStart;
+  if (slideStart !== null && Math.abs(dx) > 40) showSlide(slide + (dx < 0 ? forward() : -forward()));
+  slideStart = null;
+});
+
 const openProject = p => {
-  $('[data-dialog-media]').innerHTML = media(p, `controls ${motion ? 'autoplay' : ''}`);
+  showMedia(p);
   $('[data-dialog-title]').textContent = p.title;
   $('[data-dialog-tech]').textContent = p.tech;
   $('[data-dialog-desc]').textContent = p.desc;
@@ -162,9 +233,11 @@ const openProject = p => {
     const a = $(`[data-dialog-${name}]`);
     a.hidden = !href;
     if (href) a.href = href;
+    a.dataset.event = `${name === 'link' ? 'open' : name}/${p.id}`;
   });
 
   $('[data-dialog-copy] span').textContent = t('Salin link');
+  $('[data-dialog-copy]').dataset.event = `copy/${p.id}`;
   history.replaceState(null, '', `#project/${p.id}`);
   track();
   translate(dialog);
@@ -190,7 +263,8 @@ dialog.addEventListener('click', e => {
 });
 dialog.addEventListener('close', () => {
   if (dialog.open) return;   // the event can arrive late, after another project opened
-  $('[data-dialog-media]').innerHTML = '';
+  mediaBox.innerHTML = '';
+  slides = [];
   history.replaceState(null, '', `#${$('[data-page].active').dataset.page}`);
   counted = location.hash;
 });
@@ -243,6 +317,28 @@ skillList.addEventListener('click', e => {
 });
 
 
+/* ---------- experience and certificates (resume-data.js) ---------- */
+
+const fill = (name, list, template) => {
+  $(`[data-${name}]`).hidden = !list.length;
+  $(`[data-${name.replace(/s$/, '')}-list]`).innerHTML = list.map(template).join('');
+};
+fill('experience', EXPERIENCE, x => `
+  <li class="timeline-item">
+    <h4 class="h4 timeline-item-title notranslate">${x.place}</h4>
+    <span>${x.period}</span>
+    ${x.role ? `<p class="timeline-text">${x.role}</p>` : ''}
+    <p class="timeline-text">${x.summary}</p>
+    ${x.details.map(d => `<p class="timeline-text">${d}</p>`).join('')}
+  </li>`);
+fill('certificates', CERTIFICATES, c => `
+  <li class="timeline-item">
+    <h4 class="h4 timeline-item-title notranslate">${c.title}</h4>
+    <span>${[c.issuer, c.year].filter(Boolean).join(', ')}</span>
+    ${c.url ? `<a class="timeline-link" href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer">Lihat sertifikat</a>` : ''}
+  </li>`);
+
+
 /* ---------- filters, navigation ---------- */
 
 const select = $('[data-select]');
@@ -251,27 +347,64 @@ const filterBtns = $$('[data-filter-btn]');
 const search = $('[data-search]');
 let filter = 'all';
 
-// category buttons and the search box narrow the list together
+let view = 'all';
+const sortSelect = $('[data-sort]');
+const viewBtns = $$('[data-view]');
+
+const isPick = p => !p.archived && !!(p.featured || p.story);
+const when = p => Date.parse(p.updated) || (p.year ? Date.UTC(p.year, 0) : 0);
+const sorters = {
+  pick: (a, b) => isPick(b) - isPick(a) || !!b.video - !!a.video,
+  new: (a, b) => when(b) - when(a),
+  az: (a, b) => a.title.localeCompare(b.title),
+};
+const projectOf = item => projects[$('[data-project]', item).dataset.project];
+// move the cards themselves so keyboard order matches what is on screen
+const sortCards = () => [...projectList.children]
+  .sort((x, y) => {
+    const a = projectOf(x), b = projectOf(y);
+    return !!a.archived - !!b.archived || sorters[sortSelect.value](a, b);
+  })
+  .forEach(item => projectList.append(item));
+
+// category buttons, the search box and the view narrow the list together
 const applyFilter = () => {
   const q = search.value.trim().toLowerCase();
-  featured.hidden = filter !== 'all' || q !== '';
+  featured.hidden = filter !== 'all' || q !== '' || view === 'pick';
+  viewBtns.forEach(b => {
+    b.classList.toggle('active', b.dataset.view === view);
+    b.setAttribute('aria-pressed', b.dataset.view === view);
+  });
   $$('[data-filter-item]').forEach(item => {
-    const p = projects[$('[data-project]', item).dataset.project];
+    const p = projectOf(item);
     const text = `${p.title} ${p.tech} ${p.desc} ${t(p.desc)}`.toLowerCase();
-    item.classList.toggle('active', (filter === 'all' || p.cat === filter) && text.includes(q));
+    item.classList.toggle('active', (filter === 'all' || p.cat === filter) && (view === 'all' || isPick(p)) && text.includes(q));
   });
   $('[data-empty]').hidden = !!$('.project-item.active');
 };
-search.addEventListener('input', applyFilter);
+// searching or choosing a category always looks through every project
+search.addEventListener('input', () => { view = 'all'; applyFilter(); });
+sortSelect.addEventListener('change', sortCards);
+viewBtns.forEach(b => b.addEventListener('click', () => {
+  view = b.dataset.view;
+  if (view === 'pick') { search.value = ''; setFilter('all', true); }
+  else applyFilter();
+}));
 
-const setFilter = value => {
+const setFilter = (value, keepView) => {
   filter = value;
-  filterBtns.forEach(b => b.classList.toggle('active', b.dataset.filterBtn === value));
+  if (!keepView) view = 'all';
+  filterBtns.forEach(b => {
+    b.classList.toggle('active', b.dataset.filterBtn === value);
+    b.setAttribute('aria-pressed', b.dataset.filterBtn === value);
+  });
   $('[data-select-value]').textContent = $(`[data-select-item="${value}"]`).textContent;
   applyFilter();
 };
+sortCards();
 
-select.addEventListener('click', () => select.classList.toggle('active'));
+select.setAttribute('aria-expanded', 'false');
+select.addEventListener('click', () => select.setAttribute('aria-expanded', select.classList.toggle('active')));
 $$('[data-select-item]').forEach(btn => btn.addEventListener('click', () => {
   select.classList.remove('active');
   setFilter(btn.dataset.selectItem);
@@ -283,7 +416,11 @@ const pages = $$('[data-page]');
 
 const showPage = name => {
   pages.forEach(page => page.classList.toggle('active', page.dataset.page === name));
-  navLinks.forEach(l => l.classList.toggle('active', l.dataset.navLink === name));
+  navLinks.forEach(l => {
+    l.classList.toggle('active', l.dataset.navLink === name);
+    if (l.dataset.navLink === name) l.setAttribute('aria-current', 'page');
+    else l.removeAttribute('aria-current');
+  });
   window.scrollTo(0, 0);
   if (name === 'contact') document.dispatchEvent(new Event('contact-open'));
 };
@@ -340,74 +477,107 @@ updatePreview();
 
 form.addEventListener('submit', e => {
   e.preventDefault();
+  trackEvent('/event/whatsapp', 'whatsapp');
   window.open(`https://wa.me/6282275894842?text=${encodeURIComponent(waText())}`, '_blank', 'noopener');
 });
 
 
-/* ---------- location: click the map, the address goes into the message ---------- */
+/* ---------- location: own position or a click on the map goes into the message ---------- */
 
-if (window.L) {
-  const box = $('[data-map]');
-  const status = $('[data-loc-status]');
-  const clear = $('[data-loc-clear]');
-  const map = L.map(box, { scrollWheelZoom: false }).setView([-2.5, 118], 4);
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-  }).addTo(map);
-  // the map is created while its page is hidden, so measure again when it shows
-  new ResizeObserver(() => map.invalidateSize()).observe(box);
+// Leaflet loads only when Kontak is opened, so the rest of the site never waits for unpkg
+let leafletLoading;
+const loadLeaflet = () => leafletLoading ||= new Promise((resolve, reject) => {
+  const url = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet';
+  const css = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: `${url}.css`, crossOrigin: '', integrity: 'sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=' });
+  const js = Object.assign(document.createElement('script'), { src: `${url}.js`, crossOrigin: '', integrity: 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=' });
+  const fail = () => { css.remove(); js.remove(); leafletLoading = null; reject(new Error('leaflet')); };
+  js.onload = () => { clearTimeout(timer); resolve(); };
+  js.onerror = () => { clearTimeout(timer); fail(); };
+  const timer = setTimeout(fail, 12000);
+  document.head.append(css, js);
+});
 
-  const marker = L.circleMarker([0, 0], { radius: 9, color: '#e0a800', fillOpacity: 0.6 });
-  let request = 0;   // only the latest click may answer
+const mapBox = $('[data-map]');
+const locStatus = $('[data-loc-status]');
+const locClear = $('[data-loc-clear]');
+let map, marker, point, mapStarted;
+let request = 0;   // only the latest choice may answer
 
-  const setPlace = (text, note) => {
-    place = text;
-    status.textContent = note;
-    clear.hidden = !text;
-    updatePreview();
-  };
+const showPoint = zoom => {
+  if (!map || !point) return;
+  marker.setLatLng(point).addTo(map);
+  map.flyTo(point, zoom, { animate: motion });
+};
 
-  const pick = async (latlng, zoom) => {
-    const { lat, lng } = latlng.wrap();
-    const id = ++request;
-    marker.setLatLng(latlng).addTo(map);
-    map.flyTo(latlng, zoom, { animate: motion });
-    setPlace('', t('Mencari alamat…'));
+const setPlace = (text, note) => {
+  place = text;
+  locStatus.textContent = note;
+  locClear.hidden = !text;
+  updatePreview();
+};
 
-    const link = `https://maps.google.com/?q=${lat.toFixed(5)},${lng.toFixed(5)}`;
-    let names = [];
-    try {
-      // OpenStreetMap answers with place names in the visitor's language
-      const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=14&lat=${lat}&lon=${lng}&accept-language=${lang === 'zh' ? 'zh-CN' : lang}`);
-      const a = (await res.json()).address || {};
-      names = [...new Set(['country', 'state', 'county', 'city', 'town', 'municipality', 'city_district', 'suburb', 'village', 'neighbourhood'].map(k => a[k]).filter(Boolean))];
-    } catch { /* offline or rate limited: the map link alone still works */ }
-    if (id !== request) return;
-    const address = names.join(', ');
-    setPlace(address ? `${address}\n${link}` : link, address || t('Alamat tidak ditemukan, hanya titik peta yang disertakan.'));
-  };
+const pick = async (lat, lng, zoom) => {
+  const id = ++request;
+  point = [lat, lng];
+  showPoint(zoom);
+  setPlace('', t('Mencari alamat…'));
 
-  map.on('click', e => pick(e.latlng, Math.max(map.getZoom(), 11)));
+  const link = `https://maps.google.com/?q=${lat.toFixed(5)},${lng.toFixed(5)}`;
+  let names = [];
+  try {
+    // OpenStreetMap answers with place names in the visitor's language
+    const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=14&lat=${lat}&lon=${lng}&accept-language=${lang === 'zh' ? 'zh-CN' : lang}`, { signal: AbortSignal.timeout?.(8000) });
+    const a = (await res.json()).address || {};
+    names = [...new Set(['country', 'state', 'county', 'city', 'town', 'municipality', 'city_district', 'suburb', 'village', 'neighbourhood'].map(k => a[k]).filter(Boolean))];
+  } catch { /* offline or rate limited: the map link alone still works */ }
+  if (id !== request) return;
+  const address = names.join(', ');
+  setPlace(address ? `${address}\n${link}` : link, address || t('Alamat tidak ditemukan, hanya titik peta yang disertakan.'));
+};
 
-  // the browser's own position; a click on the map in the meantime wins
-  const locate = () => {
-    const before = request;
-    status.textContent = t('Mencari lokasimu…');
-    navigator.geolocation?.getCurrentPosition(
-      ({ coords }) => { if (request === before) pick(L.latLng(coords.latitude, coords.longitude), 15); },
-      () => { if (request === before) status.textContent = t('Izin lokasi ditolak atau tidak tersedia. Klik peta untuk memilih sendiri.'); },
-      { timeout: 10000, maximumAge: 60000 });
-    if (!navigator.geolocation) status.textContent = t('Izin lokasi ditolak atau tidak tersedia. Klik peta untuk memilih sendiri.');
-  };
-  $('[data-loc-here]').addEventListener('click', locate);
-  document.addEventListener('contact-open', locate, { once: true });
-
-  clear.addEventListener('click', () => {
-    request++;
-    marker.remove();
-    setPlace('', '');
+const initMap = () => {
+  if (mapStarted) return;
+  mapStarted = true;
+  loadLeaflet().then(() => {
+    mapBox.textContent = '';
+    map = L.map(mapBox, { scrollWheelZoom: false }).setView([-2.5, 118], 4);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    }).addTo(map);
+    marker = L.circleMarker([0, 0], { radius: 9, color: '#e0a800', fillOpacity: 0.6 });
+    // the page can be hidden while the map is built, so measure again when it shows
+    new ResizeObserver(() => map.invalidateSize()).observe(mapBox);
+    map.on('click', e => {
+      const { lat, lng } = e.latlng.wrap();
+      pick(lat, lng, Math.max(map.getZoom(), 11));
+    });
+    showPoint(15);
+  }).catch(() => {
+    mapStarted = false;   // try again the next time Kontak opens
+    mapBox.textContent = t('Peta gagal dimuat. Pesan tetap bisa dikirim.');
   });
-}
+};
+
+// the browser's own position; a choice made in the meantime wins
+const locate = () => {
+  const before = request;
+  const denied = () => { if (request === before) locStatus.textContent = t('Izin lokasi ditolak atau tidak tersedia. Klik peta untuk memilih sendiri.'); };
+  if (!navigator.geolocation) return denied();
+  locStatus.textContent = t('Mencari lokasimu…');
+  navigator.geolocation.getCurrentPosition(
+    ({ coords }) => { if (request === before) pick(coords.latitude, coords.longitude, 15); },
+    denied, { timeout: 10000, maximumAge: 60000 });
+};
+$('[data-loc-here]').addEventListener('click', locate);
+document.addEventListener('contact-open', locate, { once: true });
+document.addEventListener('contact-open', initMap);
+
+locClear.addEventListener('click', () => {
+  request++;
+  point = null;
+  marker?.remove();
+  setPlace('', '');
+});
 
 
 /* ---------- photo popup, Esc and outside click ---------- */
@@ -420,12 +590,20 @@ const closePopup = () => {
   popupImage.style.display = 'none';
 };
 
-$$('[data-zoom]').forEach(img => img.addEventListener('click', () => {
-  popupImage.src = img.src;
-  popupImage.alt = img.alt;
-  popupImage.style.display = 'block';
-  popup.style.display = 'block';
-}));
+$$('[data-zoom]').forEach(img => {
+  const open = () => {
+    popupImage.src = img.src;
+    popupImage.alt = img.alt;
+    popupImage.style.display = 'block';
+    popup.style.display = 'block';
+  };
+  img.tabIndex = 0;
+  img.setAttribute('role', 'button');
+  img.addEventListener('click', open);
+  img.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+  });
+});
 popup.addEventListener('click', closePopup);
 
 document.addEventListener('keydown', e => {
@@ -458,8 +636,6 @@ route();
 
 /* ---------- GitHub: new repos tagged "portfolio" appear by themselves ---------- */
 
-const escapeHtml = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
-
 const fromRepo = r => {
   const releases = r.name.endsWith('-rilis') || r.topics.includes('apk');
   return {
@@ -468,25 +644,42 @@ const fromRepo = r => {
     tech: r.language || 'GitHub', desc: r.description || '', updated: r.pushed_at,
     img: `https://opengraph.githubassets.com/1/rynnn10/${r.name}`,
     apk: releases && `${r.html_url}/releases/latest`,
-    link: !releases && (r.homepage || (r.has_pages ? `https://rynnn10.github.io/${r.name}/` : r.html_url)),
+    link: !releases && ((/^https?:\/\//.test(r.homepage) && r.homepage) || (r.has_pages ? `https://rynnn10.github.io/${r.name}/` : r.html_url)),
   };
 };
 
-fetch('https://api.github.com/users/rynnn10/repos?per_page=100&sort=pushed')
-  .then(res => res.ok ? res.json() : Promise.reject(res.status))
-  .then(repos => {
-    repos.forEach(r => PROJECTS.filter(p => p.repo === r.name).forEach(p => { p.updated = r.pushed_at; }));
-    const known = new Set(PROJECTS.map(p => p.repo));
-    const added = repos.filter(r => r.topics.includes('portfolio') && !known.has(r.name)).map(fromRepo);
-    if (!added.length) return;
-    const html = added.map(p => { PROJECTS.push(p); return card(p, projects.push(p) - 1); }).join('');
-    projectList.insertAdjacentHTML('afterbegin', html);
+// cached for 2 hours: the API allows only 60 requests an hour per visitor
+const loadRepos = async () => {
+  let cache;
+  try { cache = JSON.parse(localStorage.getItem('gh-repos')); } catch { /* none */ }
+  if (cache && Date.now() - cache.at < 2 * 3600e3) return cache.repos;
+  try {
+    const res = await fetch('https://api.github.com/users/rynnn10/repos?per_page=100&sort=pushed');
+    if (!res.ok) throw new Error(res.status);
+    const repos = (await res.json()).map(({ name, description, language, topics, homepage, has_pages, html_url, pushed_at }) =>
+      ({ name, description, language, topics, homepage, has_pages, html_url, pushed_at }));
+    try { localStorage.setItem('gh-repos', JSON.stringify({ at: Date.now(), repos })); } catch { /* storage full or blocked */ }
+    return repos;
+  } catch {
+    return cache?.repos || [];   // old cache beats nothing; otherwise only projects.js
+  }
+};
+
+loadRepos().then(repos => {
+  repos.forEach(r => PROJECTS.filter(p => p.repo === r.name).forEach(p => { p.updated = r.pushed_at; }));
+  const known = new Set(PROJECTS.map(p => p.repo));
+  const added = repos.filter(r => r.topics.includes('portfolio') && !known.has(r.name)).map(fromRepo);
+  if (added.length) {
+    projectList.insertAdjacentHTML('afterbegin', added.map(p => { PROJECTS.push(p); return card(p, projects.push(p) - 1); }).join(''));
     renderNumbers();
-    setFilter($('[data-filter-btn].active').dataset.filterBtn);
+  }
+  sortCards();   // "Terbaru" uses the dates that just arrived
+  applyFilter();
+  if (added.length) {
     translate($('.projects'));
     if (!dialog.open && location.hash.includes('/')) route();   // a shared link to a new project
-  })
-  .catch(() => { /* offline or rate limited: the built-in list stays */ });
+  }
+});
 
 
 /* ---------- animations ---------- */
@@ -600,4 +793,11 @@ if (motion) {
     }
     requestAnimationFrame(animate);
   })();
+}
+
+
+/* ---------- offline support ---------- */
+
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || ['localhost', '127.0.0.1'].includes(location.hostname))) {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
 }

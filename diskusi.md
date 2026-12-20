@@ -213,3 +213,22 @@ Belum ada tes otomatis di repo. Pemeriksaan manual sebelum push: lima halaman te
 3. Apakah 34 project terlalu banyak untuk perekrut? Apa yang sebaiknya disembunyikan atau diarsipkan?
 4. Salinan game di `projects/` tetap di repo ini, atau tiap game di repo sendiri dan cukup ditautkan?
 5. Perlukah backend untuk pesan masuk, atau WhatsApp sudah cukup?
+
+## 11. Pembaruan: performa, kurasi, SEO, PWA
+
+Bagian ini menggantikan keterangan lama di atas bila berbeda.
+
+- **Peta**: Leaflet baru dimuat saat tab Kontak dibuka; form WhatsApp tetap jalan bila gagal.
+- **GitHub API**: hasil disimpan di `localStorage` (`gh-repos`) selama 2 jam; bila gagal memakai cache lama.
+- **Project**: tampilan Semua/Pilihan, urutan Unggulan/Terbaru/A–Z. Field opsional `featured`, `archived`, `year`, `gallery`.
+- **Resume**: data Pengalaman dan Sertifikat di `assets/js/resume-data.js`.
+- **Analitik**: event `/event/{play,open,apk,copy}/<id>`, `/event/cv`, `/event/whatsapp`.
+- **SEO**: `node scripts/generate-seo.mjs` membuat `p/<id>/` dan `sitemap.xml` (otomatis lewat `.github/workflows/seo.yml`).
+- **PWA**: `manifest.webmanifest` dan `sw.js`. Naikkan nama `CACHE` di `sw.js` bila ingin membuang cache lama.
+- **Cek sebelum push**: `node scripts/check-site.mjs`.
+
+Render ulang gambar pratinjau sosial (Git Bash, dari folder utama):
+
+```sh
+"/c/Program Files/Google/Chrome/Application/chrome.exe" --headless --disable-gpu --hide-scrollbars --window-size=1200,630 --screenshot="$(cygpath -w "$PWD/assets/images/og-cover.png")" "file:///$(cygpath -m "$PWD/assets/images/og-cover.svg")"
+```
