@@ -24,12 +24,14 @@ Dokumen untuk berdiskusi dengan web developer lain: apa isi web ini, cara kerjan
 index.html              seluruh halaman (satu file, 5 bagian)
 offline.html            halaman saat koneksi putus
 sw.js, manifest.webmanifest   PWA: bisa dipasang dan dibuka offline
-assets/css/style.css    semua gaya
+assets/css/style.css    semua gaya halaman utama
+assets/css/accent.css   4 palet aksen, dipakai halaman utama dan p/
 assets/js/projects.js   data project (satu array)
 assets/js/resume-data.js      data Pengalaman dan Sertifikat
 assets/js/script.js     logika utama: pengaturan, project, navigasi
 assets/js/contact.js    halaman Kontak (WhatsApp, peta)
 assets/js/journey.js    lightbox foto dan aktivitas GitHub
+assets/js/palette.js    Command Palette (Ctrl+K) dan daftar pintasan (?)
 assets/js/i18n.js       terjemahan
 assets/images/          foto, ikon (icons.svg: sprite Ionicons, MIT), gambar project, og-cover (pratinjau sosial)
 assets/videos/          video pendek project (<id>.mp4)
@@ -46,7 +48,7 @@ join/ , .well-known/    halaman undangan room UCard dan verifikasi app link Andr
 .nojekyll               mematikan Jekyll supaya folder .well-known ikut terbit
 ```
 
-Urutan script di `index.html`: `i18n.js`, GoatCounter, `projects.js`, `resume-data.js`, `script.js`, `contact.js`, `journey.js` (skrip klasik berbagi satu scope; `check-site.mjs` menolak nama yang dideklarasikan dua kali). Leaflet tidak ada di urutan itu: dimuat oleh `contact.js` saat tab Kontak dibuka.
+Urutan script di `index.html`: `i18n.js`, GoatCounter, `projects.js`, `resume-data.js`, `script.js`, `contact.js`, `journey.js`, `palette.js` (skrip klasik berbagi satu scope; `check-site.mjs` menolak nama yang dideklarasikan dua kali). Leaflet tidak ada di urutan itu: dimuat oleh `contact.js` saat tab Kontak dibuka.
 
 ## 3. Layanan luar
 
@@ -81,11 +83,22 @@ Tambahan: `?lang=id|en|ar|zh|ja` memilih bahasa untuk kunjungan itu saja (tidak 
 
 ## 5. Fitur
 
+### Desain dan navigasi
+- **Token desain** di `:root` `style.css` (aksen, tipografi `clamp()`, radius, garis kaca). Empat palet aksen (Emas, Zamrud, Biru, Koral) di `accent.css`; `check-site.mjs` memeriksa kontrasnya (WCAG AA) untuk tema gelap dan terang.
+- **Navigasi:** pil mengambang dengan penanda bergeser di layar lebar; dock bawah berikon di HP (≤ 768px, memakai `safe-area-inset-bottom`). Tombol kaca pembesar membuka Command Palette.
+- **View Transitions** saat pindah tab, menyaring, membuka/menutup dialog, dan ganti tema (`runViewTransition`); mati bila animasi dimatikan atau browser tidak mendukung.
+- Garis progres gulir, tombol kembali ke atas, dan notifikasi bertumpuk.
+
+### Command Palette, pintasan, dan favorit
+- `Ctrl+K` / `⌘K`: pindah tab, katalog `p/`, cari 34 project, tema, palet, animasi, bahasa, Unduh CV, Salin Email, daftar favorit. Panah, Enter, Escape.
+- `?` menampilkan daftar pintasan.
+- **Favorit:** tombol bookmark di kartu dan dialog, chip "Favorit (N)", disimpan di `localStorage['favorites']`. Di Kontak, daftar favorit bisa disisipkan ke draf pesan.
+
 ### 5.1 Sidebar
 Foto (bisa diperbesar), nama beranimasi, teks mengetik (Programmer, Game Developer, IoT Maker, Web Developer), email (dengan tombol Salin Email dan notifikasi), lokasi, link GitHub, Instagram, YouTube, Facebook. Di HP, detailnya dilipat.
 
 ### 5.2 Tentang
-Perkenalan; tombol Lihat Project, Hubungi Saya, Unduh CV; tiga angka (jumlah project, bisa dicoba, video) yang dihitung dari data; empat kartu bidang yang langsung menyaring project; kutipan tokoh yang bisa digeser (jari atau mouse), punya titik navigasi, dan berganti otomatis tiap 6 detik.
+Susunan Bento: kartu perkenalan dengan tombol Lihat Project, Hubungi Saya, Unduh CV; tiga angka (jumlah project, bisa dicoba, video) yang dihitung dari data dan menghitung naik sekali; strip Karya Pilihan (`featured` atau `story`); empat kartu bidang yang langsung menyaring project; kutipan tokoh yang bisa digeser (`scroll-snap`), punya titik navigasi, dan berganti otomatis tiap 6 detik.
 
 ### 5.3 Resume
 Pendidikan, prestasi, Unduh CV, keahlian, Pengalaman, dan Sertifikat (dari `resume-data.js`; bagian Sertifikat tersembunyi selama kosong). Klik nama project untuk membuka detailnya, klik nama keahlian untuk menyaring daftar project. Angka keahlian **tidak diketik manual**: `renderNumbers()` mencocokkan teks `tech` tiap project dengan pola (misalnya `/ESP|WeMos/`), lalu menampilkan jumlah dan nama project sebagai bukti.
@@ -96,6 +109,8 @@ Pendidikan, prestasi, Unduh CV, keahlian, Pengalaman, dan Sertifikat (dari `resu
 - **Cari:** nama, teknologi, dan deskripsi (termasuk terjemahannya). Tombol `/` langsung ke kotak cari. Ada jumlah hasil dan tombol Reset Filter.
 - **Kategori:** Semua, Game, Aplikasi, Web, IoT. Berlaku bersama kotak cari.
 - **Tombol langsung di bawah kartu:** Coba (main di browser), Buka (web live), Unduh APK.
+- **Bentuk daftar:** Kisi atau Ringkas. **Chip cepat:** Bisa dicoba, Ada APK, Ada Video, Preview IoT, Favorit, dan 6 teknologi terbanyak (dihitung dari `tech`); bisa digabung dengan kategori dan pencarian.
+- **Dialog:** dua kolom di desktop, lembar bawah di HP; tombol ‹ Project › mengikuti daftar yang tampil; panah kiri/kanan mengganti gambar (Shift untuk project); tombol zoom.
 - **Detail (dialog):** media (galeri bila ada `gallery`), teknologi, deskripsi, badge perangkat, blok `specs`, Project terkait (maksimal 3, kategori sama), tanggal diperbarui, tombol aksi, Bagikan (bila browser mendukung Web Share), Salin link.
 - **Video:** hanya diputar saat terlihat di layar. Kalau animasi dimatikan atau browser dalam mode hemat data (`saveData`), tidak diputar sendiri.
 - **Tanpa gambar:** project baru tanpa `img` mendapat ilustrasi sesuai kategori.
@@ -114,7 +129,7 @@ Semua project IoT ditandai `previewOnly: true`: ada badge **Preview Saja** dan c
 Lini masa (teks tetap di `index.html`, disusun dari riwayat upload GitHub), **Aktivitas GitHub Terbaru** (maksimal 6 repo milik project di situs ini, dari cache `gh-repos`; tersembunyi bila kosong; project pratinjau tanpa tautan Kode), dan galeri foto dengan lightbox: panah, geser, Escape.
 
 ### 5.6 Kontak
-Form: nama, topik, lokasi (opsional), templat pesan cepat, pesan, dan pratinjau. Templat tidak menimpa ketikan tanpa konfirmasi. Tombol **Kirim** membuka WhatsApp dengan teks siap kirim; pengunjung yang menekan kirim. Tidak ada data yang disimpan di web ini.
+Dua kolom di desktop. Form: nama, topik, lokasi (opsional), templat pesan cepat, pesan, pratinjau, indikator kesiapan, dan tombol **Salin Pesan**. Templat tidak menimpa ketikan tanpa konfirmasi. Tombol **Kirim** membuka WhatsApp dengan teks siap kirim; pengunjung yang menekan kirim. Tidak ada data yang disimpan di web ini.
 
 Format pesan:
 ```
@@ -135,7 +150,7 @@ Lokasi:
 - Geolocation hanya jalan di HTTPS atau localhost.
 
 ### 5.7 Pengaturan (tombol ⚙)
-Tema gelap/terang, animasi aktif/mati, dan bahasa. Disimpan di `localStorage['settings']`. Kalau belum diatur, mengikuti pengaturan sistem (`prefers-color-scheme`, `prefers-reduced-motion`). Script kecil di `<head>` menerapkannya sebelum halaman digambar supaya tidak berkedip.
+Tema gelap/terang, warna aksen, animasi aktif/mati, dan bahasa. Disimpan di `localStorage['settings']`. Kalau belum diatur, mengikuti pengaturan sistem (`prefers-color-scheme`, `prefers-reduced-motion`). Script kecil di `<head>` menerapkannya sebelum halaman digambar supaya tidak berkedip.
 
 ### 5.8 Bahasa
 Indonesia (teks asli), English, العربية (kanan ke kiri), 中文, 日本語. Terjemahan ditulis tangan di `i18n.js`, satu baris per kalimat:
@@ -147,7 +162,7 @@ Indonesia (teks asli), English, العربية (kanan ke kiri), 中文, 日本�
 `translate()` menelusuri teks di halaman dan menukar yang cocok persis. Teks baru tanpa baris di sini tampil dalam bahasa Indonesia. Terjemahan belum diperiksa penutur asli.
 
 ### 5.9 Animasi
-Partikel di latar (canvas), elemen muncul saat digulir (IntersectionObserver), kartu miring 3D dengan cahaya mengikuti kursor, teks mengetik, nama berkedip. Semua kecuali nama mati kalau animasi dimatikan.
+Partikel di latar (canvas), elemen muncul saat digulir (IntersectionObserver), kartu miring 3D dengan cahaya mengikuti kursor, teks mengetik, gradien tipis pada nama. Semua gerak mati kalau animasi dimatikan.
 
 ### 5.10 Cetak dan pintasan aplikasi
 Mencetak halaman (misalnya Resume) menyembunyikan partikel, navigasi, tombol, video, dan peta, dengan teks hitam di kertas putih. Kalau dipasang sebagai aplikasi, ikonnya punya pintasan Project, Resume, dan Kontak.
@@ -220,7 +235,7 @@ Mencetak ulang CV setelah mengubah `assets/cv/cv.html` (Git Bash, dari folder ut
   --print-to-pdf="$(cygpath -w "$PWD/assets/CV-Riyan.pdf")" "file:///$(cygpath -m "$PWD/assets/cv/cv.html")"
 ```
 
-Tes browser otomatis: `node scripts/smoke-test.mjs` (butuh Node 22+ dan Chrome; lokasi lain lewat `CHROME`), beberapa menit, semua layanan luar diblokir. Tes dibagi tiga kelompok paralel (`situs`, `rtl`, `halaman`; bisa dijalankan satu per satu lewat argumen) dan mencakup katalog, pratinjau IoT tanpa koneksi luar, Project terkait, Salin Email, dan Bagikan. Workflow `smoke.yml` menjalankannya di GitHub.
+Tes browser otomatis: `node scripts/smoke-test.mjs` (butuh Node 22+ dan Chrome; lokasi lain lewat `CHROME`), beberapa menit, semua layanan luar diblokir. Tes dibagi tiga kelompok paralel (`situs`, `rtl`, `halaman`; bisa dijalankan satu per satu lewat argumen) dan mencakup katalog, pratinjau IoT tanpa koneksi luar, Project terkait, Salin Email, Bagikan, palet dan tema tersimpan, Command Palette, Kisi/Ringkas, chip, favorit, Salin Pesan, tombol project sebelumnya/berikutnya, dan tampilan 375px (LTR dan RTL) termasuk dock. Workflow `smoke.yml` menjalankannya di GitHub.
 
 `node scripts/check-site.mjs --todo` mencetak daftar kekurangan konten menurut prioritas. Peta, GitHub API, dan perilaku di HP nyata tetap harus dicek manual.
 

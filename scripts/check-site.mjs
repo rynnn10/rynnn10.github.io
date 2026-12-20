@@ -253,6 +253,12 @@ for (const f of tracked.filter(f => /^projects\/[^/]+\/index\.html$/.test(f))) {
   if (!/<meta[^>]+name=["']viewport["']/i.test(read(f))) warnings.push(`${f}: tidak punya meta viewport`);
 }
 
+// every icon that is asked for exists in the sprite
+const symbols = new Set([...read('assets/images/icons.svg').matchAll(/<symbol id="([\w-]+)"/g)].map(m => m[1]));
+for (const file of tracked.filter(f => /^(index|offline)\.html$|^assets\/js\/.+\.js$|^(en\/)?p\/.+\.html$/.test(f))) {
+  for (const [, name] of read(file).matchAll(/icons\.svg#([\w-]+)/g)) if (!symbols.has(name)) errors.push(`${file}: ikon tidak ada di sprite: ${name}`);
+}
+
 console.log(`info: ${titles} judul project tidak diterjemahkan (nama produk)`);
 for (const w of warnings) console.log(`peringatan  ${w}`);
 for (const e of errors) console.log(`SALAH       ${e}`);

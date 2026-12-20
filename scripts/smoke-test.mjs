@@ -134,17 +134,68 @@ await js(`document.querySelector('[data-template="job"]').click()`);
 check('pratinjau WhatsApp dan templat tanpa layanan luar', await js(`/magang/.test(document.querySelector('[data-preview]').textContent)`));
 check('peta gagal dengan pesan yang jelas', await until(`document.querySelector('[data-map]').textContent.includes('Peta gagal dimuat')`));
 
+const press = async (key, windowsVirtualKeyCode, modifiers = 0) => {
+  await send('Input.dispatchKeyEvent', { type: 'keyDown', key, windowsVirtualKeyCode, modifiers, ...(key === 'Enter' ? { text: '\r' } : {}) });
+  await send('Input.dispatchKeyEvent', { type: 'keyUp', key, windowsVirtualKeyCode, modifiers });
+};
+const settings = () => js(`JSON.parse(localStorage.getItem('settings') || '{}')`);
+const panen = PROJECTS.find(p => p.id === 'panen');
+
+errors.length = 0;
+await open('');
+await js(`document.querySelector('[data-accent-btn="blue"]').click(); document.querySelector('[data-theme-btn="light"]').click()`);
+const saved = await settings();
+check('palet aksen dan tema tersimpan', saved.accent === 'blue' && saved.theme === 'light' && await js(`document.documentElement.dataset.accent === 'blue'`), saved);
+
+await press('k', 75, 2);
+check('Ctrl+K membuka Command Palette', await until(`document.querySelector('#palette').open`, 3000));
+await send('Input.insertText', { text: panen.title });
+check('Command Palette menemukan project', await js(`document.querySelector('[data-palette-list] li span')?.textContent === ${JSON.stringify(panen.title)}`));
+await press('Escape', 27);
+check('Esc menutup Command Palette', await until(`!document.querySelector('#palette').open`, 3000));
+await press('k', 75, 2);
+await send('Input.insertText', { text: panen.title });
+await press('Enter', 13);
+check('Enter membuka project dari Command Palette', await until(`location.hash === '#project/panen' && document.querySelector('[data-project-dialog]').open`, 5000));
+await js(`document.querySelector('[data-step-project="1"]').click()`);
+check('tombol Project berikutnya', await until(`location.hash !== '#project/panen' && document.querySelector('[data-project-dialog]').open`, 3000));
+await js(`document.querySelector('[data-step-project="-1"]').click()`);
+check('tombol Project sebelumnya', await until(`location.hash === '#project/panen'`, 3000));
+await js(`document.querySelector('[data-dialog-fav]').click(); document.querySelector('[data-dialog-close]').click()`);
+
+await open('#project');
+await js(`document.querySelector('[data-layout="list"]').click()`);
+check('tampilan Ringkas', await js(`document.querySelector('[data-project-list]').classList.contains('list') && document.querySelector('[data-featured]').hidden`));
+await js(`document.querySelector('[data-layout="grid"]').click()`);
+check('tampilan Kisi', await js(`!document.querySelector('[data-project-list]').classList.contains('list')`));
+await js(`document.querySelector('[data-chip="apk"]').click()`);
+check('chip Ada APK', await visible() === PROJECTS.filter(p => p.apk).length, await visible());
+await js(`document.querySelector('[data-chip="apk"]').click(); document.querySelector('[data-chip="fav"]').click()`);
+check('favorit tersimpan dan tersaring', await visible() === 1 && await js(`localStorage.getItem('favorites') === '["panen"]'`), await visible());
+
+await open('#contact');
+await js(`(f => { f.elements.fullname.value = 'Uji'; f.elements.message.value = 'Halo'; })(document.querySelector('#contact-form')); document.querySelector('[data-insert-fav]').click()`);
+check('sisipkan favorit ke pesan', await js(`(m => m.startsWith('Halo') && m.includes('p/panen/'))(document.querySelector('[name=message]').value)`));
+await js(`Object.defineProperty(navigator, 'clipboard', { value: { writeText: async text => { window.copied = text; } }, configurable: true }); document.querySelector('[data-copy-wa]').click()`);
+check('Salin Pesan', await until(`/Halo/.test(window.copied) && document.querySelector('[data-toast]').textContent === 'Pesan disalin'`, 3000));
+check('fitur baru tanpa error', !errors.length, errors);
+
 } else if (PART === 'rtl') {
 await size(375, 740, true);
 await open('');
-for (const theme of ['dark', 'light']) {
-  await js(`localStorage.setItem('settings', JSON.stringify({ theme: '${theme}', motion: 'off' }))`);
-  const overflow = [];
-  for (const tab of ['about', 'resume', 'project', 'journey', 'contact']) {
-    await open(`?lang=ar#${tab}`);
-    overflow.push(await js(`document.documentElement.scrollWidth - innerWidth`));
+for (const [lang, dir] of [['id', 'ltr'], ['ar', 'rtl']]) {
+  for (const theme of ['dark', 'light']) {
+    await js(`localStorage.setItem('settings', JSON.stringify({ theme: '${theme}', motion: 'off' }))`);
+    const overflow = [];
+    let dock = true;
+    for (const tab of ['about', 'resume', 'project', 'journey', 'contact']) {
+      await open(`?lang=${lang}#${tab}`);
+      overflow.push(await js(`document.documentElement.scrollWidth - innerWidth`));
+      // the dock stays inside the screen, at the bottom
+      dock &&= await js(`[...document.querySelectorAll('.navbar-link')].every(b => (r => r.left >= -1 && r.right <= innerWidth + 1 && r.bottom <= innerHeight + 1 && r.top > innerHeight - 90)(b.getBoundingClientRect()))`);
+    }
+    check(`?lang=${lang} 375px tema ${theme}: ${dir}, tanpa meluber, dock utuh`, dock && await js(`(document.documentElement.dir || 'ltr') === '${dir}' && document.documentElement.dataset.theme === '${theme}'`) && overflow.every(o => o <= 4), { overflow, dock });
   }
-  check(`?lang=ar 375px tema ${theme}: rtl, tanpa meluber`, await js(`document.documentElement.dir === 'rtl' && document.documentElement.dataset.theme === '${theme}'`) && overflow.every(o => o <= 4), overflow);
 }
 
 } else {
