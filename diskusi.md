@@ -89,6 +89,20 @@ Tambahan: `?lang=id|en|ar|zh|ja` memilih bahasa untuk kunjungan itu saja (tidak 
 - **View Transitions** saat pindah tab, menyaring, membuka/menutup dialog, dan ganti tema (`runViewTransition`); mati bila animasi dimatikan atau browser tidak mendukung.
 - Garis progres gulir, tombol kembali ke atas, dan notifikasi bertumpuk.
 
+### Mode HP
+- **Top bar** tipis (avatar, Cari, Pengaturan) yang menyingkir saat gulir turun; dock bawah lima tab.
+- **Pengaturan** menjadi lembar bawah, dengan tombol **Pasang Aplikasi** (bila browser mendukung) atau petunjuk untuk iPhone.
+- **Filter project** dalam lembar (tombol Filter (N)), saringan aktif berupa pil yang bisa dihapus.
+- **Dialog project** bisa ditarik ke bawah lewat garis di atasnya untuk ditutup.
+- Kartu menyesuaikan lebar kolomnya (`@container`); dialog dan lembar memakai `@starting-style`.
+- Peta di Kontak terkunci dulu supaya halaman bisa digulir; halaman `p/<id>/` punya bar aksi menempel di bawah.
+- Project berlabel `device` desktop/keyboard tanpa mobile menampilkan peringatan sebelum dibuka di HP (saat ini belum ada project berlabel begitu).
+
+### Berbagi dan riwayat
+- `#project?cat=iot&q=…&view=featured&fav=1&chip=apk,video` membuka daftar yang sudah tersaring; tombol **Salin link filter** membuatnya.
+- **Salin daftar favorit** (dan Bagikan bila didukung) saat saringan Favorit aktif.
+- Lima project terakhir (`localStorage['recent-projects']`) muncul di atas Command Palette.
+
 ### Command Palette, pintasan, dan favorit
 - `Ctrl+K` / `⌘K`: pindah tab, katalog `p/`, cari 34 project, tema, palet, animasi, bahasa, Unduh CV, Salin Email, daftar favorit. Panah, Enter, Escape.
 - `?` menampilkan daftar pintasan.
@@ -235,7 +249,7 @@ Mencetak ulang CV setelah mengubah `assets/cv/cv.html` (Git Bash, dari folder ut
   --print-to-pdf="$(cygpath -w "$PWD/assets/CV-Riyan.pdf")" "file:///$(cygpath -m "$PWD/assets/cv/cv.html")"
 ```
 
-Tes browser otomatis: `node scripts/smoke-test.mjs` (butuh Node 22+ dan Chrome; lokasi lain lewat `CHROME`), beberapa menit, semua layanan luar diblokir. Tes dibagi tiga kelompok paralel (`situs`, `rtl`, `halaman`; bisa dijalankan satu per satu lewat argumen) dan mencakup katalog, pratinjau IoT tanpa koneksi luar, Project terkait, Salin Email, Bagikan, palet dan tema tersimpan, Command Palette, Kisi/Ringkas, chip, favorit, Salin Pesan, tombol project sebelumnya/berikutnya, dan tampilan 375px (LTR dan RTL) termasuk dock. Workflow `smoke.yml` menjalankannya di GitHub.
+Tes browser otomatis: `node scripts/smoke-test.mjs` (butuh Node 22+ dan Chrome; lokasi lain lewat `CHROME`), beberapa menit, semua layanan luar diblokir. Tes dibagi tiga kelompok paralel (`situs`, `rtl`, `halaman`; bisa dijalankan satu per satu lewat argumen) dan mencakup katalog, pratinjau IoT tanpa koneksi luar, Project terkait, Salin Email, Bagikan, palet dan tema tersimpan, Command Palette, Kisi/Ringkas, chip, favorit, Salin Pesan, tombol project sebelumnya/berikutnya, dan tampilan 375px (LTR dan RTL) termasuk dock. Matriks layar 320×568, 360×800, 390×844, 430×932, 768×1024, dan 844×390 memeriksa luberan, kotak isian 16px, dock, dialog, laci filter, serta fitur HP. Workflow `smoke.yml` menjalankannya di GitHub.
 
 `node scripts/check-site.mjs --todo` mencetak daftar kekurangan konten menurut prioritas. Peta, GitHub API, dan perilaku di HP nyata tetap harus dicek manual.
 

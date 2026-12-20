@@ -44,7 +44,7 @@ const profile = mkdtempSync(join(tmpdir(), 'smoke-'));
 const chrome = spawn(CHROME, ['--headless=new', '--mute-audio', '--remote-debugging-port=0', `--user-data-dir=${profile}`,
   ...(process.env.CI ? ['--no-sandbox'] : []), 'about:blank'], { stdio: 'ignore' });
 const stop = code => { chrome.kill(); server.close(); process.exit(code); };
-setTimeout(() => { console.log('GAGAL  batas waktu 4 menit terlampaui'); stop(1); }, 240000).unref();
+setTimeout(() => { console.log('GAGAL  batas waktu 7 menit terlampaui'); stop(1); }, 420000).unref();
 
 let port;
 for (let i = 0; i < 150 && !port; i++) { await sleep(200); try { port = readFileSync(join(profile, 'DevToolsActivePort'), 'utf8').split('\n')[0]; } catch { /* not ready */ } }
@@ -201,6 +201,46 @@ for (const [lang, dir] of [['id', 'ltr'], ['ar', 'rtl']]) {
   }
 }
 
+
+// matrix: nothing may stick out sideways, on any tab, sheet or static page
+const VIEWPORTS = [[320, 568], [360, 800], [390, 844], [430, 932], [768, 1024], [844, 390]];
+const spill = (el = 'document.documentElement') => js(`(e => e.scrollWidth - e.clientWidth)(${el})`);
+await send('Emulation.setTouchEmulationEnabled', { enabled: true });
+await js(`localStorage.setItem('settings', JSON.stringify({ theme: 'dark', motion: 'off' }))`);
+for (const [width, height] of VIEWPORTS) {
+  await size(width, height, true);
+  const bad = [];
+  for (const lang of ['id', 'ar']) {
+    await open(`?lang=${lang}`);
+    for (const tab of ['about', 'resume', 'project', 'journey', 'contact']) {
+      await js(`location.hash = '${tab}'`);
+      await until(`document.querySelector('article.active').dataset.page === '${tab}'`, 3000);
+      if (await spill() > 1) bad.push(`${lang} #${tab}`);
+      const small = await js(`[...document.querySelectorAll('input:not([type=radio]), select, textarea')].filter(e => parseFloat(getComputedStyle(e).fontSize) < 16).length`);
+      if (small) bad.push(`${lang} #${tab}: ${small} kotak isian di bawah 16px`);
+      // at the very bottom, the dock covers none of the page's buttons
+      if (width <= 768) {
+        const hidden = await js(`(window.scrollTo(0, document.body.scrollHeight), new Promise(r => setTimeout(() => { const top = document.querySelector('.navbar').getBoundingClientRect().top; r([...document.querySelectorAll('article.active :is(a, button)')].filter(b => b.offsetParent).slice(-1).some(b => b.getBoundingClientRect().bottom > top + 1)); }, 150)))`);
+        if (hidden) bad.push(`${lang} #${tab}: tombol terakhir tertutup dock`);
+      }
+    }
+    await js(`location.hash = 'project/sanyo-dashboard'`);
+    await until(`document.querySelector('[data-project-dialog]').open`, 3000);
+    if (await spill(`document.querySelector('[data-project-dialog]')`) > 1) bad.push(`${lang} dialog`);
+    await js(`document.querySelector('[data-dialog-close]').click(); location.hash = 'project'`);
+    if (width <= 768) {
+      await js(`document.querySelector('.filter-open').click()`);
+      if (!await js(`document.querySelector('#filters').matches(':popover-open')`) || await spill(`document.querySelector('#filters')`) > 1) bad.push(`${lang} laci filter`);
+      await js(`document.querySelector('#filters').hidePopover()`);
+    }
+  }
+  for (const path of ['p/panen/', 'en/p/sanyo-dashboard/']) {
+    await open(path);
+    if (await spill() > 1) bad.push(path);
+  }
+  check(`${width}×${height}: tanpa meluber, isian 16px, dock tidak menutupi tombol`, !bad.length, bad);
+}
+
 } else {
 const stubClipboard = `Object.defineProperty(navigator, 'share', { value: undefined, configurable: true }); Object.defineProperty(navigator, 'clipboard', { value: { writeText: async () => {} }, configurable: true })`;
 // hosts the site itself uses on every page
@@ -243,6 +283,23 @@ check('detail.js: Bagikan menyalin link (halaman Inggris)', await until(`documen
 await size(375, 740, true);
 await open('?lang=ar#project/sanyo-dashboard');
 check('?lang=ar 375px dialog: rtl, tanpa meluber', await js(`document.documentElement.dir === 'rtl' && (d => d.scrollWidth - d.clientWidth <= 4)(document.querySelector('[data-project-dialog]'))`));
+
+errors.length = 0;
+await size(390, 844, true);
+await open('#about');
+await js(`document.querySelector('.topbar [popovertarget="settings"]').click()`);
+check('Pengaturan jadi lembar bawah di HP', await js(`(r => Math.round(innerHeight - r.bottom) === 0 && Math.round(r.width) === innerWidth)(document.querySelector('#settings').getBoundingClientRect())`));
+await open('#project?cat=iot');
+check('link filter #project?cat=iot', await until(`location.hash === '#project' && document.querySelectorAll('.project-item.active').length === ${iot.length} && !document.querySelector('[data-copy-link]').hidden`, 5000));
+await js(`localStorage.setItem('recent-projects', '["hilang","panen"]'); localStorage.setItem('favorites', '["panen"]')`);
+await open('#project?fav=1');
+await js(`${stubClipboard}; navigator.clipboard.writeText = async x => { window.copied = x; }; document.querySelector('[data-copy-favs]').click()`);
+check('Salin daftar favorit', await until(`/p\\/panen\\//.test(window.copied || '')`, 3000));
+await js(`document.querySelector('.topbar [data-palette-open]').click()`);
+check('Terakhir dilihat di Command Palette, id lama diabaikan', await js(`(l => l.filter(x => x.textContent.endsWith('Terakhir dilihat')).length === 1)([...document.querySelectorAll('[data-palette-list] li')])`));
+await open('p/panen/');
+check('bar aksi menempel di halaman p/ pada HP', await js(`getComputedStyle(document.querySelector('.actions')).position === 'fixed' && Math.round(innerHeight - document.querySelector('.actions').getBoundingClientRect().bottom) === 0`));
+check('fitur HP tanpa error', !errors.length, errors);
 }
 
 for (const path of PART === 'halaman' ? ['offline.html', 'manifest.webmanifest', 'sw.js', 'assets/css/detail.css'] : []) check(`${path} 200`, (await fetch(`${BASE}/${path}`)).status === 200);
