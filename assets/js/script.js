@@ -269,37 +269,39 @@ $('[data-dialog-copy]').addEventListener('click', () => {
 /* ---------- numbers and skills, both derived from the project list ---------- */
 
 const skillList = $('[data-skills]');
+// a skill is proven by the projects whose tech matches
+const SKILLS = [
+  ['HTML, CSS & JavaScript', /HTML|JavaScript|Canvas/],
+  ['Android', /Android/],
+  ['ESP8266 & ESP32', /ESP|WeMos/],
+  ['MQTT, Telegram, Firebase & BLE', /MQTT|Telegram|Firebase|BLE|Bluetooth/],
+  ['PWA', /PWA/],
+  ['Tailwind CSS', /Tailwind/],
+  ['React & React Native', /React/],
+  ['Kotlin', /Kotlin/],
+  ['Google Apps Script', /Apps Script/],
+  ['Godot (GDScript)', /Godot/],
+  ['AI & Computer Vision', /Computer Vision|MediaPipe/],
+];
 const renderNumbers = () => {
   const stats = { total: PROJECTS.length, play: PROJECTS.filter(p => p.play).length, video: PROJECTS.filter(p => p.video).length };
   Object.keys(catLabel).forEach(cat => { stats[cat] = PROJECTS.filter(p => p.cat === cat).length; });
   $$('[data-stat]').forEach(el => { el.textContent = stats[el.dataset.stat]; });
 
-  const skills = [
-    ['HTML, CSS & JavaScript', /HTML|JavaScript|Canvas/],
-    ['Android', /Android/],
-    ['ESP8266 & ESP32', /ESP|WeMos/],
-    ['MQTT, Telegram, Firebase & BLE', /MQTT|Telegram|Firebase|BLE|Bluetooth/],
-    ['PWA', /PWA/],
-    ['Tailwind CSS', /Tailwind/],
-    ['React & React Native', /React/],
-    ['Kotlin', /Kotlin/],
-    ['Google Apps Script', /Apps Script/],
-    ['Godot (GDScript)', /Godot/],
-    ['AI & Computer Vision', /Computer Vision|MediaPipe/],
-  ].map(([name, test]) => ({ name, list: PROJECTS.filter(p => test.test(p.tech)) }))
+  const skills = SKILLS.map(([name, test]) => ({ name, list: PROJECTS.filter(p => test.test(p.tech)) }))
     .filter(s => s.list.length)
     .sort((a, b) => b.list.length - a.list.length);
 
   skillList.innerHTML = skills.map(s => `
     <li class="skills-item">
       <div class="title-wrapper">
-        <h5 class="h5">${s.name}</h5>
+        <h5 class="h5"><button type="button" class="skill-name" data-skill="${escapeHtml(s.name)}">${s.name}</button></h5>
         <data value="${s.list.length}">${s.list.length} ${t('project')}</data>
       </div>
       <div class="skill-progress-bg">
         <div class="skill-progress-fill" style="width: ${s.list.length / skills[0].list.length * 100}%;"></div>
       </div>
-      <p class="skill-proof notranslate">${s.list.map(p => `<button data-open="${p.id}">${p.title}</button>`).join('')}</p>
+      <p class="skill-proof notranslate">${s.list.map(p => `<a href="#project/${p.id}">${p.title}</a>`).join('')}</p>
     </li>`).join('');
 };
 renderNumbers();
@@ -341,6 +343,7 @@ const search = $('[data-search]');
 let filter = 'all';
 
 let view = 'all';
+let skill = '';   // set by a skill name on Resume
 const sortSelect = $('[data-sort]');
 const viewBtns = $$('[data-view]');
 
@@ -363,7 +366,8 @@ const sortCards = () => [...projectList.children]
 // category buttons, the search box and the view narrow the list together
 const applyFilter = () => {
   const q = search.value.trim().toLowerCase();
-  featured.hidden = filter !== 'all' || q !== '' || view === 'pick';
+  const wanted = SKILLS.find(([name]) => name === skill)?.[1];
+  featured.hidden = filter !== 'all' || q !== '' || view === 'pick' || !!wanted;
   viewBtns.forEach(b => {
     b.classList.toggle('active', b.dataset.view === view);
     b.setAttribute('aria-pressed', b.dataset.view === view);
@@ -371,22 +375,31 @@ const applyFilter = () => {
   $$('[data-filter-item]').forEach(item => {
     const p = projectOf(item);
     const text = `${p.title} ${p.tech} ${p.desc} ${t(p.desc)}`.toLowerCase();
-    item.classList.toggle('active', (filter === 'all' || p.cat === filter) && (view === 'all' || isPick(p)) && text.includes(q));
+    item.classList.toggle('active', (filter === 'all' || p.cat === filter) && (view === 'all' || isPick(p)) && (!wanted || wanted.test(p.tech)) && text.includes(q));
   });
-  $('[data-empty]').hidden = !!$('.project-item.active');
+  const shown = $$('.project-item.active').length;
+  $('[data-count]').textContent = t('Menampilkan {n} dari {total} project').replace('{n}', shown).replace('{total}', PROJECTS.length) + (wanted ? ` · ${skill}` : '');
+  $('[data-empty]').hidden = !!shown;
+  $('[data-reset]').hidden = shown > 0 && !wanted;
+  saveList();
+};
+// filter and sort survive a reload within the same tab; the URL stays free for deep links
+const saveList = () => {
+  try { sessionStorage.setItem('project-list', JSON.stringify({ filter, view, skill, q: search.value, sort: sortSelect.value })); } catch { /* storage blocked */ }
 };
 // searching or choosing a category always looks through every project
-search.addEventListener('input', () => { view = 'all'; applyFilter(); });
-sortSelect.addEventListener('change', sortCards);
+search.addEventListener('input', () => { view = 'all'; skill = ''; applyFilter(); });
+sortSelect.addEventListener('change', () => { sortCards(); saveList(); });
 viewBtns.forEach(b => b.addEventListener('click', () => {
   view = b.dataset.view;
+  skill = '';
   if (view === 'pick') { search.value = ''; setFilter('all', true); }
   else applyFilter();
 }));
 
 const setFilter = (value, keepView) => {
   filter = value;
-  if (!keepView) view = 'all';
+  if (!keepView) { view = 'all'; skill = ''; }
   filterBtns.forEach(b => {
     b.classList.toggle('active', b.dataset.filterBtn === value);
     b.setAttribute('aria-pressed', b.dataset.filterBtn === value);
@@ -394,7 +407,42 @@ const setFilter = (value, keepView) => {
   $('[data-select-value]').textContent = $(`[data-select-item="${value}"]`).textContent;
   applyFilter();
 };
+
+const resetList = () => {
+  search.value = '';
+  setFilter('all');
+  $('[data-select-value]').textContent = t('Pilih kategori');
+};
+$('[data-reset]').addEventListener('click', resetList);
+skillList.addEventListener('click', e => {
+  const btn = e.target.closest('[data-skill]');
+  if (!btn) return;
+  resetList();
+  skill = btn.dataset.skill;
+  applyFilter();
+  location.hash = 'project';
+});
+
+// read everything first: setFilter saves the current state as it runs
+let saved = {};
+try { saved = JSON.parse(sessionStorage.getItem('project-list')) || {}; } catch { /* none */ }
+if (sorters[saved.sort]) sortSelect.value = saved.sort;
+search.value = saved.q || '';
+if (saved.filter && saved.filter !== 'all' && $(`[data-select-item="${CSS.escape(saved.filter)}"]`)) setFilter(saved.filter);
+view = saved.view === 'pick' ? 'pick' : 'all';
+skill = saved.skill || '';
 sortCards();
+applyFilter();
+
+// "/" jumps to the search box; Escape leaves it (dialogs close on Escape by themselves)
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') return document.activeElement?.blur?.();
+  if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.target.closest?.('input, textarea, select, [contenteditable]') || $('dialog[open]')) return;
+  if (!$('[data-page="project"].active')) return;
+  e.preventDefault();
+  search.focus();
+});
 
 select.setAttribute('aria-expanded', 'false');
 select.addEventListener('click', () => select.setAttribute('aria-expanded', select.classList.toggle('active')));

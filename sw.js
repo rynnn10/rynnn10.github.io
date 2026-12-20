@@ -1,6 +1,6 @@
 // Offline ringan. Hanya menyentuh file milik situs ini (allowlist), sehingga API luar, peta,
 // join/, .well-known/, projects/, dan situs repo lain di domain yang sama tidak pernah lewat cache.
-const CACHE = 'rynnn-v20261220-4';
+const CACHE = 'rynnn-v20261220-5';
 const FONTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
 const OFFLINE = ['/offline.html', '/assets/css/style.css', '/assets/js/i18n.js', '/assets/images/my-avatar.png'];
