@@ -7,6 +7,7 @@ on:
     paths:
       - assets/js/projects.js
       - scripts/generate-seo.mjs
+      - assets/images/og/**
 
 permissions:
   contents: write

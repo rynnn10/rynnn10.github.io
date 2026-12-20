@@ -16,30 +16,53 @@ const PROJECTS = new Function(`${source}\nreturn PROJECTS;`)();
 const esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
 const absolute = path => new URL(path.replace(/^\.\//, ''), SITE).href;
 
+const catName = { game: 'Game', aplikasi: 'Aplikasi', web: 'Web', iot: 'IoT' };
+const local = path => '/' + path.replace(/^\.\//, '');
+const icon = name => `<svg aria-hidden="true"><use href="/assets/images/icons.svg#${name}"></use></svg>`;
+const thumb = p => p.img === true ? `assets/images/projects/${p.id}.webp` : p.img;
+// social previews need a raster file: the rendered card, else the thumbnail, else the site cover
+const ogImage = p => {
+  if (existsSync(join(ROOT, `assets/images/og/${p.id}.png`))) return absolute(`assets/images/og/${p.id}.png`);
+  const file = thumb(p);
+  return absolute(file && !file.endsWith('.svg') ? file : 'assets/images/og-cover.png');
+};
+
 const page = p => {
   const url = `${SITE}p/${p.id}/`;
-  const app = `${SITE}#project/${p.id}`;
   const title = `${p.title} — Project Riyan`;
-  const file = p.img === true ? `assets/images/projects/${p.id}.webp` : p.img;
-  // SVG is not accepted as a social preview image
-  const image = absolute(file && !file.endsWith('.svg') ? file : 'assets/images/og-cover.png');
+  const image = ogImage(p);
+  const file = thumb(p);
+  const poster = file ? ` poster="${esc(local(file))}"` : '';
+  const media = p.video ? `<video class="media" src="/assets/videos/${p.id}.mp4"${poster} controls muted playsinline preload="none"></video>`
+    : file ? `<img class="media" src="${esc(local(file))}" alt="${esc(p.title)}">` : '';
   const actions = [
-    [p.play && absolute(`projects/${p.id}/index.html`), 'Coba di browser'],
-    [p.link, 'Buka web'],
-    [p.apk, 'Unduh APK'],
-    [app, 'Lihat di portofolio'],
-  ].filter(([href]) => href);
-  // the next three of the same category, so every stub gets linked from somewhere
+    [p.play && `/projects/${p.id}/index.html`, 'play', 'Coba di Browser', 'play'],
+    [p.link, 'open-outline', 'Buka Web Live', 'open'],
+    [p.apk, 'download-outline', 'Unduh APK', 'apk'],
+    [`/#project/${p.id}`, 'eye-outline', 'Buka di Portofolio Interaktif'],
+  ].filter(([href]) => href).map(([href, name, label, event]) =>
+    `<a href="${esc(href)}"${event ? ` data-event="${event}/${esc(p.id)}"` : ''}${/^https?:/.test(href) ? ' target="_blank" rel="noopener noreferrer"' : ''}>${icon(name)}<span>${label}</span></a>`);
+  // the next four of the same category, so every page gets linked from somewhere
   const same = PROJECTS.filter(x => x.cat === p.cat);
-  const related = [1, 2, 3].map(n => same[(same.indexOf(p) + n) % same.length]).filter((x, i, list) => x !== p && list.indexOf(x) === i);
+  const related = [1, 2, 3, 4].map(n => same[(same.indexOf(p) + n) % same.length]).filter((x, i, list) => x !== p && list.indexOf(x) === i);
   const software = p.cat === 'game' || p.cat === 'aplikasi';
-  const data = {
+  const data = [{
     '@context': 'https://schema.org',
     '@type': software ? 'SoftwareApplication' : 'CreativeWork',
-    name: p.title, description: p.desc, url, image,
+    name: p.title, description: p.desc, url, image, inLanguage: 'id',
     author: { '@type': 'Person', name: 'Riyan', url: SITE },
     ...(software && { applicationCategory: p.cat === 'game' ? 'GameApplication' : 'UtilitiesApplication', operatingSystem: /Android/.test(p.tech) ? 'Android' : 'Web' }),
-  };
+  }, {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [['Beranda', SITE], ['Project', `${SITE}#project`], [p.title, url]]
+      .map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })),
+  }];
+  const story = p.story ? `<dl>
+<dt>Masalah</dt><dd>${esc(p.story.problem)}</dd>
+<dt>Solusi</dt><dd>${esc(p.story.solution)}</dd>
+<dt>Hasil</dt><dd>${esc(p.story.result)}</dd>
+</dl>` : '';
 
   return `<!DOCTYPE html>
 <html lang="id">
@@ -56,18 +79,37 @@ ${MARK}
 <meta property="og:description" content="${esc(p.desc)}">
 <meta property="og:image" content="${image}">
 <meta name="twitter:card" content="summary_large_image">
-<meta http-equiv="refresh" content="0; url=${app}">
+<meta name="theme-color" content="#121212">
+<link rel="shortcut icon" href="/assets/images/my-avatar.png">
 <script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
-<script>location.replace(${JSON.stringify(app)});</script>
-<style>body{font-family:sans-serif;max-width:560px;margin:40px auto;padding:0 16px}a{display:block;margin:10px 0}</style>
+<script>
+var s = {}; try { s = JSON.parse(localStorage.getItem('settings')) || {}; } catch (e) {}
+document.documentElement.dataset.theme = s.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+</script>
+<link rel="stylesheet" href="/assets/css/detail.css">
 </head>
 <body>
+<main>
+<nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Beranda</a></li><li><a href="/#project">Project</a></li><li aria-current="page">${esc(p.title)}</li></ol></nav>
+${media}
+${p.gallery?.length ? `<div class="gallery">${p.gallery.map((src, i) => `<img src="${esc(local(src))}" alt="${esc(p.title)} ${i + 2}" loading="lazy">`).join('')}</div>` : ''}
 <h1>${esc(p.title)}</h1>
+<p class="meta">${[catName[p.cat], p.year].filter(Boolean).join(' · ')}</p>
+<ul class="badges" aria-label="Teknologi">${p.tech.split(',').map(x => `<li>${esc(x.trim())}</li>`).join('')}</ul>
 <p>${esc(p.desc)}</p>
-<p>${esc(p.tech)}</p>
-${actions.map(([href, label]) => `<a href="${esc(href)}">${label}</a>`).join('\n')}
-<h2>Project terkait</h2>
-${related.map(x => `<a href="${SITE}p/${x.id}/">${esc(x.title)}</a>`).join('\n')}
+${story}
+<div class="actions">
+${actions.join('\n')}
+<button type="button" data-share data-event="copy/${esc(p.id)}">${icon('link-outline')}<span>Bagikan</span></button>
+</div>
+<h2 class="related-title">Project terkait</h2>
+<ul class="related">
+${related.map(x => `<li><a href="/p/${x.id}/">${esc(x.title)}</a></li>`).join('\n')}
+</ul>
+<p class="langs">Buka di portofolio:${[['id', 'Indonesia'], ['en', 'English'], ['ar', 'العربية'], ['zh', '中文'], ['ja', '日本語']].map(([code, name]) => `<a href="/?lang=${code}#project/${p.id}" lang="${code}">${name}</a>`).join('')}</p>
+</main>
+<script src="/assets/js/detail.js"></script>
+<script data-goatcounter="https://rynnn10.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
 `;
