@@ -123,6 +123,14 @@ const I18N = [
   ['Gambar berikutnya', 'Next image', 'الصورة التالية', '下一张图片', '次の画像'],
   ['Peta gagal dimuat. Pesan tetap bisa dikirim.', 'The map could not load. You can still send your message.', 'تعذّر تحميل الخريطة. لا يزال بإمكانك إرسال رسالتك.', '地图加载失败，仍可发送消息。', '地図を読み込めませんでした。メッセージは送信できます。'],
 
+  // banner versi baru dan halaman offline (ar/zh/ja belum dicek penutur asli)
+  ['Versi baru tersedia', 'A new version is available', 'يتوفر إصدار جديد', '有新版本可用', '新しいバージョンがあります'],
+  ['Muat ulang', 'Reload', 'إعادة التحميل', '重新加载', '再読み込み'],
+  ['Kamu sedang offline', 'You are offline', 'أنت غير متصل بالإنترنت', '你已离线', 'オフラインです'],
+  ['Halaman ini belum tersimpan. Periksa koneksimu lalu coba lagi.', 'This page is not saved yet. Check your connection and try again.', 'هذه الصفحة غير محفوظة بعد. تحقق من اتصالك ثم حاول مرة أخرى.', '此页面尚未保存。请检查网络后重试。', 'このページはまだ保存されていません。接続を確認してもう一度お試しください。'],
+  ['Coba lagi', 'Try again', 'حاول مرة أخرى', '重试', '再試行'],
+  ['Ke beranda', 'Back to home', 'الصفحة الرئيسية', '返回首页', 'ホームへ'],
+
   // featured stories
   ['Sensus di kebun (gulma, hama, pokok abnormal, produksi) dicatat manual lalu direkap ulang, padahal sinyal di blok sering hilang.', 'Estate censuses (weeds, pests, abnormal palms, production) were written down by hand and then retyped, while signal in the blocks often drops.', 'كانت إحصاءات المزرعة (الأعشاب الضارة والآفات والنخيل غير الطبيعي والإنتاج) تُسجَّل يدويًا ثم يُعاد إدخالها، مع انقطاع الإشارة كثيرًا في القطع.', '园区普查（杂草、病虫害、异常植株、产量）靠手工记录后再重新汇总，而地块里经常没有信号。', '農園の調査（雑草、病害虫、異常樹、生産量）は手書きで記録して後で入力し直していましたが、圃場では電波がよく途切れます。'],
   ['Aplikasi Android dengan mode jalan per pokok, titik GPS, simpan tanpa sinyal lalu sinkron, peta TPH, dan ekspor Excel.', 'An Android app with a palm-by-palm walking mode, GPS points, offline saving with later sync, a collection-point map, and Excel export.', 'تطبيق أندرويد بوضع تجوّل لكل نخلة، ونقاط GPS، وحفظ دون إشارة ثم مزامنة، وخريطة نقاط التجميع، وتصدير إلى Excel.', '安卓应用：逐株巡查模式、GPS 定位点、离线保存后同步、集果点地图和 Excel 导出。', '1本ごとに巡回するモード、GPS記録、オフライン保存と後からの同期、集荷場の地図、Excel出力を備えたAndroidアプリ。'],

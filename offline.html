@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Offline — Riyan</title>
+  <script>
+    (function () {
+      var d = document.documentElement, s = {};
+      try { s = JSON.parse(localStorage.getItem('settings')) || {}; } catch (e) {}
+      d.dataset.theme = s.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      if (['en', 'ar', 'zh', 'ja'].indexOf(s.lang) > -1) { d.lang = s.lang; d.dir = s.lang === 'ar' ? 'rtl' : 'ltr'; }
+    })();
+  </script>
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <main class="offline">
+    <img src="/assets/images/my-avatar.png" alt="" width="80" height="80">
+    <h1 class="h2">Kamu sedang offline</h1>
+    <p>Halaman ini belum tersimpan. Periksa koneksimu lalu coba lagi.</p>
+    <div>
+      <button type="button" class="pill-btn" data-retry>Coba lagi</button>
+      <a class="pill-btn" href="/">Ke beranda</a>
+    </div>
+  </main>
+  <script src="/assets/js/i18n.js"></script>
+  <script>
+    var col = LANGUAGES.findIndex(function (l) { return l[0] === document.documentElement.lang; });
+    if (col > 0) document.querySelectorAll('.offline h1, .offline p, .offline .pill-btn').forEach(function (el) {
+      var row = I18N.find(function (r) { return r[0] === el.textContent.trim(); });
+      if (row) el.textContent = row[col];
+    });
+    document.querySelector('[data-retry]').addEventListener('click', function () { location.reload(); });
+  </script>
+</body>
+</html>

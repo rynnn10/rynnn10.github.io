@@ -799,5 +799,19 @@ if (motion) {
 /* ---------- offline support ---------- */
 
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || ['localhost', '127.0.0.1'].includes(location.hostname))) {
-  navigator.serviceWorker.register('./sw.js').catch(() => {});
+  // a controller that replaces an older one means a new version arrived while this page was open
+  let controlled = !!navigator.serviceWorker.controller;
+  const toast = $('[data-update]');
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (controlled) toast.hidden = false;
+    controlled = true;
+  });
+  $('[data-update-reload]').addEventListener('click', () => location.reload());
+  $('[data-update-close]').addEventListener('click', () => { toast.hidden = true; });
+  navigator.serviceWorker.register('./sw.js').then(registration => {
+    // long-open tabs look for an update when the visitor comes back
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) registration.update().catch(() => {});
+    });
+  }).catch(() => {});
 }
