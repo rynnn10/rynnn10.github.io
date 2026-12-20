@@ -1,0 +1,131 @@
+// Tes asap di browser sungguhan, tanpa dependency: node scripts/smoke-test.mjs
+// Butuh Node 22+ dan Chrome (lokasi lain: set CHROME). Semua domain luar diblokir, jadi hasilnya tidak
+// bergantung pada jaringan dan sekaligus memastikan situs tetap jalan saat layanan luar mati.
+import { spawn } from 'node:child_process';
+import { createReadStream, existsSync, mkdtempSync, readFileSync, statSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { tmpdir } from 'node:os';
+import { dirname, extname, join, normalize } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const CHROME = process.env.CHROME || (process.platform === 'win32' ? 'C:/Program Files/Google/Chrome/Application/chrome.exe' : 'google-chrome');
+const PROJECTS = new Function(`${readFileSync(join(ROOT, 'assets/js/projects.js'), 'utf8')}\nreturn PROJECTS;`)();
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+/* ---------- static server ---------- */
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.mp4': 'video/mp4', '.mp3': 'audio/mpeg' };
+const server = createServer((req, res) => {
+  let path = join(ROOT, normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)));
+  if (path.startsWith(ROOT) && existsSync(path) && statSync(path).isDirectory()) path = join(path, 'index.html');
+  if (!path.startsWith(ROOT) || !existsSync(path)) return res.writeHead(404).end();
+  res.writeHead(200, { 'Content-Type': TYPES[extname(path)] || 'application/octet-stream' });
+  createReadStream(path).pipe(res);
+});
+await new Promise(r => server.listen(0, '127.0.0.1', r));
+const BASE = `http://127.0.0.1:${server.address().port}`;
+
+/* ---------- Chrome over the DevTools protocol ---------- */
+const profile = mkdtempSync(join(tmpdir(), 'smoke-'));
+const chrome = spawn(CHROME, ['--headless=new', '--mute-audio', '--remote-debugging-port=0', `--user-data-dir=${profile}`,
+  ...(process.env.CI ? ['--no-sandbox'] : []), 'about:blank'], { stdio: 'ignore' });
+const stop = code => { chrome.kill(); server.close(); process.exit(code); };
+setTimeout(() => { console.log('GAGAL  batas waktu 4 menit terlampaui'); stop(1); }, 240000).unref();
+
+let port;
+for (let i = 0; i < 150 && !port; i++) { await sleep(200); try { port = readFileSync(join(profile, 'DevToolsActivePort'), 'utf8').split('\n')[0]; } catch { /* not ready */ } }
+if (!port) { console.log('GAGAL  Chrome tidak bisa dijalankan'); stop(1); }
+let target;
+for (let i = 0; i < 50 && !target; i++) { await sleep(200); target = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find(t => t.type === 'page'); }
+const ws = new WebSocket(target.webSocketDebuggerUrl);
+await new Promise(r => ws.onopen = r);
+
+let id = 0;
+const waiting = new Map(), errors = [];
+ws.onmessage = ({ data }) => {
+  const m = JSON.parse(data);
+  if (m.id) return waiting.get(m.id)(m);
+  const p = m.params;
+  if (m.method === 'Runtime.exceptionThrown') errors.push((p.exceptionDetails.exception?.description || p.exceptionDetails.text).split('\n')[0]);
+  if (m.method === 'Runtime.consoleAPICalled' && p.type === 'error') errors.push('console: ' + p.args.map(a => a.value ?? a.description).join(' '));
+  if (m.method === 'Network.responseReceived' && p.response.status >= 400 && p.response.url.startsWith(BASE) && !p.response.url.endsWith('favicon.ico')) errors.push(`${p.response.status} ${p.response.url}`);
+  if (m.method === 'Page.javascriptDialogOpening') send('Page.handleJavaScriptDialog', { accept: false });
+};
+const send = (method, params = {}) => new Promise(r => { waiting.set(++id, r); ws.send(JSON.stringify({ id, method, params })); });
+const js = async code => {
+  const { result } = await send('Runtime.evaluate', { expression: code, returnByValue: true, awaitPromise: true, userGesture: true });
+  return result.exceptionDetails ? `EVAL ERROR ${result.exceptionDetails.exception.description}` : result.result.value;
+};
+const until = async (code, ms = 15000) => { for (let t = 0; t < ms; t += 200) { if (await js(code) === true) return true; await sleep(200); } return false; };
+const open = async path => {
+  await send('Page.navigate', { url: 'about:blank' });
+  await send('Page.navigate', { url: `${BASE}/${path}` });
+  const app = path === '' || path.startsWith('?') || path.startsWith('#');
+  await until(app ? `document.readyState === 'complete' && document.querySelectorAll('.project-card').length > 0` : `document.readyState === 'complete'`, 20000);
+};
+for (const d of ['Page', 'Runtime', 'Network']) await send(`${d}.enable`);
+await send('Network.setBypassServiceWorker', { bypass: true });
+await send('Network.setBlockedURLs', { urls: ['*unpkg.com*', '*nominatim*', '*openstreetmap*', '*goatcounter*', '*gc.zgo.at*', '*api.github.com*', '*fonts.googleapis*', '*fonts.gstatic*'] });
+const size = (width, height, mobile = false) => send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile });
+await size(1366, 850);
+
+/* ---------- checks ---------- */
+let failed = 0;
+const check = (name, ok, detail = '') => {
+  if (!ok) failed++;
+  console.log(`${ok ? 'ok    ' : 'GAGAL '} ${name}${ok || !detail ? '' : `  -> ${JSON.stringify(detail)}`}`);
+};
+
+for (const tab of ['about', 'resume', 'project', 'journey', 'contact']) {
+  errors.length = 0;
+  await open(`#${tab}`);
+  check(`tab #${tab}`, await js(`document.querySelector('article.active').dataset.page === '${tab}'`) && !errors.length, errors);
+}
+
+await open('#project/panen');
+check('deep-link membuka dialog yang benar', await until(`document.querySelector('[data-project-dialog]').open && document.querySelector('[data-dialog-title]').textContent === ${JSON.stringify(PROJECTS.find(p => p.id === 'panen').title)}`));
+
+errors.length = 0;
+await open('p/game-sawit/');
+await sleep(1500);
+check('halaman statis p/<id>/ tanpa redirect', await js(`location.pathname === '/p/game-sawit/' && !!document.querySelector('h1') && !!document.querySelector('.actions a[href="/projects/game-sawit/index.html"]') && !!document.querySelector('[data-share]')`) && !errors.length, errors);
+
+await open('#project');
+await js(`document.activeElement.blur()`);
+await send('Input.dispatchKeyEvent', { type: 'keyDown', key: '/', text: '/', windowsVirtualKeyCode: 191 });
+await send('Input.dispatchKeyEvent', { type: 'keyUp', key: '/' });
+check('tombol / memfokuskan kotak cari', await js(`document.activeElement.matches('[data-search]') && document.activeElement.value === ''`));
+const visible = () => js(`document.querySelectorAll('.project-item.active').length`);
+await js(`document.querySelector('[data-filter-btn="iot"]').click()`);
+check('filter kategori', await visible() === PROJECTS.filter(p => p.cat === 'iot').length, await visible());
+await js(`(s => { s.value = 'az'; s.dispatchEvent(new Event('change')); })(document.querySelector('[data-sort]'))`);
+check('urutan A–Z', await js(`(titles => titles.join() === [...titles].sort((a, b) => a.localeCompare(b)).join())([...document.querySelectorAll('.project-item.active .project-title')].map(x => x.textContent))`));
+await js(`(s => { s.value = 'zzzz'; s.dispatchEvent(new Event('input')); })(document.querySelector('[data-search]'))`);
+await js(`document.querySelector('[data-reset]').click()`);
+check('Reset Filter', await visible() === PROJECTS.length, await visible());
+
+errors.length = 0;
+await open('projects/math-puzzle/index.html');
+await sleep(1500);
+check('game di projects/ terbuka', await js(`document.body.children.length > 0`) && !errors.some(e => !e.startsWith('console:')), errors);
+
+await open('#contact');
+await js(`document.querySelector('[data-template="job"]').click()`);
+check('pratinjau WhatsApp dan templat tanpa layanan luar', await js(`/magang/.test(document.querySelector('[data-preview]').textContent)`));
+check('peta gagal dengan pesan yang jelas', await until(`document.querySelector('[data-map]').textContent.includes('Peta gagal dimuat')`));
+
+await size(375, 740, true);
+for (const theme of ['dark', 'light']) {
+  await js(`localStorage.setItem('settings', JSON.stringify({ theme: '${theme}', motion: 'off' }))`);
+  const overflow = [];
+  for (const tab of ['about', 'resume', 'project', 'journey', 'contact']) {
+    await open(`?lang=ar#${tab}`);
+    overflow.push(await js(`document.documentElement.scrollWidth - innerWidth`));
+  }
+  check(`?lang=ar 375px tema ${theme}: rtl, tanpa meluber`, await js(`document.documentElement.dir === 'rtl' && document.documentElement.dataset.theme === '${theme}'`) && overflow.every(o => o <= 4), overflow);
+}
+
+for (const path of ['offline.html', 'manifest.webmanifest']) check(`${path} 200`, (await fetch(`${BASE}/${path}`)).status === 200);
+
+console.log(failed ? `\n${failed} pemeriksaan gagal` : '\nsemua pemeriksaan lolos');
+stop(failed ? 1 : 0);

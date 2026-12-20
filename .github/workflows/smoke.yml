@@ -1,0 +1,34 @@
+name: Smoke test
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '**.html'
+      - assets/**
+      - sw.js
+      - manifest.webmanifest
+      - scripts/smoke-test.mjs
+      - .github/workflows/smoke.yml
+  pull_request:
+    paths:
+      - '**.html'
+      - assets/**
+      - sw.js
+      - manifest.webmanifest
+      - scripts/smoke-test.mjs
+      - .github/workflows/smoke.yml
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/smoke-test.mjs
