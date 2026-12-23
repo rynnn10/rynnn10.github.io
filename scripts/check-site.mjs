@@ -37,7 +37,9 @@ if (history) {
 
 const errors = [], warnings = [];
 const todo = process.argv.includes('--todo');
-const { PROJECTS } = load('assets/js/projects.js', 'PROJECTS');
+// data checks look at every project; SHOWN is what the pages actually list
+const { ALL_PROJECTS: PROJECTS, SHOWN, PROJECT_STATUS } = new Function(`${read('assets/js/status.js')}\n${read('assets/js/projects.js')}\nreturn { ALL_PROJECTS, SHOWN: PROJECTS, PROJECT_STATUS };`)();
+for (const [id, status] of Object.entries(PROJECT_STATUS)) if (!['dev', 'hidden'].includes(status) || !PROJECTS.some(p => p.id === id)) warnings.push(`status.js: entri tidak dikenal: ${id}`);
 const { I18N, LANGUAGES } = load('assets/js/i18n.js', 'I18N, LANGUAGES');
 const { EXPERIENCE, CERTIFICATES } = load('assets/js/resume-data.js', 'EXPERIENCE, CERTIFICATES');
 
@@ -92,7 +94,7 @@ for (const [, s] of read('offline.html').split('<body>')[1].split('<script')[0].
 const APP = ['assets/js/script.js', 'assets/js/contact.js', 'assets/js/journey.js'];
 const script = APP.map(read).join('\n');
 // classic scripts share one scope: parsing them together catches a name declared twice
-try { new Function(['assets/js/i18n.js', 'assets/js/projects.js', 'assets/js/resume-data.js', ...APP].map(read).join('\n').replaceAll("'use strict';", '')); }
+try { new Function(['assets/js/i18n.js', 'assets/js/status.js', 'assets/js/projects.js', 'assets/js/resume-data.js', ...APP].map(read).join('\n').replaceAll("'use strict';", '')); }
 catch (e) { errors.push(`skrip halaman: ${e.message}`); }
 for (const [, s] of script.matchAll(/\bt\('([^']+)'\)/g)) want(s, 'skrip');
 for (const [, s] of script.matchAll(/>([^<>${}`\n()=;&|]+)</g)) want(s, 'skrip');
@@ -174,7 +176,7 @@ for (const file of tracked) {
 }
 
 /* ---------- generated project pages ---------- */
-for (const p of PROJECTS) {
+for (const p of SHOWN) {
   const path = `p/${p.id}/index.html`;
   if (!existsSync(join(ROOT, path))) { warnings.push(`${path} belum ada: jalankan node scripts/generate-seo.mjs`); continue; }
   const html = read(path);

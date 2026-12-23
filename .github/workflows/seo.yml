@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - assets/js/projects.js
+      - assets/js/status.js
       - assets/js/i18n.js
       - scripts/generate-seo.mjs
       - assets/images/og/**

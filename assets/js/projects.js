@@ -91,3 +91,12 @@ const PROJECTS = [
   { id: "car-wifi", specs: [{ label: "Alur", value: "Halaman web → Wi-Fi → ESP8266 → mobil mainan" }], cat: "iot", previewOnly: true, img: "assets/images/projects/car-wifi.svg", title: "Car Wi-Fi", tech: "ESP8266",
     desc: "Mobil mainan yang dikendalikan dari halaman web lewat Wi-Fi." },
 ];
+
+// status dari status.js (diatur lewat /#admin). ALL_PROJECTS tetap utuh untuk panel admin dan pemeriksaan.
+const ALL_PROJECTS = [...PROJECTS];
+for (let i = PROJECTS.length - 1; i >= 0; i--) {
+  const status = typeof PROJECT_STATUS === 'object' && PROJECT_STATUS[PROJECTS[i].id];
+  if (status === 'hidden') PROJECTS.splice(i, 1);
+  // belum selesai: tetap terlihat, tanpa tombol coba/unduh dan tidak masuk Pilihan
+  else if (status === 'dev') PROJECTS[i] = { ...PROJECTS[i], dev: true, play: false, link: '', apk: '', featured: false, story: undefined };
+}

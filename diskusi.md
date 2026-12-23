@@ -186,6 +186,16 @@ GoatCounter menghitung kunjungan dan tiap halaman atau project yang dibuka (`/#r
 
 ## 6. Data project
 
+### 6.0 Admin: status project (`/#admin`)
+Buka https://rynnn10.github.io/#admin, tempel token GitHub, centang status tiap project, lalu **Simpan & terbitkan**. Panel menulis `assets/js/status.js` langsung ke `main`; terbit 1–3 menit, dan workflow `seo.yml` membuat ulang halaman `p/`.
+
+- **Tampil**: seperti biasa.
+- **Pengembangan**: tetap terlihat dengan label "Dalam Pengembangan" dan rak "Sedang Dikembangkan", tanpa tombol Coba/Unduh.
+- **Sembunyikan**: hilang dari daftar, pencarian, `p/`, dan sitemap. File di `projects/<id>/` tidak dihapus, jadi alamat langsungnya masih bisa dibuka. Repo publik bertopik `portfolio` yang masuk otomatis diatur lewat topiknya, bukan lewat panel.
+
+**Membuat token:** GitHub > Settings > Developer settings > Fine-grained tokens. Repository access: hanya `rynnn10.github.io`. Permissions: Contents = Read and write. Beri masa berlaku. Token tidak disimpan oleh situs; simpan di pengelola kata sandi.
+
+
 Satu objek di `assets/js/projects.js`:
 
 | Field | Arti |

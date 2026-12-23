@@ -153,11 +153,13 @@ const card = (p, i) => `
         ${p.video ? '<span class="project-badge video-badge">▶ Video</span>' : ''}
         ${p.previewOnly ? '<span class="project-badge play-badge preview-badge">Preview Saja</span>' : ''}
         ${p.play && !p.previewOnly ? '<span class="project-badge play-badge">Bisa dicoba</span>' : ''}
+        ${p.dev && !p.previewOnly ? '<span class="project-badge play-badge">Dalam Pengembangan</span>' : ''}
       </figure>
       <h3 class="project-title notranslate">${p.title}</h3>
       <p class="project-category">${catLabel[p.cat]}</p>
       <p class="project-tech notranslate">${p.tech.split(',').slice(0, 3).join(', ')}</p>
       ${p.previewOnly ? '<p class="card-status"><span class="preview-chip">Preview Saja</span></p>' : ''}
+      ${p.dev ? '<p class="device-tags"><span>Dalam Pengembangan</span></p>' : ''}
       ${p.archived ? '<p class="device-tags"><span>Arsip</span></p>' : ''}
       ${p.device ? `<p class="device-tags">${devices(p)}</p>` : ''}
     </button>
@@ -188,8 +190,10 @@ const shelves = {
   best: PROJECTS.filter(p => p.featured || p.story).sort((a, b) => !!b.featured - !!a.featured).slice(0, 4),
   apk: PROJECTS.filter(p => p.apk),
   play: PROJECTS.filter(p => p.play && !p.previewOnly),
+  dev: PROJECTS.filter(p => p.dev),
 };
 $$('[data-shelf]').forEach(list => {
+  list.closest('section').hidden = !shelves[list.dataset.shelf].length;
   list.innerHTML = shelves[list.dataset.shelf].map(p => `
   <li>
     <button type="button" class="pick" data-open="${p.id}">
@@ -329,7 +333,7 @@ const openProject = p => {
   $('[data-dialog-title]').textContent = p.title;
   $('[data-dialog-tech]').textContent = p.tech;
   $('[data-dialog-desc]').textContent = p.desc;
-  $('[data-dialog-device]').innerHTML = devices(p);
+  $('[data-dialog-device]').innerHTML = devices(p) + (p.dev ? '<span>Dalam Pengembangan</span>' : '');
   $('[data-dialog-specs]').hidden = !p.specs?.length;
   $('[data-dialog-specs]').innerHTML = (p.specs || []).map(x => `<dt>${escapeHtml(x.label)}</dt><dd>${escapeHtml(x.value)}</dd>`).join('');
   const near = relatedTo(p);
@@ -809,6 +813,8 @@ const route = () => {
   const [path, query] = location.hash.slice(1).split('?');
   const [name, id] = path.split('/');
   if (name === 'project' && query) applyLink(query);
+  // the panel is only fetched by whoever asks for it
+  if (name === 'admin' && !$('script.admin-js')) document.body.append(Object.assign(document.createElement('script'), { src: './assets/js/admin.js', className: 'admin-js' }));
   showPage([...pages].some(p => p.dataset.page === name) ? name : 'about');
   const project = name === 'project' && PROJECTS.find(p => p.id === id);
   if (project) openProject(project);
@@ -854,7 +860,7 @@ const loadRepos = async () => {
 const reposReady = loadRepos();
 reposReady.then(repos => {
   repos.forEach(r => PROJECTS.filter(p => p.repo === r.name).forEach(p => { p.updated = r.pushed_at; }));
-  const known = new Set(PROJECTS.map(p => p.repo));
+  const known = new Set(ALL_PROJECTS.map(p => p.repo));   // hidden ones stay hidden
   const added = repos.filter(r => r.topics.includes('portfolio') && !known.has(r.name)).map(fromRepo);
   if (added.length) {
     projectList.insertAdjacentHTML('afterbegin', added.map(p => { PROJECTS.push(p); return card(p, projects.push(p) - 1); }).join(''));
@@ -1026,15 +1032,6 @@ $('[data-copy-email]').addEventListener('click', async () => {
 /* ---------- offline support ---------- */
 
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || ['localhost', '127.0.0.1'].includes(location.hostname))) {
-  // a controller that replaces an older one means a new version arrived while this page was open
-  let controlled = !!navigator.serviceWorker.controller;
-  const toast = $('[data-update]');
-  navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (controlled) toast.hidden = false;
-    controlled = true;
-  });
-  $('[data-update-reload]').addEventListener('click', () => location.reload());
-  $('[data-update-close]').addEventListener('click', () => { toast.hidden = true; });
   navigator.serviceWorker.register('./sw.js').then(registration => {
     // long-open tabs look for an update when the visitor comes back
     document.addEventListener('visibilitychange', () => {

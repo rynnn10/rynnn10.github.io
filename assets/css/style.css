@@ -2065,6 +2065,48 @@ p, dd { text-wrap: pretty; }
 
 
 
+/* one surface per project: picture, text and buttons together */
+.picks-list li, .project-list:not(.list) .project-item.active { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--jet); border-radius: 16px; background: var(--eerie-black-1); overflow: hidden; }
+.picks-list li:hover, .project-list:not(.list) .project-item.active:hover { border-color: var(--accent); }
+.picks-list .pick { flex: 1; height: auto; justify-content: flex-start; border: 0; border-radius: 0; background: none; box-shadow: none; transform: none; text-align: start; }
+.project-list:not(.list) .project-card { flex: 1; display: flex; flex-direction: column; justify-content: flex-start; padding: 8px 8px 0; text-align: start; }
+.project-list:not(.list) .project-img { width: 100%; margin-bottom: 10px; border-radius: 10px; }
+.project-list:not(.list) .project-card > :is(.project-title, .project-category, .project-tech, .card-status, .device-tags) { margin-inline: 4px; }
+.picks-list .card-actions, .project-list:not(.list) .card-actions { align-items: center; min-height: 0; margin: 0; padding: 10px 12px 12px; }
+.picks-list .card-actions:empty { display: none; }
+.card-actions a { justify-content: center; min-height: 36px; }
+.picks-list .card-actions a { flex: 1; }
+.fav-btn { min-width: 36px; min-height: 36px; }
+
+.hero .cta { flex-wrap: wrap; }
+.hero .cta .form-btn { flex: 1 1 150px; white-space: nowrap; }
+.chips { margin-top: 12px; }
+.creator-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); }
+.creator-links .pill-btn { justify-content: center; }
+.contacts-list .contact-link { white-space: normal; overflow-wrap: anywhere; }
+@media (max-width: 579px) {
+  .sidebar-info .info-content { display: flex; flex-direction: column; align-items: flex-start; }
+  .sidebar-info .info-content :is(.title, .creator-btn) { margin: 4px 0 0; }
+}
+
+.admin { width: min(560px, calc(100% - 16px)); max-height: calc(100dvh - 24px); margin: auto; padding: 16px; border: 1px solid var(--jet); border-radius: 16px; background: var(--eerie-black-2); color: var(--light-gray); overflow: auto; overscroll-behavior: contain; }
+.admin::backdrop { background: hsla(0, 0%, 0%, 0.6); }
+.admin header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.admin form p { margin-bottom: 12px; font-size: var(--fs-6); }
+.admin .form-input { margin-bottom: 12px; }
+.admin fieldset { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 0; border: 0; border-bottom: 1px solid var(--jet); }
+.admin legend { float: left; width: 100%; color: var(--white-2); font-size: var(--fs-6); }
+.admin legend small { color: var(--light-gray-70); }
+.admin label { flex: 1; cursor: pointer; }
+.admin label input { position: absolute; opacity: 0; }
+.admin label span { display: grid; place-items: center; min-height: 40px; padding: 0 6px; border: 1px solid var(--jet); border-radius: 10px; font-size: 12px; }
+.admin :checked + span { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.admin input:focus-visible + span { outline: 2px solid var(--accent); }
+.admin [data-admin-save] { position: sticky; bottom: 0; margin-top: 12px; background: var(--eerie-black-1); }
+.admin [data-admin-note] { margin-top: 10px; font-size: var(--fs-6); }
+
+
+
 /*-----------------------------------*\
   #RIGHT TO LEFT (Arabic)
 \*-----------------------------------*/
