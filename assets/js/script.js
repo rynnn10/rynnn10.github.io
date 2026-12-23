@@ -188,7 +188,7 @@ $('[data-featured-list]').innerHTML = PROJECTS.filter(p => p.story).sort((a, b) 
 
 // the first page shows the strongest work right away
 const shelves = {
-  best: PROJECTS.filter(p => p.featured || p.story).sort((a, b) => !!b.featured - !!a.featured).slice(0, 4),
+  best: PROJECTS.filter(p => p.featured || p.story).sort((a, b) => (a.featured || 99) - (b.featured || 99)).slice(0, 4),
   apk: PROJECTS.filter(p => p.apk),
   play: PROJECTS.filter(p => p.play && !p.previewOnly),
   dev: PROJECTS.filter(p => p.dev),
@@ -828,6 +828,10 @@ const route = () => {
   else if (dialog.open) dialog.close();
 };
 window.addEventListener('hashchange', () => runViewTransition(route));
+// "Kembali" returns to where the visitor was; a shared link straight to the page goes home
+let moved = false;
+window.addEventListener('hashchange', () => { moved = true; });
+$$('[data-back]').forEach(a => a.addEventListener('click', e => { if (moved) { e.preventDefault(); history.back(); } }));
 window.addEventListener('hashchange', track);
 route();
 

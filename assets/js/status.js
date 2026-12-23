@@ -24,7 +24,6 @@ const PROJECT_STATUS = {
   "ngengat": "dev",
   "sanyo-dashboard": "dev",
   "laser-kipas": "hidden",
-  "esp8266-dashboard": "hidden",
   "iot-logger": "hidden",
   "suhu-kulkas": "hidden",
   "car-wifi": "hidden"
