@@ -34,10 +34,11 @@ const PROJECTS = [
   { id: "sky-stacker", year: 2026, repo: "menyusun-tower-rilis", cat: "game", title: "Sky Stacker", tech: "JavaScript, Canvas, Android", video: true, img: true,
     apk: "https://github.com/rynnn10/menyusun-tower-rilis/releases/latest/download/SkyStacker.apk",
     desc: "Susun lantai setinggi mungkin: 10 level, lawan komputer, dan peringkat online." },
-  { id: "momo-games", cat: "game", title: "Momo Games", tech: "HTML5 Canvas, Android WebView, Tiled", video: true, img: true,
-    desc: "Game platformer 2D dengan pilihan karakter dan level, dikemas jadi aplikasi Android." },
-  { id: "tebang-pohon", year: 2025, repo: "rimba-tycoon-rilis", apk: "https://github.com/rynnn10/rimba-tycoon-rilis/releases/latest/download/RimbaTycoon.apk", cat: "game", title: "Rimba Tycoon", tech: "JavaScript 3D, Android", video: true, img: true,
-    desc: "Simulasi penebang kayu 3D bergaya tycoon." },
+  { id: "momo-games", cat: "game", title: "Momo Games", tech: "Godot, GDScript, Android", video: true, img: true, repo: "momo-games-rilis",
+    apk: "https://github.com/rynnn10/momo-games-rilis/releases/latest/download/MomoGames.apk",
+    desc: "Platformer 2D bergaya piksel: 50 level, 13 karakter dengan jurus masing-masing, boss, dan mabar." },
+  { id: "tebang-pohon", year: 2025, repo: "rimba-tycoon-rilis", apk: "https://github.com/rynnn10/rimba-tycoon-rilis/releases/latest/download/RimbaTycoon.apk", cat: "game", title: "Rimba Tycoon", tech: "Godot, GDScript, Android", video: true, img: true,
+    desc: "Game arcade tebang pohon: babak 60 detik, perburuan bos, petualangan, dan mabar." },
   { id: "billiard", year: 2026, repo: "billiard-mabar-rilis", cat: "game", title: "Billiard Mabar", tech: "Godot, GDScript, Android", img: "assets/images/projects/billiard.svg",
     apk: "https://github.com/rynnn10/billiard-mabar-rilis/releases/latest",
     desc: "Billiard 8-ball & 9-ball: lawan komputer, 2 pemain 1 HP, Wi-Fi/hotspot, dan online." },
@@ -91,6 +92,15 @@ const PROJECTS = [
   { id: "car-wifi", specs: [{ label: "Alur", value: "Halaman web → Wi-Fi → ESP8266 → mobil mainan" }], cat: "iot", previewOnly: true, img: "assets/images/projects/car-wifi.svg", title: "Car Wi-Fi", tech: "ESP8266",
     desc: "Mobil mainan yang dikendalikan dari halaman web lewat Wi-Fi." },
 ];
+
+// versi rilis terbaru dari versions.js (disinkronkan otomatis)
+if (typeof VERSIONS === 'object') for (const p of PROJECTS) {
+  const release = VERSIONS[p.repo];
+  if (!release) continue;
+  p.version = release.tag;
+  p.updated = release.date;
+  if (release.img) { p.img = release.img; p.video = false; }   // a newer picture beats the old video
+}
 
 // status dari status.js (diatur lewat /#admin). ALL_PROJECTS tetap utuh untuk panel admin dan pemeriksaan.
 const ALL_PROJECTS = [...PROJECTS];

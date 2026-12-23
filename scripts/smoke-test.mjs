@@ -4,6 +4,7 @@
 import { spawn } from 'node:child_process';
 import { createReadStream, existsSync, mkdtempSync, readFileSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
+import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { dirname, extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -30,10 +31,16 @@ if (!PART) {
 /* ---------- static server ---------- */
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.mp4': 'video/mp4', '.mp3': 'audio/mpeg' };
 let testStatus = {};
+// pages for every project, so tests do not depend on what the owner has hidden
+const PAGES = mkdtempSync(join(tmpdir(), 'smoke-pages-'));
+execFileSync(process.execPath, [join(ROOT, 'scripts/generate-seo.mjs')], { env: { ...process.env, SEO_ALL: PAGES }, stdio: 'ignore' });
 const server = createServer((req, res) => {
   let path = join(ROOT, normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)));
   if (path.startsWith(ROOT) && existsSync(path) && statSync(path).isDirectory()) path = join(path, 'index.html');
-  if (!path.startsWith(ROOT) || !existsSync(path)) return res.writeHead(404).end();
+  let built = join(PAGES, path.slice(ROOT.length));
+  if (existsSync(built) && statSync(built).isDirectory()) built = join(built, 'index.html');
+  if (path.startsWith(ROOT) && /^[\\/](en[\\/])?p[\\/]/.test(path.slice(ROOT.length)) && existsSync(built)) path = built;
+  if (!(path.startsWith(ROOT) || path.startsWith(PAGES)) || !existsSync(path)) return res.writeHead(404).end();
   res.writeHead(200, { 'Content-Type': TYPES[extname(path)] || 'application/octet-stream' });
   // the app is tested with every project shown, or with the status a test sets
   if (path === join(ROOT, 'assets', 'js', 'status.js')) return res.end(`const PROJECT_STATUS = ${JSON.stringify(testStatus)};`);
@@ -166,6 +173,9 @@ await open('');
 check('project disembunyikan hilang, yang dikembangkan tanpa tombol unduh', await js(`!document.querySelector('[data-open="panen"]') && !!document.querySelector('[data-shelf="dev"] [data-open="catur-master"]') && !document.querySelector('a[data-event="apk/catur-master"]')`));
 await open('#admin');
 check('panel admin terbuka, daftar terkunci sebelum token', await until(`document.querySelector('.admin')?.open && document.querySelector('[data-admin-panel]').hidden`, 20000), { errors, state: await js(`[location.hash, !!document.querySelector('script.admin-js'), !!document.querySelector('.admin'), document.querySelector('.admin')?.open]`) });
+testStatus = Object.fromEntries(PROJECTS.filter(p => p.play).map(p => [p.id, 'hidden']));
+await open('');
+check('tombol Main Sekarang hilang bila tak ada yang bisa dimainkan', await js(`document.querySelector('.hero a[href="#project?chip=play"]').offsetParent === null`));
 testStatus = {};
 errors.length = 0;
 await open('');
@@ -275,8 +285,7 @@ const KNOWN = /(^|\.)(fonts\.googleapis\.com|fonts\.gstatic\.com|gc\.zgo\.at|goa
 errors.length = 0;
 await open('p/');
 const links = await js(`[...document.querySelectorAll('.catalog a')].map(a => a.getAttribute('href'))`);
-const shown = new Function(`${['status', 'projects'].map(f => readFileSync(join(ROOT, `assets/js/${f}.js`), 'utf8')).join('\n')}\nreturn PROJECTS;`)();
-check('katalog p/ memuat semua project', (await fetch(`${BASE}/p/`)).status === 200 && shown.every(x => links.includes(`/p/${x.id}/`)) && !errors.length, errors);
+check('katalog p/ memuat semua project', (await fetch(`${BASE}/p/`)).status === 200 && PROJECTS.every(x => links.includes(`/p/${x.id}/`)) && !errors.length, errors);
 
 const iot = PROJECTS.filter(x => x.previewOnly);
 check('semua project iot pratinjau saja', PROJECTS.every(x => x.cat !== 'iot' || x.previewOnly));

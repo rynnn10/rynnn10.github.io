@@ -94,7 +94,7 @@ for (const [, s] of read('offline.html').split('<body>')[1].split('<script')[0].
 const APP = ['assets/js/script.js', 'assets/js/contact.js', 'assets/js/journey.js'];
 const script = APP.map(read).join('\n');
 // classic scripts share one scope: parsing them together catches a name declared twice
-try { new Function(['assets/js/i18n.js', 'assets/js/status.js', 'assets/js/projects.js', 'assets/js/resume-data.js', ...APP].map(read).join('\n').replaceAll("'use strict';", '')); }
+try { new Function(['assets/js/i18n.js', 'assets/js/status.js', 'assets/js/versions.js', 'assets/js/projects.js', 'assets/js/resume-data.js', ...APP].map(read).join('\n').replaceAll("'use strict';", '')); }
 catch (e) { errors.push(`skrip halaman: ${e.message}`); }
 for (const [, s] of script.matchAll(/\bt\('([^']+)'\)/g)) want(s, 'skrip');
 for (const [, s] of script.matchAll(/>([^<>${}`\n()=;&|]+)</g)) want(s, 'skrip');
@@ -165,7 +165,7 @@ for (const [, name] of read('assets/js/script.js').matchAll(/'([a-z]+(?:-outline
 }
 
 /* ---------- secrets: report file and line only, never the value ---------- */
-const tracked = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', '-z'], { cwd: ROOT, encoding: 'utf8' }).split('\0').filter(Boolean);
+const tracked = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', '-z'], { cwd: ROOT, encoding: 'utf8' }).split('\0').filter(f => f && existsSync(join(ROOT, f)));   // ls-files still lists deleted pages
 for (const file of tracked) {
   if (/\.(jks|keystore|p12|pfx|pem)$|(^|\/)\.env(\.|$)/i.test(file)) errors.push(`rahasia? file berisiko: ${file}`);
   const full = join(ROOT, file);

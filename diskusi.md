@@ -186,6 +186,8 @@ GoatCounter menghitung kunjungan dan tiap halaman atau project yang dibuka (`/#r
 
 ## 6. Data project
 
+**Versi otomatis:** workflow `versions.yml` (tiap jam, atau Actions > Sync versions > Run workflow) membaca rilis terbaru tiap project yang punya `repo`, menulis `assets/js/versions.js`, dan membuat ulang `p/`. Versi dan tanggal tampil di kartu; tombol Unduh APK selalu menunjuk `releases/latest`. Untuk mengganti gambar kartu, sertakan file `tampilan.jpg` (atau `.png`/`.webp`) di rilis. GitHub mematikan jadwal otomatis bila repo situs tidak ada aktivitas 60 hari.
+
 ### 6.0 Admin: status project (`/#admin`)
 Buka https://rynnn10.github.io/#admin, tempel token GitHub, centang status tiap project, lalu **Simpan & terbitkan**. Panel menulis `assets/js/status.js` langsung ke `main`; terbit 1–3 menit, dan workflow `seo.yml` membuat ulang halaman `p/`.
 

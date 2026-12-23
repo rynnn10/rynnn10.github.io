@@ -144,6 +144,7 @@ const actions = p => [
 let favs = new Set();
 try { favs = new Set((JSON.parse(localStorage.getItem('favorites')) || []).filter(id => PROJECTS.some(p => p.id === id))); } catch { /* storage blocked or damaged */ }
 
+const versionTag = p => p.version ? `<span class="version notranslate">${escapeHtml(p.version)}</span>` : '';
 const card = (p, i) => `
   <li class="project-item active${p.archived ? ' archived' : ''}" data-filter-item data-category="${p.cat}">
     <button class="project-card" data-project="${i}">
@@ -156,7 +157,7 @@ const card = (p, i) => `
         ${p.dev && !p.previewOnly ? '<span class="project-badge play-badge">Dalam Pengembangan</span>' : ''}
       </figure>
       <h3 class="project-title notranslate">${p.title}</h3>
-      <p class="project-category">${catLabel[p.cat]}</p>
+      <p class="project-category"><span>${catLabel[p.cat]}</span>${versionTag(p)}</p>
       <p class="project-tech notranslate">${p.tech.split(',').slice(0, 3).join(', ')}</p>
       ${p.previewOnly ? '<p class="card-status"><span class="preview-chip">Preview Saja</span></p>' : ''}
       ${p.dev ? '<p class="device-tags"><span>Dalam Pengembangan</span></p>' : ''}
@@ -192,6 +193,8 @@ const shelves = {
   play: PROJECTS.filter(p => p.play && !p.previewOnly),
   dev: PROJECTS.filter(p => p.dev),
 };
+// a shortcut that would lead to an empty list is not offered
+['apk', 'play'].forEach(chip => { $(`.hero a[href="#project?chip=${chip}"]`).hidden = !shelves[chip].length; });
 $$('[data-shelf]').forEach(list => {
   list.closest('section').hidden = !shelves[list.dataset.shelf].length;
   list.innerHTML = shelves[list.dataset.shelf].map(p => `
@@ -199,7 +202,7 @@ $$('[data-shelf]').forEach(list => {
     <button type="button" class="pick" data-open="${p.id}">
       <span class="pick-media">${media(p, 'preload="none"')}</span>
       <span class="pick-title notranslate">${p.title}</span>
-      <span class="pick-meta"><span>${catLabel[p.cat]}</span>${p.previewOnly ? '<span class="preview-chip">Preview Saja</span>' : ''}</span>
+      <span class="pick-meta"><span>${catLabel[p.cat]}</span>${versionTag(p)}${p.previewOnly ? '<span class="preview-chip">Preview Saja</span>' : ''}</span>
     </button>
     <div class="card-actions">${actions(p)}</div>
   </li>`).join('');
@@ -333,7 +336,7 @@ const openProject = p => {
   $('[data-dialog-title]').textContent = p.title;
   $('[data-dialog-tech]').textContent = p.tech;
   $('[data-dialog-desc]').textContent = p.desc;
-  $('[data-dialog-device]').innerHTML = devices(p) + (p.dev ? '<span>Dalam Pengembangan</span>' : '');
+  $('[data-dialog-device]').innerHTML = versionTag(p) + devices(p) + (p.dev ? '<span>Dalam Pengembangan</span>' : '');
   $('[data-dialog-specs]').hidden = !p.specs?.length;
   $('[data-dialog-specs]').innerHTML = (p.specs || []).map(x => `<dt>${escapeHtml(x.label)}</dt><dd>${escapeHtml(x.value)}</dd>`).join('');
   const near = relatedTo(p);
@@ -415,7 +418,11 @@ const SKILLS = [
 const renderNumbers = () => {
   const stats = { total: PROJECTS.length, play: PROJECTS.filter(p => p.play && !p.previewOnly).length, apk: PROJECTS.filter(p => p.apk).length };
   Object.keys(catLabel).forEach(cat => { stats[cat] = PROJECTS.filter(p => p.cat === cat).length; });
-  $$('[data-stat]').forEach(el => { el.textContent = el.dataset.value = stats[el.dataset.stat]; });
+  $$('[data-stat]').forEach(el => {
+    el.textContent = el.dataset.value = stats[el.dataset.stat];
+    const tile = el.closest('.stat');
+    if (tile) tile.hidden = !stats[el.dataset.stat];   // "0 bisa dicoba" sells nothing
+  });
 
   const skills = SKILLS.map(([name, test]) => ({ name, list: PROJECTS.filter(p => test.test(p.tech)) }))
     .filter(s => s.list.length)
@@ -859,7 +866,7 @@ const loadRepos = async () => {
 
 const reposReady = loadRepos();
 reposReady.then(repos => {
-  repos.forEach(r => PROJECTS.filter(p => p.repo === r.name).forEach(p => { p.updated = r.pushed_at; }));
+  repos.forEach(r => PROJECTS.filter(p => p.repo === r.name).forEach(p => { p.updated ||= r.pushed_at; }));
   const known = new Set(ALL_PROJECTS.map(p => p.repo));   // hidden ones stay hidden
   const added = repos.filter(r => r.topics.includes('portfolio') && !known.has(r.name)).map(fromRepo);
   if (added.length) {

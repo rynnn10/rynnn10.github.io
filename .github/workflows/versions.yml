@@ -1,0 +1,40 @@
+name: Sync versions
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: versions
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/sync-versions.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Terbitkan hanya bila ada versi baru
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet -- assets/js/versions.js && exit 0
+          node scripts/generate-seo.mjs
+          node scripts/check-site.mjs
+          git add -A assets/js/versions.js p en sitemap.xml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: sync project versions"
+          git pull --rebase origin main
+          git push
+          # pushes made with GITHUB_TOKEN do not start a Pages build by themselves
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"
