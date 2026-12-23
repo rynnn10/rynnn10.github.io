@@ -184,14 +184,22 @@ $('[data-featured-list]').innerHTML = PROJECTS.filter(p => p.story).sort((a, b) 
   </li>`).join('');
 
 // the first page shows the strongest work right away
-$('[data-picks]').innerHTML = PROJECTS.filter(p => p.featured || p.story).sort((a, b) => !!b.featured - !!a.featured).slice(0, 4).map(p => `
+const shelves = {
+  best: PROJECTS.filter(p => p.featured || p.story).sort((a, b) => !!b.featured - !!a.featured).slice(0, 4),
+  apk: PROJECTS.filter(p => p.apk),
+  play: PROJECTS.filter(p => p.play && !p.previewOnly),
+};
+$$('[data-shelf]').forEach(list => {
+  list.innerHTML = shelves[list.dataset.shelf].map(p => `
   <li>
     <button type="button" class="pick" data-open="${p.id}">
       <span class="pick-media">${media(p, 'preload="none"')}</span>
       <span class="pick-title notranslate">${p.title}</span>
       <span class="pick-meta"><span>${catLabel[p.cat]}</span>${p.previewOnly ? '<span class="preview-chip">Preview Saja</span>' : ''}</span>
     </button>
+    <div class="card-actions">${actions(p)}</div>
   </li>`).join('');
+});
 
 // preview videos play only while on screen, and never by themselves when the visitor saves data
 const autoplay = motion && !navigator.connection?.saveData;
@@ -355,7 +363,7 @@ const openProject = p => {
   if (autoplay) $('video', dialog)?.play().catch(() => {});
 };
 
-[featured, $('[data-picks]')].forEach(box => box.addEventListener('click', e => {
+[featured, ...$$('[data-shelf]')].forEach(box => box.addEventListener('click', e => {
   const btn = e.target.closest('[data-open]');
   if (btn) runViewTransition(() => openProject(PROJECTS.find(p => p.id === btn.dataset.open)));
 }));
@@ -401,7 +409,7 @@ const SKILLS = [
   ['AI & Computer Vision', /Computer Vision|MediaPipe/],
 ];
 const renderNumbers = () => {
-  const stats = { total: PROJECTS.length, play: PROJECTS.filter(p => p.play && !p.previewOnly).length, video: PROJECTS.filter(p => p.video).length };
+  const stats = { total: PROJECTS.length, play: PROJECTS.filter(p => p.play && !p.previewOnly).length, apk: PROJECTS.filter(p => p.apk).length };
   Object.keys(catLabel).forEach(cat => { stats[cat] = PROJECTS.filter(p => p.cat === cat).length; });
   $$('[data-stat]').forEach(el => { el.textContent = el.dataset.value = stats[el.dataset.stat]; });
 
@@ -658,6 +666,7 @@ const pages = $$('[data-page]');
 const pill = $('.nav-pill');
 const movePill = () => {
   const link = $('.navbar-link.active');
+  if (!link) { pill.style.width = '0'; return; }   // resume and journey are not in the menu
   pill.style.width = `${link.offsetWidth}px`;
   pill.style.transform = `translateX(${link.offsetLeft}px)`;
 };
@@ -754,41 +763,14 @@ deskWarn.addEventListener('click', e => {
   deskWarn.close();
   navigator.clipboard.writeText(url).then(() => showNote(t('Link disalin')), () => showNote(`${t('Salin manual')}: ${url}`));
 });
-$('[data-sidebar-btn]').addEventListener('click', () => sidebar.classList.toggle('active'));
-
-
-/* ---------- quotes ---------- */
-
-const quotes = $$('.quote');
-const dots = $('[data-quote-dots]');
-dots.innerHTML = [...quotes].map((_, i) => `<button aria-label="${t('Kutipan')} ${i + 1}"></button>`).join('');
-let quote = 0;
-const stage = $('.quote-stage');
-const markQuote = n => {
-  quote = n;
-  [...dots.children].forEach((d, i) => d.classList.toggle('active', i === n));
+const creatorBtn = $('[data-sidebar-btn]');
+const openCreator = open => {
+  sidebar.classList.toggle('active', open);
+  creatorBtn.setAttribute('aria-expanded', open);
 };
-// scroll by the visible offset, which also works right to left
-const showQuote = n => {
-  const next = (n + quotes.length) % quotes.length;
-  stage.scrollBy({ left: quotes[next].getBoundingClientRect().left - stage.getBoundingClientRect().left, behavior: motion ? 'smooth' : 'auto' });
-};
-const quoteWatch = new IntersectionObserver(entries => entries.forEach(e => {
-  if (e.isIntersecting) markQuote([...quotes].indexOf(e.target));
-}), { root: stage, threshold: 0.6 });
-quotes.forEach(q => quoteWatch.observe(q));
-[...dots.children].forEach((d, i) => d.addEventListener('click', () => showQuote(i)));
-markQuote(0);
-// fingers scroll natively; a mouse can still drag
-let swipeStart = null;
-stage.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') { swipeStart = e.clientX; stage.setPointerCapture(e.pointerId); } });
-stage.addEventListener('pointerup', e => {
-  const dx = e.clientX - swipeStart;
-  if (swipeStart !== null && Math.abs(dx) > 40) showQuote(quote + ((dx < 0) === (root.dir !== 'rtl') ? 1 : -1));
-  swipeStart = null;
-});
-stage.addEventListener('pointercancel', () => { swipeStart = null; });
-if (motion) setInterval(() => { if (!$('.quotes:hover')) showQuote(quote + 1); }, 6000);
+creatorBtn.addEventListener('click', () => openCreator(!sidebar.classList.contains('active')));
+// going somewhere from the panel closes it again
+$$('.creator-links a[href^="#"]').forEach(a => a.addEventListener('click', () => openCreator(false)));
 
 
 markFavs();

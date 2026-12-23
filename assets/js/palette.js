@@ -13,7 +13,9 @@
 
   // built on every opening, so theme and animation labels match the current state
   const commands = () => {
-    const pages = [...$$('[data-nav-link]')].map(b => [b.querySelector('span').textContent, go(b.dataset.navLink)]);
+    // resume and journey are not in the menu, but stay searchable
+    const pages = [['about', 'Beranda'], ['resume', 'Resume'], ['project', 'Project'], ['journey', 'Perjalanan'], ['contact', 'Kontak']]
+      .map(([hash, label]) => [t(label), go(hash)]);
     const light = root.dataset.theme === 'light';
     return [
       ...pages,

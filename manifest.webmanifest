@@ -1,5 +1,5 @@
 {
-  "name": "Riyan — Profil & Pusat Project",
+  "name": "Riyan — Aplikasi & Game",
   "short_name": "Riyan",
   "lang": "id",
   "id": "/",
@@ -39,8 +39,8 @@
       ]
     },
     {
-      "name": "Resume",
-      "url": "./#resume",
+      "name": "APK",
+      "url": "./#project?chip=apk",
       "icons": [
         {
           "src": "./assets/images/icon-192.png",

@@ -46,10 +46,6 @@ const I18N = [
   ['Web yang membantu pekerjaan: konversi dokumen, laporan foto otomatis, dan dashboard.', 'Web tools that help with work: document conversion, automatic photo reports, and dashboards.', 'أدوات ويب تسهّل العمل: تحويل المستندات، وتقارير الصور التلقائية، ولوحات المتابعة.', '辅助工作的网页工具：文档转换、照片报告自动生成和仪表盘。', '仕事を助けるWebツール：文書変換、写真レポートの自動作成、ダッシュボード。'],
   ['Internet of Things', 'Internet of Things', 'إنترنت الأشياء', '物联网', 'IoT'],
   ['ESP8266 dan ESP32 dengan sensor, relay, MQTT, Telegram, dan dashboard pemantauan.', 'ESP8266 and ESP32 with sensors, relays, MQTT, Telegram, and monitoring dashboards.', 'ESP8266 وESP32 مع الحساسات والمرحّلات وMQTT وتيليغرام ولوحات المراقبة.', '基于 ESP8266 和 ESP32：传感器、继电器、MQTT、Telegram 和监控面板。', 'ESP8266とESP32にセンサー、リレー、MQTT、Telegram、監視ダッシュボードを組み合わせています。'],
-  ['Kutipan yang Menginspirasi', 'Quotes That Inspire Me', 'اقتباسات تلهمني', '启发我的名言', '刺激を受ける言葉'],
-  ['Kutipan', 'Quote', 'اقتباس', '名言', '引用'],
-  ['Surat kepada Robert Hooke, 1675', 'Letter to Robert Hooke, 1675', 'رسالة إلى روبرت هوك، 1675', '致罗伯特·胡克的信，1675 年', 'ロバート・フックへの手紙、1675年'],
-  ['Milis kernel Linux, 2000', 'Linux kernel mailing list, 2000', 'القائمة البريدية لنواة لينكس، 2000', 'Linux 内核邮件列表，2000 年', 'Linuxカーネルのメーリングリスト、2000年'],
   ['Catatan tentang Analytical Engine, 1843', 'Notes on the Analytical Engine, 1843', 'ملاحظات حول المحرك التحليلي، 1843', '分析机笔记，1843 年', '解析機関に関する注釈、1843年'],
 
   // resume
@@ -276,6 +272,22 @@ const I18N = [
   // peta (ar/zh/ja belum dicek penutur asli)
   ['Kunci Peta', 'Lock map', 'قفل الخريطة', '锁定地图', '地図をロック'],
   ['Aktifkan Geser Peta', 'Unlock map dragging', 'تفعيل تحريك الخريطة', '启用地图拖动', '地図の移動を有効化'],
+
+  // etalase (ar/zh/ja belum dicek penutur asli)
+  ['Tentang Pembuat', 'About the maker', 'عن المطوّر', '关于作者', '作者について'],
+  ['Aplikasi & game buatan saya.', 'Apps and games I built.', 'تطبيقات وألعاب من صنعي.', '我制作的应用和游戏。', '自作のアプリとゲーム。'],
+  ['Coba di browser atau unduh APK-nya.', 'Try them in the browser or download the APK.', 'جرّبها في المتصفح أو نزّل ملف APK.', '在浏览器中试用，或下载 APK。', 'ブラウザーで試すか、APKをダウンロードできます。'],
+  ['Main Sekarang', 'Play now', 'العب الآن', '立即游玩', '今すぐ遊ぶ'],
+  ['Unduh Aplikasi', 'Download apps', 'نزّل التطبيقات', '下载应用', 'アプリをダウンロード'],
+  ['Aplikasi APK', 'APK apps', 'تطبيقات APK', 'APK 应用', 'APKアプリ'],
+  ['Siap diunduh (APK)', 'Ready to download (APK)', 'جاهزة للتنزيل (APK)', '可下载 (APK)', 'ダウンロード可能 (APK)'],
+  ['Main di browser', 'Play in the browser', 'العب في المتصفح', '在浏览器中游玩', 'ブラウザーで遊ぶ'],
+  ['Lihat Semua', 'See all', 'عرض الكل', '查看全部', 'すべて見る'],
+  ['Cara pasang APK', 'How to install an APK', 'طريقة تثبيت APK', '如何安装 APK', 'APKのインストール方法'],
+  ['Tekan Unduh APK pada aplikasi yang kamu mau.', 'Tap Download APK on the app you want.', 'اضغط على تنزيل APK في التطبيق الذي تريده.', '在想要的应用上点击“下载 APK”。', '使いたいアプリの「APKをダウンロード」を押します。'],
+  ['Buka file yang terunduh. Bila diminta, izinkan pemasangan dari browser.', 'Open the downloaded file. If asked, allow installs from your browser.', 'افتح الملف الذي نزّلته، واسمح بالتثبيت من المتصفح إذا طُلب منك.', '打开下载的文件。如有提示，请允许通过浏览器安装。', 'ダウンロードしたファイルを開き、求められたらブラウザーからのインストールを許可します。'],
+  ['Pasang, lalu buka aplikasinya.', 'Install it, then open the app.', 'ثبّته ثم افتح التطبيق.', '安装后打开应用。', 'インストールしてアプリを開きます。'],
+  ['Profil & Resume', 'Profile & Resume', 'الملف الشخصي والسيرة', '简介与履历', 'プロフィールと経歴'],
 
   // featured stories
   ['Sensus di kebun (gulma, hama, pokok abnormal, produksi) dicatat manual lalu direkap ulang, padahal sinyal di blok sering hilang.', 'Estate censuses (weeds, pests, abnormal palms, production) were written down by hand and then retyped, while signal in the blocks often drops.', 'كانت إحصاءات المزرعة (الأعشاب الضارة والآفات والنخيل غير الطبيعي والإنتاج) تُسجَّل يدويًا ثم يُعاد إدخالها، مع انقطاع الإشارة كثيرًا في القطع.', '园区普查（杂草、病虫害、异常植株、产量）靠手工记录后再重新汇总，而地块里经常没有信号。', '農園の調査（雑草、病害虫、異常樹、生産量）は手書きで記録して後で入力し直していましたが、圃場では電波がよく途切れます。'],

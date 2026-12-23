@@ -66,11 +66,11 @@ Batas penggunaan: GitHub API tanpa login 60 permintaan per jam per pengunjung. N
 
 ## 4. Halaman dan alamat
 
-Lima bagian dalam satu `index.html`, hanya satu yang tampil. Alamat memakai hash:
+Lima bagian dalam satu `index.html`, hanya satu yang tampil. Menu hanya memuat Beranda, Project, dan Kontak; Resume dan Perjalanan dibuka lewat "Tentang Pembuat", Command Palette, atau alamatnya. Alamat memakai hash:
 
 | Alamat | Tampil |
 |---|---|
-| `#about` | Tentang |
+| `#about` | Beranda |
 | `#resume` | Resume |
 | `#project` | Project |
 | `#journey` | Perjalanan |
@@ -109,10 +109,10 @@ Tambahan: `?lang=id|en|ar|zh|ja` memilih bahasa untuk kunjungan itu saja (tidak 
 - **Favorit:** tombol bookmark di kartu dan dialog, chip "Favorit (N)", disimpan di `localStorage['favorites']`. Di Kontak, daftar favorit bisa disisipkan ke draf pesan.
 
 ### 5.1 Sidebar
-Foto (bisa diperbesar), nama beranimasi, teks mengetik (Programmer, Game Developer, IoT Maker, Web Developer), email (dengan tombol Salin Email dan notifikasi), lokasi, link GitHub, Instagram, YouTube, Facebook. Di HP, detailnya dilipat.
+Yang selalu tampil: foto (bisa diperbesar), nama, dan teks mengetik. Info identitas (email dengan Salin Email, lokasi, sosmed, Profil & Resume, Perjalanan, Unduh CV) tertutup di semua ukuran layar sampai tombol **Tentang Pembuat** diklik. Judul, deskripsi, gambar pratinjau, dan JSON-LD tidak menyebut kampus atau lokasi; panel serta Resume dan Perjalanan diberi `data-nosnippet`. Ini menyamarkan, bukan merahasiakan: teksnya tetap ada di HTML dan repo publik.
 
-### 5.2 Tentang
-Susunan Bento: kartu perkenalan dengan tombol Lihat Project, Hubungi Saya, Unduh CV; tiga angka (jumlah project, bisa dicoba, video) yang dihitung dari data dan menghitung naik sekali; strip Karya Pilihan (`featured` atau `story`); empat kartu bidang yang langsung menyaring project; kutipan tokoh yang bisa digeser (`scroll-snap`), punya titik navigasi, dan berganti otomatis tiap 6 detik.
+### 5.2 Beranda (etalase)
+Hero dengan tombol **Main Sekarang** (`#project?chip=play`) dan **Unduh Aplikasi** (`#project?chip=apk`); tiga angka (project, bisa dicoba, APK); tiga rak yang diisi otomatis dari `projects.js` (Karya Pilihan = `featured` atau `story`; Siap diunduh = punya `apk`; Main di browser = punya `play` dan bukan preview); empat kartu bidang; cara pasang APK. Dua paragraf perkenalan ada di atas halaman Resume.
 
 ### 5.3 Resume
 Pendidikan, prestasi, Unduh CV, keahlian, Pengalaman, dan Sertifikat (dari `resume-data.js`; bagian Sertifikat tersembunyi selama kosong). Klik nama project untuk membuka detailnya, klik nama keahlian untuk menyaring daftar project. Angka keahlian **tidak diketik manual**: `renderNumbers()` mencocokkan teks `tech` tiap project dengan pola (misalnya `/ESP|WeMos/`), lalu menampilkan jumlah dan nama project sebagai bukti.
@@ -179,7 +179,7 @@ Indonesia (teks asli), English, العربية (kanan ke kiri), 中文, 日本�
 Partikel di latar (canvas), elemen muncul saat digulir (IntersectionObserver), kartu miring 3D dengan cahaya mengikuti kursor, teks mengetik, gradien tipis pada nama. Semua gerak mati kalau animasi dimatikan.
 
 ### 5.10 Cetak dan pintasan aplikasi
-Mencetak halaman (misalnya Resume) menyembunyikan partikel, navigasi, tombol, video, dan peta, dengan teks hitam di kertas putih. Kalau dipasang sebagai aplikasi, ikonnya punya pintasan Project, Resume, dan Kontak.
+Mencetak halaman (misalnya Resume) menyembunyikan partikel, navigasi, tombol, video, dan peta, dengan teks hitam di kertas putih. Kalau dipasang sebagai aplikasi, ikonnya punya pintasan Project, APK, dan Kontak.
 
 ### 5.11 Statistik
 GoatCounter menghitung kunjungan dan tiap halaman atau project yang dibuka (`/#resume`, `/#project/monit-gulma`), serta klik `/event/{play,open,apk,copy,share}/<id>`, `/event/cv`, dan `/event/whatsapp`. Halaman `p/<id>/` dihitung sebagai kunjungan halaman biasa. Buka `/#toggle-goatcounter` sekali untuk tidak menghitung perangkat sendiri.
