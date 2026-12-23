@@ -1,2 +1,31 @@
 // Status project, diatur lewat /#admin. 'dev' = Dalam Pengembangan, 'hidden' = tidak ditampilkan. Tidak tercantum = tampil.
-const PROJECT_STATUS = {};
+const PROJECT_STATUS = {
+  "math-puzzle": "dev",
+  "tile-explorer": "hidden",
+  "space-adventure": "hidden",
+  "game-sawit": "hidden",
+  "sawit-energi": "hidden",
+  "pair-animal": "dev",
+  "kuis-biologi": "hidden",
+  "gunting-batu-kertas": "hidden",
+  "billiard": "dev",
+  "kuis-konservasi": "hidden",
+  "kuis-manlingsos": "hidden",
+  "kuis-ekoper": "hidden",
+  "kuis-msdm": "hidden",
+  "panen": "dev",
+  "monit-gulma": "dev",
+  "buku-interaktif": "dev",
+  "deteksi-tbs": "dev",
+  "saferoute": "hidden",
+  "rekap-foto": "dev",
+  "magic-converter": "dev",
+  "hand-tracker": "dev",
+  "ngengat": "dev",
+  "sanyo-dashboard": "dev",
+  "laser-kipas": "hidden",
+  "esp8266-dashboard": "hidden",
+  "iot-logger": "hidden",
+  "suhu-kulkas": "hidden",
+  "car-wifi": "hidden"
+};
