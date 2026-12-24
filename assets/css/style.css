@@ -2224,3 +2224,7 @@ img, video, a { -webkit-user-drag: none; }
 .project-category, .pick-meta { flex-wrap: wrap; }
 .project-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
 .project-tags:empty { display: none; }
+
+/* a project's own colour, faint behind the spotlight and the top of its window; ignored where color-mix is unknown */
+.spot-slide { background-image: linear-gradient(135deg, color-mix(in srgb, var(--tint, transparent) 22%, transparent), transparent 75%); }
+.project-dialog { background-image: linear-gradient(180deg, color-mix(in srgb, var(--tint, transparent) 22%, transparent), transparent 240px); }

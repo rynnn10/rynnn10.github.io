@@ -257,7 +257,7 @@ const spotTrack = $('[data-spot-track]');
 const spotlight = PROJECTS.filter(p => p.featured && !p.dev).sort((a, b) => a.featured - b.featured).slice(0, 4);
 spot.hidden = !spotlight.length;
 spotTrack.innerHTML = spotlight.map(p => `
-  <li class="spot-slide">
+  <li class="spot-slide"${p.themeColor ? ` style="--tint: ${p.themeColor}"` : ''}>
     <button type="button" class="spot-media" data-open="${p.id}" aria-label="${p.title}">${media(p, 'preload="none"')}</button>
     <div class="spot-body">
       <h3 class="h3 notranslate">${p.title}</h3>
@@ -513,6 +513,7 @@ const openProject = p => {
   paintFav($('[data-dialog-fav]'), favs.has(p.id));
   zoomList = (p.video && !p.gallery?.length ? [] : [p.img && poster(p), ...(p.gallery || [])]).filter(Boolean).map(src => ({ src, alt: p.title }));
   $('[data-expand]').hidden = !zoomList.length;
+  dialog.style.setProperty('--tint', p.themeColor || 'transparent');
   $('[data-dialog-tags]').innerHTML = tags(p);
   translate($('[data-dialog-tags]'));
   $('[data-dialog-updated]').textContent = p.updated ? `${t('Diperbarui')}: ${new Date(p.updated).toLocaleDateString(lang, { dateStyle: 'medium' })}` : '';

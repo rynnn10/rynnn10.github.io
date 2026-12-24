@@ -6,6 +6,7 @@
 //           year (urutan Terbaru bila tidak ada tanggal GitHub), gallery: ['./assets/images/projects/<id>-2.webp', ...]
 //           device: ['mobile', 'desktop', 'keyboard', 'camera', 'offline'] — isi hanya yang sudah diuji
 //           previewOnly: true = hanya pratinjau (tidak ada kontrol live; semua project iot), previewNote: teks banner khusus
+//           themeColor: '#rrggbb' nuansa latar di Sorotan dan kepala dialog
 //           stage: 'konsep' | 'alpha' | 'beta' (hanya tampil pada project Dalam Pengembangan)
 //           specs: [{ label, value }] alur dan spesifikasi singkat; isi hanya fakta yang ada di repo
 // Otomatis: repo publik bertopik "portfolio" masuk sendiri (lihat script.js).
@@ -13,7 +14,7 @@ const PROJECTS = [
   { id: "catur-master", cat: "game", title: "Catur Master", tech: "Godot, GDScript, Android", video: true, img: true, repo: "Catur-Master",
     apk: "https://github.com/rynnn10/Catur-Master/releases/latest/download/CaturMaster.apk",
     desc: "Catur 3D Android: 6 tingkat lawan komputer, mabar internet dan WiFi, jam catur, dan papan peringkat." },
-  { id: "ucard", featured: 2, repo: "UCard", cat: "game", title: "UCard", tech: "Godot, GDScript, Android", video: true, img: true,
+  { id: "ucard", themeColor: "#ba3c44", featured: 2, repo: "UCard", cat: "game", title: "UCard", tech: "Godot, GDScript, Android", video: true, img: true,
     apk: "https://github.com/rynnn10/UCard/releases/latest/download/UCard.apk",
     desc: "Game kartu 3D di meja sungguhan: lawan AI atau mabar dengan teman." },
   { id: "math-puzzle", cat: "game", title: "Math Matrix", tech: "HTML, CSS, JavaScript", video: true, img: true, play: true,
@@ -35,15 +36,15 @@ const PROJECTS = [
   { id: "sky-stacker", year: 2026, repo: "menyusun-tower-rilis", cat: "game", title: "Sky Stacker", tech: "JavaScript, Canvas, Android", video: true, img: true,
     apk: "https://github.com/rynnn10/menyusun-tower-rilis/releases/latest/download/SkyStacker.apk",
     desc: "Susun lantai setinggi mungkin: 10 level, lawan komputer, dan peringkat online." },
-  { id: "momo-games", featured: 4, cat: "game", title: "Momo Games", tech: "Godot, GDScript, Android", video: true, img: true, repo: "momo-games-rilis",
+  { id: "momo-games", themeColor: "#5498ca", featured: 4, cat: "game", title: "Momo Games", tech: "Godot, GDScript, Android", video: true, img: true, repo: "momo-games-rilis",
     apk: "https://github.com/rynnn10/momo-games-rilis/releases/latest/download/MomoGames.apk",
     desc: "Platformer 2D bergaya piksel: 50 level, 13 karakter dengan jurus masing-masing, boss, dan mabar." },
-  { id: "tebang-pohon", featured: 3, year: 2025, repo: "rimba-tycoon-rilis", apk: "https://github.com/rynnn10/rimba-tycoon-rilis/releases/latest/download/RimbaTycoon.apk", cat: "game", title: "Rimba Tycoon", tech: "Godot, GDScript, Android", video: true, img: true,
+  { id: "tebang-pohon", themeColor: "#9e6b2b", featured: 3, year: 2025, repo: "rimba-tycoon-rilis", apk: "https://github.com/rynnn10/rimba-tycoon-rilis/releases/latest/download/RimbaTycoon.apk", cat: "game", title: "Rimba Tycoon", tech: "Godot, GDScript, Android", video: true, img: true,
     desc: "Game arcade tebang pohon: babak 60 detik, perburuan bos, petualangan, dan mabar." },
   { id: "billiard", year: 2026, repo: "billiard-mabar-rilis", cat: "game", title: "Billiard Mabar", tech: "Godot, GDScript, Android", video: true, img: true,
     apk: "https://github.com/rynnn10/billiard-mabar-rilis/releases/latest",
     desc: "Billiard 8-ball & 9-ball: lawan komputer, 2 pemain 1 HP, Wi-Fi/hotspot, dan online." },
-  { id: "monopoli", featured: 1, repo: "juragan-nusantara-rilis", cat: "game", title: "Nusapoli", tech: "Godot, GDScript, Android", video: true, img: true,
+  { id: "monopoli", themeColor: "#dd8732", featured: 1, repo: "juragan-nusantara-rilis", cat: "game", title: "Nusapoli", tech: "Godot, GDScript, Android", video: true, img: true,
     apk: "https://github.com/rynnn10/juragan-nusantara-rilis/releases/latest/download/Nusapoli.apk",
     desc: "Game papan ala monopoli bertema Nusantara." },
   { id: "kuis-konservasi", cat: "game", title: "Kuis Konservasi Alam", tech: "HTML, JavaScript", img: true, repo: "Kuis-Konservasi-UAS",

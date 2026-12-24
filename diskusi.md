@@ -299,6 +299,9 @@ Menambah ikon: salin isi SVG dari [Ionicons](https://ionic.io/ionicons) sebagai 
 ### Badge project
 **Baru**: rilis paling lama 14 hari. **Populer**: unduhan APK rilis terbaru tertinggi di antara project Tampil (tidak muncul bila lebih dari dua project imbang). **Konsep/Alpha/Beta**: isi `stage` di `projects.js` untuk project Pengembangan.
 
+### Nuansa warna project
+`themeColor` di `projects.js` (sekarang empat project unggulan) memberi gradasi tipis di Sorotan dan kepala dialog; `check-site.mjs` memastikan teks tetap terbaca.
+
 ## 8. Keterbatasan
 
 - Riwayat hanya 5 rilis terakhir per project; unduhan di Statistik Etalase hanya menghitung rilis terbaru.

@@ -151,6 +151,16 @@ for (const [, selector, body] of read('assets/css/accent.css').matchAll(/^(:root
 }
 if (palettes !== 8) errors.push(`accent.css: seharusnya 8 palet aksen, terbaca ${palettes}`);
 
+/* ---------- a project tint (22% in style.css) keeps text readable on both themes ---------- */
+for (const p of PROJECTS) {
+  if (p.themeColor === undefined) continue;
+  if (!/^#[0-9a-f]{6}$/i.test(p.themeColor)) { errors.push(`projects.js "${p.id}": themeColor harus #rrggbb`); continue; }
+  for (const [card, ink] of [['#1e1e1f', '#d6d6d6'], ['#f9fafc', '#43485a']]) {
+    const mixed = '#' + [1, 3, 5].map(i => Math.round(0.22 * parseInt(p.themeColor.slice(i, i + 2), 16) + 0.78 * parseInt(card.slice(i, i + 2), 16)).toString(16).padStart(2, '0')).join('');
+    if (contrast(mixed, ink) < 4.5) errors.push(`projects.js "${p.id}": themeColor membuat teks sulit dibaca di atas ${mixed}`);
+  }
+}
+
 /* ---------- icons come from the local sprite ---------- */
 const sprite = read('assets/images/icons.svg');
 for (const file of ['index.html', ...APP]) {
