@@ -291,7 +291,7 @@ Mencetak ulang CV setelah mengubah `assets/cv/cv.html` (Git Bash, dari folder ut
   --print-to-pdf="$(cygpath -w "$PWD/assets/CV-Riyan.pdf")" "file:///$(cygpath -m "$PWD/assets/cv/cv.html")"
 ```
 
-Tes browser otomatis: `node scripts/smoke-test.mjs` (butuh Node 22+ dan Chrome; lokasi lain lewat `CHROME`), beberapa menit, semua layanan luar diblokir. Tes dibagi tiga kelompok paralel (`situs`, `rtl`, `halaman`; bisa dijalankan satu per satu lewat argumen) dan mencakup katalog, pratinjau IoT tanpa koneksi luar, Project terkait, Salin Email, Bagikan, palet dan tema tersimpan, Command Palette, Kisi/Ringkas, chip, favorit, Salin Pesan, tombol project sebelumnya/berikutnya, dan tampilan 375px (LTR dan RTL) termasuk dock. Matriks layar 320×568, 360×800, 390×844, 430×932, 768×1024, dan 844×390 memeriksa luberan, kotak isian 16px, dock, dialog, laci filter, serta fitur HP. Workflow `smoke.yml` menjalankannya di GitHub.
+Tes browser otomatis: `node scripts/smoke-test.mjs` (butuh Node 22+ dan Chrome; lokasi lain lewat `CHROME`), beberapa menit, semua layanan luar diblokir. Tes dibagi tiga kelompok paralel (`situs`, `rtl`, `halaman`; bisa dijalankan satu per satu lewat argumen) dan mencakup katalog, pratinjau IoT tanpa koneksi luar, Project terkait, Salin Email, Bagikan, palet dan tema tersimpan, Command Palette, Kisi/Ringkas, chip, favorit, Salin Pesan, tombol project sebelumnya/berikutnya, rak Baru Diperbarui, urutan Rilis Terbaru, tab Changelog (dengan data rilis buatan), Scan di HP, Laporkan Bug, katalog dua bahasa, dan tampilan 375px (LTR dan RTL) termasuk dock. `check-site.mjs` juga memeriksa data rilis di `versions.js`, struktur QR (keluarannya dikunci setelah diuji baca dengan pemindai), dan pasangan katalog `p/` dan `en/p/`. Matriks layar 320×568, 360×800, 390×844, 430×932, 768×1024, dan 844×390 memeriksa luberan, kotak isian 16px, dock, dialog, laci filter, serta fitur HP. Workflow `smoke.yml` menjalankannya di GitHub.
 
 `node scripts/check-site.mjs --todo` mencetak daftar kekurangan konten menurut prioritas. Peta, GitHub API, dan perilaku di HP nyata tetap harus dicek manual.
 
@@ -301,7 +301,11 @@ Menambah ikon: salin isi SVG dari [Ionicons](https://ionic.io/ionicons) sebagai 
 
 - Tidak ada server: tidak bisa login, unggah file dari web, komentar, atau menyimpan pesan.
 - Panel `#admin` hanya mengatur status project; menambah atau mengubah isi project tetap lewat kode atau GitHub.
-- Halaman statis hanya Indonesia dan Inggris; Arab, Mandarin, Jepang tidak terindeks terpisah. Katalog `p/` hanya Indonesia.
+- Halaman statis hanya Indonesia dan Inggris; Arab, Mandarin, Jepang tidak terindeks terpisah.
+- Catatan rilis tampil apa adanya seperti ditulis di GitHub (tidak diterjemahkan), paling panjang 8 baris.
+- Jumlah unduhan, ukuran APK, dan catatan rilis diperbarui tiap jam oleh `versions.yml`, bukan seketika.
+- QR lokal mendukung versi 1–10 (teks sampai 271 byte); link APK jauh di bawah batas itu.
+- "Laporkan Bug / Saran" hanya menyiapkan pesan WhatsApp; laporan tidak tersimpan di situs.
 - Judul project tidak diterjemahkan, termasuk yang berbahasa Indonesia.
 - Gambar pratinjau sosial berteks Indonesia, juga untuk halaman Inggris.
 - Semua gambar dan video ada di repo, jadi ukuran repo terus bertambah (`projects/` paling besar).

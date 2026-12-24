@@ -266,7 +266,14 @@ for (const [width, height] of VIEWPORTS) {
     await js(`location.hash = 'project/sanyo-dashboard'`);
     await until(`document.querySelector('[data-project-dialog]').open`, 3000);
     if (await spill(`document.querySelector('[data-project-dialog]')`) > 1) bad.push(`${lang} dialog`);
-    await js(`document.querySelector('[data-dialog-close]').click(); location.hash = 'project'`);
+    await js(`document.querySelector('[data-dialog-close]').click()`);
+    await until(`location.hash === '#project'`, 3000);   // closing rewrites the address a moment later
+    await js(`location.hash = 'project/catur-master'`);
+    await until(`document.querySelector('[data-project-dialog]').open && !document.querySelector('[data-dialog-qr]').hidden`, 3000);
+    if (await spill(`document.querySelector('[data-project-dialog]')`) > 1) bad.push(`${lang} dialog ber-tab`);
+    await js(`document.querySelector('[data-dialog-qr]').click()`);
+    if (!await js(`(r => r.width > 0 && r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight && document.querySelector('.qr-box').getBoundingClientRect().width >= 140)(document.querySelector('#qr-dialog').getBoundingClientRect())`)) bad.push(`${lang} jendela QR`);
+    await js(`document.querySelector('[data-qr-close]').click(); document.querySelector('[data-dialog-close]').click(); location.hash = 'project'`);
     if (width <= 768) {
       await js(`document.querySelector('.filter-open').click()`);
       if (!await js(`document.querySelector('#filters').matches(':popover-open')`) || await spill(`document.querySelector('#filters')`) > 1) bad.push(`${lang} laci filter`);

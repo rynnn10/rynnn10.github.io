@@ -204,6 +204,34 @@ if (!existsSync(join(ROOT, 'p/index.html'))) errors.push('p/index.html tidak ada
 try { execFileSync(process.execPath, [join(ROOT, 'scripts/generate-seo.mjs'), '--check'], { stdio: 'ignore' }); }
 catch { warnings.push('halaman p/ atau sitemap belum mutakhir: jalankan node scripts/generate-seo.mjs'); }
 
+/* ---------- release data written by sync-versions.mjs: plain text and sane numbers ---------- */
+for (const [repo, v] of Object.entries(load('assets/js/versions.js', 'VERSIONS').VERSIONS)) {
+  const who = `versions.js "${repo}"`;
+  if (!v.tag || Number.isNaN(Date.parse(v.date))) errors.push(`${who}: tag atau tanggal tidak sah`);
+  if (v.notes !== undefined && (typeof v.notes !== 'string' || /<[a-z!\/]/i.test(v.notes) || v.notes.length > 600)) errors.push(`${who}: notes harus teks polos, maks 600 karakter`);
+  for (const field of ['apkSize', 'downloads']) if (v[field] != null && !(Number.isInteger(v[field]) && v[field] >= 0)) errors.push(`${who}: ${field} harus bilangan bulat`);
+  if (v.releaseUrl != null && !String(v.releaseUrl).startsWith('https://github.com/')) errors.push(`${who}: releaseUrl harus https://github.com/`);
+}
+
+/* ---------- the two catalogs: paired, complete, no dead link, nothing hidden or live ---------- */
+{
+  const catalogs = ['p/index.html', 'en/p/index.html'].map(file => ({ file, html: existsSync(join(ROOT, file)) ? read(file) : '' }));
+  const alternates = html => [...html.matchAll(/<link rel="alternate" hreflang="([\w-]+)" href="([^"]+)">/g)].map(m => `${m[1]} ${m[2]}`).join();
+  const expected = 'id https://rynnn10.github.io/p/,en https://rynnn10.github.io/en/p/,x-default https://rynnn10.github.io/p/';
+  const sitemap = read('sitemap.xml');
+  const shown = new Set(SHOWN.map(p => p.id));
+  for (const { file, html } of catalogs) {
+    if (!html) { errors.push(`${file} tidak ada: jalankan node scripts/generate-seo.mjs`); continue; }
+    if (alternates(html) !== expected) errors.push(`${file}: pasangan hreflang salah`);
+    if (!sitemap.includes(`<loc>https://rynnn10.github.io/${file.replace('index.html', '')}</loc>`)) errors.push(`${file}: tidak ada di sitemap.xml`);
+    for (const [, path, id] of html.matchAll(/href="\/((?:en\/)?p\/([\w-]+)\/)"/g)) {
+      if (!shown.has(id)) errors.push(`${file}: memuat project yang tidak tampil: ${id}`);
+      need(`${path}index.html`, file);
+    }
+    for (const [name, pattern] of LIVE) if (pattern.test(html)) errors.push(`${file}: ${name} di katalog`);
+  }
+}
+
 /* ---------- --todo: what is still missing, most visible first ---------- */
 if (todo) {
   const missing = test => PROJECTS.filter(p => !test(p)).map(p => p.id);
