@@ -273,7 +273,7 @@ for (const [width, height] of VIEWPORTS) {
       await js(`document.querySelector('#filters').hidePopover()`);
     }
   }
-  for (const path of ['p/panen/', 'en/p/sanyo-dashboard/']) {
+  for (const path of ['p/', 'en/p/', 'p/panen/', 'en/p/sanyo-dashboard/', 'p/catur-master/']) {
     await open(path);
     if (await spill() > 1) bad.push(path);
   }
@@ -417,6 +417,16 @@ check('link lapor di halaman p/', await js(`document.querySelector('.report a')?
 await open('p/sanyo-dashboard/');
 check('halaman p/ IoT tanpa link lapor', await js(`!document.querySelector('.report')`));
 check('laporan tanpa error', !errors.length, errors);
+
+// the English catalog and the language switch
+errors.length = 0;
+await open('en/p/');
+check('katalog en/p/ 200, berbahasa Inggris, semua link hidup', (await fetch(`${BASE}/en/p/`)).status === 200 && await js(`document.documentElement.lang === 'en' && document.querySelectorAll('.catalog a').length === ${PROJECTS.length} && Promise.all([...document.querySelectorAll('.catalog a')].map(a => fetch(a.href).then(r => r.ok))).then(all => all.every(Boolean))`));
+await js(`document.querySelector('.switch a[hreflang="id"]').click()`);
+check('switcher EN ke ID', await until(`location.pathname === '/p/' && !!document.querySelector('.switch a[hreflang="en"]')`, 5000));
+await js(`document.querySelector('.switch a[hreflang="en"]').click()`);
+check('switcher ID ke EN', await until(`location.pathname === '/en/p/'`, 5000));
+check('katalog tanpa error', !errors.length, errors);
 }
 
 for (const path of PART === 'halaman' ? ['offline.html', 'manifest.webmanifest', 'sw.js', 'assets/css/detail.css'] : []) check(`${path} 200`, (await fetch(`${BASE}/${path}`)).status === 200);

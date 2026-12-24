@@ -13,8 +13,7 @@ document.addEventListener('click', e => {
 ['contextmenu', 'copy', 'cut', 'dragstart'].forEach(type => document.addEventListener(type, e => e.preventDefault()));
 
 const share = document.querySelector('[data-share]');
-const label = share.querySelector('span');
-share.addEventListener('click', async () => {
+share?.addEventListener('click', async () => {
   const url = document.querySelector('link[rel="canonical"]').href;
   if (navigator.share) {
     try { await navigator.share({ title: document.title, url }); } catch { /* closed by the visitor */ }
@@ -22,7 +21,7 @@ share.addEventListener('click', async () => {
   }
   try {
     await navigator.clipboard.writeText(url);
-    label.textContent = share.dataset.copied;
+    share.querySelector('span').textContent = share.dataset.copied;
   } catch {
     prompt(share.dataset.ask, url);
   }

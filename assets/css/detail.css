@@ -39,6 +39,10 @@ dd { margin: 0 0 12px; }
 .catalog { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; padding: 0; list-style: none; }
 .catalog a { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 8px; border: 1px solid var(--line); border-radius: 14px; text-decoration: none; }
 .catalog img, .catalog .blank { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 9px; background: var(--line); }
+.switch { display: flex; justify-content: flex-end; gap: 6px; }
+.switch > * { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; border: 1px solid var(--line); border-radius: 10px; font-size: 13px; text-decoration: none; }
+.switch strong { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.catalog small { font-size: 11px; font-variant-numeric: tabular-nums; }
 .catalog em { align-self: flex-start; padding: 0 10px; border: 1px solid var(--accent); border-radius: 20px; font-style: normal; font-size: 11px; }
 h2 small { font-weight: 400; font-size: 13px; }
 .langs { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; }

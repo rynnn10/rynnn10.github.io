@@ -160,33 +160,67 @@ ${related.map(x => `<li><a href="/${path(x)}">${esc(x.title)}</a></li>`).join('\
   return shell({ lang, url, title: `${p.title} — ${en ? 'Riyan’s projects' : 'Project Riyan'}`, desc: tr(p.desc), image, data, alternates, body, script: '<script src="/assets/js/detail.js"></script>\n' });
 };
 
-const catalog = () => {
-  const url = `${SITE}p/`;
-  const title = 'Katalog Project Riyan';
-  const desc = `Daftar ${PROJECTS.length} project Riyan: game, aplikasi, web, dan IoT.`;
-  const groups = Object.entries(catName).map(([cat, name]) => [name, PROJECTS.filter(p => p.cat === cat)]).filter(([, list]) => list.length);
-  const body = `${crumbs([['Beranda', '/'], ['Project']])}
-<h1>${title}</h1>
-<p>${desc} <a href="/#project">Buka di Portofolio Interaktif</a></p>
-${groups.map(([name, list]) => `<h2>${name} <small>(${list.length})</small></h2>
+// the catalog in both languages; each points at the other
+const CATALOG = {
+  id: {
+    url: `${SITE}p/`, title: 'Katalog Project Riyan', home: '/', crumb: 'Beranda', app: '/#project', open: 'Buka di Portofolio Interaktif',
+    desc: n => `Daftar ${n} project Riyan: game, aplikasi, web, dan IoT.`, groups: catName,
+  },
+  en: {
+    url: `${SITE}en/p/`, title: 'Riyan’s Project Catalog', home: '/?lang=en', crumb: 'Home', app: '/?lang=en#project', open: 'Open the interactive portfolio',
+    desc: n => `${n} projects by Riyan: games, apps, web tools, and IoT.`, groups: { game: 'Games', aplikasi: 'Apps', web: 'Web', iot: 'IoT' },
+  },
+};
+const badges = (p, lang) => {
+  if (lang === 'id') return `${p.previewOnly ? '<em>Preview</em>' : ''}${p.dev ? '<em>Dalam Pengembangan</em>' : ''}`;
+  const size = p.apk && p.release?.apkSize > 0 ? `${new Intl.NumberFormat('en', { maximumFractionDigits: 1 }).format(p.release.apkSize / 1048576)} MB` : '';
+  const facts = [p.version && esc(p.version), size].filter(Boolean).join(' · ');
+  const marks = [p.dev && 'In Development', p.previewOnly && 'Preview Only', p.apk && 'APK', p.play && !p.previewOnly && 'Try in Browser'];
+  return `${marks.filter(Boolean).map(mark => `<em>${mark}</em>`).join('')}${facts ? `<small>${facts}</small>` : ''}`;
+};
+const catalog = lang => {
+  const en = lang === 'en';
+  const c = CATALOG[lang];
+  const count = `${PROJECTS.length}`;
+  const desc = c.desc(count);
+  // without an English page, the Indonesian one is listed apart and labelled, never passed off as English
+  const native = en ? PROJECTS.filter(hasEnglish) : PROJECTS;
+  const other = en ? PROJECTS.filter(p => !hasEnglish(p)) : [];
+  const path = p => `/${en && hasEnglish(p) ? 'en/' : ''}p/${p.id}/`;
+  const card = p => `<li><a href="${path(p)}"${en && !hasEnglish(p) ? ' hreflang="id"' : ''}>${thumb(p) ? `<img src="${esc(local(thumb(p)))}" alt="" loading="lazy" width="300" height="200">` : '<span class="blank"></span>'}<span>${esc(p.title)}</span>${en && !hasEnglish(p) ? '<em lang="id">ID</em>' : ''}${badges(p, lang)}</a></li>`;
+  const section = (name, list) => `<h2>${name} <small>(${list.length})</small></h2>
 <ul class="catalog">
-${list.map(p => `<li><a href="/p/${p.id}/">${thumb(p) ? `<img src="${esc(local(thumb(p)))}" alt="" loading="lazy" width="300" height="200">` : '<span class="blank"></span>'}<span>${esc(p.title)}</span>${p.previewOnly ? '<em>Preview</em>' : ''}${p.dev ? '<em>Dalam Pengembangan</em>' : ''}</a></li>`).join('\n')}
-</ul>`).join('\n')}`;
+${list.map(card).join('\n')}
+</ul>`;
+  const groups = Object.entries(c.groups).map(([cat, name]) => [name, native.filter(p => p.cat === cat)]).filter(([, list]) => list.length);
+  const switcher = [['id', 'ID', '/p/'], ['en', 'EN', '/en/p/']].map(([code, label, href]) =>
+    code === lang ? `<strong aria-current="page">${label}</strong>` : `<a href="${href}" hreflang="${code}" lang="${code}">${label}</a>`).join('');
+  const body = `<nav class="switch" aria-label="${en ? 'Language' : 'Bahasa'}">${switcher}</nav>
+${crumbs([[c.crumb, c.home], [en ? 'Projects' : 'Project']])}
+<h1>${c.title}</h1>
+<p>${desc} <a href="${c.app}">${c.open}</a></p>
+${groups.map(([name, list]) => section(name, list)).join('\n')}${other.length ? `\n${section('More Projects (Indonesian Page)', other)}` : ''}`;
+  const alternates = [['id', `${SITE}p/`], ['en', `${SITE}en/p/`], ['x-default', `${SITE}p/`]]
+    .map(([code, href]) => `<link rel="alternate" hreflang="${code}" href="${href}">\n`).join('');
   const data = {
-    '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, description: desc, url, inLanguage: 'id',
-    hasPart: PROJECTS.map(p => ({ '@type': 'CreativeWork', name: p.title, url: `${SITE}p/${p.id}/` })),
+    '@context': 'https://schema.org', '@type': 'CollectionPage', name: c.title, description: desc, url: c.url, inLanguage: lang,
+    ...(en
+      ? { mainEntity: { '@type': 'ItemList', itemListElement: PROJECTS.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.title, url: new URL(path(p), SITE).href })) } }
+      : { hasPart: PROJECTS.map(p => ({ '@type': 'CreativeWork', name: p.title, url: `${SITE}p/${p.id}/` })) }),
   };
-  return shell({ lang: 'id', url, title, desc, image: `${SITE}assets/images/og-cover.png`, data, body });
+  return shell({ lang, url: c.url, title: c.title, desc, image: `${SITE}assets/images/og-cover.png`, data, alternates, body, script: '<script src="/assets/js/detail.js"></script>\n' });
 };
 
-const files = new Map([['p/index.html', catalog()]]);
+const files = new Map([['p/index.html', catalog('id')], ['en/p/index.html', catalog('en')]]);
 for (const p of PROJECTS) {
   files.set(`p/${p.id}/index.html`, page(p, 'id'));
   if (hasEnglish(p)) files.set(`en/p/${p.id}/index.html`, page(p, 'en'));
 }
+// the two catalogs name each other in the sitemap too
+const twins = [['id', `${SITE}p/`], ['en', `${SITE}en/p/`], ['x-default', `${SITE}p/`]].map(([code, href]) => `<xhtml:link rel="alternate" hreflang="${code}" href="${href}"/>`).join('');
 files.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${[SITE, ...[...files.keys()].map(f => SITE + f.replace(/index\.html$/, ''))].map(u => `  <url><loc>${u}</loc></url>`).join('\n')}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${[SITE, ...[...files.keys()].map(f => SITE + f.replace(/index\.html$/, ''))].map(u => `  <url><loc>${u}</loc>${u === `${SITE}p/` || u === `${SITE}en/p/` ? twins : ''}</url>`).join('\n')}
 </urlset>
 `);
 

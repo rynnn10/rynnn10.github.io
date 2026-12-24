@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url><loc>https://rynnn10.github.io/</loc></url>
-  <url><loc>https://rynnn10.github.io/p/</loc></url>
+  <url><loc>https://rynnn10.github.io/p/</loc><xhtml:link rel="alternate" hreflang="id" href="https://rynnn10.github.io/p/"/><xhtml:link rel="alternate" hreflang="en" href="https://rynnn10.github.io/en/p/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://rynnn10.github.io/p/"/></url>
+  <url><loc>https://rynnn10.github.io/en/p/</loc><xhtml:link rel="alternate" hreflang="id" href="https://rynnn10.github.io/p/"/><xhtml:link rel="alternate" hreflang="en" href="https://rynnn10.github.io/en/p/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://rynnn10.github.io/p/"/></url>
   <url><loc>https://rynnn10.github.io/p/catur-master/</loc></url>
   <url><loc>https://rynnn10.github.io/en/p/catur-master/</loc></url>
   <url><loc>https://rynnn10.github.io/p/ucard/</loc></url>
