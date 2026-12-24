@@ -396,4 +396,13 @@ const I18N = [
   ['Bila diminta, aktifkan izin pasang dari sumber ini di setelan HP.', 'If asked, allow installs from this source in your phone settings.', 'إذا طُلب منك، فعّل إذن التثبيت من هذا المصدر في إعدادات الهاتف.', '如有提示，请在手机设置中允许从此来源安装。', '求められた場合は、端末の設定でこの提供元からのインストールを許可します。'],
   ['Pasang', 'Install', 'التثبيت', '安装', 'インストール'],
   ['Buka file APK yang terunduh, lalu pasang. Selesai.', 'Open the downloaded APK and install it. Done.', 'افتح ملف APK الذي نزّلته ثم ثبّته. انتهى.', '打开下载的 APK 并安装，即可完成。', 'ダウンロードしたAPKを開いてインストールすれば完了です。'],
+
+  // rilis terbaru: rak, urutan, tab changelog
+  ['Baru Diperbarui', 'Recently Updated', 'حُدّث مؤخرًا', '最近更新', '最近の更新'],
+  ['Rilis Terbaru', 'Latest release', 'أحدث إصدار', '最新发布', '新しいリリース順'],
+  ['Ringkasan', 'Summary', 'ملخص', '概要', '概要'],
+  ['Changelog', 'Changelog', 'سجل التغييرات', '更新日志', '変更履歴'],
+  ['unduhan', 'downloads', 'تنزيل', '次下载', '回ダウンロード'],
+  ['Lihat rilis lengkap', 'View the full release', 'عرض الإصدار الكامل', '查看完整发布', 'リリース全体を見る'],
+  ['Catatan rilis belum tersedia.', 'No release notes yet.', 'لا توجد ملاحظات إصدار بعد.', '暂无发布说明。', 'リリースノートはまだありません。'],
 ];

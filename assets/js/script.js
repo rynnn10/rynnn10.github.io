@@ -153,6 +153,13 @@ const actions = p => [
 let favs = new Set();
 try { favs = new Set((JSON.parse(localStorage.getItem('favorites')) || []).filter(id => PROJECTS.some(p => p.id === id))); } catch { /* storage blocked or damaged */ }
 
+// "12,4 MB · 120 unduhan" of the newest release; empty parts are left out
+const apkMeta = p => {
+  const { apkSize: size, downloads } = p.apk && p.release || {};
+  const number = n => new Intl.NumberFormat(lang, { maximumFractionDigits: 1 }).format(n);
+  return [size > 0 && `${number(size / 1048576)} MB`, downloads > 0 && `${number(downloads)} ${t('unduhan')}`].filter(Boolean).join(' · ');
+};
+const releaseTime = p => Date.parse(p.release?.date) || 0;
 const versionTag = p => p.version ? `<span class="version notranslate">${escapeHtml(p.version)}</span>` : '';
 const card = (p, i) => `
   <li class="project-item active${p.archived ? ' archived' : ''}" data-filter-item data-category="${p.cat}">
@@ -200,6 +207,7 @@ const shelves = {
   best: PROJECTS.filter(p => p.featured || p.story).sort((a, b) => (a.featured || 99) - (b.featured || 99)).slice(0, 4),
   apk: PROJECTS.filter(p => p.apk),
   play: PROJECTS.filter(p => p.play && !p.previewOnly),
+  new: PROJECTS.filter(releaseTime).sort((a, b) => releaseTime(b) - releaseTime(a)).slice(0, 4),
   dev: PROJECTS.filter(p => p.dev),
 };
 // a shortcut that would lead to an empty list is not offered
@@ -211,7 +219,7 @@ $$('[data-shelf]').forEach(list => {
     <button type="button" class="pick" data-open="${p.id}">
       <span class="pick-media">${media(p, 'preload="none"')}</span>
       <span class="pick-title notranslate">${p.title}</span>
-      <span class="pick-meta"><span>${catLabel[p.cat]}</span>${versionTag(p)}${p.previewOnly ? '<span class="preview-chip">Preview</span>' : ''}</span>
+      <span class="pick-meta"><span>${catLabel[p.cat]}</span>${versionTag(p)}${list.dataset.shelf === 'new' ? `<span class="notranslate">${new Date(p.release.date).toLocaleDateString(lang, { day: 'numeric', month: 'short' })}</span>` : ''}${p.previewOnly ? '<span class="preview-chip">Preview</span>' : ''}${list.dataset.shelf === 'new' && p.dev ? '<span class="preview-chip">Dalam Pengembangan</span>' : ''}</span>
     </button>
     <div class="card-actions">${actions(p)}</div>
   </li>`).join('');
@@ -284,8 +292,35 @@ thumbs.addEventListener('click', e => {
   const btn = e.target.closest('[data-slide]');
   if (btn) showSlide(Number(btn.dataset.slide));
 });
+// Ringkasan | Changelog, offered only when the newest release has something to show
+const tabs = [...$$('[data-tab]', dialog)];
+const showTab = name => tabs.forEach(tab => {
+  const on = tab.dataset.tab === name;
+  tab.setAttribute('aria-selected', on);
+  tab.tabIndex = on ? 0 : -1;
+  $(`#${tab.getAttribute('aria-controls')}`).hidden = !on;
+});
+tabs.forEach(tab => {
+  tab.addEventListener('click', () => showTab(tab.dataset.tab));
+  tab.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    const other = tabs[1 - tabs.indexOf(tab)];
+    showTab(other.dataset.tab);
+    other.focus();
+  });
+});
+const showRelease = p => {
+  const notes = p.release?.notes || '';
+  const url = p.release?.releaseUrl?.startsWith('https://github.com/') ? p.release.releaseUrl : '';
+  $('[data-dialog-tabs]').hidden = !notes && !url;
+  $('[data-dialog-notes]').textContent = notes || t('Catatan rilis belum tersedia.');   // text only, never markup
+  $('[data-dialog-release]').hidden = !url;
+  if (url) $('[data-dialog-release]').href = url;
+  showTab('summary');
+};
+
 dialog.addEventListener('keydown', e => {
-  if (e.target.matches('video, input, textarea, select')) return;   // arrows mean something else there
+  if (e.target.matches('video, input, textarea, select, [data-tab]')) return;   // arrows mean something else there
   if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
   const step = (e.key === 'ArrowRight' ? 1 : -1) * forward();
   if (slides.length && !e.shiftKey) showSlide(slide + step);
@@ -362,6 +397,8 @@ const openProject = p => {
   $('[data-dialog-share]').hidden = !navigator.share;
   $('[data-dialog-share]').dataset.event = `share/${p.id}`;
   shared = p;
+  showRelease(p);
+  $('[data-apk-meta]').textContent = apkMeta(p);
   $('[data-dialog-fav]').setAttribute('aria-pressed', favs.has(p.id));
   zoomList = (p.video && !p.gallery?.length ? [] : [p.img && poster(p), ...(p.gallery || [])]).filter(Boolean).map(src => ({ src, alt: p.title }));
   $('[data-expand]').hidden = !zoomList.length;
@@ -499,6 +536,7 @@ const isPick = p => !p.archived && !!(p.featured || p.story);
 const when = p => Date.parse(p.updated) || (p.year ? Date.UTC(p.year, 0) : 0);
 const sorters = {
   pick: (a, b) => isPick(b) - isPick(a) || !!b.video - !!a.video,
+  release: (a, b) => releaseTime(b) - releaseTime(a) || (b.year || 0) - (a.year || 0) || a.title.localeCompare(b.title),
   new: (a, b) => when(b) - when(a),
   az: (a, b) => a.title.localeCompare(b.title),
 };
@@ -819,6 +857,7 @@ const applyLink = query => {
   filter = catLabel[p.get('cat')] ? p.get('cat') : 'all';
   view = p.get('view') === 'featured' ? 'pick' : 'all';
   skill = SKILLS.some(([name]) => name === p.get('skill')) ? p.get('skill') : '';
+  if (sorters[p.get('sort')]) { sortSelect.value = p.get('sort'); sortCards(); }
   setFilter(filter, true);
   history.replaceState(null, '', '#project');   // from here the list is the visitor's own
 };

@@ -35,6 +35,11 @@ const deviceLabel = { mobile: 'HP', desktop: 'Komputer', keyboard: 'Keyboard', c
 const PREVIEW_NOTE = 'Hanya preview tampilan — tidak terhubung ke perangkat IoT asli dan tidak menjalankan kontrol live.';
 const local = path => '/' + path.replace(/^\.\//, '');
 const icon = name => `<svg aria-hidden="true"><use href="/assets/images/icons.svg#${name}"></use></svg>`;
+const apkMeta = (p, lang) => {
+  const { apkSize: size, downloads } = p.apk && p.release || {};
+  const number = n => new Intl.NumberFormat(lang, { maximumFractionDigits: 1 }).format(n);
+  return [size > 0 && `${number(size / 1048576)} MB`, downloads > 0 && `${number(downloads)} ${lang === 'en' ? 'downloads' : 'unduhan'}`].filter(Boolean).join(' · ');
+};
 const thumb = p => p.img === true ? `assets/images/projects/${p.id}.webp` : p.img;
 // social previews need a raster file: the rendered card, else the thumbnail, else the site cover
 const ogImage = p => {
@@ -98,7 +103,7 @@ const page = (p, lang) => {
     [p.apk, 'download-outline', 'Unduh APK', 'apk'],
     [`${home}#project/${p.id}`, 'eye-outline', 'Buka di Portofolio Interaktif'],
   ].filter(([href]) => href).map(([href, name, label, event]) =>
-    `<a href="${esc(href)}"${event ? ` data-event="${event}/${esc(p.id)}"` : ''}${/^https?:/.test(href) ? ' target="_blank" rel="noopener noreferrer"' : ''}>${icon(name)}<span>${tr(label)}</span></a>`);
+    `<a href="${esc(href)}"${event ? ` data-event="${event}/${esc(p.id)}"` : ''}${/^https?:/.test(href) ? ' target="_blank" rel="noopener noreferrer"' : ''}>${icon(name)}<span>${tr(label)}</span>${event === 'apk' && apkMeta(p, lang) ? `<small>${apkMeta(p, lang)}</small>` : ''}</a>`);
   // the next four of the same category, so every page gets linked from somewhere
   const same = PROJECTS.filter(x => x.cat === p.cat);
   const related = [1, 2, 3, 4].map(n => same[(same.indexOf(p) + n) % same.length]).filter((x, i, list) => x !== p && list.indexOf(x) === i);

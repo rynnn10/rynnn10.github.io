@@ -30,7 +30,7 @@ if (!PART) {
 
 /* ---------- static server ---------- */
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.mp4': 'video/mp4', '.mp3': 'audio/mpeg' };
-let testStatus = {};
+let testStatus = {}, testVersions = null;
 // pages for every project, so tests do not depend on what the owner has hidden
 const PAGES = mkdtempSync(join(tmpdir(), 'smoke-pages-'));
 execFileSync(process.execPath, [join(ROOT, 'scripts/generate-seo.mjs')], { env: { ...process.env, SEO_ALL: PAGES }, stdio: 'ignore' });
@@ -44,6 +44,7 @@ const server = createServer((req, res) => {
   res.writeHead(200, { 'Content-Type': TYPES[extname(path)] || 'application/octet-stream' });
   // the app is tested with every project shown, or with the status a test sets
   if (path === join(ROOT, 'assets', 'js', 'status.js')) return res.end(`const PROJECT_STATUS = ${JSON.stringify(testStatus)};`);
+  if (testVersions && path === join(ROOT, 'assets', 'js', 'versions.js')) return res.end(`const VERSIONS = ${JSON.stringify(testVersions)};`);
   createReadStream(path).pipe(res);
 });
 await new Promise(r => server.listen(0, '127.0.0.1', r));
@@ -352,6 +353,31 @@ check('Terakhir dilihat di Command Palette, id lama diabaikan', await js(`(l => 
 await open('p/panen/');
 check('bar aksi menempel di halaman p/ pada HP', await js(`getComputedStyle(document.querySelector('.actions')).position === 'fixed' && Math.round(innerHeight - document.querySelector('.actions').getBoundingClientRect().bottom) === 0`));
 check('fitur HP tanpa error', !errors.length, errors);
+
+// releases: shelf, sort order and the changelog tab
+errors.length = 0;
+const release = (day, extra) => ({ tag: 'v9', date: `2030-01-${day}T00:00:00Z`, ...extra });
+testVersions = {
+  'Catur-Master': release('02', { notes: 'Perbaikan <b>uji</b>', apkSize: 13002342, downloads: 120, releaseUrl: 'https://github.com/rynnn10/Catur-Master/releases/tag/v9' }),
+  'UCard': release('05', {}),
+};
+await size(390, 844, true);
+await open('#about');
+await js(`sessionStorage.clear()`);
+check('rak Baru Diperbarui, rilis terbaru di depan', await js(`[...document.querySelectorAll('[data-shelf="new"] [data-open]')].map(b => b.dataset.open).join() === 'ucard,catur-master'`));
+await open('#project?sort=release');
+check('urutan Rilis Terbaru', await until(`[...document.querySelectorAll('.project-item.active [data-fav]')].slice(0, 2).map(b => b.dataset.fav).join() === 'ucard,catur-master'`, 3000));
+await open('#project/catur-master');
+check('ukuran dan jumlah unduhan APK', await js(`document.querySelector('[data-apk-meta]').textContent === '12,4 MB · 120 unduhan'`), await js(`document.querySelector('[data-apk-meta]').textContent`));
+await js(`document.querySelector('#tab-log').click()`);
+check('tab Changelog: catatan sebagai teks, tautan rilis', await js(`!document.querySelector('#panel-log').hidden && document.querySelector('[data-dialog-notes]').textContent === 'Perbaikan <b>uji</b>' && !document.querySelector('[data-dialog-notes] b') && document.querySelector('[data-dialog-release]').href.startsWith('https://github.com/')`));
+await js(`document.querySelector('#tab-log').dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }))`);
+check('panah berpindah tab, bukan project', await js(`!document.querySelector('#panel-summary').hidden && location.hash === '#project/catur-master'`));
+await open('#project/panen');
+check('tanpa data rilis tidak ada tab', await js(`document.querySelector('[data-dialog-tabs]').hidden`));
+await js(`sessionStorage.clear()`);
+testVersions = null;
+check('rilis tanpa error', !errors.length, errors);
 }
 
 for (const path of PART === 'halaman' ? ['offline.html', 'manifest.webmanifest', 'sw.js', 'assets/css/detail.css'] : []) check(`${path} 200`, (await fetch(`${BASE}/${path}`)).status === 200);

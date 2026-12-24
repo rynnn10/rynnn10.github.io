@@ -169,6 +169,14 @@
 
         <section class="picks">
           <div class="picks-head">
+            <h3 class="h3 service-title">Baru Diperbarui</h3>
+            <a class="service-link" href="#project?sort=release">Lihat Semua</a>
+          </div>
+          <ul class="picks-list shelf" data-shelf="new"></ul>
+        </section>
+
+        <section class="picks">
+          <div class="picks-head">
             <h3 class="h3 service-title">Siap diunduh (APK)</h3>
             <a class="service-link" href="#project?chip=apk">Lihat Semua</a>
           </div>
@@ -380,6 +388,7 @@
             <label class="sort-box"><span>Urutkan</span>
               <select class="form-input" data-sort>
                 <option value="pick">Unggulan</option>
+                <option value="release">Rilis Terbaru</option>
                 <option value="new">Terbaru</option>
                 <option value="az">A–Z</option>
               </select>
@@ -562,10 +571,20 @@
       <h3 class="h3 notranslate" id="dialog-title" data-dialog-title></h3>
       <p class="project-dialog-tech notranslate" data-dialog-tech></p>
       <p class="preview-note" data-dialog-preview hidden><span class="preview-chip">Preview</span> <span data-dialog-preview-note></span></p>
+      <div class="dialog-tabs" role="tablist" data-dialog-tabs hidden>
+        <button type="button" role="tab" id="tab-summary" data-tab="summary" aria-controls="panel-summary">Ringkasan</button>
+        <button type="button" role="tab" id="tab-log" data-tab="log" aria-controls="panel-log">Changelog</button>
+      </div>
+      <div id="panel-summary" role="tabpanel" aria-labelledby="tab-summary">
       <p class="project-dialog-desc" data-dialog-desc></p>
       <dl class="specs" data-dialog-specs hidden></dl>
       <p class="device-tags" data-dialog-device></p>
       <p class="project-dialog-tech" data-dialog-updated></p>
+      </div>
+      <div id="panel-log" role="tabpanel" aria-labelledby="tab-log" hidden>
+        <p class="release-notes notranslate" dir="auto" data-dialog-notes></p>
+        <a class="service-link" data-dialog-release target="_blank" rel="noopener noreferrer">Lihat rilis lengkap</a>
+      </div>
       <div class="project-dialog-actions">
         <button type="button" class="form-btn" data-dialog-share hidden>
           <svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#open-outline"></use></svg><span>Bagikan</span>
@@ -580,7 +599,7 @@
           <svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#play"></use></svg><span>Coba Sekarang</span>
         </a>
         <a class="form-btn" data-dialog-apk target="_blank" rel="noopener noreferrer">
-          <svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#download-outline"></use></svg><span>Unduh APK</span>
+          <svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#download-outline"></use></svg><span>Unduh APK</span><small class="apk-meta notranslate" data-apk-meta></small>
         </a>
         <a class="form-btn" data-dialog-link target="_blank" rel="noopener noreferrer">
           <svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#open-outline"></use></svg><span>Lihat Live</span>
