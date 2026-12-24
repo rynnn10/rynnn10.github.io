@@ -125,8 +125,17 @@ document.addEventListener('error', e => {
   if (e.target.tagName === 'IMG' && e.target.dataset.cat) e.target.outerHTML = placeholder(e.target.dataset.cat);
 }, true);
 
-// the loading shimmer stops once the picture is there
-document.addEventListener('load', e => { if (e.target.tagName === 'IMG') e.target.classList.add('ready'); }, true);
+// the loading shimmer stops once the picture (or the video) is there, or has failed
+const ready = e => { if (e.target.matches?.('img, video')) e.target.classList.add('ready'); };
+['load', 'loadeddata', 'error'].forEach(type => document.addEventListener(type, ready, true));
+// pictures already cached are complete, and a video's poster fires no event of its own
+const settle = box => box.querySelectorAll('img, video:not(.ready)').forEach(m => {
+  if (m.tagName === 'IMG') { if (m.complete) m.classList.add('ready'); return; }
+  if (!m.poster) return m.classList.add('ready');
+  const poster = new Image();
+  poster.onload = poster.onerror = () => m.classList.add('ready');
+  poster.src = m.poster;
+});
 
 // projects with a video first, order otherwise kept
 const projects = [...PROJECTS].sort((a, b) => !!b.video - !!a.video);
@@ -208,6 +217,9 @@ $$('[data-shelf]').forEach(list => {
   </li>`).join('');
 });
 
+settle(document);
+$('.install-steps').hidden = !shelves.apk.length;
+
 // preview videos play only while on screen, and never by themselves when the visitor saves data
 const autoplay = motion && !navigator.connection?.saveData;
 if (autoplay) {
@@ -241,6 +253,7 @@ document.addEventListener('click', e => {
 let slides = [], slide = 0;
 const mediaBox = $('[data-dialog-media]');
 const thumbs = $('[data-dialog-thumbs]');
+new MutationObserver(() => settle(mediaBox)).observe(mediaBox, { childList: true, subtree: true });
 const showSlide = n => {
   if (!slides.length) return;
   slide = (n + slides.length) % slides.length;

@@ -95,7 +95,7 @@ Satu `index.html` dengan lima bagian, hanya satu yang tampil. Menu memuat **Bera
 Jendela di tengah layar, tidak pernah tampil sendiri di halaman. Isi: foto, nama, teks mengetik, **email (ditekan langsung tersalin)**, Profil & Resume, Perjalanan, Unduh CV, ikon sosmed, Tutup. Tidak ada informasi lokasi. Ditutup dengan tombol Tutup, Esc, atau tekan di luar kartu.
 
 ### 5.3 Beranda
-Dari atas: sambutan beranimasi **"Selamat datang"** (tangan melambai, teks muncul lalu bergradasi); hero dengan tombol **Main Sekarang** dan **Unduh Aplikasi**; angka (project, bisa dicoba, APK); rak Karya Pilihan, Siap diunduh (APK), Main di browser, Sedang Dikembangkan; **Yang Saya Kerjakan** (empat kartu dengan ikon, judul, teks, dan "Lihat project" sejajar: satu kartu per baris dengan ikon di samping pada HP, 2 kolom di tablet, 4 di layar lebar); Cara pasang APK. Rak, angka, dan tombol yang kosong disembunyikan.
+Dari atas: sambutan beranimasi **"Selamat datang"** (tangan melambai, teks muncul lalu bergradasi); hero dengan tombol **Main Sekarang** dan **Unduh Aplikasi**; angka (project, bisa dicoba, APK); rak Karya Pilihan, Siap diunduh (APK), Main di browser, Sedang Dikembangkan; **Yang Saya Kerjakan** (empat kartu dengan ikon, judul, teks, dan "Lihat project" sejajar: satu kartu per baris dengan ikon di samping pada HP, 2 kolom di tablet, 4 di layar lebar); Cara pasang APK dalam 3 langkah bergambar (Unduh, Izinkan sumber tak dikenal, Pasang; berjajar di layar lebar, bersusun di HP). Semua media project memakai bingkai 3:2 dengan kerangka memuat (shimmer) sampai gambar muncul. Rak, angka, dan tombol yang kosong disembunyikan.
 
 Karya Pilihan saat ini: Nusapoli, UCard, Rimba Tycoon, Momo Games (`featured: 1–4`).
 

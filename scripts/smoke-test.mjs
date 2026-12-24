@@ -277,7 +277,20 @@ for (const [width, height] of VIEWPORTS) {
     if (await spill() > 1) bad.push(path);
   }
   check(`${width}×${height}: tanpa meluber, isian 16px, dock tidak menutupi tombol`, !bad.length, bad);
+  for (const lang of ['id', 'ar']) {
+    await open(`?lang=${lang}`);
+    const steps = await js(`(l => ({ n: l.length, columns: new Set(l.map(e => Math.round(e.getBoundingClientRect().x))).size, spill: document.querySelector('.steps').scrollWidth - document.querySelector('.steps').clientWidth }))([...document.querySelectorAll('.steps li')])`);
+    check(`${width}px ${lang}: 3 langkah pasang APK rapi`, steps.n === 3 && steps.columns === (width > 640 ? 3 : 1) && steps.spill <= 24, steps);
+    await js(`location.hash = 'project'`);
+    const ratios = await js(`[...document.querySelectorAll('.project-item.active .project-img')].slice(0, 6).map(e => +(e.getBoundingClientRect().width / e.getBoundingClientRect().height).toFixed(2))`);
+    check(`${width}px ${lang}: media kartu 3:2`, ratios.length > 0 && ratios.every(r => Math.abs(r - 1.5) < 0.03), ratios);
+  }
 }
+await js(`localStorage.setItem('settings', JSON.stringify({ theme: 'dark', motion: 'on' }))`);
+await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
+await size(390, 844, true);
+await open('');
+check('shimmer selesai begitu gambar muncul', await until(`[...document.querySelectorAll('[data-shelf="best"] :is(img, video)')].every(m => m.classList.contains('ready'))`, 40000));
 
 } else {
 const stubClipboard = `Object.defineProperty(navigator, 'share', { value: undefined, configurable: true }); Object.defineProperty(navigator, 'clipboard', { value: { writeText: async () => {} }, configurable: true })`;

@@ -158,7 +158,7 @@ const catalog = () => {
 <p>${desc} <a href="/#project">Buka di Portofolio Interaktif</a></p>
 ${groups.map(([name, list]) => `<h2>${name} <small>(${list.length})</small></h2>
 <ul class="catalog">
-${list.map(p => `<li><a href="/p/${p.id}/">${thumb(p) ? `<img src="${esc(local(thumb(p)))}" alt="" loading="lazy" width="320" height="200">` : '<span class="blank"></span>'}<span>${esc(p.title)}</span>${p.previewOnly ? '<em>Preview</em>' : ''}${p.dev ? '<em>Dalam Pengembangan</em>' : ''}</a></li>`).join('\n')}
+${list.map(p => `<li><a href="/p/${p.id}/">${thumb(p) ? `<img src="${esc(local(thumb(p)))}" alt="" loading="lazy" width="300" height="200">` : '<span class="blank"></span>'}<span>${esc(p.title)}</span>${p.previewOnly ? '<em>Preview</em>' : ''}${p.dev ? '<em>Dalam Pengembangan</em>' : ''}</a></li>`).join('\n')}
 </ul>`).join('\n')}`;
   const data = {
     '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, description: desc, url, inLanguage: 'id',

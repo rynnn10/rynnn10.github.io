@@ -284,9 +284,6 @@ const I18N = [
   ['Main di browser', 'Play in the browser', 'العب في المتصفح', '在浏览器中游玩', 'ブラウザーで遊ぶ'],
   ['Lihat Semua', 'See all', 'عرض الكل', '查看全部', 'すべて見る'],
   ['Cara pasang APK', 'How to install an APK', 'طريقة تثبيت APK', '如何安装 APK', 'APKのインストール方法'],
-  ['Tekan Unduh APK pada aplikasi yang kamu mau.', 'Tap Download APK on the app you want.', 'اضغط على تنزيل APK في التطبيق الذي تريده.', '在想要的应用上点击“下载 APK”。', '使いたいアプリの「APKをダウンロード」を押します。'],
-  ['Buka file yang terunduh. Bila diminta, izinkan pemasangan dari browser.', 'Open the downloaded file. If asked, allow installs from your browser.', 'افتح الملف الذي نزّلته، واسمح بالتثبيت من المتصفح إذا طُلب منك.', '打开下载的文件。如有提示，请允许通过浏览器安装。', 'ダウンロードしたファイルを開き、求められたらブラウザーからのインストールを許可します。'],
-  ['Pasang, lalu buka aplikasinya.', 'Install it, then open the app.', 'ثبّته ثم افتح التطبيق.', '安装后打开应用。', 'インストールしてアプリを開きます。'],
   ['Profil & Resume', 'Profile & Resume', 'الملف الشخصي والسيرة', '简介与履历', 'プロフィールと経歴'],
 
   // status project (ar/zh/ja belum dicek penutur asli)
@@ -391,4 +388,12 @@ const I18N = [
   ['Perekam data sensor yang menyimpan lokal dan mengirim lewat HTTPS.', 'A sensor data logger that stores locally and uploads over HTTPS.', 'مسجّل بيانات حساسات يحفظ محليًا ويرسل عبر HTTPS.', '本地保存并通过 HTTPS 上传的传感器数据记录器。', 'ローカル保存し、HTTPSで送信するセンサーデータロガー。'],
   ['Pemantau suhu kulkas mini lewat MQTT dengan dukungan banyak jaringan Wi-Fi.', 'A mini fridge temperature monitor over MQTT with support for multiple Wi-Fi networks.', 'مراقب حرارة الثلاجة الصغيرة عبر MQTT مع دعم عدة شبكات Wi-Fi.', '通过 MQTT 监测迷你冰箱温度，支持多个 Wi-Fi 网络。', 'MQTTでミニ冷蔵庫の温度を監視。複数のWi-Fiに対応。'],
   ['Mobil mainan yang dikendalikan dari halaman web lewat Wi-Fi.', 'A toy car driven from a web page over Wi-Fi.', 'سيارة لعبة تُقاد من صفحة ويب عبر Wi-Fi.', '通过 Wi-Fi 用网页操控的玩具车。', 'Wi-Fi経由でウェブページから操作するおもちゃの車。'],
+
+  // stepper cara pasang APK
+  ['Unduh', 'Download', 'التنزيل', '下载', 'ダウンロード'],
+  ['Tekan Unduh APK. File diambil dari rilis resmi di GitHub.', 'Tap Download APK. The file comes from the official release on GitHub.', 'اضغط على تنزيل APK. الملف يأتي من الإصدار الرسمي على GitHub.', '点击下载 APK。文件来自 GitHub 上的官方发布。', '「APKをダウンロード」をタップします。ファイルはGitHubの公式リリースから取得します。'],
+  ['Izinkan sumber tak dikenal', 'Allow unknown sources', 'السماح بالمصادر غير المعروفة', '允许未知来源', '提供元不明のアプリを許可'],
+  ['Bila diminta, aktifkan izin pasang dari sumber ini di setelan HP.', 'If asked, allow installs from this source in your phone settings.', 'إذا طُلب منك، فعّل إذن التثبيت من هذا المصدر في إعدادات الهاتف.', '如有提示，请在手机设置中允许从此来源安装。', '求められた場合は、端末の設定でこの提供元からのインストールを許可します。'],
+  ['Pasang', 'Install', 'التثبيت', '安装', 'インストール'],
+  ['Buka file APK yang terunduh, lalu pasang. Selesai.', 'Open the downloaded APK and install it. Done.', 'افتح ملف APK الذي نزّلته ثم ثبّته. انتهى.', '打开下载的 APK 并安装，即可完成。', 'ダウンロードしたAPKを開いてインストールすれば完了です。'],
 ];
