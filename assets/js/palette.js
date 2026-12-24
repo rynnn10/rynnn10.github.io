@@ -18,6 +18,7 @@
       .map(([hash, label]) => [t(label), go(hash)]);
     const light = root.dataset.theme === 'light';
     return [
+      ...(favs.size ? [[`${t('Tersimpan')} (${favs.size})`, go('project?fav=1')]] : []),
       ...pages,
       [t('Catatan Rilis'), go('changelog')],
       [t('Statistik Etalase'), click('[data-stats-open]')],

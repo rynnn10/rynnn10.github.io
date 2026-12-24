@@ -455,4 +455,8 @@ const I18N = [
   ['Rilis per bulan', 'Releases per month', 'الإصدارات شهريًا', '每月发布数', '月ごとのリリース'],
   ['Cakupan: maks. 5 rilis terakhir per project', 'Scope: at most the last 5 releases per project', 'النطاق: آخر 5 إصدارات كحد أقصى لكل مشروع', '范围：每个项目最多最近 5 个版本', '対象：プロジェクトごとに直近最大5件'],
   ['Data rilis disinkronkan', 'Release data synced', 'تمت مزامنة بيانات الإصدارات', '版本数据同步于', 'リリースデータの同期'],
+
+  // favorites shortcut and summary
+  ['Salin ringkasan', 'Copy summary', 'نسخ الملخص', '复制简介', '要約をコピー'],
+  ['Ringkasan disalin', 'Summary copied', 'تم نسخ الملخص', '简介已复制', '要約をコピーしました'],
 ];

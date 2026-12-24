@@ -694,7 +694,17 @@ const paintFav = (button, on) => {
   const label = button.querySelector('span');
   if (label) label.textContent = t(on ? 'Tersimpan' : 'Favorit');
 };
+// how many are saved, on the way to them: the Project and Cari buttons, and a shortcut on the page
+const countFavs = () => {
+  $$('[data-nav-link="project"], [data-palette-open]').forEach(b => {
+    if (favs.size) b.dataset.favs = favs.size; else delete b.dataset.favs;
+  });
+  const link = $('[data-fav-link]');
+  link.hidden = !favs.size;
+  link.querySelector('b').textContent = favs.size;
+};
 const markFavs = () => {
+  countFavs();
   $$('[data-fav]').forEach(b => paintFav(b, favs.has(b.dataset.fav)));
   paintFav($('[data-dialog-fav]'), favs.has(shared?.id));
   $('[data-chip="fav"]').textContent = `${t('Favorit')} (${favs.size})`;
@@ -738,6 +748,11 @@ const showShare = () => {
   $('[data-copy-favs]').hidden = !favShown;
   $('[data-send-favs]').hidden = !(favShown && navigator.share);
 };
+$('[data-copy-bio]').addEventListener('click', () => {
+  const bio = [...$$('[data-page="resume"] .about-text p')].map(p => p.textContent.trim().replace(/\s+/g, ' ')).join('\n');
+  const skills = [...$$('[data-skills] .skill-name')].map((b, i) => `${b.textContent} (${$$('[data-skills] data')[i].value})`).join(', ');
+  copyText(`Riyan\n${bio}\n\n${t('Keahlian')}: ${skills}\nhttps://rynnn10.github.io/`, 'Ringkasan disalin');
+});
 $('[data-copy-link]').addEventListener('click', () => copyText(filterLink(), 'Link disalin'));
 $('[data-copy-favs]').addEventListener('click', () => copyText(favList(), 'Daftar favorit disalin'));
 $('[data-send-favs]').addEventListener('click', () => navigator.share({ text: favList() }).catch(() => {}));

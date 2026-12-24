@@ -269,7 +269,10 @@
           <h2 class="h2 article-title">Resume</h2>
         </header>
 
-        <a class="pill-btn back-btn" href="#about" data-back><span aria-hidden="true">←</span> <span>Kembali</span></a>
+        <div class="resume-actions">
+          <a class="pill-btn back-btn" href="#about" data-back><span aria-hidden="true">←</span> <span>Kembali</span></a>
+          <button type="button" class="pill-btn" data-copy-bio>Salin ringkasan</button>
+        </div>
 
         <section class="about-text">
           <p>
@@ -371,6 +374,8 @@
             <ul class="feature-list" data-featured-list></ul>
             <h3 class="h3 service-title">Semua Project</h3>
           </div>
+
+          <a class="quick-chip fav-link" href="#project?fav=1" data-fav-link hidden><span>Tersimpan</span> (<b class="notranslate">0</b>)</a>
 
           <div class="search-row">
           <input type="search" class="form-input project-search" data-search placeholder="Cari project…" aria-label="Cari project">

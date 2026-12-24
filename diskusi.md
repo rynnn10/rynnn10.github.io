@@ -305,6 +305,9 @@ Menambah ikon: salin isi SVG dari [Ionicons](https://ionic.io/ionicons) sebagai 
 ### Grafik statistik
 Statistik Etalase menggambar dua grafik SVG: rilis per bulan (maks. 5 rilis terakhir per project) dan peringkat unduhan APK (rilis terbaru). `SYNCED_AT` di `versions.js` diisi `sync-versions.mjs` hanya saat data rilis berubah.
 
+### Tersimpan dan salin ringkasan
+Jumlah favorit tampil di tombol Project dan Cari; **Tersimpan** (atas halaman Project dan Command Palette) membuka `#project?fav=1`. Di Resume, **Salin ringkasan** menyalin profil singkat dan daftar keahlian.
+
 ## 8. Keterbatasan
 
 - Riwayat hanya 5 rilis terakhir per project; unduhan di Statistik Etalase hanya menghitung rilis terbaru.

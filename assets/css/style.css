@@ -2235,3 +2235,12 @@ img, video, a { -webkit-user-drag: none; }
 .stats-body > * { flex: none; }
 .stats-body [data-month-chart] { display: flex; flex-direction: column; gap: 14px; }
 .stats-body [data-month-chart]:empty { display: none; }
+
+[data-favs] { position: relative; }
+[data-favs]::after { content: attr(data-favs); position: absolute; top: 2px; inset-inline-end: calc(50% - 22px); min-width: 16px; padding: 0 4px; border-radius: 16px; background: var(--accent); color: var(--on-accent); font-size: 10px; font-weight: var(--fw-600); line-height: 16px; text-align: center; }
+.topbar [data-favs]::after { inset-inline-end: 0; }
+@media (min-width: 769px) { .navbar [data-favs]::after { top: -2px; inset-inline-end: 0; } }
+.fav-link { display: inline-block; margin-bottom: 14px; }
+.fav-link[hidden] { display: none; }
+.resume-actions { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin-bottom: 18px; }
+.resume-actions > .pill-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; margin: 0; }
