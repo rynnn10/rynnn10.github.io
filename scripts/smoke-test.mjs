@@ -30,7 +30,7 @@ if (!PART) {
 
 /* ---------- static server ---------- */
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.mp4': 'video/mp4', '.mp3': 'audio/mpeg' };
-let testStatus = {}, testVersions = null, testChangelog = {};
+let testStatus = {}, testVersions = null, testChangelog = {}, testExtra = '';
 // pages for every project, so tests do not depend on what the owner has hidden
 const PAGES = mkdtempSync(join(tmpdir(), 'smoke-pages-'));
 execFileSync(process.execPath, [join(ROOT, 'scripts/generate-seo.mjs')], { env: { ...process.env, SEO_ALL: PAGES }, stdio: 'ignore' });
@@ -46,6 +46,7 @@ const server = createServer((req, res) => {
   if (path === join(ROOT, 'assets', 'js', 'status.js')) return res.end(`const PROJECT_STATUS = ${JSON.stringify(testStatus)};`);
   if (testVersions && path === join(ROOT, 'assets', 'js', 'versions.js')) return res.end(`const VERSIONS = ${JSON.stringify(testVersions)};`);
   if (testVersions && path === join(ROOT, 'assets', 'js', 'changelog.json')) return res.end(JSON.stringify(testChangelog));
+  if (testExtra && path === join(ROOT, 'assets', 'js', 'projects.js')) return res.end(`${readFileSync(path, 'utf8')}\n${testExtra}`);
   createReadStream(path).pipe(res);
 });
 await new Promise(r => server.listen(0, '127.0.0.1', r));
@@ -335,6 +336,37 @@ check('feed.xml 200 dan RSS', rss.status === 200 && (await rss.text()).includes(
 await js(`sessionStorage.clear(); localStorage.removeItem('seen-versions')`);
 testVersions = null; testChangelog = {};
 check('fitur etalase tanpa error', !errors.length, errors);
+await size(1366, 850);
+
+// badges, project tint, charts, saved count, bio summary, English preview image
+errors.length = 0;
+testStatus = { panen: 'dev' };
+testExtra = `PROJECTS.find(p => p.id === 'panen').stage = 'beta';`;
+testVersions = { 'UCard': { tag: 'v9', date: new Date(Date.now() - 864e5).toISOString(), apkSize: 1048576, downloads: 9 }, 'Catur-Master': { tag: 'v1', date: '2020-01-01T00:00:00Z', apkSize: 1048576, downloads: 2 } };
+await size(320, 568, true);
+await open('#about');
+await js(`localStorage.setItem('favorites', JSON.stringify(['ucard', 'tidak-ada']))`);
+await open('#project');
+const tagsOf = id => `[...document.querySelector('.project-item [data-fav="${id}"]').closest('.project-item').querySelectorAll('.tag')].map(t => t.textContent).join()`;
+check('badge Baru dan Populer dari data rilis', await js(tagsOf('ucard')) === 'Baru,Populer' && await js(tagsOf('catur-master')) === '', await js(tagsOf('ucard')));
+check('badge tahap pada project Pengembangan', await js(tagsOf('panen')) === 'Beta');
+check('jumlah tersimpan dan pintasan', await js(`document.querySelector('.navbar [data-nav-link="project"]').dataset.favs === '1' && !document.querySelector('[data-fav-link]').hidden`));
+check('tombol tampilan satu baris', await js(`new Set([...document.querySelectorAll('[data-layout]')].map(b => b.offsetTop)).size === 1`));
+await js(`document.querySelector('[data-fav-link]').click()`);
+check('Tersimpan menyaring ke favorit', await until(`[...document.querySelectorAll('.project-item.active')].length === 1`, 4000));
+await open('#project/ucard');
+check('warna project di dialog', await js(`document.querySelector('[data-project-dialog]').style.getPropertyValue('--tint') === '#ba3c44'`));
+await open('#about');
+await js(`document.querySelector('[data-stats-open]').click()`);
+check('dua grafik statistik tanpa meluber', await until(`document.querySelectorAll('#stats-dialog .chart').length === 2`, 5000) && await js(`(d => d.scrollWidth <= d.clientWidth)(document.querySelector('.stats-body'))`));
+await open('#resume');
+await js(`navigator.clipboard.writeText = t => { window.copied = t; return Promise.resolve(); }; document.querySelector('[data-copy-bio]').click()`);
+check('Salin ringkasan berisi bio dan keahlian', await until(`/Keahlian: .+\\(\\d+\\)/.test(window.copied || '')`, 3000));
+const englishPage = await (await fetch(`${BASE}/en/p/ucard/`)).text();
+check('og:image Inggris', englishPage.includes('assets/images/og/en/ucard.png') && (await fetch(`${BASE}/assets/images/og/en/ucard.png`)).status === 200);
+await js(`sessionStorage.clear(); localStorage.removeItem('favorites'); localStorage.removeItem('seen-versions')`);
+testStatus = {}; testExtra = ''; testVersions = null;
+check('badge dan pintasan tanpa error', !errors.length, errors);
 await size(1366, 850);
 
 errors.length = 0;

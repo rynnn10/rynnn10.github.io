@@ -266,12 +266,22 @@ for (const [repo, v] of Object.entries(load('assets/js/versions.js', 'VERSIONS')
 
 for (const p of PROJECTS) if (p.stage !== undefined && !['konsep', 'alpha', 'beta'].includes(p.stage)) errors.push(`projects.js "${p.id}": stage harus konsep, alpha, atau beta`);
 
+for (const p of SHOWN) {
+  if (existsSync(join(ROOT, `en/p/${p.id}/index.html`)) && !existsSync(join(ROOT, `assets/images/og/en/${p.id}.png`))) warnings.push(`belum ada gambar pratinjau Inggris: ${p.id} (node scripts/generate-og.mjs)`);
+}
+{
+  const synced = read('assets/js/versions.js').match(/const SYNCED_AT = '([^']*)'/)?.[1];
+  if (synced !== undefined && Number.isNaN(Date.parse(synced))) errors.push('versions.js: SYNCED_AT bukan tanggal ISO');
+}
+
 /* ---------- --todo: what is still missing, most visible first ---------- */
 if (todo) {
   const missing = test => PROJECTS.filter(p => !test(p)).map(p => p.id);
   // rows under an i18n.js comment that says no native speaker has checked them
   const unreviewed = [...read('assets/js/i18n.js').matchAll(/\/\/[^\n]*belum dicek[^\n]*\n((?:\s*\[[^\n]*\n)+)/g)]
     .flatMap(m => [...m[1].matchAll(/\[\s*'((?:[^'\\]|\\.)*)'/g)].map(x => x[1]));
+  const noVideo = PROJECTS.filter(p => !p.video && !existsSync(join(ROOT, `assets/videos/${p.id}.mp4`))).map(p => p.id);
+  console.log(`0. belum punya video (MP4 1200x800 tanpa suara di assets/videos/<id>.mp4) (${noVideo.length}): ${noVideo.join(', ') || '-'}`);
   [['screenshot asli', missing(p => p.video || (p.img && !String(p.img).endsWith('.svg')))],
     ['story', missing(p => p.story)], ['year', missing(p => p.year)], ['specs', missing(p => p.specs?.length)],
     ['device', missing(p => p.device?.length)], ['gallery', missing(p => p.gallery?.length)],

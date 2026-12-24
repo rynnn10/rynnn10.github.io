@@ -43,7 +43,8 @@ const apkMeta = (p, lang) => {
 };
 const thumb = p => p.img === true ? `assets/images/projects/${p.id}.webp` : p.img;
 // social previews need a raster file: the rendered card, else the thumbnail, else the site cover
-const ogImage = p => {
+const ogImage = (p, en) => {
+  if (en && existsSync(join(ROOT, `assets/images/og/en/${p.id}.png`))) return absolute(`assets/images/og/en/${p.id}.png`);
   if (existsSync(join(ROOT, `assets/images/og/${p.id}.png`))) return absolute(`assets/images/og/${p.id}.png`);
   const file = thumb(p);
   return absolute(file && !file.endsWith('.svg') ? file : 'assets/images/og-cover.png');
@@ -94,7 +95,7 @@ const page = (p, lang) => {
   const path = x => `${en && hasEnglish(x) ? 'en/' : ''}p/${x.id}/`;
   const url = SITE + path(p);
   const home = en ? '/?lang=en' : '/';
-  const image = ogImage(p);
+  const image = ogImage(p, en);
   const file = thumb(p);
   const poster = file ? ` poster="${esc(local(file))}"` : '';
   const media = p.video ? `<video class="media" src="/assets/videos/${p.id}.mp4"${poster} controls muted playsinline preload="none" controlsList="nodownload noremoteplayback" disablepictureinpicture></video>`

@@ -22,6 +22,7 @@ Isi web ini, tampilannya, semua fiturnya, cara mengubahnya, dan keterbatasannya.
 ```
 index.html              seluruh halaman (satu file, 5 bagian)
 offline.html            halaman saat koneksi putus
+feed.xml                RSS rilis (dibuat generate-seo.mjs)
 sw.js, manifest.webmanifest   PWA: bisa dipasang dan dibuka offline
 assets/css/style.css    semua gaya halaman utama
 assets/css/accent.css   4 palet aksen, dipakai halaman utama dan p/
@@ -30,6 +31,7 @@ assets/js/status.js     status tiap project (ditulis panel #admin)
 assets/js/versions.js   versi terbaru dari rilis GitHub (ditulis otomatis)
 assets/js/qr.js         generator QR lokal (tombol Scan di HP dan halaman p/)
 assets/js/admin.js      panel #admin, dimuat hanya saat dibuka
+assets/js/changelog.json  5 rilis terakhir tiap project (ditulis otomatis)
 assets/js/resume-data.js      data Pengalaman dan Sertifikat
 assets/js/script.js     logika utama: pengaturan, project, navigasi
 assets/js/contact.js    halaman Kontak (WhatsApp, peta)
@@ -37,6 +39,7 @@ assets/js/journey.js    lightbox foto dan aktivitas GitHub
 assets/js/palette.js    Command Palette (Ctrl+K) dan daftar pintasan (?)
 assets/js/i18n.js       terjemahan
 assets/images/          foto, ikon (icons.svg: sprite Ionicons, MIT), gambar project, og-cover (pratinjau sosial)
+assets/images/og/en/    gambar pratinjau berbahasa Inggris untuk en/p/<id>/
 assets/videos/          video pendek project (<id>.mp4)
 assets/cv/              sumber CV (cv.html + foto.jpg)
 assets/CV-Riyan.pdf     CV yang diunduh pengunjung
@@ -69,7 +72,7 @@ Batas penggunaan: GitHub API tanpa login 60 permintaan per jam per pengunjung. N
 
 ## 4. Halaman dan alamat
 
-Satu `index.html` dengan lima bagian, hanya satu yang tampil. Menu memuat **Beranda, Project, Kontak, Profil, Cari**. Resume dan Perjalanan dibuka dari kartu Profil, Command Palette, atau alamatnya (keduanya punya tombol **Kembali**).
+Satu `index.html` dengan lima bagian, hanya satu yang tampil. Menu memuat **Beranda, Project, Kontak, Cari** (dock bawah di HP: Beranda, Project, Kontak). **Profil** dibuka dari foto/nama di bar atas. Resume dan Perjalanan dibuka dari kartu Profil, Command Palette, atau alamatnya (keduanya punya tombol **Kembali**).
 
 | Alamat | Tampil |
 |---|---|
@@ -321,7 +324,7 @@ Jumlah favorit tampil di tombol Project dan Cari; **Tersimpan** (atas halaman Pr
 - QR lokal mendukung versi 1–10 (teks sampai 271 byte); link APK jauh di bawah batas itu.
 - "Laporkan Bug / Saran" hanya menyiapkan pesan WhatsApp; laporan tidak tersimpan di situs.
 - Judul project tidak diterjemahkan, termasuk yang berbahasa Indonesia.
-- Gambar pratinjau sosial berteks Indonesia, juga untuk halaman Inggris.
+- Gambar pratinjau Inggris hanya untuk halaman `en/p/<id>/`; dibuat di laptop dengan `generate-og.mjs`, bukan otomatis di CI. Katalog memakai gambar sampul yang sama.
 - Semua gambar dan video ada di repo, jadi ukuran repo terus bertambah (`projects/` paling besar).
 - Rekap Foto belum punya video; beberapa project tersembunyi belum punya screenshot asli; sebagian besar belum punya `story`, `gallery`, `year`, atau `device` (daftarnya dicetak `check-site.mjs`).
 - Project di `projects/` adalah salinan; perubahan di folder asli tidak ikut sendiri.
