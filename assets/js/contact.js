@@ -28,17 +28,6 @@ form.addEventListener('submit', e => {
   window.open(`https://wa.me/6282275894842?text=${encodeURIComponent(waText())}`, '_blank', 'noopener');
 });
 
-// for visitors without WhatsApp on this device
-$('[data-copy-wa]').addEventListener('click', async () => {
-  if (!form.reportValidity()) return;
-  try {
-    await navigator.clipboard.writeText(waText());
-    showNote(t('Pesan disalin'));
-  } catch {
-    showNote(t('Gagal menyalin, pilih teks di pratinjau.'));
-  }
-});
-
 // quick drafts; text the visitor typed is only replaced after asking
 const drafts = {
   job: t('Saya ingin menawarkan kesempatan kerja atau magang. Boleh kita diskusikan lebih lanjut?'),

@@ -405,11 +405,6 @@ const releaseItem = (p, r, withName) => {
   const notes = element('p', 'release-notes notranslate', r.notes || t('Catatan rilis belum tersedia.'));
   notes.dir = 'auto';
   li.append(meta, notes);
-  if (String(r.releaseUrl).startsWith('https://github.com/')) {
-    const link = element('a', 'service-link', t('Lihat rilis lengkap'));
-    Object.assign(link, { href: r.releaseUrl, target: '_blank', rel: 'noopener noreferrer' });
-    li.append(link);
-  }
   return li;
 };
 
@@ -748,11 +743,6 @@ const showShare = () => {
   $('[data-copy-favs]').hidden = !favShown;
   $('[data-send-favs]').hidden = !(favShown && navigator.share);
 };
-$('[data-copy-bio]').addEventListener('click', () => {
-  const bio = [...$$('[data-page="resume"] .about-text p')].map(p => p.textContent.trim().replace(/\s+/g, ' ')).join('\n');
-  const skills = [...$$('[data-skills] .skill-name')].map((b, i) => `${b.textContent} (${$$('[data-skills] data')[i].value})`).join(', ');
-  copyText(`Riyan\n${bio}\n\n${t('Keahlian')}: ${skills}\nhttps://rynnn10.github.io/`, 'Ringkasan disalin');
-});
 $('[data-copy-link]').addEventListener('click', () => copyText(filterLink(), 'Link disalin'));
 $('[data-copy-favs]').addEventListener('click', () => copyText(favList(), 'Daftar favorit disalin'));
 $('[data-send-favs]').addEventListener('click', () => navigator.share({ text: favList() }).catch(() => {}));

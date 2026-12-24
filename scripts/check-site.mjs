@@ -242,7 +242,7 @@ for (const [repo, v] of Object.entries(load('assets/js/versions.js', 'VERSIONS')
   }
 }
 
-/* ---------- release history and the feed: plain text, nothing hidden, nothing live ---------- */
+/* ---------- release history: plain text and sane numbers ---------- */
 {
   const history = JSON.parse(read('assets/js/changelog.json'));
   for (const [repo, list] of Object.entries(history)) {
@@ -255,13 +255,6 @@ for (const [repo, v] of Object.entries(load('assets/js/versions.js', 'VERSIONS')
       if (r.releaseUrl != null && !String(r.releaseUrl).startsWith('https://github.com/')) errors.push(`${who}: releaseUrl harus https://github.com/`);
     }
   }
-  const feed = existsSync(join(ROOT, 'feed.xml')) ? read('feed.xml') : '';
-  if (!feed.startsWith('<?xml') || !feed.includes('<rss version="2.0"')) errors.push('feed.xml tidak ada atau bukan RSS 2.0');
-  // every "<" opens a known tag and every "&" a numeric entity, so the text is properly escaped
-  if (/<(?!\/?(rss|channel|title|link|description|language|atom:link|item|guid|pubDate)\b|\?xml)/.test(feed) || /&(?!#\d+;)/.test(feed)) errors.push('feed.xml: teks tidak ter-escape');
-  const shown = new Set(SHOWN.map(p => p.id));
-  for (const [, id] of feed.matchAll(/<link>https:\/\/rynnn10\.github\.io\/p\/([\w-]+)\/<\/link>/g)) if (!shown.has(id)) errors.push(`feed.xml: memuat project yang tidak tampil: ${id}`);
-  for (const [name, pattern] of LIVE) if (pattern.test(feed)) errors.push(`feed.xml: ${name}`);
 }
 
 for (const p of PROJECTS) if (p.stage !== undefined && !['konsep', 'alpha', 'beta'].includes(p.stage)) errors.push(`projects.js "${p.id}": stage harus konsep, alpha, atau beta`);

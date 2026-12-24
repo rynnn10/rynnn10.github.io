@@ -60,8 +60,7 @@ ${MARK}
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}">
-${alternates}<link rel="alternate" type="application/rss+xml" title="Rilis project Riyan" href="/feed.xml">
-<meta property="og:type" content="website">
+${alternates}<meta property="og:type" content="website">
 <meta property="og:url" content="${url}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
@@ -200,7 +199,7 @@ ${list.map(card).join('\n')}
   const body = `<nav class="switch" aria-label="${en ? 'Language' : 'Bahasa'}">${switcher}</nav>
 ${crumbs([[c.crumb, c.home], [en ? 'Projects' : 'Project']])}
 <h1>${c.title}</h1>
-<p>${desc} <a href="${c.app}">${c.open}</a> · <a href="/feed.xml">RSS</a></p>
+<p>${desc} <a href="${c.app}">${c.open}</a></p>
 ${groups.map(([name, list]) => section(name, list)).join('\n')}${other.length ? `\n${section('More Projects (Indonesian Page)', other)}` : ''}`;
   const alternates = [['id', `${SITE}p/`], ['en', `${SITE}en/p/`], ['x-default', `${SITE}p/`]]
     .map(([code, href]) => `<link rel="alternate" hreflang="${code}" href="${href}">\n`).join('');
@@ -224,30 +223,6 @@ files.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${[SITE, ...[...files.keys()].map(f => SITE + f.replace(/index\.html$/, ''))].map(u => `  <url><loc>${u}</loc>${u === `${SITE}p/` || u === `${SITE}en/p/` ? twins : ''}</url>`).join('\n')}
 </urlset>
-`);
-
-// RSS of the releases of visible projects, newest first; dates come from the releases, so reruns change nothing
-const xml = s => esc(String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, ''));
-const changelog = JSON.parse(readFileSync(join(ROOT, 'assets/js/changelog.json'), 'utf8'));
-const releases = PROJECTS.flatMap(p => (changelog[p.repo]?.length ? changelog[p.repo] : p.release ? [p.release] : []).map(r => [p, r]))
-  .filter(([, r]) => Date.parse(r.date)).sort((a, b) => Date.parse(b[1].date) - Date.parse(a[1].date)).slice(0, 30);
-files.set('feed.xml', `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-<channel>
-<title>Rilis project Riyan</title>
-<link>${SITE}</link>
-<description>Versi terbaru game, aplikasi, dan web buatan Riyan.</description>
-<language>id</language>
-<atom:link href="${SITE}feed.xml" rel="self" type="application/rss+xml"/>
-${releases.map(([p, r]) => `<item>
-<title>${xml(`${p.title} ${r.tag}`)}</title>
-<link>${SITE}p/${p.id}/</link>
-<guid isPermaLink="false">${xml(`${p.id}@${r.tag}`)}</guid>
-<pubDate>${new Date(r.date).toUTCString()}</pubDate>
-<description>${xml(r.notes || '')}</description>
-</item>`).join('\n')}
-</channel>
-</rss>
 `);
 
 // diskusi.md keeps a project table that follows the data (all projects, whatever their status)

@@ -55,11 +55,6 @@ const I18N = [
   ['Sekolah Menengah Kejuruan', 'Vocational High School', 'المدرسة الثانوية المهنية', '职业高中', '職業高校'],
   ['Sekolah Menengah Pertama', 'Junior High School', 'المدرسة المتوسطة', '初中', '中学校'],
   ['Sekolah Dasar', 'Elementary School', 'المدرسة الابتدائية', '小学', '小学校'],
-  ['Prestasi', 'Achievements', 'الإنجازات', '成就', '実績'],
-  ['Prestasi Akademik', 'Academic Achievement', 'التفوق الدراسي', '学业成绩', '学業成績'],
-  ['Selalu meraih peringkat pertama di kelas', 'Consistently ranked first in class', 'المرتبة الأولى في الصف دائمًا', '成绩一直位居班级第一', '常にクラスで首席'],
-  ['Olimpiade Matematika', 'Mathematics Olympiad', 'أولمبياد الرياضيات', '数学奥林匹克', '数学オリンピック'],
-  ['Masuk sepuluh besar', 'Placed in the top ten', 'ضمن العشرة الأوائل', '进入前十名', '上位10位入り'],
   ['Keahlian', 'Skills', 'المهارات', '技能', 'スキル'],
   ['Angkanya dihitung otomatis dari project yang saya kerjakan, bukan persentase perkiraan. Klik nama project untuk melihat buktinya.', "The numbers are counted from projects I've built, not estimated percentages. Click a project name to see the proof.", 'تُحسب الأرقام تلقائيًا من المشاريع التي أنجزتها، وليست نسبًا تقديرية. اضغط على اسم المشروع لرؤية الدليل.', '数字根据我做过的项目自动统计，而不是估算的百分比。点击项目名称即可查看实例。', '数値は実際に作ったプロジェクトから自動集計したもので、推定の割合ではありません。名前をクリックすると確認できます。'],
   ['project', 'projects', 'مشروع', '个项目', '件'],
@@ -243,8 +238,6 @@ const I18N = [
   ['Project favorit', 'Favourite projects', 'المشاريع المفضلة', '收藏的项目', 'お気に入りのプロジェクト'],
 
   // kontak (ar/zh/ja belum dicek penutur asli)
-  ['Salin Pesan', 'Copy message', 'نسخ الرسالة', '复制消息', 'メッセージをコピー'],
-  ['Pesan disalin', 'Message copied', 'تم نسخ الرسالة', '消息已复制', 'メッセージをコピーしました'],
   ['Gagal menyalin, pilih teks di pratinjau.', 'Could not copy, select the text in the preview.', 'تعذر النسخ، حدد النص في المعاينة.', '复制失败，请在预览中选择文字。', 'コピーできません。プレビューの文章を選択してください。'],
   ['Pesan siap dikirim.', 'Message is ready to send.', 'الرسالة جاهزة للإرسال.', '消息已可发送。', '送信の準備ができました。'],
   ['Isi nama dan pesan dulu.', 'Fill in your name and message first.', 'أدخل اسمك ورسالتك أولاً.', '请先填写姓名和消息。', 'まず名前とメッセージを入力してください。'],
@@ -401,7 +394,6 @@ const I18N = [
   ['Ringkasan', 'Summary', 'ملخص', '概要', '概要'],
   ['Changelog', 'Changelog', 'سجل التغييرات', '更新日志', '変更履歴'],
   ['unduhan', 'downloads', 'تنزيل', '次下载', '回ダウンロード'],
-  ['Lihat rilis lengkap', 'View the full release', 'عرض الإصدار الكامل', '查看完整发布', 'リリース全体を見る'],
   ['Catatan rilis belum tersedia.', 'No release notes yet.', 'لا توجد ملاحظات إصدار بعد.', '暂无发布说明。', 'リリースノートはまだありません。'],
 
   // scan APK di HP
@@ -439,8 +431,6 @@ const I18N = [
   ['Per kategori', 'By category', 'حسب الفئة', '按类别', 'カテゴリ別'],
   ['Terakhir diperbarui', 'Last updated', 'آخر تحديث', '最近更新', '最終更新'],
 
-  // rss
-  ['RSS', 'RSS', 'RSS', 'RSS', 'RSS'],
 
   // badges
   ['Baru', 'New', 'جديد', '新', '新着'],
@@ -457,6 +447,4 @@ const I18N = [
   ['Data rilis disinkronkan', 'Release data synced', 'تمت مزامنة بيانات الإصدارات', '版本数据同步于', 'リリースデータの同期'],
 
   // favorites shortcut and summary
-  ['Salin ringkasan', 'Copy summary', 'نسخ الملخص', '复制简介', '要約をコピー'],
-  ['Ringkasan disalin', 'Summary copied', 'تم نسخ الملخص', '简介已复制', '要約をコピーしました'],
 ];

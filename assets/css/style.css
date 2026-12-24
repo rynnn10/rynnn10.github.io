@@ -2240,7 +2240,20 @@ img, video, a { -webkit-user-drag: none; }
 [data-favs]::after { content: attr(data-favs); position: absolute; top: 2px; inset-inline-end: calc(50% - 22px); min-width: 16px; padding: 0 4px; border-radius: 16px; background: var(--accent); color: var(--on-accent); font-size: 10px; font-weight: var(--fw-600); line-height: 16px; text-align: center; }
 .topbar [data-favs]::after { inset-inline-end: 0; }
 @media (min-width: 769px) { .navbar [data-favs]::after { top: -2px; inset-inline-end: 0; } }
-.fav-link { display: inline-block; margin-bottom: 14px; }
+.fav-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-bottom: 14px; padding: 0 10px 0 14px; border: 1px solid var(--jet); border-radius: 14px; color: var(--white-2); font-size: var(--fs-6); }
+.fav-link .ion { flex: none; color: var(--accent); }
+.fav-link b { min-width: 26px; padding: 0 7px; border-radius: 26px; background: var(--accent-soft); color: var(--accent); font-size: 12px; line-height: 26px; text-align: center; }
 .fav-link[hidden] { display: none; }
 .resume-actions { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin-bottom: 18px; }
 .resume-actions > .pill-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; margin: 0; }
+
+/* the saved view on phones: the shortcut and its share buttons share one width */
+@media (max-width: 768px) {
+  .fav-link { display: flex; }
+  .fav-link b { margin-inline-start: auto; }
+  .filter-share { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+  .filter-share .pill-btn { display: flex; align-items: center; justify-content: center; min-height: 44px; margin: 0; text-align: center; }
+  .filter-share [data-send-favs] { grid-column: 1 / -1; }
+  .filter-share { margin-bottom: 10px; }
+  .filter-share:not(:has(> :not([hidden]))) { display: none; }
+}

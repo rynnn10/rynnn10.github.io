@@ -22,7 +22,6 @@ Isi web ini, tampilannya, semua fiturnya, cara mengubahnya, dan keterbatasannya.
 ```
 index.html              seluruh halaman (satu file, 5 bagian)
 offline.html            halaman saat koneksi putus
-feed.xml                RSS rilis (dibuat generate-seo.mjs)
 sw.js, manifest.webmanifest   PWA: bisa dipasang dan dibuka offline
 assets/css/style.css    semua gaya halaman utama
 assets/css/accent.css   4 palet aksen, dipakai halaman utama dan p/
@@ -120,10 +119,10 @@ Semua project IoT ditandai `previewOnly: true`: ada badge **Preview** dan catata
 - `previewNote` mengganti teks catatan bawaan (tambahkan terjemahannya di `i18n.js`).
 
 ### 5.5 Resume dan Perjalanan
-**Resume:** perkenalan, pendidikan, prestasi, Unduh CV, keahlian (jumlah dihitung otomatis dari teknologi project), Pengalaman, Sertifikat (`resume-data.js`; tersembunyi selama kosong). **Perjalanan:** lini masa, Aktivitas GitHub Terbaru, galeri foto dengan lightbox.
+**Resume:** perkenalan, pendidikan, Unduh CV, keahlian (jumlah dihitung otomatis dari teknologi project), Pengalaman, Sertifikat (`resume-data.js`; tersembunyi selama kosong). **Perjalanan:** lini masa, Aktivitas GitHub Terbaru, galeri foto dengan lightbox.
 
 ### 5.6 Kontak
-Dua kolom di desktop. Form: nama, topik, lokasi (opsional), templat pesan cepat, pesan, pratinjau, indikator kesiapan, dan tombol **Salin Pesan**. Templat tidak menimpa ketikan tanpa konfirmasi. Tombol **Kirim** membuka WhatsApp dengan teks siap kirim; pengunjung yang menekan kirim. Tidak ada data yang disimpan di web ini.
+Dua kolom di desktop. Form: nama, topik, lokasi (opsional), templat pesan cepat, pesan, pratinjau, dan indikator kesiapan. Templat tidak menimpa ketikan tanpa konfirmasi. Tombol **Kirim** membuka WhatsApp dengan teks siap kirim; pengunjung yang menekan kirim. Tidak ada data yang disimpan di web ini.
 
 Format pesan:
 ```
@@ -293,7 +292,7 @@ Mencetak ulang CV setelah mengubah `assets/cv/cv.html` (Git Bash, dari folder ut
   --print-to-pdf="$(cygpath -w "$PWD/assets/CV-Riyan.pdf")" "file:///$(cygpath -m "$PWD/assets/cv/cv.html")"
 ```
 
-Tes browser otomatis: `node scripts/smoke-test.mjs` (butuh Node 22+ dan Chrome; lokasi lain lewat `CHROME`), beberapa menit, semua layanan luar diblokir. Tes dibagi tiga kelompok paralel (`situs`, `rtl`, `halaman`; bisa dijalankan satu per satu lewat argumen) dan mencakup katalog, pratinjau IoT tanpa koneksi luar, Project terkait, Salin Email, Bagikan, palet dan tema tersimpan, Command Palette, Kisi/Ringkas, chip, favorit, Salin Pesan, tombol project sebelumnya/berikutnya, rak Baru Diperbarui, urutan Rilis Terbaru, tab Changelog (dengan data rilis buatan), Scan di HP, Laporkan Bug, katalog dua bahasa, dan tampilan 375px (LTR dan RTL) termasuk dock. `check-site.mjs` juga memeriksa data rilis di `versions.js`, struktur QR (keluarannya dikunci setelah diuji baca dengan pemindai), dan pasangan katalog `p/` dan `en/p/`. Matriks layar 320×568, 360×800, 390×844, 430×932, 768×1024, dan 844×390 memeriksa luberan, kotak isian 16px, dock, dialog, laci filter, serta fitur HP. Juga diuji: Sorotan, 2 Kolom di 320px, Update!, Changelog multi-versi, `#changelog`, `feed.xml`, dan Statistik Etalase; `check-site.mjs` memeriksa `changelog.json` dan `feed.xml`. Workflow `smoke.yml` menjalankannya di GitHub.
+Tes browser otomatis: `node scripts/smoke-test.mjs` (butuh Node 22+ dan Chrome; lokasi lain lewat `CHROME`), beberapa menit, semua layanan luar diblokir. Tes dibagi tiga kelompok paralel (`situs`, `rtl`, `halaman`; bisa dijalankan satu per satu lewat argumen) dan mencakup katalog, pratinjau IoT tanpa koneksi luar, Project terkait, Salin Email, Bagikan, palet dan tema tersimpan, Command Palette, Kisi/Ringkas, chip, favorit, tombol project sebelumnya/berikutnya, rak Baru Diperbarui, urutan Rilis Terbaru, tab Changelog (dengan data rilis buatan), Scan di HP, Laporkan Bug, katalog dua bahasa, dan tampilan 375px (LTR dan RTL) termasuk dock. `check-site.mjs` juga memeriksa data rilis di `versions.js`, struktur QR (keluarannya dikunci setelah diuji baca dengan pemindai), dan pasangan katalog `p/` dan `en/p/`. Matriks layar 320×568, 360×800, 390×844, 430×932, 768×1024, dan 844×390 memeriksa luberan, kotak isian 16px, dock, dialog, laci filter, serta fitur HP. Juga diuji: Sorotan, 2 Kolom di 320px, Update!, Changelog multi-versi, `#changelog`, dan Statistik Etalase; `check-site.mjs` memeriksa `changelog.json`. Workflow `smoke.yml` menjalankannya di GitHub.
 
 `node scripts/check-site.mjs --todo` mencetak daftar kekurangan konten menurut prioritas. Peta, GitHub API, dan perilaku di HP nyata tetap harus dicek manual.
 
@@ -308,8 +307,8 @@ Menambah ikon: salin isi SVG dari [Ionicons](https://ionic.io/ionicons) sebagai 
 ### Grafik statistik
 Statistik Etalase menggambar dua grafik SVG: rilis per bulan (maks. 5 rilis terakhir per project) dan peringkat unduhan APK (rilis terbaru). `SYNCED_AT` di `versions.js` diisi `sync-versions.mjs` hanya saat data rilis berubah.
 
-### Tersimpan dan salin ringkasan
-Jumlah favorit tampil di tombol Project dan Cari; **Tersimpan** (atas halaman Project dan Command Palette) membuka `#project?fav=1`. Di Resume, **Salin ringkasan** menyalin profil singkat dan daftar keahlian.
+### Tersimpan
+Jumlah favorit tampil di tombol Project dan Cari; **Tersimpan** (atas halaman Project dan Command Palette) membuka `#project?fav=1`.
 
 ## 8. Keterbatasan
 
@@ -345,8 +344,8 @@ Kisi, **2 Kolom** (hanya HP, diingat selama tab terbuka), dan Ringkas. Kartu yan
 ### Catatan Rilis
 Tab Changelog di dialog project menampilkan sampai 5 rilis terakhir (`assets/js/changelog.json`, diisi `versions.yml`, teks polos). Semua rilis lintas aplikasi terlihat di **Catatan Rilis** (`#changelog`, tautan di rak Baru Diperbarui, atau Command Palette).
 
-### RSS dan Statistik Etalase
-`feed.xml` (RSS 2.0, dibuat `generate-seo.mjs`) berisi rilis project yang tidak disembunyikan; tautannya ada di kartu Profil dan katalog `p/`, `en/p/`. **Statistik Etalase** dibuka dari angka di Beranda atau Command Palette: project siap pakai, unduhan dan rata-rata ukuran APK rilis terbaru, jumlah per kategori, dan project yang paling baru diperbarui; semuanya dihitung dari data di halaman.
+### Statistik Etalase
+**Statistik Etalase** dibuka dari angka di Beranda atau Command Palette: project siap pakai, unduhan dan rata-rata ukuran APK rilis terbaru, jumlah per kategori, dan project yang paling baru diperbarui; semuanya dihitung dari data di halaman.
 
 ## 10. Pertanyaan untuk didiskusikan
 

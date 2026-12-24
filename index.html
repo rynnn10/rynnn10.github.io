@@ -19,7 +19,6 @@
   <link rel="canonical" href="https://rynnn10.github.io/">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Riyan", "url": "https://rynnn10.github.io/"}</script>
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="alternate" type="application/rss+xml" title="Rilis project Riyan" href="./feed.xml">
   <meta name="theme-color" content="#121212">
   <link rel="shortcut icon" href="./assets/images/my-avatar.png" type="image/x-icon">
 
@@ -100,7 +99,6 @@
           <a class="pill-btn" href="#resume">Profil &amp; Resume</a>
           <a class="pill-btn" href="#journey">Perjalanan</a>
           <a class="pill-btn" href="./assets/CV-Riyan.pdf" download data-event="cv">Unduh CV</a>
-          <a class="pill-btn" href="./feed.xml" type="application/rss+xml">RSS</a>
         </div>
     <ul class="social-list">
           <li class="social-item">
@@ -271,7 +269,6 @@
 
         <div class="resume-actions">
           <a class="pill-btn back-btn" href="#about" data-back><span aria-hidden="true">←</span> <span>Kembali</span></a>
-          <button type="button" class="pill-btn" data-copy-bio>Salin ringkasan</button>
         </div>
 
         <section class="about-text">
@@ -328,23 +325,6 @@
           <ol class="timeline-list" data-experience-list></ol>
         </section>
 
-        <section class="timeline">
-          <div class="title-wrapper">
-            <div class="icon-box"><svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#trophy-outline"></use></svg></div>
-            <h3 class="h3">Prestasi</h3>
-          </div>
-          <ol class="timeline-list">
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Prestasi Akademik</h4>
-              <p class="timeline-text">Selalu meraih peringkat pertama di kelas</p>
-            </li>
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Olimpiade Matematika</h4>
-              <p class="timeline-text">Masuk sepuluh besar</p>
-            </li>
-          </ol>
-        </section>
-
         <section class="timeline" data-certificates hidden>
           <div class="title-wrapper">
             <div class="icon-box"><svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#ribbon-outline"></use></svg></div>
@@ -375,7 +355,7 @@
             <h3 class="h3 service-title">Semua Project</h3>
           </div>
 
-          <a class="quick-chip fav-link" href="#project?fav=1" data-fav-link hidden><span>Tersimpan</span> (<b class="notranslate">0</b>)</a>
+          <a class="fav-link" href="#project?fav=1" data-fav-link hidden><svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#bookmark"></use></svg><span>Tersimpan</span><b class="notranslate">0</b></a>
 
           <div class="search-row">
           <input type="search" class="form-input project-search" data-search placeholder="Cari project…" aria-label="Cari project">
@@ -559,10 +539,6 @@
               <svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#paper-plane"></use></svg>
               <span>Kirim</span>
             </button>
-              <button type="button" class="form-btn" data-copy-wa>
-                <svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#document-text-outline"></use></svg>
-                <span>Salin Pesan</span>
-              </button>
             </div>
           </form>
         </section>      </article>

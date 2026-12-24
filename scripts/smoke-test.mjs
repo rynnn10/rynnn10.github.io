@@ -217,8 +217,6 @@ check('favorit tersimpan dan tersaring', await visible() === 1 && await js(`loca
 await open('#contact');
 await js(`(f => { f.elements.fullname.value = 'Uji'; f.elements.message.value = 'Halo'; })(document.querySelector('#contact-form')); document.querySelector('[data-insert-fav]').click()`);
 check('sisipkan favorit ke pesan', await js(`(m => m.startsWith('Halo') && m.includes('p/panen/'))(document.querySelector('[name=message]').value)`));
-await js(`Object.defineProperty(navigator, 'clipboard', { value: { writeText: async text => { window.copied = text; } }, configurable: true }); document.querySelector('[data-copy-wa]').click()`);
-check('Salin Pesan', await until(`/Halo/.test(window.copied) && document.querySelector('[data-toast]').textContent === 'Pesan disalin'`, 3000));
 check('fitur baru tanpa error', !errors.length, errors);
 
 } else if (PART === 'rtl') {
@@ -331,8 +329,6 @@ check('#changelog: semua rilis, terbaru di depan', await until(`document.querySe
 await open('#about');
 await js(`document.querySelector('[data-stats-open]').click()`);
 check('Statistik Etalase terbuka dan muat', await js(`(d => d.open && d.querySelectorAll('.stats-bars li').length === 4 && d.scrollWidth <= d.clientWidth)(document.querySelector('#stats-dialog'))`));
-const rss = await fetch(`${BASE}/feed.xml`);
-check('feed.xml 200 dan RSS', rss.status === 200 && (await rss.text()).includes('<rss version="2.0"'));
 await js(`sessionStorage.clear(); localStorage.removeItem('seen-versions')`);
 testVersions = null; testChangelog = {};
 check('fitur etalase tanpa error', !errors.length, errors);
@@ -360,8 +356,6 @@ await open('#about');
 await js(`document.querySelector('[data-stats-open]').click()`);
 check('dua grafik statistik tanpa meluber', await until(`document.querySelectorAll('#stats-dialog .chart').length === 2`, 5000) && await js(`(d => d.scrollWidth <= d.clientWidth)(document.querySelector('.stats-body'))`));
 await open('#resume');
-await js(`navigator.clipboard.writeText = t => { window.copied = t; return Promise.resolve(); }; document.querySelector('[data-copy-bio]').click()`);
-check('Salin ringkasan berisi bio dan keahlian', await until(`/Keahlian: .+\\(\\d+\\)/.test(window.copied || '')`, 3000));
 const englishPage = await (await fetch(`${BASE}/en/p/ucard/`)).text();
 check('og:image Inggris', englishPage.includes('assets/images/og/en/ucard.png') && (await fetch(`${BASE}/assets/images/og/en/ucard.png`)).status === 200);
 await js(`sessionStorage.clear(); localStorage.removeItem('favorites'); localStorage.removeItem('seen-versions')`);
@@ -441,7 +435,7 @@ check('urutan Rilis Terbaru', await until(`[...document.querySelectorAll('.proje
 await open('#project/catur-master');
 check('ukuran dan jumlah unduhan APK', await js(`document.querySelector('[data-apk-meta]').textContent === '12,4 MB · 120 unduhan'`), await js(`document.querySelector('[data-apk-meta]').textContent`));
 await js(`document.querySelector('#tab-log').click()`);
-check('tab Changelog: catatan sebagai teks, tautan rilis', await js(`!document.querySelector('#panel-log').hidden && document.querySelector('[data-dialog-notes] .release-notes').textContent === 'Perbaikan <b>uji</b>' && !document.querySelector('[data-dialog-notes] b') && document.querySelector('[data-dialog-release]').href.startsWith('https://github.com/')`));
+check('tab Changelog: catatan sebagai teks', await js(`!document.querySelector('#panel-log').hidden && document.querySelector('[data-dialog-notes] .release-notes').textContent === 'Perbaikan <b>uji</b>' && !document.querySelector('[data-dialog-notes] b')`));
 await js(`document.querySelector('#tab-log').dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }))`);
 check('panah berpindah tab, bukan project', await js(`!document.querySelector('#panel-summary').hidden && location.hash === '#project/catur-master'`));
 await open('#project/panen');
