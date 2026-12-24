@@ -134,6 +134,8 @@ ${[['Masalah', 'problem'], ['Solusi', 'solution'], ['Hasil', 'result']].map(([la
 <div>${QR.toSvg(p.apk, `QR ${p.title}`)}</div>
 <p>${esc(p.apk.replace(/^https:\/\//, ''))}</p>
 </details>\n` : '';
+  const report = !p.dev && !p.previewOnly && ['game', 'aplikasi', 'web'].includes(p.cat)
+    ? `<p class="report"><a href="${home}#contact?report=${p.id}" data-event="report/${esc(p.id)}">${tr('Laporkan Bug / Saran')}</a></p>\n` : '';
   const body = `${crumbs([[tr('Beranda'), home], ['Project', '/p/'], [p.title]])}
 ${media}
 ${p.gallery?.length ? `<div class="gallery">${p.gallery.map((src, i) => `<img src="${esc(local(src))}" alt="${esc(p.title)} ${i + 2}" loading="lazy">`).join('')}</div>` : ''}
@@ -149,7 +151,7 @@ ${specs}
 ${actions.join('\n')}
 <button type="button" data-share data-event="copy/${esc(p.id)}" data-copied="${tr('Link disalin')}" data-ask="${tr('Salin link ini:')}">${icon('link-outline')}<span>${tr('Bagikan')}</span></button>
 </div>
-${scan}<h2 class="related-title">${tr('Project terkait')}</h2>
+${scan}${report}<h2 class="related-title">${tr('Project terkait')}</h2>
 <ul class="related">
 ${related.map(x => `<li><a href="/${path(x)}">${esc(x.title)}</a></li>`).join('\n')}
 </ul>

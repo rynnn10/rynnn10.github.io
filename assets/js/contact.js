@@ -67,6 +67,31 @@ favButton.addEventListener('click', () => {
   updatePreview();
 });
 
+/* ---------- #contact?report=<id>: a bug report or idea about one project, ready to fill in ---------- */
+const reportFromHash = () => {
+  const id = location.hash.match(/^#contact\?report=([\w-]+)/)?.[1];
+  if (!id) return;
+  history.replaceState(null, '', '#contact');   // a reload must not write the draft again
+  const p = PROJECTS.find(x => x.id === id);
+  if (!p) return;
+  const box = form.elements.message;
+  const typed = box.value.trim() && !Object.values(drafts).includes(box.value);
+  form.elements.topic.value = 'Laporan Bug / Saran';
+  if (!typed || confirm(t('Ganti pesan yang sudah kamu tulis dengan templat?'))) {
+    const head = `${t('Laporan untuk')}: ${[p.title, p.version].filter(Boolean).join(' ')}\n\n${t('Bug atau saran saya')}: `;
+    box.value = drafts.report = `${head}\n\n${t('HP / browser yang dipakai')}: `;
+    // after the page has switched: the cursor waits where the report is written
+    setTimeout(() => {
+      box.scrollIntoView({ block: 'center', behavior: motion ? 'smooth' : 'auto' });
+      box.focus({ preventScroll: true });
+      box.setSelectionRange(head.length, head.length);
+    }, 350);
+  }
+  updatePreview();
+};
+window.addEventListener('hashchange', reportFromHash);
+reportFromHash();
+
 /* ---------- location: own position or a click on the map goes into the message ---------- */
 
 // Leaflet loads only when Kontak is opened, so the rest of the site never waits for unpkg

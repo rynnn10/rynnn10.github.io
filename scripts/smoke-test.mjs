@@ -397,6 +397,26 @@ check('QR di halaman p/', await js(`!!document.querySelector('details.qr svg rec
 await open('p/sanyo-dashboard/');
 check('halaman p/ IoT tanpa QR', await js(`!document.querySelector('.qr')`));
 check('QR tanpa error', !errors.length, errors);
+
+// "Laporkan Bug / Saran": from the dialog, from a link, and never over typed words
+errors.length = 0;
+const box = `document.querySelector('[name=message]').value`;
+const topic = `document.querySelector('[name=topic]:checked').value === 'Laporan Bug / Saran'`;
+await open('#project/catur-master');
+await js(`document.querySelector('[data-dialog-report]').click()`);
+check('Laporkan Bug dari dialog mengisi topik dan draf', await until(`location.hash === '#contact' && !document.querySelector('[data-project-dialog]').open && ${topic} && ${box}.includes('Catur Master v') && document.querySelector('[data-preview]').textContent.includes('Catur Master')`, 5000), await js(`[location.hash, ${box}]`));
+await open('#contact?report=ucard');
+check('link #contact?report= mengisi draf', await until(`location.hash === '#contact' && ${topic} && ${box}.includes('UCard v')`, 5000));
+await js(`(m => { m.value = 'ketikan saya'; })(document.querySelector('[name=message]')); location.hash = 'contact?report=panen'`);
+await sleep(800);
+check('ketikan tidak ditimpa tanpa persetujuan', await js(`${box} === 'ketikan saya'`), await js(box));
+await open('#project/sanyo-dashboard');
+check('IoT tanpa tombol lapor', await js(`document.querySelector('[data-dialog-report]').hidden`));
+await open('p/catur-master/');
+check('link lapor di halaman p/', await js(`document.querySelector('.report a')?.getAttribute('href') === '/#contact?report=catur-master'`));
+await open('p/sanyo-dashboard/');
+check('halaman p/ IoT tanpa link lapor', await js(`!document.querySelector('.report')`));
+check('laporan tanpa error', !errors.length, errors);
 }
 
 for (const path of PART === 'halaman' ? ['offline.html', 'manifest.webmanifest', 'sw.js', 'assets/css/detail.css'] : []) check(`${path} 200`, (await fetch(`${BASE}/${path}`)).status === 200);

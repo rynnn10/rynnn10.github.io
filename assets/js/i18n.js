@@ -409,4 +409,11 @@ const I18N = [
   // scan APK di HP
   ['Scan di HP', 'Scan with phone', 'امسح بالهاتف', '手机扫码下载', 'スマホで読み取る'],
   ['Salin link APK', 'Copy APK link', 'نسخ رابط APK', '复制 APK 链接', 'APKのリンクをコピー'],
+
+  // laporan bug / saran
+  ['Laporkan Bug / Saran', 'Report a bug / suggestion', 'أبلغ عن خطأ / اقتراح', '报告问题 / 建议', '不具合・要望を報告'],
+  ['Laporan Bug / Saran', 'Bug report / suggestion', 'بلاغ خطأ / اقتراح', '问题报告 / 建议', '不具合報告・要望'],
+  ['Laporan untuk', 'Report for', 'بلاغ بخصوص', '反馈项目', '対象'],
+  ['Bug atau saran saya', 'My bug or suggestion', 'الخطأ أو اقتراحي', '我遇到的问题或建议', '不具合または要望'],
+  ['HP / browser yang dipakai', 'Phone / browser used', 'الهاتف / المتصفح المستخدم', '使用的手机 / 浏览器', '使用している端末・ブラウザ'],
 ];
