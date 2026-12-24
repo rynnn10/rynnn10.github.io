@@ -1000,12 +1000,41 @@ const openStats = () => {
   ].filter(([, value]) => value);
   const cats = ['game', 'aplikasi', 'web', 'iot'].map(cat => [cat, PROJECTS.filter(p => p.cat === cat).length]).filter(([, n]) => n);
   const newest = PROJECTS.filter(releaseTime).sort((a, b) => releaseTime(b) - releaseTime(a))[0];
+  // drawn here as SVG; left to right in every language, like a timeline
+  const svg = (label, height, body) => `<svg class="chart" viewBox="0 0 320 ${height}" role="img" aria-label="${escapeHtml(label)}" direction="ltr">${body}</svg>`;
+  const synced = typeof SYNCED_AT === 'string' && Date.parse(SYNCED_AT) ? new Date(SYNCED_AT).toLocaleString(lang, { dateStyle: 'medium', timeStyle: 'short' }) : '';
+  const ranked = [...new Map(ready.filter(p => p.apk && p.release?.downloads > 0).map(p => [p.repo, p])).values()]
+    .sort((a, b) => b.release.downloads - a.release.downloads).slice(0, 6);
+  const top = ranked[0]?.release.downloads;
+  const ranking = ranked.length ? `<h3 class="h5">${t('Peringkat unduhan APK')}</h3><p class="chart-note">${t('Cakupan: rilis terbaru')}</p>${svg(t('Peringkat unduhan APK'), ranked.length * 24, ranked.map((p, i) => `
+    <text x="0" y="${i * 24 + 16}">${escapeHtml(p.title.slice(0, 16))}</text>
+    <rect x="112" y="${i * 24 + 7}" width="${p.release.downloads / top * 176}" height="10" rx="5"/>
+    <text x="320" y="${i * 24 + 16}" text-anchor="end">${number(p.release.downloads)}</text>`).join(''))}` : '';
   $('[data-stats]').innerHTML = `
     <ul class="stats-tiles">${tiles.map(([label, value]) => `<li><strong>${typeof value === 'number' ? number(value) : value}</strong><span>${t(label)}</span></li>`).join('')}</ul>
     <h3 class="h5">${t('Per kategori')}</h3>
     <ul class="stats-bars">${cats.map(([cat, n]) => `<li><span>${t(catLabel[cat])}</span><i style="--w: ${n / Math.max(...cats.map(c => c[1])) * 100}%"></i><b>${number(n)}</b></li>`).join('')}</ul>
+    <div data-month-chart></div>
+    ${ranking}
+    ${synced ? `<p class="stats-new">${t('Data rilis disinkronkan')}: <span class="notranslate">${synced}</span></p>` : ''}
     ${newest ? `<p class="stats-new">${t('Terakhir diperbarui')}: <a class="notranslate" href="#project/${newest.id}">${newest.title} ${escapeHtml(newest.release.tag)}</a></p>` : ''}`;
   statsDialog.showModal();
+  releaseHistory().then(all => {
+    const months = new Map();
+    // one repository once, however many cards share it
+    new Map(PROJECTS.map(p => [p.repo || p.id, p])).forEach(p => releasesOf(p, all).forEach(r => {
+      const month = String(r.date).slice(0, 7);
+      if (Date.parse(r.date)) months.set(month, (months.get(month) || 0) + 1);
+    }));
+    const shown = [...months].sort().slice(-6);
+    if (!shown.length) return;
+    const most = Math.max(...shown.map(([, n]) => n)), step = 320 / shown.length;
+    $('[data-month-chart]').innerHTML = `<h3 class="h5">${t('Rilis per bulan')}</h3><p class="chart-note">${t('Cakupan: maks. 5 rilis terakhir per project')}</p>${svg(t('Rilis per bulan'), 110, shown.map(([month, n], i) => {
+      const height = n / most * 70, x = i * step + step / 2;
+      const name = new Date(`${month}-15T00:00:00Z`).toLocaleDateString(lang, { month: 'short', year: '2-digit' });
+      return `<rect x="${x - 14}" y="${90 - height}" width="28" height="${height}" rx="5"/><text x="${x}" y="${84 - height}" text-anchor="middle">${number(n)}</text><text x="${x}" y="105" text-anchor="middle">${escapeHtml(name)}</text>`;
+    }).join(''))}`;
+  });
 };
 statsDialog.addEventListener('click', e => {
   if (e.target === statsDialog || e.target.closest('[data-stats-close], a')) statsDialog.close();

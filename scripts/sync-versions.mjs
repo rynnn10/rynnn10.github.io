@@ -55,6 +55,12 @@ for (const repo of [...new Set(PROJECTS.map(p => p.repo).filter(Boolean))].sort(
     ...rest,
   };
 }
-writeFileSync(OUT, `// Dibuat otomatis oleh scripts/sync-versions.mjs. Jangan diedit.\nconst VERSIONS = ${JSON.stringify(versions, null, 2)};\n`);
-writeFileSync(join(ROOT, 'assets/js/changelog.json'), `${JSON.stringify(history, null, 1)}\n`);
+const HISTORY = join(ROOT, 'assets/js/changelog.json');
+const historyText = `${JSON.stringify(history, null, 1)}\n`;
+const versionsText = `const VERSIONS = ${JSON.stringify(versions, null, 2)};\n`;
+const old = readFileSync(OUT, 'utf8').replace(/\r\n/g, '\n');
+if (!old.includes(versionsText) || !old.includes('SYNCED_AT') || readFileSync(HISTORY, 'utf8').replace(/\r\n/g, '\n') !== historyText) {
+  writeFileSync(OUT, `// Dibuat otomatis oleh scripts/sync-versions.mjs. Jangan diedit.\n${versionsText}const SYNCED_AT = '${new Date().toISOString()}';\n`);
+  writeFileSync(HISTORY, historyText);
+}
 console.log(`${Object.keys(versions).length} project berversi`);

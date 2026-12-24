@@ -190,7 +190,7 @@ _Blok ini dibuat otomatis oleh `scripts/generate-seo.mjs`, jangan diedit._
 | Bio-Quiz | Game | Disembunyikan | - | ya | - |
 | Gunting Batu Kertas | Game | Disembunyikan | - | - | - |
 | Sky Stacker | Game | Tampil | v2.4.1 | ya | ya |
-| Momo Games | Game | Tampil | v4.1.1 | ya | ya |
+| Momo Games | Game | Tampil | v4.2.0 | ya | ya |
 | Rimba Tycoon | Game | Tampil | v5.27.0 | ya | ya |
 | Billiard Mabar | Game | Pengembangan | v1.3.0 | ya | ya |
 | Nusapoli | Game | Tampil | v1.15.2 | ya | ya |
@@ -301,6 +301,9 @@ Menambah ikon: salin isi SVG dari [Ionicons](https://ionic.io/ionicons) sebagai 
 
 ### Nuansa warna project
 `themeColor` di `projects.js` (sekarang empat project unggulan) memberi gradasi tipis di Sorotan dan kepala dialog; `check-site.mjs` memastikan teks tetap terbaca.
+
+### Grafik statistik
+Statistik Etalase menggambar dua grafik SVG: rilis per bulan (maks. 5 rilis terakhir per project) dan peringkat unduhan APK (rilis terbaru). `SYNCED_AT` di `versions.js` diisi `sync-versions.mjs` hanya saat data rilis berubah.
 
 ## 8. Keterbatasan
 

@@ -41,12 +41,12 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/menyusun-tower-rilis/releases/tag/v2.4.1"
   },
   "momo-games-rilis": {
-    "tag": "v4.1.1",
-    "date": "2026-12-24T07:16:36Z",
-    "notes": "Membuka Pilih Level berat dan FPS turun = peta digambar sekali per zona, hanya animasi yang digambar ulang",
-    "apkSize": 56052294,
+    "tag": "v4.2.0",
+    "date": "2026-12-24T11:03:12Z",
+    "notes": "Ketuk angka level langsung tur peta = kartu level berisi cuplikan, bintang, rekor, Lanjutkan atau Mulai Ulang; Koleksi tersebar = Museum Koleksi dengan persentase dan kartu bagikan; Boss tumbang biasa = gerak lambat dan zoom; Peti langsung terbuka = animasi bergetar dan sinar emas; Buah Emas mudah terlewat = kilau di tepi layar; Bar progres polos = titik checkpoint dan kepala Boss; Proyektil datang tiba-tiba = panah peringatan merah; Zona 66-95 seragam = bara, uap, kabut ungu, 3 lagu baru; Menu tanpa penanda = titik emas dan rival terdekat; Teks Profil…",
+    "apkSize": 56322659,
     "downloads": 1,
-    "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.1.1"
+    "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.2.0"
   },
   "rimba-tycoon-rilis": {
     "tag": "v5.27.0",
@@ -65,3 +65,4 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/smart-sensus/releases/tag/v1.16.0"
   }
 };
+const SYNCED_AT = '2026-12-24T12:09:05.633Z';

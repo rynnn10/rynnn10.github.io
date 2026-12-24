@@ -2228,3 +2228,10 @@ img, video, a { -webkit-user-drag: none; }
 /* a project's own colour, faint behind the spotlight and the top of its window; ignored where color-mix is unknown */
 .spot-slide { background-image: linear-gradient(135deg, color-mix(in srgb, var(--tint, transparent) 22%, transparent), transparent 75%); }
 .project-dialog { background-image: linear-gradient(180deg, color-mix(in srgb, var(--tint, transparent) 22%, transparent), transparent 240px); }
+
+.chart { display: block; width: 100%; height: auto; font-size: 13px; font-variant-numeric: tabular-nums; fill: var(--light-gray); }
+.chart rect { fill: var(--accent); }
+.chart-note { margin: -10px 0 -6px; color: var(--light-gray-70); font-size: 11px; }
+.stats-body > * { flex: none; }
+.stats-body [data-month-chart] { display: flex; flex-direction: column; gap: 14px; }
+.stats-body [data-month-chart]:empty { display: none; }

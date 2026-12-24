@@ -448,4 +448,11 @@ const I18N = [
   ['Konsep', 'Concept', 'فكرة', '概念', 'コンセプト'],
   ['Alpha', 'Alpha', 'ألفا', 'Alpha', 'アルファ'],
   ['Beta', 'Beta', 'بيتا', 'Beta', 'ベータ'],
+
+  // charts
+  ['Peringkat unduhan APK', 'APK download ranking', 'ترتيب تنزيلات APK', 'APK 下载排行', 'APKダウンロード順位'],
+  ['Cakupan: rilis terbaru', 'Scope: latest releases', 'النطاق: أحدث الإصدارات', '范围：最新版本', '対象：最新リリース'],
+  ['Rilis per bulan', 'Releases per month', 'الإصدارات شهريًا', '每月发布数', '月ごとのリリース'],
+  ['Cakupan: maks. 5 rilis terakhir per project', 'Scope: at most the last 5 releases per project', 'النطاق: آخر 5 إصدارات كحد أقصى لكل مشروع', '范围：每个项目最多最近 5 个版本', '対象：プロジェクトごとに直近最大5件'],
+  ['Data rilis disinkronkan', 'Release data synced', 'تمت مزامنة بيانات الإصدارات', '版本数据同步于', 'リリースデータの同期'],
 ];
