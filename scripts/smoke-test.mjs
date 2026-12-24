@@ -217,6 +217,12 @@ check('favorit tersimpan dan tersaring', await visible() === 1 && await js(`loca
 await open('#contact');
 await js(`(f => { f.elements.fullname.value = 'Uji'; f.elements.message.value = 'Halo'; })(document.querySelector('#contact-form')); document.querySelector('[data-insert-fav]').click()`);
 check('sisipkan favorit ke pesan', await js(`(m => m.startsWith('Halo') && m.includes('p/panen/'))(document.querySelector('[name=message]').value)`));
+await open('#about');
+check('donasi: tautan Saweria dan QR', await js(`document.querySelector('[data-donate]').href === 'https://saweria.co/rynnnn10' && !!document.querySelector('[data-donate-qr] svg')`));
+await open('#project/momo-games');
+const donasiGame = await js(`!document.querySelector('[data-dialog-donate]').hidden`);
+await open('#project/panen');
+check('donasi: tombol dialog hanya untuk game', donasiGame && await js(`document.querySelector('[data-dialog-donate]').hidden`));
 check('fitur baru tanpa error', !errors.length, errors);
 
 } else if (PART === 'rtl') {

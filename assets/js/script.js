@@ -505,6 +505,8 @@ const openProject = p => {
   $('[data-dialog-qr]').dataset.event = `qr/${p.id}`;
   $('[data-dialog-report]').hidden = !!(p.dev || p.previewOnly) || !['game', 'aplikasi', 'web'].includes(p.cat);
   $('[data-dialog-report]').dataset.event = `report/${p.id}`;
+  $('[data-dialog-donate]').hidden = p.cat !== 'game';
+  $('[data-dialog-donate]').dataset.event = `donate/${p.id}`;
   paintFav($('[data-dialog-fav]'), favs.has(p.id));
   zoomList = (p.video && !p.gallery?.length ? [] : [p.img && poster(p), ...(p.gallery || [])]).filter(Boolean).map(src => ({ src, alt: p.title }));
   $('[data-expand]').hidden = !zoomList.length;
@@ -936,6 +938,8 @@ deskWarn.addEventListener('click', e => {
   deskWarn.close();
   navigator.clipboard.writeText(url).then(() => showNote(t('Link disalin')), () => showNote(`${t('Salin manual')}: ${url}`));
 });
+$('[data-donate-qr]').innerHTML = RiyanQR.toSvg($('[data-donate]').href, 'QR Saweria');
+
 /* ---------- "Scan di HP": the same link as Unduh APK, as a QR code drawn here (qr.js) ---------- */
 const qrDialog = $('#qr-dialog');
 $('[data-dialog-qr]').addEventListener('click', () => {
