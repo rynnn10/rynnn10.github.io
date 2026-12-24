@@ -969,6 +969,42 @@ document.addEventListener('click', e => {
   e.target.closest?.('.project-item')?.classList.toggle('playing', type === 'play');
 }, true));
 
+/* ---------- numbers of the storefront, worked out from the data already on the page ---------- */
+const statsDialog = $('#stats-dialog');
+const openStats = () => {
+  const ready = PROJECTS.filter(p => !p.dev);
+  // one release per repository, so two cards of one app are not counted twice
+  const apps = [...new Map(ready.filter(p => p.apk && p.release).map(p => [p.repo, p.release])).values()];
+  const downloads = apps.reduce((sum, r) => sum + (r.downloads || 0), 0);
+  const sizes = apps.map(r => r.apkSize).filter(size => size > 0);
+  const number = n => new Intl.NumberFormat(lang, { maximumFractionDigits: 1 }).format(n);
+  const tiles = [
+    ['Siap dipakai', ready.length],
+    ['Unduhan rilis terbaru', downloads],
+    ['Rata-rata ukuran APK', sizes.length ? `${number(sizes.reduce((a, b) => a + b, 0) / sizes.length / 1048576)} MB` : 0],
+  ].filter(([, value]) => value);
+  const cats = ['game', 'aplikasi', 'web', 'iot'].map(cat => [cat, PROJECTS.filter(p => p.cat === cat).length]).filter(([, n]) => n);
+  const newest = PROJECTS.filter(releaseTime).sort((a, b) => releaseTime(b) - releaseTime(a))[0];
+  $('[data-stats]').innerHTML = `
+    <ul class="stats-tiles">${tiles.map(([label, value]) => `<li><strong>${typeof value === 'number' ? number(value) : value}</strong><span>${t(label)}</span></li>`).join('')}</ul>
+    <h3 class="h5">${t('Per kategori')}</h3>
+    <ul class="stats-bars">${cats.map(([cat, n]) => `<li><span>${t(catLabel[cat])}</span><i style="--w: ${n / Math.max(...cats.map(c => c[1])) * 100}%"></i><b>${number(n)}</b></li>`).join('')}</ul>
+    ${newest ? `<p class="stats-new">${t('Terakhir diperbarui')}: <a class="notranslate" href="#project/${newest.id}">${newest.title} ${escapeHtml(newest.release.tag)}</a></p>` : ''}`;
+  statsDialog.showModal();
+};
+statsDialog.addEventListener('click', e => {
+  if (e.target === statsDialog || e.target.closest('[data-stats-close], a')) statsDialog.close();
+});
+$$('[data-stats-open]').forEach(tile => {
+  tile.tabIndex = 0;
+  tile.setAttribute('role', 'button');
+  tile.setAttribute('aria-haspopup', 'dialog');
+  tile.addEventListener('click', openStats);
+  tile.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openStats(); }
+  });
+});
+
 markFavs();
 
 // everything static and rendered is in place now

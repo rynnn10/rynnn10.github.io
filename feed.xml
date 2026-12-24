@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>Rilis project Riyan</title>
+<link>https://rynnn10.github.io/</link>
+<description>Versi terbaru game, aplikasi, dan web buatan Riyan.</description>
+<language>id</language>
+<atom:link href="https://rynnn10.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Momo Games v4.1.1</title>
+<link>https://rynnn10.github.io/p/momo-games/</link>
+<guid isPermaLink="false">momo-games@v4.1.1</guid>
+<pubDate>Thu, 24 Dec 2026 07:16:36 GMT</pubDate>
+<description>Membuka Pilih Level berat dan FPS turun = peta digambar sekali per zona, hanya animasi yang digambar ulang</description>
+</item>
+<item>
+<title>Momo Games v4.1.0</title>
+<link>https://rynnn10.github.io/p/momo-games/</link>
+<guid isPermaLink="false">momo-games@v4.1.0</guid>
+<pubDate>Thu, 24 Dec 2026 06:19:12 GMT</pubDate>
+<description>Boss Rush satu daftar tanpa papan = Klasik, Ekstrem, Semua 18, tingkat Ganas, Peringkat Rush dan kartu skor; Tak tahu tempat sering mati = Titik Mati di Pratinjau, tengkorak dan Buah Emas di Peta Dunia; Tidak ada tantangan berkala = Tantangan Mingguan berhadiah koin dan lencana; Koin menumpuk = Peti Harian, emote tambahan, 2 tema koin; Lapor masalah sulit = tombol Lapor Bug ke WhatsApp; Latar datar = cahaya, kabut, kunang-kunang, petir, ronde Boss, combo emas; Intro dan hero diam = bisa dilewati dan diketuk; Riwayat panjang = chip per versi (semua HP…</description>
+</item>
+<item>
+<title>Momo Games v4.0.0</title>
+<link>https://rynnn10.github.io/p/momo-games/</link>
+<guid isPermaLink="false">momo-games@v4.0.0</guid>
+<pubDate>Thu, 24 Dec 2026 01:31:30 GMT</pubDate>
+<description>50 level = 100 level (10 zona baru); 8 Boss = 18 Boss; 150 bintang = 300 bintang dan Buah Emas; server 100 level</description>
+</item>
+<item>
+<title>Momo Games v3.8.0</title>
+<link>https://rynnn10.github.io/p/momo-games/</link>
+<guid isPermaLink="false">momo-games@v3.8.0</guid>
+<pubDate>Wed, 23 Dec 2026 19:24:40 GMT</pubDate>
+<description>Boss hanya di level = Boss Rush dan Latihan Boss; Tanpa pembanding waktu = split di tiap checkpoint dan titik tersulit; Ghost hanya rekor sendiri = balapan ghost teman (kode atau server); 23 pencapaian = 29 dan 8 hiasan kepala Boss; Mabar satu aturan = host memilih Kooperatif atau Balapan Skor dan Jurus (semua HP wajib 3.8.0); Musik zona 26-50 sama = 4 lagu baru; Latar level 1-25 polos = siluet, cuaca, bayangan, efek 1 hati; Tema tanpa contoh = panggung pratinjau; Profil teman angka = grafik; Level Selesai = bar buah dan koin mengalir</description>
+</item>
+<item>
+<title>Momo Games v3.7.1</title>
+<link>https://rynnn10.github.io/p/momo-games/</link>
+<guid isPermaLink="false">momo-games@v3.7.1</guid>
+<pubDate>Wed, 23 Dec 2026 17:55:45 GMT</pubDate>
+<description>Data server bisa terubah karena salah klik = lembar dilindungi dengan dialog peringatan (perubahan di server, game sama)</description>
+</item>
+<item>
+<title>Rimba Tycoon v5.27.0</title>
+<link>https://rynnn10.github.io/p/tebang-pohon/</link>
+<guid isPermaLink="false">tebang-pohon@v5.27.0</guid>
+<pubDate>Mon, 21 Dec 2026 04:05:54 GMT</pubDate>
+<description>Host online keluar, room tutup = Pemain tertua jadi host, room lanjut; Ekspedisi dan Gua hanya sendiri = Main bersama sampai empat orang, bos dibagi</description>
+</item>
+<item>
+<title>Rimba Tycoon v5.26.0</title>
+<link>https://rynnn10.github.io/p/tebang-pohon/</link>
+<guid isPermaLink="false">tebang-pohon@v5.26.0</guid>
+<pubDate>Sun, 20 Dec 2026 17:57:38 GMT</pubDate>
+<description>Pemain lain hanya nama dan angka = Ada potret karakter dan bintang Penguasaan</description>
+</item>
+<item>
+<title>Rimba Tycoon v5.25.0</title>
+<link>https://rynnn10.github.io/p/tebang-pohon/</link>
+<guid isPermaLink="false">tebang-pohon@v5.25.0</guid>
+<pubDate>Sun, 20 Dec 2026 17:36:10 GMT</pubDate>
+<description>Popup Waktu Habis terpotong layar HP = Dua kolom, sebab kalah, pintas Tingkatkan; Popup panjang keluar dari layar = Judul tetap, isi digulir, tombol selalu terlihat; Waktu ditulis dalam detik = Menit:detik, gelombang, peringkatmu tersemat; Hasil Mabar tanpa jasa pemain = Satu lencana tiap pemain dan tombol + Teman; Perisai pecah tanpa tanda = Efek retak, garis Dukun lebih terang</description>
+</item>
+<item>
+<title>Rimba Tycoon v5.24.0</title>
+<link>https://rynnn10.github.io/p/tebang-pohon/</link>
+<guid isPermaLink="false">tebang-pohon@v5.24.0</guid>
+<pubDate>Sun, 20 Dec 2026 15:50:36 GMT</pubDate>
+<description>Jaga Api bersama hanya lewat Wi-Fi = Bisa juga lewat internet; Pesan undangan tanpa tautan https = Tautan https membuka halaman undangan; MELEDAK! selalu 40 = 40 sampai 80 menurut level; World Boss Keras x3, Babak 5 target 14 = Keras x2,5, Mimpi x4, Babak 5 target 12; Tiga papan rekor online = Rantai Bos dan Jaga Api ikut diperingkat</description>
+</item>
+<item>
+<title>Rimba Tycoon v5.23.0</title>
+<link>https://rynnn10.github.io/p/tebang-pohon/</link>
+<guid isPermaLink="false">tebang-pohon@v5.23.0</guid>
+<pubDate>Sun, 20 Dec 2026 12:26:37 GMT</pubDate>
+<description>Undangan hanya berisi tautan unduh = Bagikan Link dan Salin Undangan berisi room; Kode room diketik sendiri = Satu tombol membaca pesan undangan; Tautan tidak membuka game terpasang = Tautan rimbatycoon membuka game dan masuk room; Hanya MELEDAK! dan PECAH! = Bakar + Beku: UAP! memperlambat MUSUH; Peti suplai hanya saat sendiri = Peti suplai dan kabar aksi teman; Kemajuan karakter tidak terlihat = Penguasaan, reaksi, dan tahap berikutnya; Bonus tersembunyi di angka total = Persen tiap bonus tertulis; Tidak ada misi reaksi dan gaya = Misi reaksi, MUSUH…</description>
+</item>
+<item>
+<title>UCard v1.24.0</title>
+<link>https://rynnn10.github.io/p/ucard/</link>
+<guid isPermaLink="false">ucard@v1.24.0</guid>
+<pubDate>Wed, 16 Dec 2026 15:06:43 GMT</pubDate>
+<description>enam lagu latar rekaman Morning, Paradise Found, Voxel Revolution, Tiki Bar Mixer, Ripples, dan Del Rio Bravo karya Kevin MacLeod bisa dipilih di Pengaturan Suara dan lobi room; kredit dan lisensi CC BY 4.0 dicantumkan di halaman Kredit dan lisensi; pilihan lagu di lobi room jadi dua kolom supaya judul terbaca</description>
+</item>
+<item>
+<title>UCard v1.23.0</title>
+<link>https://rynnn10.github.io/p/ucard/</link>
+<guid isPermaLink="false">ucard@v1.23.0</guid>
+<pubDate>Wed, 16 Dec 2026 09:02:39 GMT</pubDate>
+<description>mode Gantian di 1 HP tanpa jaringan untuk 2 sampai 5 pemain, layar menutup kartu di antara giliran dan menampilkan tombol UCARD! untuk pemain yang baru menyisakan satu kartu; tes mabar disesuaikan dengan pilihan main lagi atau menonton</description>
+</item>
+<item>
+<title>UCard v1.21.1</title>
+<link>https://rynnn10.github.io/p/ucard/</link>
+<guid isPermaLink="false">ucard@v1.21.1</guid>
+<pubDate>Wed, 16 Dec 2026 06:22:26 GMT</pubDate>
+<description>mabar online lebih cepat karena pesan baru langsung diterima lewat aliran Firebase tanpa menunggu giliran pengecekan; pengecekan cadangan melambat saat aliran sehat dan kembali cepat saat aliran putus</description>
+</item>
+<item>
+<title>UCard v1.21.0</title>
+<link>https://rynnn10.github.io/p/ucard/</link>
+<guid isPermaLink="false">ucard@v1.21.0</guid>
+<pubDate>Wed, 16 Dec 2026 05:58:18 GMT</pubDate>
+<description>pemain yang keluar dari mabar digantikan bot dan bisa kembali lewat kode room yang sama dengan pilihan main lagi atau hanya menonton; ikon penonton dengan foto, nama, dan profil pemain; info jelas saat jaringanmu terputus, pembuat room menutup room, atau pembuat room keluar; animasi kocok mengocok tumpukan kartu yang sebenarnya; kolom isian di semua popup seragam dengan pinggir emas berpendar; popup teman memakai animasi pesawat kertas dan kartu melompat; memori jauh lebih hemat karena tekstur dikompresi dan dipakai bersama</description>
+</item>
+<item>
+<title>UCard v1.20.1</title>
+<link>https://rynnn10.github.io/p/ucard/</link>
+<guid isPermaLink="false">ucard@v1.20.1</guid>
+<pubDate>Wed, 16 Dec 2026 04:39:46 GMT</pubDate>
+<description>saran di mode Latihan tidak lagi error saat tidak ada kartu yang cocok dan bot menyarankan mengocok tumpukan</description>
+</item>
+<item>
+<title>Catur Master v2.2.27</title>
+<link>https://rynnn10.github.io/p/catur-master/</link>
+<guid isPermaLink="false">catur-master@v2.2.27</guid>
+<pubDate>Sun, 13 Dec 2026 09:42:01 GMT</pubDate>
+<description>jam catur opsional per pemain, pilihan 3+2, 10 menit, 15+10 atau 30 menit, waktu habis berarti kalah</description>
+</item>
+<item>
+<title>Catur Master v2.2.25</title>
+<link>https://rynnn10.github.io/p/catur-master/</link>
+<guid isPermaLink="false">catur-master@v2.2.25</guid>
+<pubDate>Sun, 13 Dec 2026 09:18:51 GMT</pubDate>
+<description>putar ulang jadi pratinjau 1 sampai 3 langkah terakhir, gerak tangan jauh lebih halus, karakter duduk pas di kursi, penonton berfoto, tema room sama untuk semua, video promosi dan kode QR unduhan</description>
+</item>
+<item>
+<title>Catur Master v2.2.24</title>
+<link>https://rynnn10.github.io/p/catur-master/</link>
+<guid isPermaLink="false">catur-master@v2.2.24</guid>
+<pubDate>Sun, 13 Dec 2026 08:06:32 GMT</pubDate>
+<description>putar ulang langkah saat bermain dan setelah selesai, lihat siapa yang menonton mabar, tangan tidak lagi mengambil bidak termakan, popup hasil tidak bisa ditutup tanpa keluar dari permainan</description>
+</item>
+<item>
+<title>Catur Master v2.2.23</title>
+<link>https://rynnn10.github.io/p/catur-master/</link>
+<guid isPermaLink="false">catur-master@v2.2.23</guid>
+<pubDate>Sun, 13 Dec 2026 07:26:19 GMT</pubDate>
+<description>bidak termakan diambil tangan dan diletakkan di samping papan, suara lebih keras ditambah suara makan dan skak, contoh bergerak di cara bermain, daftar teman dipisah dengan konfirmasi dan animasi kirim, karakter terlihat utuh, lantai ruang tamu dibedakan dari meja</description>
+</item>
+<item>
+<title>Catur Master v2.2.22</title>
+<link>https://rynnn10.github.io/p/catur-master/</link>
+<guid isPermaLink="false">catur-master@v2.2.22</guid>
+<pubDate>Sun, 13 Dec 2026 04:58:43 GMT</pubDate>
+<description>tangan pemain membawa bidak, pilih 5 karakter, 4 tempat main, undian warna roda putar, suara kayu dan suasana, halaman utama bisa digeser dan diperbesar, daftar teman diperbarui</description>
+</item>
+<item>
+<title>Nusapoli v1.15.2</title>
+<link>https://rynnn10.github.io/p/monopoli/</link>
+<guid isPermaLink="false">monopoli@v1.15.2</guid>
+<pubDate>Sat, 12 Dec 2026 04:08:48 GMT</pubDate>
+<description>Mendarat lagi di tanah sendiri yang digadai: muncul popup TEBUS; Popup konfirmasi seperti keluar aplikasi ditata ulang dengan tombol di bawah</description>
+</item>
+<item>
+<title>Nusapoli v1.15.1</title>
+<link>https://rynnn10.github.io/p/monopoli/</link>
+<guid isPermaLink="false">monopoli@v1.15.1</guid>
+<pubDate>Fri, 11 Dec 2026 17:13:26 GMT</pubDate>
+<description>Ukuran unduhan kembali kecil; Gambar sebelum dan sesudah kini tampil di dalam game</description>
+</item>
+<item>
+<title>Nusapoli v1.15.0</title>
+<link>https://rynnn10.github.io/p/monopoli/</link>
+<guid isPermaLink="false">monopoli@v1.15.0</guid>
+<pubDate>Fri, 11 Dec 2026 17:08:15 GMT</pubDate>
+<description>Pilih peta dengan pratinjau 3D, juga saat main di 1 HP; Peta Antariksa diganti Wisata Nusantara dan semua peta memakai Rupiah; Aturan khas per peta: Bank Sitaan di Dunia, gaji dua kali pas di START di Wisata; Gabung Wi-Fi punya popup pencarian sendiri, tidak masuk otomatis lagi; Angka langkah jadi koin di tepi petak dan uang tidak lagi menimpa nama; Kartu keluar dari tumpukannya; 28 emoji bergaya 3D; Suara berbeda tiap kejadian; Hitung mundur giliran dan voting; Ukuran popup info seragam dan tombol dobel dibuang; Gambar sebelum dan sesudah di tiap update</description>
+</item>
+<item>
+<title>Nusapoli v1.14.1</title>
+<link>https://rynnn10.github.io/p/monopoli/</link>
+<guid isPermaLink="false">monopoli@v1.14.1</guid>
+<pubDate>Fri, 11 Dec 2026 13:22:42 GMT</pubDate>
+<description>Perbaiki popup pemain keluar yang nyangkut saat host keluar; Pengumuman di semua HP saat pemain yang keluar sudah kembali, sebagai pemain atau penonton</description>
+</item>
+<item>
+<title>Nusapoli v1.14.0</title>
+<link>https://rynnn10.github.io/p/monopoli/</link>
+<guid isPermaLink="false">monopoli@v1.14.0</guid>
+<pubDate>Fri, 11 Dec 2026 13:02:15 GMT</pubDate>
+<description>Dua peta baru: Dunia dan Antariksa, dengan mata uang sendiri; Voting peta sebelum mulai, seri diundi; Foto petak lebih tajam di papan 3D</description>
+</item>
+<item>
+<title>Sky Stacker v2.4.1</title>
+<link>https://rynnn10.github.io/p/sky-stacker/</link>
+<guid isPermaLink="false">sky-stacker@v2.4.1</guid>
+<pubDate>Sun, 06 Dec 2026 11:12:31 GMT</pubDate>
+<description>Gedung dasar lebih 3D dan realistis: dinding samping, atap, bayangan, dan pencahayaan seperti blok di atasnya.</description>
+</item>
+<item>
+<title>Sky Stacker v2.4.0</title>
+<link>https://rynnn10.github.io/p/sky-stacker/</link>
+<guid isPermaLink="false">sky-stacker@v2.4.0</guid>
+<pubDate>Sat, 05 Dec 2026 05:10:42 GMT</pubDate>
+<description>Menu jeda. 5 nyawa dan Blok Hati. 10 level lebih ramah dengan tampilan baru. Lawan Komputer. Akun dan peringkat online. Bagikan skor bergambar. Bahasa Indonesia/English. 4 pilihan lagu latar.</description>
+</item>
+<item>
+<title>Sky Stacker v2.3.0</title>
+<link>https://rynnn10.github.io/p/sky-stacker/</link>
+<guid isPermaLink="false">sky-stacker@v2.3.0</guid>
+<pubDate>Sat, 05 Dec 2026 02:07:21 GMT</pubDate>
+<description>Judul baru SKY STACKER. 5 level dengan tema, cuaca dan variasi gedung. Icon baru. Rekor pindah ke tombol piala. Pengaturan dirapikan. Update muncul otomatis saat game dibuka.</description>
+</item>
+<item>
+<title>Sky Stacker v2.2.0</title>
+<link>https://rynnn10.github.io/p/sky-stacker/</link>
+<guid isPermaLink="false">sky-stacker@v2.2.0</guid>
+<pubDate>Sat, 05 Dec 2026 01:01:21 GMT</pubDate>
+<description>Popup dan teks baru yang lebih seru. Halaman utama dirapikan. Tombol Pengaturan: volume musik dan efek, suara, bagikan, riwayat. Konfirmasi keluar saat tombol kembali ditekan 2x.</description>
+</item>
+<item>
+<title>Sky Stacker v2.1.0</title>
+<link>https://rynnn10.github.io/p/sky-stacker/</link>
+<guid isPermaLink="false">sky-stacker@v2.1.0</guid>
+<pubDate>Sat, 05 Dec 2026 00:17:42 GMT</pubDate>
+<description>Gedung dasar jadi 3D. Bagikan aplikasi ke medsos. Riwayat versi. Update otomatis lewat internet.</description>
+</item>
+</channel>
+</rss>

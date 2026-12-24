@@ -430,4 +430,15 @@ const I18N = [
 
   // changelog
   ['Catatan Rilis', 'Release notes', 'ملاحظات الإصدار', '发布说明', 'リリースノート'],
+
+  // stats
+  ['Statistik Etalase', 'Storefront statistics', 'إحصاءات المعرض', '展示统计', 'ショーケース統計'],
+  ['Siap dipakai', 'Ready to use', 'جاهزة للاستخدام', '可直接使用', 'すぐ使える'],
+  ['Unduhan rilis terbaru', 'Downloads of the latest releases', 'تنزيلات أحدث الإصدارات', '最新版本下载量', '最新版のダウンロード数'],
+  ['Rata-rata ukuran APK', 'Average APK size', 'متوسط حجم APK', 'APK 平均大小', 'APKの平均サイズ'],
+  ['Per kategori', 'By category', 'حسب الفئة', '按类别', 'カテゴリ別'],
+  ['Terakhir diperbarui', 'Last updated', 'آخر تحديث', '最近更新', '最終更新'],
+
+  // rss
+  ['RSS', 'RSS', 'RSS', 'RSS', 'RSS'],
 ];

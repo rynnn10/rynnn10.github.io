@@ -8,6 +8,7 @@ on:
       - assets/js/projects.js
       - assets/js/status.js
       - assets/js/versions.js
+      - assets/js/changelog.json
       - assets/js/i18n.js
       - scripts/generate-seo.mjs
       - assets/images/og/**
@@ -34,7 +35,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add -A p en sitemap.xml diskusi.md
+          git add -A p en sitemap.xml feed.xml diskusi.md
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

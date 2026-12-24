@@ -329,6 +329,9 @@ Kisi, **2 Kolom** (hanya HP, diingat selama tab terbuka), dan Ringkas. Kartu yan
 ### Catatan Rilis
 Tab Changelog di dialog project menampilkan sampai 5 rilis terakhir (`assets/js/changelog.json`, diisi `versions.yml`, teks polos). Semua rilis lintas aplikasi terlihat di **Catatan Rilis** (`#changelog`, tautan di rak Baru Diperbarui, atau Command Palette).
 
+### RSS dan Statistik Etalase
+`feed.xml` (RSS 2.0, dibuat `generate-seo.mjs`) berisi rilis project yang tidak disembunyikan; tautannya ada di kartu Profil dan katalog `p/`, `en/p/`. **Statistik Etalase** dibuka dari angka di Beranda atau Command Palette: project siap pakai, unduhan dan rata-rata ukuran APK rilis terbaru, jumlah per kategori, dan project yang paling baru diperbarui; semuanya dihitung dari data di halaman.
+
 ## 10. Pertanyaan untuk didiskusikan
 
 1. Tetap tanpa build (halaman `p/<id>/` dibuat skrip sendiri), atau pindah ke generator statis (Astro, Eleventy)?

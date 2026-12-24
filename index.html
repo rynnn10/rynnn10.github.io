@@ -19,6 +19,7 @@
   <link rel="canonical" href="https://rynnn10.github.io/">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Riyan", "url": "https://rynnn10.github.io/"}</script>
   <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="Rilis project Riyan" href="./feed.xml">
   <meta name="theme-color" content="#121212">
   <link rel="shortcut icon" href="./assets/images/my-avatar.png" type="image/x-icon">
 
@@ -99,6 +100,7 @@
           <a class="pill-btn" href="#resume">Profil &amp; Resume</a>
           <a class="pill-btn" href="#journey">Perjalanan</a>
           <a class="pill-btn" href="./assets/CV-Riyan.pdf" download data-event="cv">Unduh CV</a>
+          <a class="pill-btn" href="./feed.xml" type="application/rss+xml">RSS</a>
         </div>
     <ul class="social-list">
           <li class="social-item">
@@ -151,9 +153,9 @@
         </div>
 
         <ul class="stats">
-          <li class="stat"><strong data-stat="total">0</strong><span>Project</span></li>
-          <li class="stat"><strong data-stat="play">0</strong><span>Bisa dicoba di web</span></li>
-          <li class="stat"><strong data-stat="apk">0</strong><span>Aplikasi APK</span></li>
+          <li class="stat" data-stats-open><strong data-stat="total">0</strong><span>Project</span></li>
+          <li class="stat" data-stats-open><strong data-stat="play">0</strong><span>Bisa dicoba di web</span></li>
+          <li class="stat" data-stats-open><strong data-stat="apk">0</strong><span>Aplikasi APK</span></li>
         </ul>
         </div>
 
@@ -629,6 +631,12 @@
     <h2 class="h4" id="log-title">Catatan Rilis</h2>
     <ol class="release-list" data-log></ol>
     <button type="button" class="pill-btn" data-log-close>Tutup</button>
+  </dialog>
+
+  <dialog class="palette log-dialog" id="stats-dialog" aria-labelledby="stats-title">
+    <h2 class="h4" id="stats-title">Statistik Etalase</h2>
+    <div class="stats-body" data-stats></div>
+    <button type="button" class="pill-btn" data-stats-close>Tutup</button>
   </dialog>
 
   <div class="toasts">

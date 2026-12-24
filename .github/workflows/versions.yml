@@ -30,7 +30,7 @@ jobs:
           [ -z "$(git status --porcelain -- assets/js/versions.js assets/js/changelog.json)" ] && exit 0
           node scripts/generate-seo.mjs
           node scripts/check-site.mjs
-          git add -A assets/js/versions.js assets/js/changelog.json p en sitemap.xml diskusi.md
+          git add -A assets/js/versions.js assets/js/changelog.json p en sitemap.xml feed.xml diskusi.md
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "chore: sync project versions"
