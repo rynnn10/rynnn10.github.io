@@ -21,8 +21,8 @@ const VERSIONS = {
     "date": "2026-12-06T11:12:31Z"
   },
   "momo-games-rilis": {
-    "tag": "v3.8.0",
-    "date": "2026-12-23T19:24:40Z"
+    "tag": "v4.1.0",
+    "date": "2026-12-24T06:19:12Z"
   },
   "rimba-tycoon-rilis": {
     "tag": "v5.27.0",

@@ -188,7 +188,7 @@ _Blok ini dibuat otomatis oleh `scripts/generate-seo.mjs`, jangan diedit._
 | Bio-Quiz | Game | Disembunyikan | - | ya | - |
 | Gunting Batu Kertas | Game | Disembunyikan | - | - | - |
 | Sky Stacker | Game | Tampil | v2.4.1 | ya | ya |
-| Momo Games | Game | Tampil | v3.8.0 | ya | ya |
+| Momo Games | Game | Tampil | v4.1.0 | ya | ya |
 | Rimba Tycoon | Game | Tampil | v5.27.0 | ya | ya |
 | Billiard Mabar | Game | Pengembangan | v1.3.0 | ya | ya |
 | Nusapoli | Game | Tampil | v1.15.2 | ya | ya |
