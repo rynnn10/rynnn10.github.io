@@ -232,6 +232,28 @@ for (const [repo, v] of Object.entries(load('assets/js/versions.js', 'VERSIONS')
   }
 }
 
+/* ---------- release history and the feed: plain text, nothing hidden, nothing live ---------- */
+{
+  const history = JSON.parse(read('assets/js/changelog.json'));
+  for (const [repo, list] of Object.entries(history)) {
+    if (!Array.isArray(list) || !list.length || list.length > 5) { errors.push(`changelog.json "${repo}": harus 1-5 rilis`); continue; }
+    for (const r of list) {
+      const who = `changelog.json "${repo}" ${r.tag}`;
+      if (!r.tag || Number.isNaN(Date.parse(r.date))) errors.push(`${who}: tag atau tanggal tidak sah`);
+      if (r.notes !== undefined && (typeof r.notes !== 'string' || /<[a-z!\/]/i.test(r.notes) || r.notes.length > 600)) errors.push(`${who}: notes harus teks polos, maks 600 karakter`);
+      for (const field of ['apkSize', 'downloads']) if (r[field] != null && !(Number.isInteger(r[field]) && r[field] >= 0)) errors.push(`${who}: ${field} harus bilangan bulat`);
+      if (r.releaseUrl != null && !String(r.releaseUrl).startsWith('https://github.com/')) errors.push(`${who}: releaseUrl harus https://github.com/`);
+    }
+  }
+  const feed = existsSync(join(ROOT, 'feed.xml')) ? read('feed.xml') : '';
+  if (!feed.startsWith('<?xml') || !feed.includes('<rss version="2.0"')) errors.push('feed.xml tidak ada atau bukan RSS 2.0');
+  // every "<" opens a known tag and every "&" a numeric entity, so the text is properly escaped
+  if (/<(?!\/?(rss|channel|title|link|description|language|atom:link|item|guid|pubDate)\b|\?xml)/.test(feed) || /&(?!#\d+;)/.test(feed)) errors.push('feed.xml: teks tidak ter-escape');
+  const shown = new Set(SHOWN.map(p => p.id));
+  for (const [, id] of feed.matchAll(/<link>https:\/\/rynnn10\.github\.io\/p\/([\w-]+)\/<\/link>/g)) if (!shown.has(id)) errors.push(`feed.xml: memuat project yang tidak tampil: ${id}`);
+  for (const [name, pattern] of LIVE) if (pattern.test(feed)) errors.push(`feed.xml: ${name}`);
+}
+
 /* ---------- --todo: what is still missing, most visible first ---------- */
 if (todo) {
   const missing = test => PROJECTS.filter(p => !test(p)).map(p => p.id);

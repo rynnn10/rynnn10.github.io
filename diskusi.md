@@ -215,8 +215,6 @@ _Blok ini dibuat otomatis oleh `scripts/generate-seo.mjs`, jangan diedit._
 | Car Wi-Fi | IoT | Disembunyikan | - | - | - |
 <!-- daftar:selesai -->
 
-## 6. Data project
-
 **Versi otomatis:** workflow `versions.yml` (tiap jam, atau Actions > Sync versions > Run workflow) membaca rilis terbaru tiap project yang punya `repo`, menulis `assets/js/versions.js`, dan membuat ulang `p/`. Dari rilis itu juga diambil catatan rilis (teks polos, maks 8 baris), ukuran APK, jumlah unduhan, dan tautan rilis. Versi tampil di kartu; rak **Baru Diperbarui** dan urutan **Rilis Terbaru** mengikuti tanggal rilis; dialog project punya tab **Ringkasan | Changelog**, dan ukuran serta unduhan tampil di tombol Unduh APK (juga di halaman `p/`); tombol **Scan di HP** menampilkan QR hitam di atas putih dengan link yang sama (project tampil ber-APK saja, tidak untuk IoT atau yang dikembangkan); tombol **Laporkan Bug / Saran** (game, aplikasi, web yang tampil; juga di halaman `p/`) membuka `#contact?report=<id>` dengan topik dan draf berisi nama serta versi project, tanpa menimpa tulisan pengunjung; katalog statis ada dalam dua bahasa, `p/` dan `en/p/`, saling tertaut (`hreflang`, tombol ID | EN, `sitemap.xml`); tombol Unduh APK selalu menunjuk `releases/latest`. Untuk mengganti gambar kartu, sertakan file `tampilan.jpg` (atau `.png`/`.webp`) di rilis. GitHub mematikan jadwal otomatis bila repo situs tidak ada aktivitas 60 hari.
 
 ### 6.0 Admin: status project (`/#admin`)
@@ -292,7 +290,7 @@ Mencetak ulang CV setelah mengubah `assets/cv/cv.html` (Git Bash, dari folder ut
   --print-to-pdf="$(cygpath -w "$PWD/assets/CV-Riyan.pdf")" "file:///$(cygpath -m "$PWD/assets/cv/cv.html")"
 ```
 
-Tes browser otomatis: `node scripts/smoke-test.mjs` (butuh Node 22+ dan Chrome; lokasi lain lewat `CHROME`), beberapa menit, semua layanan luar diblokir. Tes dibagi tiga kelompok paralel (`situs`, `rtl`, `halaman`; bisa dijalankan satu per satu lewat argumen) dan mencakup katalog, pratinjau IoT tanpa koneksi luar, Project terkait, Salin Email, Bagikan, palet dan tema tersimpan, Command Palette, Kisi/Ringkas, chip, favorit, Salin Pesan, tombol project sebelumnya/berikutnya, rak Baru Diperbarui, urutan Rilis Terbaru, tab Changelog (dengan data rilis buatan), Scan di HP, Laporkan Bug, katalog dua bahasa, dan tampilan 375px (LTR dan RTL) termasuk dock. `check-site.mjs` juga memeriksa data rilis di `versions.js`, struktur QR (keluarannya dikunci setelah diuji baca dengan pemindai), dan pasangan katalog `p/` dan `en/p/`. Matriks layar 320×568, 360×800, 390×844, 430×932, 768×1024, dan 844×390 memeriksa luberan, kotak isian 16px, dock, dialog, laci filter, serta fitur HP. Workflow `smoke.yml` menjalankannya di GitHub.
+Tes browser otomatis: `node scripts/smoke-test.mjs` (butuh Node 22+ dan Chrome; lokasi lain lewat `CHROME`), beberapa menit, semua layanan luar diblokir. Tes dibagi tiga kelompok paralel (`situs`, `rtl`, `halaman`; bisa dijalankan satu per satu lewat argumen) dan mencakup katalog, pratinjau IoT tanpa koneksi luar, Project terkait, Salin Email, Bagikan, palet dan tema tersimpan, Command Palette, Kisi/Ringkas, chip, favorit, Salin Pesan, tombol project sebelumnya/berikutnya, rak Baru Diperbarui, urutan Rilis Terbaru, tab Changelog (dengan data rilis buatan), Scan di HP, Laporkan Bug, katalog dua bahasa, dan tampilan 375px (LTR dan RTL) termasuk dock. `check-site.mjs` juga memeriksa data rilis di `versions.js`, struktur QR (keluarannya dikunci setelah diuji baca dengan pemindai), dan pasangan katalog `p/` dan `en/p/`. Matriks layar 320×568, 360×800, 390×844, 430×932, 768×1024, dan 844×390 memeriksa luberan, kotak isian 16px, dock, dialog, laci filter, serta fitur HP. Juga diuji: Sorotan, 2 Kolom di 320px, Update!, Changelog multi-versi, `#changelog`, `feed.xml`, dan Statistik Etalase; `check-site.mjs` memeriksa `changelog.json` dan `feed.xml`. Workflow `smoke.yml` menjalankannya di GitHub.
 
 `node scripts/check-site.mjs --todo` mencetak daftar kekurangan konten menurut prioritas. Peta, GitHub API, dan perilaku di HP nyata tetap harus dicek manual.
 
@@ -300,6 +298,9 @@ Menambah ikon: salin isi SVG dari [Ionicons](https://ionic.io/ionicons) sebagai 
 
 ## 8. Keterbatasan
 
+- Riwayat hanya 5 rilis terakhir per project; unduhan di Statistik Etalase hanya menghitung rilis terbaru.
+- Tanda **Update!** disimpan per browser; menghapus data situs memulainya dari awal.
+- Geser otomatis Sorotan mati bila sistem meminta gerakan dikurangi (kecuali Animasi dinyalakan di Pengaturan).
 - Tidak ada server: tidak bisa login, unggah file dari web, komentar, atau menyimpan pesan.
 - Panel `#admin` hanya mengatur status project; menambah atau mengubah isi project tetap lewat kode atau GitHub.
 - Halaman statis hanya Indonesia dan Inggris; Arab, Mandarin, Jepang tidak terindeks terpisah.

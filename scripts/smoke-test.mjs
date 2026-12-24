@@ -30,7 +30,7 @@ if (!PART) {
 
 /* ---------- static server ---------- */
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.mp4': 'video/mp4', '.mp3': 'audio/mpeg' };
-let testStatus = {}, testVersions = null;
+let testStatus = {}, testVersions = null, testChangelog = {};
 // pages for every project, so tests do not depend on what the owner has hidden
 const PAGES = mkdtempSync(join(tmpdir(), 'smoke-pages-'));
 execFileSync(process.execPath, [join(ROOT, 'scripts/generate-seo.mjs')], { env: { ...process.env, SEO_ALL: PAGES }, stdio: 'ignore' });
@@ -45,7 +45,7 @@ const server = createServer((req, res) => {
   // the app is tested with every project shown, or with the status a test sets
   if (path === join(ROOT, 'assets', 'js', 'status.js')) return res.end(`const PROJECT_STATUS = ${JSON.stringify(testStatus)};`);
   if (testVersions && path === join(ROOT, 'assets', 'js', 'versions.js')) return res.end(`const VERSIONS = ${JSON.stringify(testVersions)};`);
-  if (testVersions && path === join(ROOT, 'assets', 'js', 'changelog.json')) return res.end('{}');   // mocked releases have no older entries
+  if (testVersions && path === join(ROOT, 'assets', 'js', 'changelog.json')) return res.end(JSON.stringify(testChangelog));
   createReadStream(path).pipe(res);
 });
 await new Promise(r => server.listen(0, '127.0.0.1', r));
@@ -305,6 +305,37 @@ check('shimmer selesai begitu gambar muncul', await until(`[...document.querySel
 const stubClipboard = `Object.defineProperty(navigator, 'share', { value: undefined, configurable: true }); Object.defineProperty(navigator, 'clipboard', { value: { writeText: async () => {} }, configurable: true })`;
 // hosts the site itself uses on every page
 const KNOWN = /(^|\.)(fonts\.googleapis\.com|fonts\.gstatic\.com|gc\.zgo\.at|goatcounter\.com|api\.github\.com|githubassets\.com)$/;
+
+// spotlight, two columns, "Update!", release history, feed and statistics
+errors.length = 0;
+const spill = `document.documentElement.scrollWidth - document.documentElement.clientWidth`;
+testVersions = { 'UCard': { tag: 'v9', date: '2030-01-05T00:00:00Z', notes: 'baru' } };
+testChangelog = { 'UCard': [testVersions.UCard, { tag: 'v8', date: '2029-01-01T00:00:00Z', notes: 'lama <i>uji</i>' }] };
+await size(320, 568, true);
+await open('#about');
+await js(`sessionStorage.clear(); localStorage.removeItem('seen-versions')`);
+await open('#about');
+await js(`document.querySelectorAll('[data-spot-dot]')[1].click()`);
+check('Sorotan: titik berpindah slide, tanpa meluber', await until(`document.querySelectorAll('[data-spot-dot]')[1].getAttribute('aria-current') === 'true'`, 4000) && await js(spill) <= 0);
+check('kunjungan pertama tanpa Update!', await js(`!document.querySelector('[data-update]')`));
+await js(`localStorage.setItem('seen-versions', JSON.stringify({ ucard: 'v8' }))`);
+await open('#project');
+await js(`document.querySelector('[data-layout="duo"]').click()`);
+check('2 Kolom di 320px tanpa meluber', await until(`getComputedStyle(document.querySelector('[data-project-list]')).gridTemplateColumns.split(' ').length === 2`, 3000) && await js(spill) <= 0 && await js(`![...document.querySelectorAll('.project-item.active')].some(li => li.scrollWidth > li.clientWidth + 1)`));
+await js(`document.querySelector('.project-item [data-update="ucard"]').click()`);
+check('Update! membuka Changelog lalu hilang', await until(`location.hash === '#project/ucard' && !document.querySelector('#panel-log').hidden && !document.querySelector('[data-update]')`, 5000));
+check('Changelog multi-versi sebagai teks', await until(`[...document.querySelectorAll('[data-dialog-notes] .release-notes')].map(n => n.textContent).join('|') === 'baru|lama <i>uji</i>'`, 4000));
+await open('#changelog');
+check('#changelog: semua rilis, terbaru di depan', await until(`document.querySelector('#changelog-dialog').open && document.querySelectorAll('[data-log] .release').length === 2`, 5000) && await js(spill) <= 0);
+await open('#about');
+await js(`document.querySelector('[data-stats-open]').click()`);
+check('Statistik Etalase terbuka dan muat', await js(`(d => d.open && d.querySelectorAll('.stats-bars li').length === 4 && d.scrollWidth <= d.clientWidth)(document.querySelector('#stats-dialog'))`));
+const rss = await fetch(`${BASE}/feed.xml`);
+check('feed.xml 200 dan RSS', rss.status === 200 && (await rss.text()).includes('<rss version="2.0"'));
+await js(`sessionStorage.clear(); localStorage.removeItem('seen-versions')`);
+testVersions = null; testChangelog = {};
+check('fitur etalase tanpa error', !errors.length, errors);
+await size(1366, 850);
 
 errors.length = 0;
 await open('p/');
