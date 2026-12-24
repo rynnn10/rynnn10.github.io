@@ -160,7 +160,7 @@ const card = (p, i) => `
       <p class="project-category"><span>${catLabel[p.cat]}</span>${versionTag(p)}</p>
       <p class="project-tech notranslate">${p.tech.split(',').slice(0, 3).join(', ')}</p>
       ${p.previewOnly ? '<p class="card-status"><span class="preview-chip">Preview Saja</span></p>' : ''}
-      ${p.dev ? '<p class="device-tags"><span>Dalam Pengembangan</span></p>' : ''}
+      ${p.dev && p.previewOnly ? '<p class="device-tags"><span>Dalam Pengembangan</span></p>' : ''}
       ${p.archived ? '<p class="device-tags"><span>Arsip</span></p>' : ''}
       ${p.device ? `<p class="device-tags">${devices(p)}</p>` : ''}
     </button>
