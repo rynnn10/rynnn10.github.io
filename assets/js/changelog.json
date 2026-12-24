@@ -1,0 +1,306 @@
+{
+ "Catur-Master": [
+  {
+   "tag": "v2.2.27",
+   "date": "2026-12-13T09:42:01Z",
+   "notes": "jam catur opsional per pemain, pilihan 3+2, 10 menit, 15+10 atau 30 menit, waktu habis berarti kalah",
+   "apkSize": 59255650,
+   "downloads": 3,
+   "releaseUrl": "https://github.com/rynnn10/Catur-Master/releases/tag/v2.2.27"
+  },
+  {
+   "tag": "v2.2.25",
+   "date": "2026-12-13T09:18:51Z",
+   "notes": "putar ulang jadi pratinjau 1 sampai 3 langkah terakhir, gerak tangan jauh lebih halus, karakter duduk pas di kursi, penonton berfoto, tema room sama untuk semua, video promosi dan kode QR unduhan",
+   "apkSize": 59251554,
+   "downloads": 3,
+   "releaseUrl": "https://github.com/rynnn10/Catur-Master/releases/tag/v2.2.25"
+  },
+  {
+   "tag": "v2.2.24",
+   "date": "2026-12-13T08:06:32Z",
+   "notes": "putar ulang langkah saat bermain dan setelah selesai, lihat siapa yang menonton mabar, tangan tidak lagi mengambil bidak termakan, popup hasil tidak bisa ditutup tanpa keluar dari permainan",
+   "apkSize": 59247458,
+   "downloads": 6,
+   "releaseUrl": "https://github.com/rynnn10/Catur-Master/releases/tag/v2.2.24"
+  },
+  {
+   "tag": "v2.2.23",
+   "date": "2026-12-13T07:26:19Z",
+   "notes": "bidak termakan diambil tangan dan diletakkan di samping papan, suara lebih keras ditambah suara makan dan skak, contoh bergerak di cara bermain, daftar teman dipisah dengan konfirmasi dan animasi kirim, karakter terlihat utuh, lantai ruang tamu dibedakan dari meja",
+   "apkSize": 59243174,
+   "downloads": 2,
+   "releaseUrl": "https://github.com/rynnn10/Catur-Master/releases/tag/v2.2.23"
+  },
+  {
+   "tag": "v2.2.22",
+   "date": "2026-12-13T04:58:43Z",
+   "notes": "tangan pemain membawa bidak, pilih 5 karakter, 4 tempat main, undian warna roda putar, suara kayu dan suasana, halaman utama bisa digeser dan diperbesar, daftar teman diperbarui",
+   "apkSize": 59230886,
+   "downloads": 2,
+   "releaseUrl": "https://github.com/rynnn10/Catur-Master/releases/tag/v2.2.22"
+  }
+ ],
+ "UCard": [
+  {
+   "tag": "v1.24.0",
+   "date": "2026-12-16T15:06:43Z",
+   "notes": "enam lagu latar rekaman Morning, Paradise Found, Voxel Revolution, Tiki Bar Mixer, Ripples, dan Del Rio Bravo karya Kevin MacLeod bisa dipilih di Pengaturan Suara dan lobi room; kredit dan lisensi CC BY 4.0 dicantumkan di halaman Kredit dan lisensi; pilihan lagu di lobi room jadi dua kolom supaya judul terbaca",
+   "apkSize": 79924813,
+   "downloads": 1,
+   "releaseUrl": "https://github.com/rynnn10/UCard/releases/tag/v1.24.0"
+  },
+  {
+   "tag": "v1.23.0",
+   "date": "2026-12-16T09:02:39Z",
+   "notes": "mode Gantian di 1 HP tanpa jaringan untuk 2 sampai 5 pemain, layar menutup kartu di antara giliran dan menampilkan tombol UCARD! untuk pemain yang baru menyisakan satu kartu; tes mabar disesuaikan dengan pilihan main lagi atau menonton",
+   "apkSize": 65022323,
+   "downloads": 8,
+   "releaseUrl": "https://github.com/rynnn10/UCard/releases/tag/v1.23.0"
+  },
+  {
+   "tag": "v1.21.1",
+   "date": "2026-12-16T06:22:26Z",
+   "notes": "mabar online lebih cepat karena pesan baru langsung diterima lewat aliran Firebase tanpa menunggu giliran pengecekan; pengecekan cadangan melambat saat aliran sehat dan kembali cepat saat aliran putus",
+   "apkSize": 65018227,
+   "downloads": 2,
+   "releaseUrl": "https://github.com/rynnn10/UCard/releases/tag/v1.21.1"
+  },
+  {
+   "tag": "v1.21.0",
+   "date": "2026-12-16T05:58:18Z",
+   "notes": "pemain yang keluar dari mabar digantikan bot dan bisa kembali lewat kode room yang sama dengan pilihan main lagi atau hanya menonton; ikon penonton dengan foto, nama, dan profil pemain; info jelas saat jaringanmu terputus, pembuat room menutup room, atau pembuat room keluar; animasi kocok mengocok tumpukan kartu yang sebenarnya; kolom isian di semua popup seragam dengan pinggir emas berpendar; popup teman memakai animasi pesawat kertas dan kartu melompat; memori jauh lebih hemat karena tekstur dikompresi dan dipakai bersama",
+   "apkSize": 65014131,
+   "downloads": 1,
+   "releaseUrl": "https://github.com/rynnn10/UCard/releases/tag/v1.21.0"
+  },
+  {
+   "tag": "v1.20.1",
+   "date": "2026-12-16T04:39:46Z",
+   "notes": "saran di mode Latihan tidak lagi error saat tidak ada kartu yang cocok dan bot menyarankan mengocok tumpukan",
+   "apkSize": 61637347,
+   "downloads": 2,
+   "releaseUrl": "https://github.com/rynnn10/UCard/releases/tag/v1.20.1"
+  }
+ ],
+ "billiard-mabar-rilis": [
+  {
+   "tag": "v1.3.0",
+   "date": "2026-12-03T06:08:01Z",
+   "notes": "Profil, koin, koleksi stik, bagikan aplikasi, dan update otomatis.",
+   "apkSize": 26786470,
+   "downloads": 5,
+   "releaseUrl": "https://github.com/rynnn10/billiard-mabar-rilis/releases/tag/v1.3.0"
+  }
+ ],
+ "juragan-nusantara-rilis": [
+  {
+   "tag": "v1.15.2",
+   "date": "2026-12-12T04:08:48Z",
+   "notes": "Mendarat lagi di tanah sendiri yang digadai: muncul popup TEBUS; Popup konfirmasi seperti keluar aplikasi ditata ulang dengan tombol di bawah",
+   "apkSize": 45214967,
+   "downloads": 3,
+   "releaseUrl": "https://github.com/rynnn10/juragan-nusantara-rilis/releases/tag/v1.15.2"
+  },
+  {
+   "tag": "v1.15.1",
+   "date": "2026-12-11T17:13:26Z",
+   "notes": "Ukuran unduhan kembali kecil; Gambar sebelum dan sesudah kini tampil di dalam game",
+   "apkSize": 45210871,
+   "downloads": 7,
+   "releaseUrl": "https://github.com/rynnn10/juragan-nusantara-rilis/releases/tag/v1.15.1"
+  },
+  {
+   "tag": "v1.15.0",
+   "date": "2026-12-11T17:08:15Z",
+   "notes": "Pilih peta dengan pratinjau 3D, juga saat main di 1 HP; Peta Antariksa diganti Wisata Nusantara dan semua peta memakai Rupiah; Aturan khas per peta: Bank Sitaan di Dunia, gaji dua kali pas di START di Wisata; Gabung Wi-Fi punya popup pencarian sendiri, tidak masuk otomatis lagi; Angka langkah jadi koin di tepi petak dan uang tidak lagi menimpa nama; Kartu keluar dari tumpukannya; 28 emoji bergaya 3D; Suara berbeda tiap kejadian; Hitung mundur giliran dan voting; Ukuran popup info seragam dan tombol dobel dibuang; Gambar sebelum dan sesudah di tiap update",
+   "apkSize": 63380727,
+   "downloads": 1,
+   "releaseUrl": "https://github.com/rynnn10/juragan-nusantara-rilis/releases/tag/v1.15.0"
+  },
+  {
+   "tag": "v1.14.1",
+   "date": "2026-12-11T13:22:42Z",
+   "notes": "Perbaiki popup pemain keluar yang nyangkut saat host keluar; Pengumuman di semua HP saat pemain yang keluar sudah kembali, sebagai pemain atau penonton",
+   "apkSize": 43450314,
+   "downloads": 2,
+   "releaseUrl": "https://github.com/rynnn10/juragan-nusantara-rilis/releases/tag/v1.14.1"
+  },
+  {
+   "tag": "v1.14.0",
+   "date": "2026-12-11T13:02:15Z",
+   "notes": "Dua peta baru: Dunia dan Antariksa, dengan mata uang sendiri; Voting peta sebelum mulai, seri diundi; Foto petak lebih tajam di papan 3D",
+   "apkSize": 43446218,
+   "downloads": 2,
+   "releaseUrl": "https://github.com/rynnn10/juragan-nusantara-rilis/releases/tag/v1.14.0"
+  }
+ ],
+ "menyusun-tower-rilis": [
+  {
+   "tag": "v2.4.1",
+   "date": "2026-12-06T11:12:31Z",
+   "notes": "Gedung dasar lebih 3D dan realistis: dinding samping, atap, bayangan, dan pencahayaan seperti blok di atasnya.",
+   "apkSize": 2226406,
+   "downloads": 8,
+   "releaseUrl": "https://github.com/rynnn10/menyusun-tower-rilis/releases/tag/v2.4.1"
+  },
+  {
+   "tag": "v2.4.0",
+   "date": "2026-12-05T05:10:42Z",
+   "notes": "Menu jeda. 5 nyawa dan Blok Hati. 10 level lebih ramah dengan tampilan baru. Lawan Komputer. Akun dan peringkat online. Bagikan skor bergambar. Bahasa Indonesia/English. 4 pilihan lagu latar.",
+   "apkSize": 2225802,
+   "downloads": 3,
+   "releaseUrl": "https://github.com/rynnn10/menyusun-tower-rilis/releases/tag/v2.4.0"
+  },
+  {
+   "tag": "v2.3.0",
+   "date": "2026-12-05T02:07:21Z",
+   "notes": "Judul baru SKY STACKER. 5 level dengan tema, cuaca dan variasi gedung. Icon baru. Rekor pindah ke tombol piala. Pengaturan dirapikan. Update muncul otomatis saat game dibuka.",
+   "apkSize": 1753535,
+   "downloads": 2,
+   "releaseUrl": "https://github.com/rynnn10/menyusun-tower-rilis/releases/tag/v2.3.0"
+  },
+  {
+   "tag": "v2.2.0",
+   "date": "2026-12-05T01:01:21Z",
+   "notes": "Popup dan teks baru yang lebih seru. Halaman utama dirapikan. Tombol Pengaturan: volume musik dan efek, suara, bagikan, riwayat. Konfirmasi keluar saat tombol kembali ditekan 2x.",
+   "apkSize": 1736859,
+   "downloads": 2,
+   "releaseUrl": "https://github.com/rynnn10/menyusun-tower-rilis/releases/tag/v2.2.0"
+  },
+  {
+   "tag": "v2.1.0",
+   "date": "2026-12-05T00:17:42Z",
+   "notes": "Gedung dasar jadi 3D. Bagikan aplikasi ke medsos. Riwayat versi. Update otomatis lewat internet.",
+   "apkSize": 1732651,
+   "downloads": 2,
+   "releaseUrl": "https://github.com/rynnn10/menyusun-tower-rilis/releases/tag/v2.1.0"
+  }
+ ],
+ "momo-games-rilis": [
+  {
+   "tag": "v4.1.1",
+   "date": "2026-12-24T07:16:36Z",
+   "notes": "Membuka Pilih Level berat dan FPS turun = peta digambar sekali per zona, hanya animasi yang digambar ulang",
+   "apkSize": 56052294,
+   "downloads": 1,
+   "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.1.1"
+  },
+  {
+   "tag": "v4.1.0",
+   "date": "2026-12-24T06:19:12Z",
+   "notes": "Boss Rush satu daftar tanpa papan = Klasik, Ekstrem, Semua 18, tingkat Ganas, Peringkat Rush dan kartu skor; Tak tahu tempat sering mati = Titik Mati di Pratinjau, tengkorak dan Buah Emas di Peta Dunia; Tidak ada tantangan berkala = Tantangan Mingguan berhadiah koin dan lencana; Koin menumpuk = Peti Harian, emote tambahan, 2 tema koin; Lapor masalah sulit = tombol Lapor Bug ke WhatsApp; Latar datar = cahaya, kabut, kunang-kunang, petir, ronde Boss, combo emas; Intro dan hero diam = bisa dilewati dan diketuk; Riwayat panjang = chip per versi (semua HP…",
+   "apkSize": 56050561,
+   "downloads": 1,
+   "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.1.0"
+  },
+  {
+   "tag": "v4.0.0",
+   "date": "2026-12-24T01:31:30Z",
+   "notes": "50 level = 100 level (10 zona baru); 8 Boss = 18 Boss; 150 bintang = 300 bintang dan Buah Emas; server 100 level",
+   "apkSize": 56020256,
+   "downloads": 1,
+   "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.0.0"
+  },
+  {
+   "tag": "v3.8.0",
+   "date": "2026-12-23T19:24:40Z",
+   "notes": "Boss hanya di level = Boss Rush dan Latihan Boss; Tanpa pembanding waktu = split di tiap checkpoint dan titik tersulit; Ghost hanya rekor sendiri = balapan ghost teman (kode atau server); 23 pencapaian = 29 dan 8 hiasan kepala Boss; Mabar satu aturan = host memilih Kooperatif atau Balapan Skor dan Jurus (semua HP wajib 3.8.0); Musik zona 26-50 sama = 4 lagu baru; Latar level 1-25 polos = siluet, cuaca, bayangan, efek 1 hati; Tema tanpa contoh = panggung pratinjau; Profil teman angka = grafik; Level Selesai = bar buah dan koin mengalir",
+   "apkSize": 55904827,
+   "downloads": 1,
+   "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v3.8.0"
+  },
+  {
+   "tag": "v3.7.1",
+   "date": "2026-12-23T17:55:45Z",
+   "notes": "Data server bisa terubah karena salah klik = lembar dilindungi dengan dialog peringatan (perubahan di server, game sama)",
+   "apkSize": 55568032,
+   "downloads": 1,
+   "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v3.7.1"
+  }
+ ],
+ "rimba-tycoon-rilis": [
+  {
+   "tag": "v5.27.0",
+   "date": "2026-12-21T04:05:54Z",
+   "notes": "Host online keluar, room tutup = Pemain tertua jadi host, room lanjut; Ekspedisi dan Gua hanya sendiri = Main bersama sampai empat orang, bos dibagi",
+   "apkSize": 73985291,
+   "downloads": 2,
+   "releaseUrl": "https://github.com/rynnn10/rimba-tycoon-rilis/releases/tag/v5.27.0"
+  },
+  {
+   "tag": "v5.26.0",
+   "date": "2026-12-20T17:57:38Z",
+   "notes": "Pemain lain hanya nama dan angka = Ada potret karakter dan bintang Penguasaan",
+   "apkSize": 73979707,
+   "downloads": 1,
+   "releaseUrl": "https://github.com/rynnn10/rimba-tycoon-rilis/releases/tag/v5.26.0"
+  },
+  {
+   "tag": "v5.25.0",
+   "date": "2026-12-20T17:36:10Z",
+   "notes": "Popup Waktu Habis terpotong layar HP = Dua kolom, sebab kalah, pintas Tingkatkan; Popup panjang keluar dari layar = Judul tetap, isi digulir, tombol selalu terlihat; Waktu ditulis dalam detik = Menit:detik, gelombang, peringkatmu tersemat; Hasil Mabar tanpa jasa pemain = Satu lencana tiap pemain dan tombol + Teman; Perisai pecah tanpa tanda = Efek retak, garis Dukun lebih terang",
+   "apkSize": 73979719,
+   "downloads": 1,
+   "releaseUrl": "https://github.com/rynnn10/rimba-tycoon-rilis/releases/tag/v5.25.0"
+  },
+  {
+   "tag": "v5.24.0",
+   "date": "2026-12-20T15:50:36Z",
+   "notes": "Jaga Api bersama hanya lewat Wi-Fi = Bisa juga lewat internet; Pesan undangan tanpa tautan https = Tautan https membuka halaman undangan; MELEDAK! selalu 40 = 40 sampai 80 menurut level; World Boss Keras x3, Babak 5 target 14 = Keras x2,5, Mimpi x4, Babak 5 target 12; Tiga papan rekor online = Rantai Bos dan Jaga Api ikut diperingkat",
+   "apkSize": 73960675,
+   "downloads": 3,
+   "releaseUrl": "https://github.com/rynnn10/rimba-tycoon-rilis/releases/tag/v5.24.0"
+  },
+  {
+   "tag": "v5.23.0",
+   "date": "2026-12-20T12:26:37Z",
+   "notes": "Undangan hanya berisi tautan unduh = Bagikan Link dan Salin Undangan berisi room; Kode room diketik sendiri = Satu tombol membaca pesan undangan; Tautan tidak membuka game terpasang = Tautan rimbatycoon membuka game dan masuk room; Hanya MELEDAK! dan PECAH! = Bakar + Beku: UAP! memperlambat MUSUH; Peti suplai hanya saat sendiri = Peti suplai dan kabar aksi teman; Kemajuan karakter tidak terlihat = Penguasaan, reaksi, dan tahap berikutnya; Bonus tersembunyi di angka total = Persen tiap bonus tertulis; Tidak ada misi reaksi dan gaya = Misi reaksi, MUSUH…",
+   "apkSize": 73957603,
+   "downloads": 6,
+   "releaseUrl": "https://github.com/rynnn10/rimba-tycoon-rilis/releases/tag/v5.23.0"
+  }
+ ],
+ "smart-sensus": [
+  {
+   "tag": "v1.16.0",
+   "date": "2026-12-03T05:50:40Z",
+   "notes": "Peta TPH kebun: posisi dan TPH terdekat, blok terisi dari GPS, jalur sensus di peta. Data TPH diambil dengan Kode Tim.",
+   "apkSize": 3870032,
+   "downloads": 3,
+   "releaseUrl": "https://github.com/rynnn10/smart-sensus/releases/tag/v1.16.0"
+  },
+  {
+   "tag": "v1.15.0",
+   "date": "2026-11-27T04:00:06Z",
+   "notes": "Menu Tren kini bisa disaring menurut tanggal (bawaan: semua tanggal).",
+   "apkSize": 3866220,
+   "downloads": 2,
+   "releaseUrl": "https://github.com/rynnn10/smart-sensus/releases/tag/v1.15.0"
+  },
+  {
+   "tag": "v1.14.1",
+   "date": "2026-11-27T03:48:20Z",
+   "notes": "Setiap mandor dan anggota kini punya avatar profil sendiri.",
+   "apkSize": 3865883,
+   "downloads": 2,
+   "releaseUrl": "https://github.com/rynnn10/smart-sensus/releases/tag/v1.14.1"
+  },
+  {
+   "tag": "v1.14.0",
+   "date": "2026-11-27T03:46:21Z",
+   "notes": "Grafik AKP & Taksasi baru: ringkasan angka, batang berwarna per hari, grafik pai, tonase per blok, dan tabel rincian.",
+   "apkSize": 3865353,
+   "downloads": 2,
+   "releaseUrl": "https://github.com/rynnn10/smart-sensus/releases/tag/v1.14.0"
+  },
+  {
+   "tag": "v1.13.1",
+   "date": "2026-11-27T03:33:03Z",
+   "notes": "Pembaruan akun. Minta sandi terbaru ke asisten.",
+   "apkSize": 3863278,
+   "downloads": 2,
+   "releaseUrl": "https://github.com/rynnn10/smart-sensus/releases/tag/v1.13.1"
+  }
+ ]
+}

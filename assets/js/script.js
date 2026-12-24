@@ -361,7 +361,7 @@ const showTab = name => {
     tab.tabIndex = on ? 0 : -1;
     $(`#${tab.getAttribute('aria-controls')}`).hidden = !on;
   });
-  if (name === 'log') markSeen(shared);
+  if (name === 'log') { markSeen(shared); fillReleases(shared); }
 };
 tabs.forEach(tab => {
   tab.addEventListener('click', () => showTab(tab.dataset.tab));
@@ -372,13 +372,45 @@ tabs.forEach(tab => {
     other.focus();
   });
 });
+// releases of the last versions; fetched only when someone looks, else the newest one is all there is
+let historyRequest;
+const releaseHistory = () => historyRequest ||= fetch('./assets/js/changelog.json')
+  .then(res => res.ok ? res.json() : {}).catch(() => ({}));
+const releasesOf = (p, all) => Array.isArray(all[p.repo]) && all[p.repo].length ? all[p.repo] : p.release ? [p.release] : [];
+
+// built node by node: release text is never read as markup
+const element = (tag, className, text) => Object.assign(document.createElement(tag), { className, textContent: text });
+const releaseItem = (p, r, withName) => {
+  const li = element('li', 'release', '');
+  if (withName) {
+    const name = element('a', 'release-name notranslate', p.title);
+    name.href = `#project/${p.id}`;
+    li.append(name);
+  }
+  const date = Date.parse(r.date) ? new Date(r.date).toLocaleDateString(lang, { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+  const meta = element('p', 'release-meta notranslate', [r.tag, date, apkMeta({ apk: p.apk, release: r })].filter(Boolean).join(' · '));
+  meta.dir = 'auto';
+  const notes = element('p', 'release-notes notranslate', r.notes || t('Catatan rilis belum tersedia.'));
+  notes.dir = 'auto';
+  li.append(meta, notes);
+  if (String(r.releaseUrl).startsWith('https://github.com/')) {
+    const link = element('a', 'service-link', t('Lihat rilis lengkap'));
+    Object.assign(link, { href: r.releaseUrl, target: '_blank', rel: 'noopener noreferrer' });
+    li.append(link);
+  }
+  return li;
+};
+
+let releaseShown;
+const fillReleases = async p => {
+  releaseShown = p;
+  const all = await releaseHistory();
+  if (releaseShown === p) $('[data-dialog-notes]').replaceChildren(...releasesOf(p, all).map(r => releaseItem(p, r)));
+};
 const showRelease = p => {
-  const notes = p.release?.notes || '';
-  const url = p.release?.releaseUrl?.startsWith('https://github.com/') ? p.release.releaseUrl : '';
-  $('[data-dialog-tabs]').hidden = !notes && !url;
-  $('[data-dialog-notes]').textContent = notes || t('Catatan rilis belum tersedia.');   // text only, never markup
-  $('[data-dialog-release]').hidden = !url;
-  if (url) $('[data-dialog-release]').href = url;
+  $('[data-dialog-tabs]').hidden = !p.release?.notes && !p.release?.releaseUrl;
+  releaseShown = null;
+  $('[data-dialog-notes]').replaceChildren();
   showTab('summary');
 };
 
@@ -970,6 +1002,22 @@ const filterLink = () => {
   return `${location.origin}${location.pathname}#project?${p}`;
 };
 
+/* ---------- every release of every app, newest first (#changelog) ---------- */
+const logDialog = $('#changelog-dialog');
+const openLog = async () => {
+  if (logDialog.open) return;
+  logDialog.showModal();
+  const all = await releaseHistory();
+  const items = PROJECTS.flatMap(p => releasesOf(p, all).map(r => [p, r]))
+    .sort((a, b) => (Date.parse(b[1].date) || 0) - (Date.parse(a[1].date) || 0));
+  $('[data-log]').replaceChildren(...items.map(([p, r]) => releaseItem(p, r, true)));
+};
+logDialog.addEventListener('click', e => {
+  if (e.target === logDialog || e.target.closest('[data-log-close]')) logDialog.close();
+});
+// closing it by hand leaves the address on the page underneath
+logDialog.addEventListener('close', () => { if (location.hash === '#changelog') history.replaceState(null, '', `${location.pathname}${location.search}#about`); });
+
 const route = () => {
   const [path, query] = location.hash.slice(1).split('?');
   const [name, id] = path.split('/');
@@ -977,6 +1025,8 @@ const route = () => {
   // the panel is only fetched by whoever asks for it
   if (name === 'admin' && !$('script.admin-js')) document.body.append(Object.assign(document.createElement('script'), { src: './assets/js/admin.js', className: 'admin-js' }));
   showPage([...pages].some(p => p.dataset.page === name) ? name : 'about');
+  if (name === 'changelog') openLog();
+  else if (logDialog.open) logDialog.close();
   const project = name === 'project' && PROJECTS.find(p => p.id === id);
   if (project) openProject(project);
   else if (dialog.open) dialog.close();

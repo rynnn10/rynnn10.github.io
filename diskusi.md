@@ -190,7 +190,7 @@ _Blok ini dibuat otomatis oleh `scripts/generate-seo.mjs`, jangan diedit._
 | Bio-Quiz | Game | Disembunyikan | - | ya | - |
 | Gunting Batu Kertas | Game | Disembunyikan | - | - | - |
 | Sky Stacker | Game | Tampil | v2.4.1 | ya | ya |
-| Momo Games | Game | Tampil | v4.1.0 | ya | ya |
+| Momo Games | Game | Tampil | v4.1.1 | ya | ya |
 | Rimba Tycoon | Game | Tampil | v5.27.0 | ya | ya |
 | Billiard Mabar | Game | Pengembangan | v1.3.0 | ya | ya |
 | Nusapoli | Game | Tampil | v1.15.2 | ya | ya |
@@ -325,6 +325,9 @@ Menambah ikon: salin isi SVG dari [Ionicons](https://ionic.io/ionicons) sebagai 
 
 ### Tampilan daftar Project
 Kisi, **2 Kolom** (hanya HP, diingat selama tab terbuka), dan Ringkas. Kartu yang video pratinjaunya sedang diputar diberi garis aksen.
+
+### Catatan Rilis
+Tab Changelog di dialog project menampilkan sampai 5 rilis terakhir (`assets/js/changelog.json`, diisi `versions.yml`, teks polos). Semua rilis lintas aplikasi terlihat di **Catatan Rilis** (`#changelog`, tautan di rak Baru Diperbarui, atau Command Palette).
 
 ## 10. Pertanyaan untuk didiskusikan
 

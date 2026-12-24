@@ -1,4 +1,4 @@
-// Menulis assets/js/versions.js dari rilis GitHub terbaru tiap project (yang punya `repo`).
+// Menulis assets/js/versions.js (rilis terbaru) dan changelog.json (5 rilis terakhir) tiap project (yang punya `repo`).
 // Gambar kartu ikut diganti hanya bila rilisnya menyertakan file bernama tampilan.jpg / .png / .webp.
 // Jalankan: node scripts/sync-versions.mjs  (di CI otomatis tiap jam, lihat .github/workflows/versions.yml)
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -24,25 +24,37 @@ export const plain = body => {
   return lines.length > 560 ? `${lines.slice(0, 559).replace(/\s+\S*$/, '')}…` : lines;
 };
 
-const versions = {};
-for (const repo of [...new Set(PROJECTS.map(p => p.repo).filter(Boolean))].sort()) {
-  const res = await fetch(`https://api.github.com/repos/rynnn10/${repo}/releases/latest`, { headers });
-  if (res.status === 404) continue;   // no release, or a private repo
-  if (!res.ok) throw new Error(`${repo}: GitHub menjawab ${res.status}`);   // keep the old file
-  const { tag_name: tag, published_at: date, assets, body, html_url: url } = await res.json();
-  if (!/^[\w.-]{1,30}$/.test(tag)) continue;
-  const shot = assets.find(a => /^tampilan\.(jpe?g|png|webp)$/i.test(a.name));
+// one release as the site keeps it: plain text only
+const entry = (repo, { tag_name: tag, published_at: date, assets, body, html_url: url }) => {
   // several APKs in one release: size of the universal one (else the biggest), downloads of all
   const apks = assets.filter(a => /\.apk$/i.test(a.name)).sort((a, b) => b.size - a.size);
   const apk = apks.find(a => /universal/i.test(a.name)) || apks[0];
   const notes = plain(body);
-  versions[repo] = {
+  return {
     tag, date,
-    ...(shot && { img: `https://github.com/rynnn10/${repo}/releases/latest/download/${shot.name}?v=${encodeURIComponent(tag)}` }),
     ...(notes && { notes }),
     ...(apk && { apkSize: apk.size, downloads: apks.reduce((sum, a) => sum + a.download_count, 0) }),
     ...(String(url).startsWith('https://github.com/') && { releaseUrl: url }),
   };
+};
+
+const versions = {}, history = {};
+for (const repo of [...new Set(PROJECTS.map(p => p.repo).filter(Boolean))].sort()) {
+  // ponytail: newest first as GitHub lists them; a release hand-marked "latest" out of order is not honoured
+  const res = await fetch(`https://api.github.com/repos/rynnn10/${repo}/releases?per_page=5`, { headers });
+  if (res.status === 404) continue;   // a private repo
+  if (!res.ok) throw new Error(`${repo}: GitHub menjawab ${res.status}`);   // keep the old files
+  const releases = (await res.json()).filter(r => !r.draft && !r.prerelease && /^[\w.-]{1,30}$/.test(r.tag_name));
+  if (!releases.length) continue;
+  history[repo] = releases.map(r => entry(repo, r));
+  const shot = releases[0].assets.find(a => /^tampilan\.(jpe?g|png|webp)$/i.test(a.name));
+  const { tag, date, ...rest } = history[repo][0];
+  versions[repo] = {
+    tag, date,
+    ...(shot && { img: `https://github.com/rynnn10/${repo}/releases/latest/download/${shot.name}?v=${encodeURIComponent(tag)}` }),
+    ...rest,
+  };
 }
 writeFileSync(OUT, `// Dibuat otomatis oleh scripts/sync-versions.mjs. Jangan diedit.\nconst VERSIONS = ${JSON.stringify(versions, null, 2)};\n`);
+writeFileSync(join(ROOT, 'assets/js/changelog.json'), `${JSON.stringify(history, null, 1)}\n`);
 console.log(`${Object.keys(versions).length} project berversi`);

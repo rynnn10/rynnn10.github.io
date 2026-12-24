@@ -41,12 +41,12 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/menyusun-tower-rilis/releases/tag/v2.4.1"
   },
   "momo-games-rilis": {
-    "tag": "v4.1.0",
-    "date": "2026-12-24T06:19:12Z",
-    "notes": "Boss Rush satu daftar tanpa papan = Klasik, Ekstrem, Semua 18, tingkat Ganas, Peringkat Rush dan kartu skor; Tak tahu tempat sering mati = Titik Mati di Pratinjau, tengkorak dan Buah Emas di Peta Dunia; Tidak ada tantangan berkala = Tantangan Mingguan berhadiah koin dan lencana; Koin menumpuk = Peti Harian, emote tambahan, 2 tema koin; Lapor masalah sulit = tombol Lapor Bug ke WhatsApp; Latar datar = cahaya, kabut, kunang-kunang, petir, ronde Boss, combo emas; Intro dan hero diam = bisa dilewati dan diketuk; Riwayat panjang = chip per versi (semua HP…",
-    "apkSize": 56050561,
-    "downloads": 0,
-    "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.1.0"
+    "tag": "v4.1.1",
+    "date": "2026-12-24T07:16:36Z",
+    "notes": "Membuka Pilih Level berat dan FPS turun = peta digambar sekali per zona, hanya animasi yang digambar ulang",
+    "apkSize": 56052294,
+    "downloads": 1,
+    "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.1.1"
   },
   "rimba-tycoon-rilis": {
     "tag": "v5.27.0",

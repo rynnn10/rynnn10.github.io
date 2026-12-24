@@ -173,7 +173,7 @@
         <section class="picks">
           <div class="picks-head">
             <h3 class="h3 service-title">Baru Diperbarui</h3>
-            <a class="service-link" href="#project?sort=release">Lihat Semua</a>
+            <span class="picks-links"><a class="service-link" href="#changelog">Catatan Rilis</a><a class="service-link" href="#project?sort=release">Lihat Semua</a></span>
           </div>
           <ul class="picks-list shelf" data-shelf="new"></ul>
         </section>
@@ -584,8 +584,7 @@
       <p class="project-dialog-tech" data-dialog-updated></p>
       </div>
       <div id="panel-log" role="tabpanel" aria-labelledby="tab-log" hidden>
-        <p class="release-notes notranslate" dir="auto" data-dialog-notes></p>
-        <a class="service-link" data-dialog-release target="_blank" rel="noopener noreferrer">Lihat rilis lengkap</a>
+        <ol class="release-list" data-dialog-notes></ol>
       </div>
       <div class="project-dialog-actions">
         <button type="button" class="form-btn" data-dialog-share hidden>
@@ -625,6 +624,12 @@
       </div>
     </dialog>
   </main>
+
+  <dialog class="palette log-dialog" id="changelog-dialog" aria-labelledby="log-title">
+    <h2 class="h4" id="log-title">Catatan Rilis</h2>
+    <ol class="release-list" data-log></ol>
+    <button type="button" class="pill-btn" data-log-close>Tutup</button>
+  </dialog>
 
   <div class="toasts">
   <div class="update-toast" data-toast role="status" hidden></div>

@@ -19,6 +19,7 @@
     const light = root.dataset.theme === 'light';
     return [
       ...pages,
+      [t('Catatan Rilis'), go('changelog')],
       [t('Katalog project (halaman statis)'), () => { location.href = lang === 'id' ? 'p/' : 'en/p/'; }],
       [t(light ? 'Ganti ke tema gelap' : 'Ganti ke tema terang'), click(`[data-theme-btn="${light ? 'dark' : 'light'}"]`)],
       ...[...$$('[data-accent-btn]')].map(b => [`${t('Warna aksen')}: ${b.getAttribute('aria-label')}`, () => b.click()]),

@@ -427,4 +427,7 @@ const I18N = [
   // updates
   ['2 Kolom', '2 columns', 'عمودان', '两列', '2列'],
   ['Update!', 'Updated!', 'تحديث!', '有更新!', '更新!'],
+
+  // changelog
+  ['Catatan Rilis', 'Release notes', 'ملاحظات الإصدار', '发布说明', 'リリースノート'],
 ];

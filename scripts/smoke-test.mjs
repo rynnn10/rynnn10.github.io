@@ -45,6 +45,7 @@ const server = createServer((req, res) => {
   // the app is tested with every project shown, or with the status a test sets
   if (path === join(ROOT, 'assets', 'js', 'status.js')) return res.end(`const PROJECT_STATUS = ${JSON.stringify(testStatus)};`);
   if (testVersions && path === join(ROOT, 'assets', 'js', 'versions.js')) return res.end(`const VERSIONS = ${JSON.stringify(testVersions)};`);
+  if (testVersions && path === join(ROOT, 'assets', 'js', 'changelog.json')) return res.end('{}');   // mocked releases have no older entries
   createReadStream(path).pipe(res);
 });
 await new Promise(r => server.listen(0, '127.0.0.1', r));
@@ -377,7 +378,7 @@ check('urutan Rilis Terbaru', await until(`[...document.querySelectorAll('.proje
 await open('#project/catur-master');
 check('ukuran dan jumlah unduhan APK', await js(`document.querySelector('[data-apk-meta]').textContent === '12,4 MB · 120 unduhan'`), await js(`document.querySelector('[data-apk-meta]').textContent`));
 await js(`document.querySelector('#tab-log').click()`);
-check('tab Changelog: catatan sebagai teks, tautan rilis', await js(`!document.querySelector('#panel-log').hidden && document.querySelector('[data-dialog-notes]').textContent === 'Perbaikan <b>uji</b>' && !document.querySelector('[data-dialog-notes] b') && document.querySelector('[data-dialog-release]').href.startsWith('https://github.com/')`));
+check('tab Changelog: catatan sebagai teks, tautan rilis', await js(`!document.querySelector('#panel-log').hidden && document.querySelector('[data-dialog-notes] .release-notes').textContent === 'Perbaikan <b>uji</b>' && !document.querySelector('[data-dialog-notes] b') && document.querySelector('[data-dialog-release]').href.startsWith('https://github.com/')`));
 await js(`document.querySelector('#tab-log').dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }))`);
 check('panah berpindah tab, bukan project', await js(`!document.querySelector('#panel-summary').hidden && location.hash === '#project/catur-master'`));
 await open('#project/panen');
