@@ -250,8 +250,6 @@ const I18N = [
   ['Isi nama dan pesan dulu.', 'Fill in your name and message first.', 'أدخل اسمك ورسالتك أولاً.', '请先填写姓名和消息。', 'まず名前とメッセージを入力してください。'],
 
   // hp dan pwa (ar/zh/ja belum dicek penutur asli)
-  ['Pasang Aplikasi', 'Install app', 'تثبيت التطبيق', '安装应用', 'アプリをインストール'],
-  ['Pasang di iPhone: Bagikan, lalu Tambahkan ke Layar Utama.', 'Install on iPhone: Share, then Add to Home Screen.', 'للتثبيت على iPhone: مشاركة، ثم إضافة إلى الشاشة الرئيسية.', '在 iPhone 上安装：分享，然后添加到主屏幕。', 'iPhoneにインストール：共有してから「ホーム画面に追加」。'],
 
   // filter hp (ar/zh/ja belum dicek penutur asli)
   ['Filter', 'Filter', 'تصفية', '筛选', '絞り込み'],
@@ -416,4 +414,9 @@ const I18N = [
   ['Laporan untuk', 'Report for', 'بلاغ بخصوص', '反馈项目', '対象'],
   ['Bug atau saran saya', 'My bug or suggestion', 'الخطأ أو اقتراحي', '我遇到的问题或建议', '不具合または要望'],
   ['HP / browser yang dipakai', 'Phone / browser used', 'الهاتف / المتصفح المستخدم', '使用的手机 / 浏览器', '使用している端末・ブラウザ'],
+
+  // favorit
+  ['Tersimpan', 'Saved', 'محفوظ', '已收藏', '保存済み'],
+  ['Ditambahkan ke favorit', 'Added to favorites', 'أُضيف إلى المفضلة', '已加入收藏', 'お気に入りに追加しました'],
+  ['Dihapus dari favorit', 'Removed from favorites', 'أُزيل من المفضلة', '已从收藏移除', 'お気に入りから削除しました'],
 ];

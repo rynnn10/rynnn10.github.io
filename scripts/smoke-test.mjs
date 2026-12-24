@@ -403,6 +403,18 @@ await open('p/catur-master/');
 check('QR di halaman p/', await js(`!!document.querySelector('details.qr svg rect[fill="#ffffff"]')`));
 await open('p/sanyo-dashboard/');
 check('halaman p/ IoT tanpa QR', await js(`!document.querySelector('.qr')`));
+await size(1366, 850);
+await js(`localStorage.setItem('settings', JSON.stringify({ theme: 'dark', motion: 'on' }))`);
+await open('#project/catur-master');
+await js(`document.querySelector('[data-dialog-qr]').click()`);
+await sleep(500);
+await js(`document.querySelector('#qr-dialog').style.transitionDuration = '5s'; document.querySelector('[data-qr-close]').click()`);
+await sleep(700);
+check('QR tetap tersusun rapi selagi menutup', await js(`getComputedStyle(document.querySelector('#qr-dialog')).flexDirection === 'column'`));
+check('tanpa tombol silang, ada tombol Tutup', await js(`!document.querySelector('.project-dialog .modal-close-btn') && document.querySelector('.dialog-nav [data-dialog-close]').textContent === 'Tutup'`));
+await js(`localStorage.removeItem('favorites'); document.querySelector('[data-dialog-fav]').click()`);
+check('favorit: ikon terisi dan tulisan berubah', await js(`(b => b.querySelector('use').getAttribute('href').endsWith('#bookmark') && b.textContent.trim() === 'Tersimpan')(document.querySelector('[data-dialog-fav]'))`));
+await js(`document.querySelector('[data-dialog-fav]').click(); localStorage.setItem('settings', JSON.stringify({ theme: 'dark', motion: 'off' }))`);
 check('QR tanpa error', !errors.length, errors);
 
 // "Laporkan Bug / Saran": from the dialog, from a link, and never over typed words

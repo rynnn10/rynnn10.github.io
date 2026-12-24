@@ -403,7 +403,7 @@ const openProject = p => {
   $('[data-dialog-qr]').dataset.event = `qr/${p.id}`;
   $('[data-dialog-report]').hidden = !!(p.dev || p.previewOnly) || !['game', 'aplikasi', 'web'].includes(p.cat);
   $('[data-dialog-report]').dataset.event = `report/${p.id}`;
-  $('[data-dialog-fav]').setAttribute('aria-pressed', favs.has(p.id));
+  paintFav($('[data-dialog-fav]'), favs.has(p.id));
   zoomList = (p.video && !p.gallery?.length ? [] : [p.img && poster(p), ...(p.gallery || [])]).filter(Boolean).map(src => ({ src, alt: p.title }));
   $('[data-expand]').hidden = !zoomList.length;
   $('[data-dialog-updated]').textContent = p.updated ? `${t('Diperbarui')}: ${new Date(p.updated).toLocaleDateString(lang, { dateStyle: 'medium' })}` : '';
@@ -420,7 +420,8 @@ const openProject = p => {
   history.replaceState(null, '', `#project/${p.id}`);
   track();
   translate(dialog);
-  if (!dialog.open) dialog.showModal();
+  // focus the window itself, so no button or the video is highlighted on opening
+  if (!dialog.open) { dialog.showModal(); dialog.focus({ preventScroll: true }); }
   if (autoplay) $('video', dialog)?.play().catch(() => {});
 };
 
@@ -576,9 +577,16 @@ chipBox.addEventListener('click', e => {
   runViewTransition(applyFilter);
 });
 
+// a saved project is unmistakable: filled icon, solid button, and the word changes
+const paintFav = (button, on) => {
+  button.setAttribute('aria-pressed', on);
+  button.querySelector('use').setAttribute('href', `./assets/images/icons.svg#${on ? 'bookmark' : 'bookmark-outline'}`);
+  const label = button.querySelector('span');
+  if (label) label.textContent = t(on ? 'Tersimpan' : 'Favorit');
+};
 const markFavs = () => {
-  $$('[data-fav]').forEach(b => b.setAttribute('aria-pressed', favs.has(b.dataset.fav)));
-  $('[data-dialog-fav]').setAttribute('aria-pressed', favs.has(shared?.id));
+  $$('[data-fav]').forEach(b => paintFav(b, favs.has(b.dataset.fav)));
+  paintFav($('[data-dialog-fav]'), favs.has(shared?.id));
   $('[data-chip="fav"]').textContent = `${t('Favorit')} (${favs.size})`;
 };
 // static pages in the visitor's language: Indonesian or English
@@ -586,6 +594,8 @@ const pageUrl = id => `${location.origin}${location.pathname.replace(/[^/]*$/, '
 const favList = () => `${t('Project favorit')}:\n${PROJECTS.filter(p => favs.has(p.id)).map(p => `- ${p.title}: ${pageUrl(p.id)}`).join('\n')}`;
 const toggleFav = id => {
   if (!favs.delete(id)) favs.add(id);
+  // the project window covers the toast, and its own button already says it
+  if (!$('dialog[open]')) showNote(t(favs.has(id) ? 'Ditambahkan ke favorit' : 'Dihapus dari favorit'));
   try { localStorage.setItem('favorites', JSON.stringify([...favs])); } catch { /* kept until reload */ }
   markFavs();
   if (chips.has('fav')) applyFilter();
@@ -766,25 +776,6 @@ window.addEventListener('scroll', () => {
   topbar.classList.toggle('away', scrollY > 80 && scrollY > lastScroll);
   lastScroll = scrollY;
 }, { passive: true });
-
-/* ---------- install as an app, only when the visitor asks for it ---------- */
-const installBtn = $('[data-install]');
-let installPrompt;
-window.addEventListener('beforeinstallprompt', e => {
-  e.preventDefault();
-  installPrompt = e;
-  installBtn.hidden = false;
-});
-installBtn.addEventListener('click', () => {
-  installPrompt?.prompt();
-  installPrompt = null;
-  installBtn.hidden = true;
-});
-window.addEventListener('appinstalled', () => { installBtn.hidden = true; });
-// iOS has no prompt event: Safari users get one line of instructions instead
-const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-$('[data-ios-hint]').hidden = !(ios && !/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent) && !navigator.standalone && !matchMedia('(display-mode: standalone)').matches);
-
 
 /* ---------- pull the project sheet down to close it (phones) ---------- */
 const grip = $('[data-grip]');

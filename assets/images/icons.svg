@@ -31,6 +31,7 @@
 <symbol id="person-outline" viewBox="0 0 512 512"><g fill="none" stroke="currentColor" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"><circle cx="256" cy="156" r="92"/><path d="M80 448c18-100 90-150 176-150s158 50 176 150"/></g></symbol>
 <symbol id="trail-outline" viewBox="0 0 512 512"><g fill="none" stroke="currentColor" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"><circle cx="112" cy="400" r="52"/><circle cx="400" cy="112" r="52"/><path d="M164 400h156a68 68 0 000-136H192a76 76 0 010-152h156"/></g></symbol>
 <symbol id="search-outline" viewBox="0 0 512 512"><g fill="none" stroke="currentColor" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"><circle cx="224" cy="224" r="144"/><path d="M328 328l112 112"/></g></symbol>
+<symbol id="bookmark" viewBox="0 0 512 512"><path fill="currentColor" d="M400 480a16 16 0 01-10.630-4L256 357.410 122.630 476A16 16 0 0196 464V96a64.070 64.070 0 0164-64h192a64.070 64.070 0 0164 64v368a16 16 0 01-16 16z"/></symbol>
 <symbol id="bookmark-outline" viewBox="0 0 512 512"><g fill="none" stroke="currentColor" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"><path d="M128 72h256v376L256 352 128 448z"/></g></symbol>
 <symbol id="home-outline" viewBox="0 0 512 512"><g fill="none" stroke="currentColor" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"><path d="M64 240L256 72l192 168"/><path d="M112 216v224h96V320h96v120h96V216"/></g></symbol>
 </svg>

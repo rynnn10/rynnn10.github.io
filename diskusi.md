@@ -89,14 +89,14 @@ Satu `index.html` dengan lima bagian, hanya satu yang tampil. Menu memuat **Bera
 ### 5.1 Tampilan umum
 - Satu kolom di tengah, lebar maksimal 960 px. Tema gelap dan terang, empat warna aksen (Emas, Zamrud, Biru, Koral; kontrasnya diperiksa otomatis), sudut membulat, permukaan kaca.
 - **Desktop:** menu pil mengambang di atas, tombol ⚙ di pojok bawah.
-- **HP (≤ 768 px):** bar atas tipis (avatar dan nama membuka Profil, Cari, Pengaturan) yang menyingkir saat gulir turun, dan dock bawah Beranda, Project, Kontak, Profil.
+- **HP (≤ 768 px):** bar atas tipis (avatar dan nama membuka Profil, Cari, Pengaturan) yang menyingkir saat gulir turun, dan dock bawah Beranda, Project, Kontak. Di layar lebar, foto dan nama ada di ujung bar atas. Profil hanya terbuka dari foto dan nama itu.
 - Latar partikel, garis progres gulir, tombol kembali ke atas, notifikasi bertumpuk, perpindahan halaman halus (View Transitions). Semua gerak mati bila Animasi dimatikan.
 
-### 5.2 Kartu Profil (tombol Profil)
+### 5.2 Kartu Profil (tekan foto atau nama di bar atas)
 Jendela di tengah layar, tidak pernah tampil sendiri di halaman. Isi: foto, nama, teks mengetik, **email (ditekan langsung tersalin)**, Profil & Resume, Perjalanan, Unduh CV, ikon sosmed, Tutup. Tidak ada informasi lokasi. Ditutup dengan tombol Tutup, Esc, atau tekan di luar kartu.
 
 ### 5.3 Beranda
-Dari atas: sambutan beranimasi **"Selamat datang"** (tangan melambai, teks muncul lalu bergradasi); hero dengan tombol **Main Sekarang** dan **Unduh Aplikasi**; angka (project, bisa dicoba, APK); rak Karya Pilihan, **Baru Diperbarui** (4 rilis terbaru), Siap diunduh (APK), Main di browser, Sedang Dikembangkan; **Yang Saya Kerjakan** (empat kartu dengan ikon, judul, teks, dan "Lihat project" sejajar: satu kartu per baris dengan ikon di samping pada HP, 2 kolom di tablet, 4 di layar lebar); Cara pasang APK dalam 3 langkah bergambar (Unduh, Izinkan sumber tak dikenal, Pasang; berjajar di layar lebar, bersusun di HP). Semua media project memakai bingkai 3:2 dengan kerangka memuat (shimmer) sampai gambar muncul. Rak, angka, dan tombol yang kosong disembunyikan.
+Dari atas: sambutan beranimasi **"Selamat datang"** (ikon bintang berkelip, teks muncul lalu bergradasi); hero dengan tombol **Main Sekarang** dan **Unduh Aplikasi**; angka (project, bisa dicoba, APK); rak Karya Pilihan, **Baru Diperbarui** (4 rilis terbaru), Siap diunduh (APK), Main di browser, Sedang Dikembangkan; **Yang Saya Kerjakan** (empat kartu dengan ikon, judul, teks, dan "Lihat project" sejajar: satu kartu per baris dengan ikon di samping pada HP, 2 kolom di tablet, 4 di layar lebar); Cara pasang APK dalam 3 langkah bergambar (Unduh, Izinkan sumber tak dikenal, Pasang; berjajar di layar lebar, bersusun di HP). Semua media project memakai bingkai 3:2 dengan kerangka memuat (shimmer) sampai gambar muncul. Rak, angka, dan tombol yang kosong disembunyikan.
 
 Karya Pilihan saat ini: Nusapoli, UCard, Rimba Tycoon, Momo Games (`featured: 1–4`).
 
@@ -156,11 +156,12 @@ Indonesia (teks asli), English, العربية (kanan ke kiri), 中文, 日本�
 Partikel latar, sambutan di Beranda, elemen muncul saat digulir, kartu miring 3D mengikuti kursor, teks mengetik, tekanan tombol memantul dengan cincin warna aksen, jendela dan daftar berganti dengan halus. Mati bila Animasi dimatikan.
 
 ### 5.10 Command Palette, favorit, riwayat
+Project yang difavoritkan ditandai jelas: ikon penanda terisi, tombol berwarna penuh, tulisan "Tersimpan", dan notifikasi singkat. Dialog project tidak memakai tombol silang: tutup dengan **Tutup**, Esc, klik di luar, atau tarik ke bawah (HP).
 - `Ctrl+K` / `⌘K` atau tombol Cari: pindah halaman, cari project, tema, warna, bahasa, Unduh CV, Salin Email, favorit, dan 5 project terakhir dibuka. `?` menampilkan daftar pintasan.
 - **Favorit** disimpan di perangkat; bisa disalin/dibagikan sebagai daftar atau disisipkan ke pesan Kontak. **Salin link filter** membagikan saringan.
 
 ### 5.11 Aplikasi, offline, cetak
-Bisa dipasang sebagai aplikasi (tombol **Pasang Aplikasi** di Pengaturan, petunjuk khusus iPhone), tetap terbuka offline (video tidak disimpan), dan rapi saat dicetak.
+Bisa dipasang sebagai aplikasi (lewat menu browser), tetap terbuka offline (video tidak disimpan), dan rapi saat dicetak.
 
 ### 5.12 Pencegahan salin dan unduh
 Teks tidak bisa diseleksi, klik kanan / tekan lama, salin, potong, dan seret gambar dicegah, video tanpa menu unduh. Kotak isian tetap normal. Yang sengaja tetap bisa: Unduh APK, Unduh CV, dan tombol salin (email, link, pesan). **Ini hanya menghalangi pengunjung biasa**: tangkapan layar, alat developer, dan repo publik tetap bisa mengambil isinya.

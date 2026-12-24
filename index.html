@@ -80,8 +80,6 @@
     </div>
     <label class="settings-label" for="lang">Bahasa / Language</label>
     <select id="lang" class="form-input notranslate"></select>
-    <button type="button" class="form-btn install" data-install hidden><span>Pasang Aplikasi</span></button>
-    <p class="install-hint" data-ios-hint hidden>Pasang di iPhone: Bagikan, lalu Tambahkan ke Layar Utama.</p>
     <button type="button" class="pill-btn settings-close" popovertarget="settings" popovertargetaction="hide">Tutup</button>
   </div>
 
@@ -127,10 +125,10 @@
       <nav class="navbar">
         <ul class="navbar-list">
           <li class="nav-pill" aria-hidden="true"></li>
+          <li class="navbar-item navbar-id"><button type="button" class="navbar-link" popovertarget="creator" aria-label="Profil"><img src="./assets/images/PP.jpg" alt="" width="26" height="26"><span class="notranslate">RIYAN</span></button></li>
           <li class="navbar-item"><button class="navbar-link active" data-nav-link="about"><svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg?v=2#home-outline"></use></svg><span>Beranda</span></button></li>
           <li class="navbar-item"><button class="navbar-link" data-nav-link="project"><svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#grid-outline"></use></svg><span>Project</span></button></li>
           <li class="navbar-item"><button class="navbar-link" data-nav-link="contact"><svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#chatbubble-outline"></use></svg><span>Kontak</span></button></li>
-          <li class="navbar-item"><button type="button" class="navbar-link" popovertarget="creator"><svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#person-outline"></use></svg><span>Profil</span></button></li>
           <li class="navbar-item"><button type="button" class="navbar-link" data-palette-open aria-keyshortcuts="Control+K Meta+K"><svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#search-outline"></use></svg><span>Cari</span></button></li>
         </ul>
       </nav>
@@ -139,7 +137,7 @@
       <article class="about active" data-page="about">
         <header>
           <h2 class="visually-hidden">Beranda</h2>
-          <p class="welcome"><span class="welcome-hand" aria-hidden="true">👋</span><span class="welcome-text">Selamat datang</span></p>
+          <p class="welcome"><span class="welcome-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M19 9c1.8 9.6 4.8 12.6 14.400 14.400C23.800 25.200 20.800 28.200 19 37.800 17.200 28.200 14.200 25.200 4.600 23.400 14.200 21.600 17.200 18.600 19 9z"/><path d="M36 5c.8 4.200 2 5.400 6.200 6.200-4.200.8-5.400 2-6.200 6.200-.8-4.200-2-5.400-6.200-6.200C34 10.400 35.200 9.200 36 5z"/><path d="M35 30c.8 4.200 2 5.400 6.200 6.200-4.200.8-5.400 2-6.200 6.200-.8-4.200-2-5.400-6.200-6.200C33 35.400 34.200 34.200 35 30z"/></svg></span><span class="welcome-text">Selamat datang</span></p>
         </header>
 
         <div class="bento">
@@ -558,10 +556,7 @@
 
     </div>
 
-    <dialog class="project-dialog" data-project-dialog aria-labelledby="dialog-title">
-      <button class="modal-close-btn" data-dialog-close aria-label="Tutup">
-        <svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#close-outline"></use></svg>
-      </button>
+    <dialog class="project-dialog" data-project-dialog aria-labelledby="dialog-title" tabindex="-1">
       <div class="sheet-grip" data-grip aria-hidden="true"></div>
       <div class="dialog-side">
         <div class="project-dialog-media" data-dialog-media></div>
@@ -619,6 +614,7 @@
       </div>
       <div class="dialog-nav">
         <button type="button" data-step-project="-1" aria-label="Project sebelumnya"><span>‹</span> <span>Project</span></button>
+        <button type="button" data-dialog-close>Tutup</button>
         <button type="button" data-step-project="1" aria-label="Project berikutnya"><span>Project</span> <span>›</span></button>
       </div>
     </dialog>
