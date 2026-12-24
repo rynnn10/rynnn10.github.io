@@ -441,4 +441,11 @@ const I18N = [
 
   // rss
   ['RSS', 'RSS', 'RSS', 'RSS', 'RSS'],
+
+  // badges
+  ['Baru', 'New', 'جديد', '新', '新着'],
+  ['Populer', 'Popular', 'شائع', '热门', '人気'],
+  ['Konsep', 'Concept', 'فكرة', '概念', 'コンセプト'],
+  ['Alpha', 'Alpha', 'ألفا', 'Alpha', 'アルファ'],
+  ['Beta', 'Beta', 'بيتا', 'Beta', 'ベータ'],
 ];

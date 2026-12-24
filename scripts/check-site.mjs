@@ -254,6 +254,8 @@ for (const [repo, v] of Object.entries(load('assets/js/versions.js', 'VERSIONS')
   for (const [name, pattern] of LIVE) if (pattern.test(feed)) errors.push(`feed.xml: ${name}`);
 }
 
+for (const p of PROJECTS) if (p.stage !== undefined && !['konsep', 'alpha', 'beta'].includes(p.stage)) errors.push(`projects.js "${p.id}": stage harus konsep, alpha, atau beta`);
+
 /* ---------- --todo: what is still missing, most visible first ---------- */
 if (todo) {
   const missing = test => PROJECTS.filter(p => !test(p)).map(p => p.id);

@@ -141,7 +141,7 @@ ${[['Masalah', 'problem'], ['Solusi', 'solution'], ['Hasil', 'result']].map(([la
 ${media}
 ${p.gallery?.length ? `<div class="gallery">${p.gallery.map((src, i) => `<img src="${esc(local(src))}" alt="${esc(p.title)} ${i + 2}" loading="lazy">`).join('')}</div>` : ''}
 <h1>${esc(p.title)}</h1>
-<p class="meta">${[tr(catName[p.cat]), p.year, p.version && esc(p.version)].filter(Boolean).join(' · ')}</p>
+<p class="meta">${[tr(catName[p.cat]), p.year, p.version && esc(p.version), p.dev && p.stage && tr({ konsep: 'Konsep', alpha: 'Alpha', beta: 'Beta' }[p.stage])].filter(Boolean).join(' · ')}</p>
 <ul class="badges" aria-label="${tr('Teknologi')}">${p.tech.split(',').map(x => `<li>${esc(x.trim())}</li>`).join('')}</ul>
 ${p.device ? `<ul class="badges" aria-label="${tr('Perangkat')}">${p.device.map(d => `<li>${esc(tr(deviceLabel[d]))}</li>`).join('')}</ul>` : ''}
 ${p.dev ? `<p class="preview-note"><strong>${tr('Dalam Pengembangan')}</strong></p>\n` : ''}<p>${esc(tr(p.desc))}</p>
@@ -176,7 +176,7 @@ const badges = (p, lang) => {
   if (lang === 'id') return `${p.previewOnly ? '<em>Preview</em>' : ''}${p.dev ? '<em>Dalam Pengembangan</em>' : ''}`;
   const size = p.apk && p.release?.apkSize > 0 ? `${new Intl.NumberFormat('en', { maximumFractionDigits: 1 }).format(p.release.apkSize / 1048576)} MB` : '';
   const facts = [p.version && esc(p.version), size].filter(Boolean).join(' · ');
-  const marks = [p.dev && 'In Development', p.previewOnly && 'Preview Only', p.apk && 'APK', p.play && !p.previewOnly && 'Try in Browser'];
+  const marks = [p.dev && 'In Development', p.dev && { konsep: 'Concept', alpha: 'Alpha', beta: 'Beta' }[p.stage], p.previewOnly && 'Preview Only', p.apk && 'APK', p.play && !p.previewOnly && 'Try in Browser'];
   return `${marks.filter(Boolean).map(mark => `<em>${mark}</em>`).join('')}${facts ? `<small>${facts}</small>` : ''}`;
 };
 const catalog = lang => {

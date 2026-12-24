@@ -160,6 +160,18 @@ const apkMeta = p => {
   return [size > 0 && `${number(size / 1048576)} MB`, downloads > 0 && `${number(downloads)} ${t('unduhan')}`].filter(Boolean).join(' · ');
 };
 const releaseTime = p => Date.parse(p.release?.date) || 0;
+// "Baru": released in the last 14 days. "Populer": the most downloaded APK, only while at most two share the top.
+const isFresh = p => releaseTime(p) > 0 && Date.now() - releaseTime(p) < 14 * 864e5 && releaseTime(p) - Date.now() < 864e5;
+const downloadsOf = p => !p.dev && p.apk && p.release?.downloads || 0;
+const topDownloads = Math.max(0, ...PROJECTS.map(downloadsOf));
+const popular = new Set(topDownloads && PROJECTS.filter(p => downloadsOf(p) === topDownloads).length <= 2
+  ? PROJECTS.filter(p => downloadsOf(p) === topDownloads).map(p => p.id) : []);
+const stageLabel = { konsep: 'Konsep', alpha: 'Alpha', beta: 'Beta' };
+const tags = p => [
+  isFresh(p) && '<span class="tag tag-new">Baru</span>',
+  popular.has(p.id) && '<span class="tag tag-hot">Populer</span>',
+  p.dev && stageLabel[p.stage] && `<span class="tag tag-stage">${stageLabel[p.stage]}</span>`,
+].filter(Boolean).join('');
 const versionTag = p => p.version ? `<span class="version notranslate">${escapeHtml(p.version)}</span>` : '';
 // "Update!" marks what got a newer version since the last visit. The first visit only takes note.
 let seen = {};
@@ -187,7 +199,7 @@ const card = (p, i) => `
         ${p.dev && !p.previewOnly ? '<span class="project-badge play-badge">Dalam Pengembangan</span>' : ''}
       </figure>
       <h3 class="project-title notranslate">${p.title}</h3>
-      <p class="project-category"><span>${catLabel[p.cat]}</span>${versionTag(p)}</p>
+      <p class="project-category"><span>${catLabel[p.cat]}</span>${versionTag(p)}${tags(p)}</p>
       <p class="project-tech notranslate">${p.tech.split(',').slice(0, 3).join(', ')}</p>
       ${p.previewOnly ? '<p class="card-status"><span class="preview-chip">Preview</span></p>' : ''}
       ${p.dev && p.previewOnly ? '<p class="device-tags"><span>Dalam Pengembangan</span></p>' : ''}
@@ -233,7 +245,7 @@ $$('[data-shelf]').forEach(list => {
     <button type="button" class="pick" data-open="${p.id}">
       <span class="pick-media">${media(p, 'preload="none"')}</span>
       <span class="pick-title notranslate">${p.title}</span>
-      <span class="pick-meta"><span>${catLabel[p.cat]}</span>${versionTag(p)}${list.dataset.shelf === 'new' ? `<span class="notranslate">${new Date(p.release.date).toLocaleDateString(lang, { day: 'numeric', month: 'short' })}</span>` : ''}${p.previewOnly ? '<span class="preview-chip">Preview</span>' : ''}${list.dataset.shelf === 'new' && p.dev ? '<span class="preview-chip">Dalam Pengembangan</span>' : ''}</span>
+      <span class="pick-meta"><span>${catLabel[p.cat]}</span>${versionTag(p)}${tags(p)}${list.dataset.shelf === 'new' ? `<span class="notranslate">${new Date(p.release.date).toLocaleDateString(lang, { day: 'numeric', month: 'short' })}</span>` : ''}${p.previewOnly ? '<span class="preview-chip">Preview</span>' : ''}${list.dataset.shelf === 'new' && p.dev ? '<span class="preview-chip">Dalam Pengembangan</span>' : ''}</span>
     </button>
     <div class="card-actions">${updateBadge(p)}${actions(p)}</div>
   </li>`).join('');
@@ -501,6 +513,8 @@ const openProject = p => {
   paintFav($('[data-dialog-fav]'), favs.has(p.id));
   zoomList = (p.video && !p.gallery?.length ? [] : [p.img && poster(p), ...(p.gallery || [])]).filter(Boolean).map(src => ({ src, alt: p.title }));
   $('[data-expand]').hidden = !zoomList.length;
+  $('[data-dialog-tags]').innerHTML = tags(p);
+  translate($('[data-dialog-tags]'));
   $('[data-dialog-updated]').textContent = p.updated ? `${t('Diperbarui')}: ${new Date(p.updated).toLocaleDateString(lang, { dateStyle: 'medium' })}` : '';
 
   [['play', p.play && `./projects/${p.id}/index.html`], ['apk', p.apk], ['link', p.link]].forEach(([name, href]) => {

@@ -6,6 +6,7 @@
 //           year (urutan Terbaru bila tidak ada tanggal GitHub), gallery: ['./assets/images/projects/<id>-2.webp', ...]
 //           device: ['mobile', 'desktop', 'keyboard', 'camera', 'offline'] — isi hanya yang sudah diuji
 //           previewOnly: true = hanya pratinjau (tidak ada kontrol live; semua project iot), previewNote: teks banner khusus
+//           stage: 'konsep' | 'alpha' | 'beta' (hanya tampil pada project Dalam Pengembangan)
 //           specs: [{ label, value }] alur dan spesifikasi singkat; isi hanya fakta yang ada di repo
 // Otomatis: repo publik bertopik "portfolio" masuk sendiri (lihat script.js).
 const PROJECTS = [
