@@ -225,6 +225,21 @@ $$('[data-shelf]').forEach(list => {
   </li>`).join('');
 });
 
+/* ---------- spotlight: the featured projects, one at a time ---------- */
+const spot = $('[data-spot]');
+const spotTrack = $('[data-spot-track]');
+const spotlight = PROJECTS.filter(p => p.featured && !p.dev).sort((a, b) => a.featured - b.featured).slice(0, 4);
+spot.hidden = !spotlight.length;
+spotTrack.innerHTML = spotlight.map(p => `
+  <li class="spot-slide">
+    <button type="button" class="spot-media" data-open="${p.id}" aria-label="${p.title}">${media(p, 'preload="none"')}</button>
+    <div class="spot-body">
+      <h3 class="h3 notranslate">${p.title}</h3>
+      <p class="spot-meta">${versionTag(p)}<span class="notranslate" dir="auto">${apkMeta(p)}</span></p>
+      <div class="card-actions">${p.cat === 'game' ? actions(p).replace('<span>Coba</span>', '<span>Main</span>') : actions(p)}</div>
+    </div>
+  </li>`).join('');
+
 settle(document);
 $('.install-steps').hidden = !shelves.apk.length;
 
@@ -235,7 +250,38 @@ if (autoplay) {
     if (isIntersecting) target.play().catch(() => {});
     else target.pause();
   }), { threshold: 0.6 });
-  $$('.projects video').forEach(v => watcher.observe(v));
+  $$('.projects video, .spot video').forEach(v => watcher.observe(v));
+}
+
+// spotlight: swiping is native scroll snapping; dots follow it, and it advances by itself only with animation on
+const spotSlides = [...spotTrack.children];
+const spotDots = $('[data-spot-dots]');
+spotDots.innerHTML = spotSlides.length > 1 ? spotlight.map((p, i) => `<button type="button" data-spot-dot="${i}" aria-label="${p.title}" aria-current="${!i}"></button>`).join('') : '';
+let spotAt = 0, spotTouched = 0;
+const spotSeen = new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting }) => {
+  if (!isIntersecting) return;
+  spotAt = spotSlides.indexOf(target);
+  [...spotDots.children].forEach((dot, i) => dot.setAttribute('aria-current', i === spotAt));
+}), { root: spotTrack, threshold: 0.6 });
+spotSlides.forEach(slide => spotSeen.observe(slide));
+// measured from the slide's own edge, so right-to-left needs nothing extra
+const showSpot = i => spotTrack.scrollBy({
+  left: spotSlides[i].getBoundingClientRect().left - spotTrack.getBoundingClientRect().left,
+  behavior: root.dataset.motion === 'on' ? 'smooth' : 'instant',
+});
+spot.addEventListener('pointerdown', () => { spotTouched = Date.now(); });
+spotDots.addEventListener('click', e => {
+  const dot = e.target.closest('[data-spot-dot]');
+  if (dot) { spotTouched = Date.now(); showSpot(Number(dot.dataset.spotDot)); }
+});
+if (autoplay && spotSlides.length > 1) {   // data-motion already starts off for reduced-motion visitors
+  setInterval(() => {
+    const box = spot.getBoundingClientRect();
+    const busy = root.dataset.motion !== 'on' || document.hidden || $('dialog[open], [popover]:popover-open')
+      || spot.matches(':focus-within') || (matchMedia('(hover: hover)').matches && spot.matches(':hover'))
+      || Date.now() - spotTouched < 8000 || !box.height || box.bottom <= 0 || box.top >= innerHeight;
+    if (!busy) showSpot((spotAt + 1) % spotSlides.length);
+  }, 6000);
 }
 
 const dialog = $('[data-project-dialog]');
@@ -425,7 +471,7 @@ const openProject = p => {
   if (autoplay) $('video', dialog)?.play().catch(() => {});
 };
 
-[featured, ...$$('[data-shelf]')].forEach(box => box.addEventListener('click', e => {
+[featured, spotTrack, ...$$('[data-shelf]')].forEach(box => box.addEventListener('click', e => {
   const btn = e.target.closest('[data-open]');
   if (btn) runViewTransition(() => openProject(PROJECTS.find(p => p.id === btn.dataset.open)));
 }));

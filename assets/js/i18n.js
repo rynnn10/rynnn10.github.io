@@ -419,4 +419,8 @@ const I18N = [
   ['Tersimpan', 'Saved', 'محفوظ', '已收藏', '保存済み'],
   ['Ditambahkan ke favorit', 'Added to favorites', 'أُضيف إلى المفضلة', '已加入收藏', 'お気に入りに追加しました'],
   ['Dihapus dari favorit', 'Removed from favorites', 'أُزيل من المفضلة', '已从收藏移除', 'お気に入りから削除しました'],
+
+  // spotlight
+  ['Sorotan', 'Spotlight', 'أبرز الأعمال', '聚焦', '注目'],
+  ['Main', 'Play', 'العب', '开玩', 'プレイ'],
 ];
