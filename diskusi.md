@@ -95,7 +95,7 @@ Satu `index.html` dengan lima bagian, hanya satu yang tampil. Menu memuat **Bera
 Jendela di tengah layar, tidak pernah tampil sendiri di halaman. Isi: foto, nama, teks mengetik, **email (ditekan langsung tersalin)**, Profil & Resume, Perjalanan, Unduh CV, ikon sosmed, Tutup. Tidak ada informasi lokasi. Ditutup dengan tombol Tutup, Esc, atau tekan di luar kartu.
 
 ### 5.3 Beranda
-Dari atas: sambutan beranimasi **"Selamat datang"** (tangan melambai, teks muncul lalu bergradasi); hero dengan tombol **Main Sekarang** dan **Unduh Aplikasi**; angka (project, bisa dicoba, APK); rak Karya Pilihan, Siap diunduh (APK), Main di browser, Sedang Dikembangkan; **Yang Saya Kerjakan** (empat kartu seragam: ikon, judul, teks, "Lihat project" di bawah; 2 kolom di HP, 4 di layar lebar); Cara pasang APK. Rak, angka, dan tombol yang kosong disembunyikan.
+Dari atas: sambutan beranimasi **"Selamat datang"** (tangan melambai, teks muncul lalu bergradasi); hero dengan tombol **Main Sekarang** dan **Unduh Aplikasi**; angka (project, bisa dicoba, APK); rak Karya Pilihan, Siap diunduh (APK), Main di browser, Sedang Dikembangkan; **Yang Saya Kerjakan** (empat kartu dengan ikon, judul, teks, dan "Lihat project" sejajar: satu kartu per baris dengan ikon di samping pada HP, 2 kolom di tablet, 4 di layar lebar); Cara pasang APK. Rak, angka, dan tombol yang kosong disembunyikan.
 
 Karya Pilihan saat ini: Nusapoli, UCard, Rimba Tycoon, Momo Games (`featured: 1–4`).
 
@@ -140,7 +140,7 @@ Lokasi:
 - Geolocation hanya jalan di HTTPS atau localhost.
 
 ### 5.7 Pengaturan (tombol ⚙)
-Tema gelap/terang, warna aksen, animasi aktif/mati, dan bahasa. Disimpan di `localStorage['settings']`. Kalau belum diatur, mengikuti pengaturan sistem (`prefers-color-scheme`, `prefers-reduced-motion`). Script kecil di `<head>` menerapkannya sebelum halaman digambar supaya tidak berkedip.
+Jendela di tengah layar (semua ukuran). Tema gelap/terang, warna aksen, animasi aktif/mati, dan bahasa. Disimpan di `localStorage['settings']`. Kalau belum diatur, mengikuti pengaturan sistem (`prefers-color-scheme`, `prefers-reduced-motion`). Script kecil di `<head>` menerapkannya sebelum halaman digambar supaya tidak berkedip.
 
 ### 5.8 Bahasa
 Indonesia (teks asli), English, العربية (kanan ke kiri), 中文, 日本語. Terjemahan ditulis tangan di `i18n.js`, satu baris per kalimat:
@@ -152,7 +152,7 @@ Indonesia (teks asli), English, العربية (kanan ke kiri), 中文, 日本�
 `translate()` menelusuri teks di halaman dan menukar yang cocok persis. Teks baru tanpa baris di sini tampil dalam bahasa Indonesia. Terjemahan belum diperiksa penutur asli.
 
 ### 5.9 Animasi
-Partikel latar, sambutan di Beranda, elemen muncul saat digulir, kartu miring 3D mengikuti kursor, teks mengetik. Mati bila Animasi dimatikan.
+Partikel latar, sambutan di Beranda, elemen muncul saat digulir, kartu miring 3D mengikuti kursor, teks mengetik, tekanan tombol memantul dengan cincin warna aksen, jendela dan daftar berganti dengan halus. Mati bila Animasi dimatikan.
 
 ### 5.10 Command Palette, favorit, riwayat
 - `Ctrl+K` / `⌘K` atau tombol Cari: pindah halaman, cari project, tema, warna, bahasa, Unduh CV, Salin Email, favorit, dan 5 project terakhir dibuka. `?` menampilkan daftar pintasan.

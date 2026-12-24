@@ -53,7 +53,7 @@ let accent = '';
 const readAccent = () => { accent = getComputedStyle(root).getPropertyValue('--orange-yellow-crayola').trim(); };
 
 $$('[data-theme-btn]').forEach(btn => btn.addEventListener('click', () => runViewTransition(() => setTheme(btn.dataset.themeBtn))));
-$$('[data-accent-btn]').forEach(btn => btn.addEventListener('click', () => setAccent(btn.dataset.accentBtn)));
+$$('[data-accent-btn]').forEach(btn => btn.addEventListener('click', () => runViewTransition(() => setAccent(btn.dataset.accentBtn))));
 
 $$('[data-motion-btn]').forEach(btn => btn.addEventListener('click', () => {
   saveSetting('motion', btn.dataset.motionBtn);
@@ -578,8 +578,8 @@ const activeBox = $('[data-active-filters]');
 activeBox.addEventListener('click', e => {
   const btn = e.target.closest('[data-off]');
   if (!btn) return;
-  activeFilters()[btn.dataset.off][1]();
-  applyFilter();
+  const off = activeFilters()[btn.dataset.off][1];
+  runViewTransition(() => { off(); applyFilter(); });
 });
 
 const applyFilter = () => {
@@ -636,7 +636,7 @@ const resetList = () => {
   chips.clear();
   setFilter('all');
 };
-$('[data-reset]').addEventListener('click', resetList);
+$('[data-reset]').addEventListener('click', () => runViewTransition(resetList));
 skillList.addEventListener('click', e => {
   const btn = e.target.closest('[data-skill]');
   if (!btn) return;
@@ -776,6 +776,13 @@ deskWarn.addEventListener('click', e => {
 const creator = $('#creator');
 // going somewhere from the card closes it
 $$('.creator-links a[href^="#"]').forEach(a => a.addEventListener('click', () => creator.hidePopover?.()));
+
+/* ---------- every press answers: the control dips and sends out a ring (keyboard too) ---------- */
+if (motion) document.addEventListener('click', e => {
+  e.target.closest?.('button, a, summary, .chips label')?.animate(
+    [{ scale: 0.94, boxShadow: `0 0 0 0 ${accent}` }, { scale: 1, boxShadow: '0 0 0 9px transparent' }],
+    { duration: 380, easing: 'ease-out' });
+}, true);
 
 /* ---------- no copying or saving from the page (a deterrent, not protection) ---------- */
 ['contextmenu', 'copy', 'cut', 'dragstart'].forEach(type => document.addEventListener(type, e => {
