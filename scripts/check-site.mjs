@@ -1,4 +1,5 @@
 // Pemeriksaan sebelum push: node scripts/check-site.mjs   (exit 1 bila ada kesalahan)
+import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -94,7 +95,7 @@ for (const [, s] of read('offline.html').split('<body>')[1].split('<script')[0].
 const APP = ['assets/js/script.js', 'assets/js/contact.js', 'assets/js/journey.js'];
 const script = APP.map(read).join('\n');
 // classic scripts share one scope: parsing them together catches a name declared twice
-try { new Function(['assets/js/i18n.js', 'assets/js/status.js', 'assets/js/versions.js', 'assets/js/projects.js', 'assets/js/resume-data.js', ...APP].map(read).join('\n').replaceAll("'use strict';", '')); }
+try { new Function(['assets/js/i18n.js', 'assets/js/status.js', 'assets/js/versions.js', 'assets/js/projects.js', 'assets/js/qr.js', 'assets/js/resume-data.js', ...APP].map(read).join('\n').replaceAll("'use strict';", '')); }
 catch (e) { errors.push(`skrip halaman: ${e.message}`); }
 for (const [, s] of script.matchAll(/\bt\('([^']+)'\)/g)) want(s, 'skrip');
 for (const [, s] of script.matchAll(/>([^<>${}`\n()=;&|]+)</g)) want(s, 'skrip');
@@ -259,6 +260,34 @@ for (const f of tracked.filter(f => /^projects\/[^/]+\/index\.html$/.test(f))) {
 const symbols = new Set([...read('assets/images/icons.svg').matchAll(/<symbol id="([\w-]+)"/g)].map(m => m[1]));
 for (const file of tracked.filter(f => /^(index|offline)\.html$|^assets\/js\/.+\.js$|^(en\/)?p\/.+\.html$/.test(f))) {
   for (const [, name] of read(file).matchAll(/icons\.svg(?:\?v=\d+)?#([\w-]+)/g)) if (!symbols.has(name)) errors.push(`${file}: ikon tidak ada di sprite: ${name}`);
+}
+
+/* ---------- local QR generator: structure, format bits, quiet zone, and no silent change ---------- */
+{
+  const QR = new Function('window', `${read('assets/js/qr.js')}\nreturn window.RiyanQR;`)({});
+  const apk = 'https://github.com/rynnn10/juragan-nusantara-rilis/releases/latest';
+  for (const text of ['a', apk, `${apk}/download/${'x'.repeat(150)}.apk`, 'Unduh – 下载 – تنزيل', 'x'.repeat(271)]) {
+    const { version, level, size, modules } = QR.encode(text);
+    const who = `qr.js versi ${version}${level}`;
+    if (size !== 17 + 4 * version) errors.push(`${who}: ukuran ${size}`);
+    // three finder patterns and the timing lines between them
+    const finder = (x, y) => [0, 1, 2, 3, 4, 5, 6].every(i => [0, 1, 2, 3, 4, 5, 6].every(j => modules[y + j][x + i] === (Math.max(Math.abs(i - 3), Math.abs(j - 3)) !== 2)));
+    if (!finder(0, 0) || !finder(size - 7, 0) || !finder(0, size - 7)) errors.push(`${who}: finder pattern salah`);
+    for (let i = 8; i < size - 8; i++) if (modules[6][i] !== (i % 2 === 0) || modules[i][6] !== (i % 2 === 0)) { errors.push(`${who}: timing pattern salah`); break; }
+    // every version above 1 has its bottom-right alignment pattern
+    if (version > 1) { const c = size - 7; if (!modules[c][c] || modules[c][c + 1] || !modules[c][c + 2]) errors.push(`${who}: alignment pattern salah`); }
+    // the 15 format bits must be a valid BCH word carrying the level in use
+    const at = [[8, 0], [8, 1], [8, 2], [8, 3], [8, 4], [8, 5], [8, 7], [8, 8], [7, 8], [5, 8], [4, 8], [3, 8], [2, 8], [1, 8], [0, 8]];
+    const word = at.reduce((v, [x, y], i) => v | (modules[y][x] << i), 0) ^ 0x5412;
+    let rest = word;
+    for (let i = 14; i >= 10; i--) if (rest & (1 << i)) rest ^= 0x537 << (i - 10);
+    if (rest !== 0 || (word >> 13) !== (level === 'M' ? 0 : 1)) errors.push(`${who}: format info salah`);
+    const svg = QR.toSvg(text);
+    if (!svg.includes(`viewBox="0 0 ${size + 8} ${size + 8}"`) || !svg.includes('shape-rendering="crispEdges"') || !svg.includes('fill="#ffffff"')) errors.push(`${who}: SVG tanpa quiet zone, latar putih, atau crispEdges`);
+  }
+  // these codes were read back with real decoders (OpenCV and quirc); any change to the output must be re-read
+  const hash = text => createHash('sha256').update(QR.encode(text).modules.map(row => row.map(Number).join('')).join('')).digest('hex').slice(0, 16);
+  for (const [text, known] of [[apk, 'cfef00f00641a827'], ['x'.repeat(271), 'db7fc11593ca852a']]) if (hash(text) !== known) errors.push(`qr.js: keluaran berubah (${hash(text)}), uji baca ulang dengan pemindai lalu perbarui hash di check-site.mjs`);
 }
 
 console.log(`info: ${titles} judul project tidak diterjemahkan (nama produk)`);

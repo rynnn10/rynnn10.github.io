@@ -399,6 +399,8 @@ const openProject = p => {
   shared = p;
   showRelease(p);
   $('[data-apk-meta]').textContent = apkMeta(p);
+  $('[data-dialog-qr]').hidden = !p.apk || !!p.previewOnly;
+  $('[data-dialog-qr]').dataset.event = `qr/${p.id}`;
   $('[data-dialog-fav]').setAttribute('aria-pressed', favs.has(p.id));
   zoomList = (p.video && !p.gallery?.length ? [] : [p.img && poster(p), ...(p.gallery || [])]).filter(Boolean).map(src => ({ src, alt: p.title }));
   $('[data-expand]').hidden = !zoomList.length;
@@ -438,6 +440,7 @@ dialog.addEventListener('click', e => {
 });
 dialog.addEventListener('close', () => {
   if (dialog.open) return;   // the event can arrive late, after another project opened
+  $('#qr-dialog').close();
   mediaBox.innerHTML = '';
   slides = [];
   history.replaceState(null, '', `#${$('[data-page].active').dataset.page}`);
@@ -824,6 +827,25 @@ deskWarn.addEventListener('click', e => {
   deskWarn.close();
   navigator.clipboard.writeText(url).then(() => showNote(t('Link disalin')), () => showNote(`${t('Salin manual')}: ${url}`));
 });
+/* ---------- "Scan di HP": the same link as Unduh APK, as a QR code drawn here (qr.js) ---------- */
+const qrDialog = $('#qr-dialog');
+$('[data-dialog-qr]').addEventListener('click', () => {
+  $('[data-qr-name]').textContent = [shared.title, shared.version].filter(Boolean).join(' · ');
+  $('[data-qr-code]').innerHTML = RiyanQR.toSvg(shared.apk, `QR ${shared.title}`);
+  $('[data-qr-url]').textContent = shared.apk.replace(/^https:\/\//, '');
+  $('[data-qr-copy] span').textContent = t('Salin link APK');
+  qrDialog.showModal();
+});
+qrDialog.addEventListener('click', e => {
+  const r = qrDialog.getBoundingClientRect();
+  const outside = e.target === qrDialog && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom);
+  if (outside || e.target.closest('[data-qr-close]')) qrDialog.close();
+  // the toast sits under the open window, so the button says it too
+  if (e.target.closest('[data-qr-copy]')) navigator.clipboard.writeText(shared.apk).then(
+    () => { $('[data-qr-copy] span').textContent = t('Link disalin'); },
+    () => { $('[data-qr-url]').textContent = `${t('Salin manual')}: ${shared.apk}`; });
+});
+
 const creator = $('#creator');
 // going somewhere from the card closes it
 $$('.creator-links a[href^="#"]').forEach(a => a.addEventListener('click', () => creator.hidePopover?.()));

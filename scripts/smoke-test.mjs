@@ -378,6 +378,25 @@ check('tanpa data rilis tidak ada tab', await js(`document.querySelector('[data-
 await js(`sessionStorage.clear()`);
 testVersions = null;
 check('rilis tanpa error', !errors.length, errors);
+
+// "Scan di HP": only where Unduh APK is offered
+errors.length = 0;
+await open('#project/catur-master');
+await js(`document.querySelector('[data-dialog-qr]').click()`);
+check('Scan di HP: QR di atas putih, link sama dengan Unduh APK', await js(`(q => q.open && q.querySelector('.qr-box svg rect').getAttribute('fill') === '#ffffff' && 'https://' + q.querySelector('[data-qr-url]').textContent === document.querySelector('[data-dialog-apk]').getAttribute('href'))(document.querySelector('#qr-dialog'))`));
+for (const type of ['keyDown', 'keyUp']) await send('Input.dispatchKeyEvent', { type, key: 'Escape', windowsVirtualKeyCode: 27 });
+check('Esc hanya menutup QR, dialog project tetap', await until(`!document.querySelector('#qr-dialog').open && document.querySelector('[data-project-dialog]').open`, 3000));
+await open('#project/sanyo-dashboard');
+check('IoT tanpa Scan di HP', await js(`document.querySelector('[data-dialog-qr]').hidden`));
+testStatus = { 'catur-master': 'dev' };
+await open('#project/catur-master');
+check('Dalam Pengembangan tanpa Scan di HP', await js(`document.querySelector('[data-dialog-qr]').hidden`));
+testStatus = {};
+await open('p/catur-master/');
+check('QR di halaman p/', await js(`!!document.querySelector('details.qr svg rect[fill="#ffffff"]')`));
+await open('p/sanyo-dashboard/');
+check('halaman p/ IoT tanpa QR', await js(`!document.querySelector('.qr')`));
+check('QR tanpa error', !errors.length, errors);
 }
 
 for (const path of PART === 'halaman' ? ['offline.html', 'manifest.webmanifest', 'sw.js', 'assets/css/detail.css'] : []) check(`${path} 200`, (await fetch(`${BASE}/${path}`)).status === 200);

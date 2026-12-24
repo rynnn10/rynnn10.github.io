@@ -35,6 +35,7 @@ const deviceLabel = { mobile: 'HP', desktop: 'Komputer', keyboard: 'Keyboard', c
 const PREVIEW_NOTE = 'Hanya preview tampilan — tidak terhubung ke perangkat IoT asli dan tidak menjalankan kontrol live.';
 const local = path => '/' + path.replace(/^\.\//, '');
 const icon = name => `<svg aria-hidden="true"><use href="/assets/images/icons.svg#${name}"></use></svg>`;
+const QR = new Function('window', `${readFileSync(join(ROOT, 'assets/js/qr.js'), 'utf8')}\nreturn window.RiyanQR;`)({});
 const apkMeta = (p, lang) => {
   const { apkSize: size, downloads } = p.apk && p.release || {};
   const number = n => new Intl.NumberFormat(lang, { maximumFractionDigits: 1 }).format(n);
@@ -129,6 +130,10 @@ ${[['Masalah', 'problem'], ['Solusi', 'solution'], ['Hasil', 'result']].map(([la
     .map(([code, href]) => `<link rel="alternate" hreflang="${code}" href="${href}">\n`).join('') : '';
   const other = !hasEnglish(p) ? '' : en ? `<a href="/p/${p.id}/" lang="id" hreflang="id">Halaman bahasa Indonesia</a><br>` : `<a href="/en/p/${p.id}/" lang="en" hreflang="en">English page</a><br>`;
 
+  const scan = p.apk && !p.previewOnly ? `<details class="qr"><summary data-event="qr/${esc(p.id)}">${icon('qr-code-outline')}<span>${tr('Scan di HP')}</span></summary>
+<div>${QR.toSvg(p.apk, `QR ${p.title}`)}</div>
+<p>${esc(p.apk.replace(/^https:\/\//, ''))}</p>
+</details>\n` : '';
   const body = `${crumbs([[tr('Beranda'), home], ['Project', '/p/'], [p.title]])}
 ${media}
 ${p.gallery?.length ? `<div class="gallery">${p.gallery.map((src, i) => `<img src="${esc(local(src))}" alt="${esc(p.title)} ${i + 2}" loading="lazy">`).join('')}</div>` : ''}
@@ -144,7 +149,7 @@ ${specs}
 ${actions.join('\n')}
 <button type="button" data-share data-event="copy/${esc(p.id)}" data-copied="${tr('Link disalin')}" data-ask="${tr('Salin link ini:')}">${icon('link-outline')}<span>${tr('Bagikan')}</span></button>
 </div>
-<h2 class="related-title">${tr('Project terkait')}</h2>
+${scan}<h2 class="related-title">${tr('Project terkait')}</h2>
 <ul class="related">
 ${related.map(x => `<li><a href="/${path(x)}">${esc(x.title)}</a></li>`).join('\n')}
 </ul>

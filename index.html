@@ -601,6 +601,9 @@
         <a class="form-btn" data-dialog-apk target="_blank" rel="noopener noreferrer">
           <svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#download-outline"></use></svg><span>Unduh APK</span><small class="apk-meta notranslate" data-apk-meta></small>
         </a>
+        <button type="button" class="form-btn" data-dialog-qr hidden>
+          <svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#qr-code-outline"></use></svg><span>Scan di HP</span>
+        </button>
         <a class="form-btn" data-dialog-link target="_blank" rel="noopener noreferrer">
           <svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#open-outline"></use></svg><span>Lihat Live</span>
         </a>
@@ -639,6 +642,15 @@
     <button type="button" class="pill-btn" data-desk-close>Tutup</button>
   </dialog>
 
+  <dialog class="palette qr-dialog" id="qr-dialog" aria-labelledby="qr-title">
+    <h3 class="h3" id="qr-title">Scan di HP</h3>
+    <p class="notranslate" data-qr-name></p>
+    <div class="qr-box" data-qr-code></div>
+    <p class="qr-url notranslate" data-qr-url></p>
+    <button type="button" class="form-btn" data-qr-copy><svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#link-outline"></use></svg><span>Salin link APK</span></button>
+    <button type="button" class="pill-btn" data-qr-close>Tutup</button>
+  </dialog>
+
   <dialog class="palette" id="palette" aria-label="Cari halaman, project, dan aksi">
     <input type="text" class="form-input" data-palette-input role="combobox" aria-expanded="true" aria-controls="palette-list" placeholder="Cari halaman, project, dan aksi" autocomplete="off" spellcheck="false">
     <ul id="palette-list" role="listbox" data-palette-list></ul>
@@ -665,6 +677,7 @@
   <script src="./assets/js/status.js"></script>
   <script src="./assets/js/versions.js"></script>
   <script src="./assets/js/projects.js"></script>
+  <script src="./assets/js/qr.js"></script>
   <script src="./assets/js/resume-data.js"></script>
   <script src="./assets/js/script.js"></script>
   <script src="./assets/js/contact.js"></script>

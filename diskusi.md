@@ -28,6 +28,7 @@ assets/css/accent.css   4 palet aksen, dipakai halaman utama dan p/
 assets/js/projects.js   data project (satu array)
 assets/js/status.js     status tiap project (ditulis panel #admin)
 assets/js/versions.js   versi terbaru dari rilis GitHub (ditulis otomatis)
+assets/js/qr.js         generator QR lokal (tombol Scan di HP dan halaman p/)
 assets/js/admin.js      panel #admin, dimuat hanya saat dibuka
 assets/js/resume-data.js      data Pengalaman dan Sertifikat
 assets/js/script.js     logika utama: pengaturan, project, navigasi
@@ -215,7 +216,7 @@ _Blok ini dibuat otomatis oleh `scripts/generate-seo.mjs`, jangan diedit._
 
 ## 6. Data project
 
-**Versi otomatis:** workflow `versions.yml` (tiap jam, atau Actions > Sync versions > Run workflow) membaca rilis terbaru tiap project yang punya `repo`, menulis `assets/js/versions.js`, dan membuat ulang `p/`. Dari rilis itu juga diambil catatan rilis (teks polos, maks 8 baris), ukuran APK, jumlah unduhan, dan tautan rilis. Versi tampil di kartu; rak **Baru Diperbarui** dan urutan **Rilis Terbaru** mengikuti tanggal rilis; dialog project punya tab **Ringkasan | Changelog**, dan ukuran serta unduhan tampil di tombol Unduh APK (juga di halaman `p/`); tombol Unduh APK selalu menunjuk `releases/latest`. Untuk mengganti gambar kartu, sertakan file `tampilan.jpg` (atau `.png`/`.webp`) di rilis. GitHub mematikan jadwal otomatis bila repo situs tidak ada aktivitas 60 hari.
+**Versi otomatis:** workflow `versions.yml` (tiap jam, atau Actions > Sync versions > Run workflow) membaca rilis terbaru tiap project yang punya `repo`, menulis `assets/js/versions.js`, dan membuat ulang `p/`. Dari rilis itu juga diambil catatan rilis (teks polos, maks 8 baris), ukuran APK, jumlah unduhan, dan tautan rilis. Versi tampil di kartu; rak **Baru Diperbarui** dan urutan **Rilis Terbaru** mengikuti tanggal rilis; dialog project punya tab **Ringkasan | Changelog**, dan ukuran serta unduhan tampil di tombol Unduh APK (juga di halaman `p/`); tombol **Scan di HP** menampilkan QR hitam di atas putih dengan link yang sama (project tampil ber-APK saja, tidak untuk IoT atau yang dikembangkan); tombol Unduh APK selalu menunjuk `releases/latest`. Untuk mengganti gambar kartu, sertakan file `tampilan.jpg` (atau `.png`/`.webp`) di rilis. GitHub mematikan jadwal otomatis bila repo situs tidak ada aktivitas 60 hari.
 
 ### 6.0 Admin: status project (`/#admin`)
 Buka https://rynnn10.github.io/#admin, tempel token GitHub, centang status tiap project, lalu **Simpan & terbitkan**. Panel menulis `assets/js/status.js` langsung ke `main`; terbit 1–3 menit, dan workflow `seo.yml` membuat ulang halaman `p/`.

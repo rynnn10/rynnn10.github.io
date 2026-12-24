@@ -2015,8 +2015,15 @@ p, dd { text-wrap: pretty; }
 .dialog-tabs [aria-selected="true"] { background: var(--text-gradient-yellow); color: var(--on-accent); font-weight: var(--fw-500); }
 .release-notes { margin-bottom: 10px; color: var(--light-gray); font-size: var(--fs-6); line-height: 1.7; white-space: pre-line; overflow-wrap: anywhere; }
 [data-motion="on"] [role="tabpanel"] { animation: fade 0.3s ease; }
-.apk-meta { margin-inline-start: 8px; font-size: 12px; font-variant-numeric: tabular-nums; opacity: 0.75; }
+.apk-meta { margin-inline-start: 8px; text-transform: none; font-size: 12px; font-variant-numeric: tabular-nums; opacity: 0.75; }
 .apk-meta:empty { display: none; }
+.qr-dialog[open] { align-items: center; gap: 10px; overflow-y: auto; text-align: center; }
+.qr-dialog { margin-block: auto; max-width: min(360px, calc(100% - 24px)); max-height: 92vh; max-height: 92dvh; }
+/* black on white in every theme, so any phone camera reads it */
+.qr-box { flex: none; width: min(260px, 100%, 48vh); border-radius: 12px; overflow: hidden; background: #fff; }
+.qr-box svg { display: block; width: 100%; height: auto; }
+.qr-url { font-size: 12px; color: var(--light-gray-70); overflow-wrap: anywhere; }
+.qr-dialog .form-btn, .qr-dialog .pill-btn { display: flex; flex: none; align-items: center; justify-content: center; width: 100%; min-height: 44px; margin: 0; }
 .project-dialog .modal-close-btn { opacity: 1; border-radius: 50%; background: var(--onyx); }
 
 @media (max-width: 579px) {

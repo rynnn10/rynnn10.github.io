@@ -405,4 +405,8 @@ const I18N = [
   ['unduhan', 'downloads', 'تنزيل', '次下载', '回ダウンロード'],
   ['Lihat rilis lengkap', 'View the full release', 'عرض الإصدار الكامل', '查看完整发布', 'リリース全体を見る'],
   ['Catatan rilis belum tersedia.', 'No release notes yet.', 'لا توجد ملاحظات إصدار بعد.', '暂无发布说明。', 'リリースノートはまだありません。'],
+
+  // scan APK di HP
+  ['Scan di HP', 'Scan with phone', 'امسح بالهاتف', '手机扫码下载', 'スマホで読み取る'],
+  ['Salin link APK', 'Copy APK link', 'نسخ رابط APK', '复制 APK 链接', 'APKのリンクをコピー'],
 ];
