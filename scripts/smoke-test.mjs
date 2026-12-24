@@ -151,14 +151,16 @@ const press = async (key, windowsVirtualKeyCode, modifiers = 0) => {
 const settings = () => js(`JSON.parse(localStorage.getItem('settings') || '{}')`);
 const panen = PROJECTS.find(p => p.id === 'panen');
 
-const shows = sel => js(`getComputedStyle(document.querySelector('${sel}')).visibility === 'visible' && document.querySelector('${sel}').closest('.info-inner').getBoundingClientRect().height > 40`);
+const creatorOpen = `document.querySelector('#creator').matches(':popover-open')`;
 for (const [width, mobile] of [[1366, false], [390, true]]) {
   await size(width, 844, mobile);
   await open('');
-  const hidden = !await shows('address') && !await shows('.contacts-list a[href^="mailto:"]');
-  await js(`document.querySelector('[data-sidebar-btn]').click()`);
-  check(`identitas tersembunyi sampai diklik (${width}px)`, hidden && await until(`getComputedStyle(document.querySelector('address')).visibility === 'visible'`, 3000) && await shows('address'), { hidden });
+  const closed = !await js(creatorOpen) && await js(`!document.querySelector('.sidebar, address')`);
+  await js(`[...document.querySelectorAll('[popovertarget="creator"]')].find(b => b.offsetParent).click()`);
+  check(`profil hanya terbuka dari navbar, tanpa lokasi (${width}px)`, closed && await until(creatorOpen, 3000) && await js(`!/Padang|Lokasi/.test(document.querySelector('#creator').textContent)`), { closed });
 }
+const blocked = sel => js(`!document.querySelector('${sel}').dispatchEvent(new Event('copy', { bubbles: true, cancelable: true })) && !document.querySelector('${sel}').dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true }))`);
+check('teks dan gambar tidak bisa disalin, kotak isian tetap bisa', await blocked('.hero-title') && !await blocked('[name=message]') && await js(`getComputedStyle(document.body).userSelect === 'none' && getComputedStyle(document.querySelector('[name=message]')).userSelect === 'text'`));
 await size(1366, 850);
 check('menu hanya Beranda, Project, Kontak', await js(`[...document.querySelectorAll('[data-nav-link]')].map(b => b.dataset.navLink).join() === 'about,project,contact'`));
 check('judul dan data mesin pencari tanpa kampus atau lokasi', await js(`!/Politeknik|Perkebunan|Padang/.test([document.title, ...[...document.querySelectorAll('meta, script[type="application/ld+json"]')].map(e => e.content || e.textContent)].join(' '))`));
@@ -293,10 +295,10 @@ for (const x of [iot.find(x => x.id === 'sanyo-dashboard'), iot.find(x => x.id =
   outside.length = sockets.length = 0;
   await open(`#project/${x.id}`);
   await sleep(1500);
-  const dialogOk = await js(`!document.querySelector('[data-dialog-preview]').hidden && document.querySelector('[data-dialog-preview]').textContent.includes('Preview Saja') && document.querySelector('[data-dialog-link]').hidden && document.querySelector('[data-dialog-play]').hidden`);
+  const dialogOk = await js(`!document.querySelector('[data-dialog-preview]').hidden && document.querySelector('[data-dialog-preview]').textContent.includes('Preview') && document.querySelector('[data-dialog-link]').hidden && document.querySelector('[data-dialog-play]').hidden`);
   await open(`p/${x.id}/`);
   await sleep(1500);
-  const pageOk = await js(`/Preview Saja/.test(document.querySelector('.preview-note')?.textContent) && ![...document.querySelectorAll('.actions a')].some(a => /^https?:/.test(a.getAttribute('href')))`);
+  const pageOk = await js(`/Preview/.test(document.querySelector('.preview-note')?.textContent) && ![...document.querySelectorAll('.actions a')].some(a => /^https?:/.test(a.getAttribute('href')))`);
   check(`${x.id}: badge dan banner pratinjau, tanpa tombol live`, dialogOk && pageOk, { dialogOk, pageOk });
   const strange = outside.filter(h => !KNOWN.test(h));
   check(`${x.id}: tanpa koneksi ke perangkat atau API luar`, !strange.length && !sockets.length, [...strange, ...sockets]);

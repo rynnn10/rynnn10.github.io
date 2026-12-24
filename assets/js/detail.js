@@ -9,6 +9,9 @@ document.addEventListener('click', e => {
   if (el) trackEvent(`/event/${el.dataset.event}`, el.dataset.event);
 });
 
+// no copying or saving from the page (a deterrent, not protection)
+['contextmenu', 'copy', 'cut', 'dragstart'].forEach(type => document.addEventListener(type, e => e.preventDefault()));
+
 const share = document.querySelector('[data-share]');
 const label = share.querySelector('span');
 share.addEventListener('click', async () => {

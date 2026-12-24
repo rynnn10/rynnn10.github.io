@@ -36,7 +36,7 @@
         if (chip.getAttribute('aria-pressed') !== 'true') chip.click();
       }],
       [t('Pintasan keyboard'), () => help.showModal()],
-      ...PROJECTS.map(p => [p.title, go(`project/${p.id}`), `${catLabel[p.cat]} ${p.tech}`, p.previewOnly ? t('Preview Saja') : catLabel[p.cat]]),
+      ...PROJECTS.map(p => [p.title, go(`project/${p.id}`), `${catLabel[p.cat]} ${p.tech}`, p.previewOnly ? t('Preview') : catLabel[p.cat]]),
     ];
   };
 

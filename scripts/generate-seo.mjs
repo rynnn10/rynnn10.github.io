@@ -90,7 +90,7 @@ const page = (p, lang) => {
   const image = ogImage(p);
   const file = thumb(p);
   const poster = file ? ` poster="${esc(local(file))}"` : '';
-  const media = p.video ? `<video class="media" src="/assets/videos/${p.id}.mp4"${poster} controls muted playsinline preload="none"></video>`
+  const media = p.video ? `<video class="media" src="/assets/videos/${p.id}.mp4"${poster} controls muted playsinline preload="none" controlsList="nodownload noremoteplayback" disablepictureinpicture></video>`
     : file ? `<img class="media" src="${esc(local(file))}" alt="${esc(p.title)}">` : '';
   const actions = [
     [p.play && `/projects/${p.id}/index.html`, 'play', p.previewOnly ? 'Lihat Preview' : 'Coba di Browser', 'play'],
@@ -132,7 +132,7 @@ ${p.gallery?.length ? `<div class="gallery">${p.gallery.map((src, i) => `<img sr
 <ul class="badges" aria-label="${tr('Teknologi')}">${p.tech.split(',').map(x => `<li>${esc(x.trim())}</li>`).join('')}</ul>
 ${p.device ? `<ul class="badges" aria-label="${tr('Perangkat')}">${p.device.map(d => `<li>${esc(tr(deviceLabel[d]))}</li>`).join('')}</ul>` : ''}
 ${p.dev ? `<p class="preview-note"><strong>${tr('Dalam Pengembangan')}</strong></p>\n` : ''}<p>${esc(tr(p.desc))}</p>
-${p.previewOnly ? `<p class="preview-note"><strong>${tr('Preview Saja')}</strong> ${esc(tr(p.previewNote || PREVIEW_NOTE))}</p>` : ''}
+${p.previewOnly ? `<p class="preview-note"><strong>${tr('Preview')}</strong> ${esc(tr(p.previewNote || PREVIEW_NOTE))}</p>` : ''}
 ${story}
 ${specs}
 <div class="actions">
@@ -158,7 +158,7 @@ const catalog = () => {
 <p>${desc} <a href="/#project">Buka di Portofolio Interaktif</a></p>
 ${groups.map(([name, list]) => `<h2>${name} <small>(${list.length})</small></h2>
 <ul class="catalog">
-${list.map(p => `<li><a href="/p/${p.id}/">${thumb(p) ? `<img src="${esc(local(thumb(p)))}" alt="" loading="lazy" width="320" height="200">` : '<span class="blank"></span>'}<span>${esc(p.title)}</span>${p.previewOnly ? '<em>Preview Saja</em>' : ''}${p.dev ? '<em>Dalam Pengembangan</em>' : ''}</a></li>`).join('\n')}
+${list.map(p => `<li><a href="/p/${p.id}/">${thumb(p) ? `<img src="${esc(local(thumb(p)))}" alt="" loading="lazy" width="320" height="200">` : '<span class="blank"></span>'}<span>${esc(p.title)}</span>${p.previewOnly ? '<em>Preview</em>' : ''}${p.dev ? '<em>Dalam Pengembangan</em>' : ''}</a></li>`).join('\n')}
 </ul>`).join('\n')}`;
   const data = {
     '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, description: desc, url, inLanguage: 'id',
@@ -177,6 +177,25 @@ files.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 ${[SITE, ...[...files.keys()].map(f => SITE + f.replace(/index\.html$/, ''))].map(u => `  <url><loc>${u}</loc></url>`).join('\n')}
 </urlset>
 `);
+
+// diskusi.md keeps a project table that follows the data (all projects, whatever their status)
+if (OUT === ROOT) {
+  const [all, status, versions] = new Function(`${['status', 'versions', 'projects'].map(f => readFileSync(join(ROOT, `assets/js/${f}.js`), 'utf8')).join('\n')}\nreturn [ALL_PROJECTS, PROJECT_STATUS, VERSIONS];`)();
+  const state = p => ({ dev: 'Pengembangan', hidden: 'Disembunyikan' })[status[p.id]] || 'Tampil';
+  const count = s => all.filter(p => state(p) === s).length;
+  const rows = all.map(p => `| ${p.title} | ${catName[p.cat]} | ${state(p)} | ${versions[p.repo]?.tag || '-'} | ${p.video || existsSync(join(ROOT, `assets/videos/${p.id}.mp4`)) ? 'ya' : '-'} | ${p.apk ? 'ya' : '-'} |`);
+  const block = `<!-- daftar:mulai -->
+_Blok ini dibuat otomatis oleh \`scripts/generate-seo.mjs\`, jangan diedit._
+
+${all.length} project: ${count('Tampil')} tampil, ${count('Pengembangan')} dalam pengembangan, ${count('Disembunyikan')} disembunyikan.
+
+| Project | Kategori | Status | Versi | Video | APK |
+|---|---|---|---|---|---|
+${rows.join('\n')}
+<!-- daftar:selesai -->`;
+  const doc = readFileSync(join(ROOT, 'diskusi.md'), 'utf8').replace(/\r\n/g, '\n');
+  files.set('diskusi.md', doc.replace(/<!-- daftar:mulai -->[\s\S]*<!-- daftar:selesai -->/, () => block));
+}
 
 const stale = [];
 for (const [path, text] of files) {

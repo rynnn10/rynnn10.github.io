@@ -115,7 +115,7 @@ const deviceLabel = { mobile: 'HP', desktop: 'Komputer', keyboard: 'Keyboard', c
 const devices = p => (p.device || []).map(d => `<span>${deviceLabel[d] || escapeHtml(d)}</span>`).join('');
 
 const media = (p, attrs) => {
-  if (p.video) return `<video src="./assets/videos/${p.id}.mp4" ${p.img ? `poster="${poster(p)}"` : ''} muted loop playsinline ${attrs}></video>`;
+  if (p.video) return `<video src="./assets/videos/${p.id}.mp4" ${p.img ? `poster="${poster(p)}"` : ''} muted loop playsinline controlsList="nodownload noremoteplayback" disablepictureinpicture ${attrs}></video>`;
   if (p.img) return `<img src="${poster(p)}" alt="${p.title}" loading="lazy" decoding="async" data-cat="${p.cat}">`;
   return placeholder(p.cat);
 };
@@ -152,14 +152,14 @@ const card = (p, i) => `
         <div class="project-item-icon-box"><svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#eye-outline"></use></svg></div>
         ${media(p, 'preload="none"')}
         ${p.video ? '<span class="project-badge video-badge">▶ Video</span>' : ''}
-        ${p.previewOnly ? '<span class="project-badge play-badge preview-badge">Preview Saja</span>' : ''}
+        ${p.previewOnly ? '<span class="project-badge play-badge preview-badge">Preview</span>' : ''}
         ${p.play && !p.previewOnly ? '<span class="project-badge play-badge">Bisa dicoba</span>' : ''}
         ${p.dev && !p.previewOnly ? '<span class="project-badge play-badge">Dalam Pengembangan</span>' : ''}
       </figure>
       <h3 class="project-title notranslate">${p.title}</h3>
       <p class="project-category"><span>${catLabel[p.cat]}</span>${versionTag(p)}</p>
       <p class="project-tech notranslate">${p.tech.split(',').slice(0, 3).join(', ')}</p>
-      ${p.previewOnly ? '<p class="card-status"><span class="preview-chip">Preview Saja</span></p>' : ''}
+      ${p.previewOnly ? '<p class="card-status"><span class="preview-chip">Preview</span></p>' : ''}
       ${p.dev && p.previewOnly ? '<p class="device-tags"><span>Dalam Pengembangan</span></p>' : ''}
       ${p.archived ? '<p class="device-tags"><span>Arsip</span></p>' : ''}
       ${p.device ? `<p class="device-tags">${devices(p)}</p>` : ''}
@@ -176,7 +176,7 @@ $('[data-featured-list]').innerHTML = PROJECTS.filter(p => p.story).sort((a, b) 
     <div class="feature-body">
       <h4 class="h4 notranslate">${p.title}</h4>
       <p class="project-dialog-tech notranslate">${p.tech}</p>
-      ${p.previewOnly ? '<p><span class="preview-chip">Preview Saja</span></p>' : ''}
+      ${p.previewOnly ? '<p><span class="preview-chip">Preview</span></p>' : ''}
       <dl>
         <dt>Masalah</dt><dd>${p.story.problem}</dd>
         <dt>Solusi</dt><dd>${p.story.solution}</dd>
@@ -202,7 +202,7 @@ $$('[data-shelf]').forEach(list => {
     <button type="button" class="pick" data-open="${p.id}">
       <span class="pick-media">${media(p, 'preload="none"')}</span>
       <span class="pick-title notranslate">${p.title}</span>
-      <span class="pick-meta"><span>${catLabel[p.cat]}</span>${versionTag(p)}${p.previewOnly ? '<span class="preview-chip">Preview Saja</span>' : ''}</span>
+      <span class="pick-meta"><span>${catLabel[p.cat]}</span>${versionTag(p)}${p.previewOnly ? '<span class="preview-chip">Preview</span>' : ''}</span>
     </button>
     <div class="card-actions">${actions(p)}</div>
   </li>`).join('');
@@ -729,7 +729,6 @@ window.addEventListener('appinstalled', () => { installBtn.hidden = true; });
 const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 $('[data-ios-hint]').hidden = !(ios && !/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent) && !navigator.standalone && !matchMedia('(display-mode: standalone)').matches);
 
-const sidebar = $('[data-sidebar]');
 
 /* ---------- pull the project sheet down to close it (phones) ---------- */
 const grip = $('[data-grip]');
@@ -774,15 +773,14 @@ deskWarn.addEventListener('click', e => {
   deskWarn.close();
   navigator.clipboard.writeText(url).then(() => showNote(t('Link disalin')), () => showNote(`${t('Salin manual')}: ${url}`));
 });
-const creatorBtn = $('[data-sidebar-btn]');
-const openCreator = open => {
-  sidebar.classList.toggle('active', open);
-  creatorBtn.setAttribute('aria-expanded', open);
-};
-creatorBtn.addEventListener('click', () => openCreator(!sidebar.classList.contains('active')));
-// going somewhere from the panel closes it again
-$$('.creator-links a[href^="#"]').forEach(a => a.addEventListener('click', () => openCreator(false)));
+const creator = $('#creator');
+// going somewhere from the card closes it
+$$('.creator-links a[href^="#"]').forEach(a => a.addEventListener('click', () => creator.hidePopover?.()));
 
+/* ---------- no copying or saving from the page (a deterrent, not protection) ---------- */
+['contextmenu', 'copy', 'cut', 'dragstart'].forEach(type => document.addEventListener(type, e => {
+  if (!e.target.closest?.('input, textarea, [data-toast]')) e.preventDefault();
+}));
 
 markFavs();
 
@@ -1029,16 +1027,21 @@ const showNote = text => {
   clearTimeout(noteTimer);
   noteTimer = setTimeout(() => { note.hidden = true; }, 4000);
 };
-$('[data-copy-email]').addEventListener('click', async () => {
-  const email = $('.contacts-list a[href^="mailto:"]').textContent.trim();
+const emailBtn = $('[data-copy-email]');
+let emailTimer;
+emailBtn.addEventListener('click', async () => {
+  const email = emailBtn.dataset.copyEmail, label = emailBtn.querySelector('span');
+  let message = 'Email disalin';
   try {
     await navigator.clipboard.writeText(email);
-    showNote(t('Email disalin'));
+    label.textContent = t(message);   // the toast sits under the open card, so the button says it too
+    clearTimeout(emailTimer);
+    emailTimer = setTimeout(() => { label.textContent = email; }, 1800);
+    showNote(t(message));
   } catch {
     showNote(`${t('Salin manual')}: ${email}`);   // no clipboard: show it to select by hand
   }
 });
-
 
 /* ---------- offline support ---------- */
 

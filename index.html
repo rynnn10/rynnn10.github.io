@@ -50,8 +50,7 @@
   <button type="button" class="to-top" data-to-top aria-label="Kembali ke atas" hidden><svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#chevron-down"></use></svg></button>
 
   <div class="topbar" data-topbar>
-    <img src="./assets/images/PP.jpg" alt="" width="32" height="32">
-    <span class="notranslate">RIYAN</span>
+    <button type="button" class="topbar-id" popovertarget="creator" aria-label="Profil"><img src="./assets/images/PP.jpg" alt="" width="32" height="32"><span class="notranslate">RIYAN</span></button>
     <button type="button" data-palette-open aria-label="Cari"><svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#search-outline"></use></svg></button>
     <button type="button" popovertarget="settings" aria-label="Pengaturan"><svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#settings-outline"></use></svg></button>
   </div>
@@ -86,56 +85,24 @@
     <button type="button" class="pill-btn settings-close" popovertarget="settings" popovertargetaction="hide">Tutup</button>
   </div>
 
-  <main>
-
-    <aside class="sidebar" data-sidebar>
-
-      <div class="sidebar-info">
-        <figure class="avatar-box">
-          <img id="pp" src="./assets/images/PP.jpg" alt="Riyan" width="80" data-zoom>
-        </figure>
-
-        <div class="info-content">
-          <h1 class="name nama notranslate" aria-label="Riyan">
+  <!-- the maker: opened from the navbar, never part of a page -->
+  <div class="creator" id="creator" popover data-nosnippet>
+    <figure class="avatar-box">
+      <img id="pp" src="./assets/images/PP.jpg" alt="Riyan" width="112" height="112">
+    </figure>
+    <div class="info-content">
+      <h1 class="name nama notranslate" aria-label="Riyan">
             <span class="riyan" aria-hidden="true">R</span><span class="riyan" aria-hidden="true">I</span><span class="riyan" aria-hidden="true">Y</span><span class="riyan" aria-hidden="true">A</span><span class="riyan" aria-hidden="true">N</span>
           </h1>
-          <p class="title notranslate"><span data-typing>Programmer</span></p>
-          <button type="button" class="creator-btn" data-sidebar-btn aria-expanded="false"><span>Tentang Pembuat</span><svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#chevron-down"></use></svg></button>
-        </div>
-
-      </div>
-
-      <div class="sidebar-info_more" data-nosnippet>
-        <div class="info-inner">
-        <div class="separator"></div>
-
-        <div class="creator-links">
+      <p class="title notranslate"><span data-typing>Programmer</span></p>
+    </div>
+    <button type="button" class="email-copy notranslate" data-copy-email="bbgriyanaza@gmail.com"><svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#mail-outline"></use></svg><span>bbgriyanaza@gmail.com</span></button>
+    <div class="creator-links">
           <a class="pill-btn" href="#resume">Profil &amp; Resume</a>
           <a class="pill-btn" href="#journey">Perjalanan</a>
           <a class="pill-btn" href="./assets/CV-Riyan.pdf" download data-event="cv">Unduh CV</a>
         </div>
-
-        <ul class="contacts-list">
-          <li class="contact-item">
-            <div class="icon-box"><svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#mail-outline"></use></svg></div>
-            <div class="contact-info">
-              <p class="contact-title">Email</p>
-              <a href="mailto:bbgriyanaza@gmail.com" class="contact-link notranslate">bbgriyanaza@gmail.com</a>
-              <button type="button" class="copy-email" data-copy-email>Salin Email</button>
-            </div>
-          </li>
-          <li class="contact-item">
-            <div class="icon-box"><svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#location-outline"></use></svg></div>
-            <div class="contact-info">
-              <p class="contact-title">Lokasi</p>
-              <address>Padang Lawas, Sumatera Utara, Indonesia</address>
-            </div>
-          </li>
-        </ul>
-
-        <div class="separator"></div>
-
-        <ul class="social-list">
+    <ul class="social-list">
           <li class="social-item">
             <a href="https://github.com/rynnn10" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#logo-github"></use></svg></a>
           </li>
@@ -149,9 +116,11 @@
             <a href="https://www.facebook.com/riyangmng" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#logo-facebook"></use></svg></a>
           </li>
         </ul>
-        </div>
-      </div>
-    </aside>
+    <button type="button" class="pill-btn creator-close" popovertarget="creator" popovertargetaction="hide">Tutup</button>
+  </div>
+
+  <main>
+
 
     <div class="main-content">
 
@@ -161,6 +130,7 @@
           <li class="navbar-item"><button class="navbar-link active" data-nav-link="about"><svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg?v=2#home-outline"></use></svg><span>Beranda</span></button></li>
           <li class="navbar-item"><button class="navbar-link" data-nav-link="project"><svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#grid-outline"></use></svg><span>Project</span></button></li>
           <li class="navbar-item"><button class="navbar-link" data-nav-link="contact"><svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#chatbubble-outline"></use></svg><span>Kontak</span></button></li>
+          <li class="navbar-item"><button type="button" class="navbar-link" popovertarget="creator"><svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#person-outline"></use></svg><span>Profil</span></button></li>
           <li class="navbar-item"><button type="button" class="navbar-link" data-palette-open aria-keyshortcuts="Control+K Meta+K"><svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#search-outline"></use></svg><span>Cari</span></button></li>
         </ul>
       </nav>
@@ -168,7 +138,8 @@
       <!-- ABOUT -->
       <article class="about active" data-page="about">
         <header>
-          <h2 class="h2 article-title">Beranda</h2>
+          <h2 class="visually-hidden">Beranda</h2>
+          <p class="welcome"><span class="welcome-hand" aria-hidden="true">👋</span><span class="welcome-text">Selamat datang</span></p>
         </header>
 
         <div class="bento">
@@ -578,7 +549,7 @@
       <div class="dialog-body">
       <h3 class="h3 notranslate" id="dialog-title" data-dialog-title></h3>
       <p class="project-dialog-tech notranslate" data-dialog-tech></p>
-      <p class="preview-note" data-dialog-preview hidden><span class="preview-chip">Preview Saja</span> <span data-dialog-preview-note></span></p>
+      <p class="preview-note" data-dialog-preview hidden><span class="preview-chip">Preview</span> <span data-dialog-preview-note></span></p>
       <p class="project-dialog-desc" data-dialog-desc></p>
       <dl class="specs" data-dialog-specs hidden></dl>
       <p class="device-tags" data-dialog-device></p>

@@ -1,6 +1,6 @@
-# Bahan Diskusi: Web Profil & Pusat Project Riyan
+# Bahan Diskusi: Etalase Aplikasi & Game Riyan
 
-Dokumen untuk berdiskusi dengan web developer lain: apa isi web ini, cara kerjanya, cara mengubahnya, keterbatasannya, dan ide lanjutan. Keadaan per 20 Desember 2026.
+Isi web ini, tampilannya, semua fiturnya, cara mengubahnya, dan keterbatasannya. Keadaan per 24 Desember 2026. Dokumen ini diperbarui setiap kali fitur atau tampilan berubah; daftar project di bagian 6 diperbarui otomatis.
 
 > Repo ini publik, jadi dokumen ini juga bisa dibaca siapa saja. Jangan tulis password, API key, atau data pribadi di sini.
 
@@ -12,11 +12,10 @@ Dokumen untuk berdiskusi dengan web developer lain: apa isi web ini, cara kerjan
 |---|---|
 | Alamat | https://rynnn10.github.io/ |
 | Kode | https://github.com/rynnn10/rynnn10.github.io (branch `main`) |
-| Tujuan | Profil pribadi sekaligus pusat penyimpanan project: web, game, aplikasi, dan IoT |
+| Tujuan | Etalase dan tempat penyimpanan aplikasi, game, web, dan IoT buatan sendiri |
 | Teknologi | HTML, CSS, JavaScript biasa. Tanpa framework, tanpa build, tanpa server sendiri |
 | Hosting | GitHub Pages (gratis). Setiap push ke `main` terbit otomatis, biasanya 1–3 menit |
-| Asal tampilan | Template vCard, lalu banyak diubah |
-| Isi | 34 project: 19 game, 6 aplikasi, 2 web, 7 IoT. 10 bisa dicoba di browser, 7 punya APK, 15 punya video |
+| Bahasa | Indonesia, English, العربية, 中文, 日本語 |
 
 ## 2. Struktur folder
 
@@ -27,6 +26,9 @@ sw.js, manifest.webmanifest   PWA: bisa dipasang dan dibuka offline
 assets/css/style.css    semua gaya halaman utama
 assets/css/accent.css   4 palet aksen, dipakai halaman utama dan p/
 assets/js/projects.js   data project (satu array)
+assets/js/status.js     status tiap project (ditulis panel #admin)
+assets/js/versions.js   versi terbaru dari rilis GitHub (ditulis otomatis)
+assets/js/admin.js      panel #admin, dimuat hanya saat dibuka
 assets/js/resume-data.js      data Pengalaman dan Sertifikat
 assets/js/script.js     logika utama: pengaturan, project, navigasi
 assets/js/contact.js    halaman Kontak (WhatsApp, peta)
@@ -66,81 +68,55 @@ Batas penggunaan: GitHub API tanpa login 60 permintaan per jam per pengunjung. N
 
 ## 4. Halaman dan alamat
 
-Lima bagian dalam satu `index.html`, hanya satu yang tampil. Menu hanya memuat Beranda, Project, dan Kontak; Resume dan Perjalanan dibuka lewat "Tentang Pembuat", Command Palette, atau alamatnya. Alamat memakai hash:
+Satu `index.html` dengan lima bagian, hanya satu yang tampil. Menu memuat **Beranda, Project, Kontak, Profil, Cari**. Resume dan Perjalanan dibuka dari kartu Profil, Command Palette, atau alamatnya (keduanya punya tombol **Kembali**).
 
 | Alamat | Tampil |
 |---|---|
 | `#about` | Beranda |
-| `#resume` | Resume |
 | `#project` | Project |
-| `#journey` | Perjalanan |
 | `#contact` | Kontak |
-| `#project/<id>` | Project dengan detail satu project terbuka (bisa dibagikan) |
+| `#resume` | Profil & Resume |
+| `#journey` | Perjalanan |
+| `#project/<id>` | detail satu project (bisa dibagikan) |
+| `#project?cat=iot&q=…&view=featured&fav=1&chip=apk,video` | daftar yang sudah tersaring |
+| `#admin` | panel status project (perlu token GitHub) |
 
-Tambahan: `?lang=id|en|ar|zh|ja` memilih bahasa untuk kunjungan itu saja (tidak disimpan). `p/` adalah katalog statis semua project per kategori. `en/p/<id>/` adalah versi Inggris, dibuat hanya bila semua teks project sudah diterjemahkan di `i18n.js`, dan berpasangan dengan `p/<id>/` lewat `hreflang`. `p/<id>/` adalah halaman detail statis berbahasa Indonesia tanpa redirect: media, galeri, teknologi, story, tombol aksi, Bagikan, project terkait, tautan bahasa ke portofolio, JSON-LD. Tema mengikuti pengaturan pengunjung.
+`?lang=id|en|ar|zh|ja` memilih bahasa untuk kunjungan itu saja. `p/` adalah katalog statis, `p/<id>/` halaman detail statis (Indonesia), `en/p/<id>/` versi Inggris bila semua teksnya sudah diterjemahkan.
 
-`route()` di `script.js` membaca hash saat muat dan saat berubah, jadi refresh dan tombol Back berfungsi.
+## 5. Tampilan dan fitur
 
-## 5. Fitur
+### 5.1 Tampilan umum
+- Satu kolom di tengah, lebar maksimal 960 px. Tema gelap dan terang, empat warna aksen (Emas, Zamrud, Biru, Koral; kontrasnya diperiksa otomatis), sudut membulat, permukaan kaca.
+- **Desktop:** menu pil mengambang di atas, tombol ⚙ di pojok bawah.
+- **HP (≤ 768 px):** bar atas tipis (avatar dan nama membuka Profil, Cari, Pengaturan) yang menyingkir saat gulir turun, dan dock bawah Beranda, Project, Kontak, Profil.
+- Latar partikel, garis progres gulir, tombol kembali ke atas, notifikasi bertumpuk, perpindahan halaman halus (View Transitions). Semua gerak mati bila Animasi dimatikan.
 
-### Desain dan navigasi
-- **Token desain** di `:root` `style.css` (aksen, tipografi `clamp()`, radius, garis kaca). Empat palet aksen (Emas, Zamrud, Biru, Koral) di `accent.css`; `check-site.mjs` memeriksa kontrasnya (WCAG AA) untuk tema gelap dan terang.
-- **Navigasi:** pil mengambang dengan penanda bergeser di layar lebar; dock bawah berikon di HP (≤ 768px, memakai `safe-area-inset-bottom`). Tombol kaca pembesar membuka Command Palette.
-- **View Transitions** saat pindah tab, menyaring, membuka/menutup dialog, dan ganti tema (`runViewTransition`); mati bila animasi dimatikan atau browser tidak mendukung.
-- Garis progres gulir, tombol kembali ke atas, dan notifikasi bertumpuk.
+### 5.2 Kartu Profil (tombol Profil)
+Jendela di tengah layar, tidak pernah tampil sendiri di halaman. Isi: foto, nama, teks mengetik, **email (ditekan langsung tersalin)**, Profil & Resume, Perjalanan, Unduh CV, ikon sosmed, Tutup. Tidak ada informasi lokasi. Ditutup dengan tombol Tutup, Esc, atau tekan di luar kartu.
 
-### Mode HP
-- **Top bar** tipis (avatar, Cari, Pengaturan) yang menyingkir saat gulir turun; dock bawah lima tab.
-- **Pengaturan** menjadi lembar bawah, dengan tombol **Pasang Aplikasi** (bila browser mendukung) atau petunjuk untuk iPhone.
-- **Filter project** dalam lembar (tombol Filter (N)), saringan aktif berupa pil yang bisa dihapus.
-- **Dialog project** bisa ditarik ke bawah lewat garis di atasnya untuk ditutup.
-- Kartu menyesuaikan lebar kolomnya (`@container`); dialog dan lembar memakai `@starting-style`.
-- Peta di Kontak terkunci dulu supaya halaman bisa digulir; halaman `p/<id>/` punya bar aksi menempel di bawah.
-- Project berlabel `device` desktop/keyboard tanpa mobile menampilkan peringatan sebelum dibuka di HP (saat ini belum ada project berlabel begitu).
+### 5.3 Beranda
+Dari atas: sambutan beranimasi **"Selamat datang"** (tangan melambai, teks muncul lalu bergradasi); hero dengan tombol **Main Sekarang** dan **Unduh Aplikasi**; angka (project, bisa dicoba, APK); rak Karya Pilihan, Siap diunduh (APK), Main di browser, Sedang Dikembangkan; **Yang Saya Kerjakan** (empat kartu seragam: ikon, judul, teks, "Lihat project" di bawah; 2 kolom di HP, 4 di layar lebar); Cara pasang APK. Rak, angka, dan tombol yang kosong disembunyikan.
 
-### Berbagi dan riwayat
-- `#project?cat=iot&q=…&view=featured&fav=1&chip=apk,video` membuka daftar yang sudah tersaring; tombol **Salin link filter** membuatnya.
-- **Salin daftar favorit** (dan Bagikan bila didukung) saat saringan Favorit aktif.
-- Lima project terakhir (`localStorage['recent-projects']`) muncul di atas Command Palette.
+Karya Pilihan saat ini: Nusapoli, UCard, Rimba Tycoon, Momo Games (`featured: 1–4`).
 
-### Command Palette, pintasan, dan favorit
-- `Ctrl+K` / `⌘K`: pindah tab, katalog `p/`, cari 34 project, tema, palet, animasi, bahasa, Unduh CV, Salin Email, daftar favorit. Panah, Enter, Escape.
-- `?` menampilkan daftar pintasan.
-- **Favorit:** tombol bookmark di kartu dan dialog, chip "Favorit (N)", disimpan di `localStorage['favorites']`. Di Kontak, daftar favorit bisa disisipkan ke draf pesan.
-
-### 5.1 Sidebar
-Yang selalu tampil: foto (bisa diperbesar), nama, dan teks mengetik. Info identitas (email dengan Salin Email, lokasi, sosmed, Profil & Resume, Perjalanan, Unduh CV) tertutup di semua ukuran layar sampai tombol **Tentang Pembuat** diklik. Judul, deskripsi, gambar pratinjau, dan JSON-LD tidak menyebut kampus atau lokasi; panel serta Resume dan Perjalanan diberi `data-nosnippet`. Ini menyamarkan, bukan merahasiakan: teksnya tetap ada di HTML dan repo publik.
-
-### 5.2 Beranda (etalase)
-Hero dengan tombol **Main Sekarang** (`#project?chip=play`) dan **Unduh Aplikasi** (`#project?chip=apk`); tiga angka (project, bisa dicoba, APK); tiga rak yang diisi otomatis dari `projects.js` (Karya Pilihan = `featured` atau `story`; Siap diunduh = punya `apk`; Main di browser = punya `play` dan bukan preview); empat kartu bidang; cara pasang APK. Dua paragraf perkenalan ada di atas halaman Resume.
-
-### 5.3 Resume
-Pendidikan, prestasi, Unduh CV, keahlian, Pengalaman, dan Sertifikat (dari `resume-data.js`; bagian Sertifikat tersembunyi selama kosong). Klik nama project untuk membuka detailnya, klik nama keahlian untuk menyaring daftar project. Angka keahlian **tidak diketik manual**: `renderNumbers()` mencocokkan teks `tech` tiap project dengan pola (misalnya `/ESP|WeMos/`), lalu menampilkan jumlah dan nama project sebagai bukti.
-
-### 5.4 Project (pusat penyimpanan)
-- **Project Unggulan:** project yang punya `story` (masalah, solusi, hasil). Tersembunyi saat menyaring atau mencari.
-- **Tampilan:** Semua atau Pilihan (`featured` atau punya `story`). **Urutan:** Unggulan, Terbaru, A–Z. Pilihan ini bertahan selama tab terbuka (`sessionStorage`).
-- **Cari:** nama, teknologi, dan deskripsi (termasuk terjemahannya). Tombol `/` langsung ke kotak cari. Ada jumlah hasil dan tombol Reset Filter.
-- **Kategori:** Semua, Game, Aplikasi, Web, IoT. Berlaku bersama kotak cari.
-- **Tombol langsung di bawah kartu:** Coba (main di browser), Buka (web live), Unduh APK.
-- **Bentuk daftar:** Kisi atau Ringkas. **Chip cepat:** Bisa dicoba, Ada APK, Ada Video, Preview IoT, Favorit, dan 6 teknologi terbanyak (dihitung dari `tech`); bisa digabung dengan kategori dan pencarian.
-- **Dialog:** dua kolom di desktop, lembar bawah di HP; tombol ‹ Project › mengikuti daftar yang tampil; panah kiri/kanan mengganti gambar (Shift untuk project); tombol zoom.
-- **Detail (dialog):** media (galeri bila ada `gallery`), teknologi, deskripsi, badge perangkat, blok `specs`, Project terkait (maksimal 3, kategori sama), tanggal diperbarui, tombol aksi, Bagikan (bila browser mendukung Web Share), Salin link.
-- **Video:** hanya diputar saat terlihat di layar. Kalau animasi dimatikan atau browser dalam mode hemat data (`saveData`), tidak diputar sendiri.
-- **Tanpa gambar:** project baru tanpa `img` mendapat ilustrasi sesuai kategori.
-
-- **Arsip:** project `archived` diberi label Arsip, sedikit redup, dan ditaruh paling belakang.
+### 5.4 Project
+- Kartu berisi video pratinjau, judul, kategori, versi, tombol Coba / Unduh APK, dan favorit. Bentuk **Kisi** atau **Ringkas**.
+- **Cari** (nama, teknologi, deskripsi; tombol `/`), kategori, tampilan Semua/Pilihan, urutan Unggulan/Terbaru/A–Z, chip cepat. Di HP saringan ada di lembar **Filter**.
+- **Project Unggulan** (yang punya `story`) di atas daftar.
+- **Detail:** video/galeri, teknologi, deskripsi, perangkat, spesifikasi, project terkait, tanggal, tombol aksi, Bagikan, Favorit, Salin link; tombol project sebelumnya/berikutnya; di HP bisa ditarik ke bawah untuk ditutup.
+- **Video pratinjau** 1200×800 tanpa suara, diputar hanya saat terlihat (tidak diputar sendiri bila animasi mati atau mode hemat data).
+- Peringatan sebelum membuka project khusus komputer di HP (berdasarkan `device`).
 
 ### Project IoT hanya pratinjau
-Semua project IoT ditandai `previewOnly: true`: ada badge **Preview Saja** dan catatan bahwa halaman ini tidak terhubung ke perangkat asli. Tidak ada tombol ke dashboard kontrol. Aturannya:
+Semua project IoT ditandai `previewOnly: true`: ada badge **Preview** dan catatan bahwa halaman ini tidak terhubung ke perangkat asli. Tidak ada tombol ke dashboard kontrol. Aturannya:
 
 - Jangan menaruh `link` ke dashboard yang bisa mengendalikan alat, alamat broker, `ws://`, `wss://`, `mqtt://`, endpoint Apps Script atau Firebase di `projects.js`, halaman `p/`, atau `projects/`. `check-site.mjs` menolak pola ini.
 - Repo GitHub baru bertopik `iot` otomatis mengikuti aturan yang sama.
 - Demo IoT yang boleh: gambar, video, atau halaman statis dengan data simulasi.
 - `previewNote` mengganti teks catatan bawaan (tambahkan terjemahannya di `i18n.js`).
 
-### 5.5 Perjalanan
-Lini masa (teks tetap di `index.html`, disusun dari riwayat upload GitHub), **Aktivitas GitHub Terbaru** (maksimal 6 repo milik project di situs ini, dari cache `gh-repos`; tersembunyi bila kosong; project pratinjau tanpa tautan Kode), dan galeri foto dengan lightbox: panah, geser, Escape.
+### 5.5 Resume dan Perjalanan
+**Resume:** perkenalan, pendidikan, prestasi, Unduh CV, keahlian (jumlah dihitung otomatis dari teknologi project), Pengalaman, Sertifikat (`resume-data.js`; tersembunyi selama kosong). **Perjalanan:** lini masa, Aktivitas GitHub Terbaru, galeri foto dengan lightbox.
 
 ### 5.6 Kontak
 Dua kolom di desktop. Form: nama, topik, lokasi (opsional), templat pesan cepat, pesan, pratinjau, indikator kesiapan, dan tombol **Salin Pesan**. Templat tidak menimpa ketikan tanpa konfirmasi. Tombol **Kirim** membuka WhatsApp dengan teks siap kirim; pengunjung yang menekan kirim. Tidak ada data yang disimpan di web ini.
@@ -176,13 +152,66 @@ Indonesia (teks asli), English, العربية (kanan ke kiri), 中文, 日本�
 `translate()` menelusuri teks di halaman dan menukar yang cocok persis. Teks baru tanpa baris di sini tampil dalam bahasa Indonesia. Terjemahan belum diperiksa penutur asli.
 
 ### 5.9 Animasi
-Partikel di latar (canvas), elemen muncul saat digulir (IntersectionObserver), kartu miring 3D dengan cahaya mengikuti kursor, teks mengetik, gradien tipis pada nama. Semua gerak mati kalau animasi dimatikan.
+Partikel latar, sambutan di Beranda, elemen muncul saat digulir, kartu miring 3D mengikuti kursor, teks mengetik. Mati bila Animasi dimatikan.
 
-### 5.10 Cetak dan pintasan aplikasi
-Mencetak halaman (misalnya Resume) menyembunyikan partikel, navigasi, tombol, video, dan peta, dengan teks hitam di kertas putih. Kalau dipasang sebagai aplikasi, ikonnya punya pintasan Project, APK, dan Kontak.
+### 5.10 Command Palette, favorit, riwayat
+- `Ctrl+K` / `⌘K` atau tombol Cari: pindah halaman, cari project, tema, warna, bahasa, Unduh CV, Salin Email, favorit, dan 5 project terakhir dibuka. `?` menampilkan daftar pintasan.
+- **Favorit** disimpan di perangkat; bisa disalin/dibagikan sebagai daftar atau disisipkan ke pesan Kontak. **Salin link filter** membagikan saringan.
 
-### 5.11 Statistik
-GoatCounter menghitung kunjungan dan tiap halaman atau project yang dibuka (`/#resume`, `/#project/monit-gulma`), serta klik `/event/{play,open,apk,copy,share}/<id>`, `/event/cv`, dan `/event/whatsapp`. Halaman `p/<id>/` dihitung sebagai kunjungan halaman biasa. Buka `/#toggle-goatcounter` sekali untuk tidak menghitung perangkat sendiri.
+### 5.11 Aplikasi, offline, cetak
+Bisa dipasang sebagai aplikasi (tombol **Pasang Aplikasi** di Pengaturan, petunjuk khusus iPhone), tetap terbuka offline (video tidak disimpan), dan rapi saat dicetak.
+
+### 5.12 Pencegahan salin dan unduh
+Teks tidak bisa diseleksi, klik kanan / tekan lama, salin, potong, dan seret gambar dicegah, video tanpa menu unduh. Kotak isian tetap normal. Yang sengaja tetap bisa: Unduh APK, Unduh CV, dan tombol salin (email, link, pesan). **Ini hanya menghalangi pengunjung biasa**: tangkapan layar, alat developer, dan repo publik tetap bisa mengambil isinya.
+
+### 5.13 Statistik
+GoatCounter (tanpa cookie) menghitung kunjungan, halaman, project yang dibuka, serta klik coba, unduh, salin, bagikan, CV, dan WhatsApp. Buka `/#toggle-goatcounter` sekali untuk tidak menghitung perangkat sendiri.
+
+## 6. Data project
+
+### Daftar project
+<!-- daftar:mulai -->
+_Blok ini dibuat otomatis oleh `scripts/generate-seo.mjs`, jangan diedit._
+
+34 project: 7 tampil, 12 dalam pengembangan, 15 disembunyikan.
+
+| Project | Kategori | Status | Versi | Video | APK |
+|---|---|---|---|---|---|
+| Catur Master | Game | Tampil | v2.2.27 | ya | ya |
+| UCard | Game | Tampil | v1.24.0 | ya | ya |
+| Math Matrix | Game | Pengembangan | - | ya | - |
+| Tile Explorer | Game | Disembunyikan | - | ya | - |
+| Space Adventure | Game | Disembunyikan | - | ya | - |
+| Pemanen Sawit | Game | Disembunyikan | - | ya | - |
+| Kuis Sawit & Energi | Game | Disembunyikan | - | ya | - |
+| Pair Cute Animal | Game | Pengembangan | - | ya | - |
+| Bio-Quiz | Game | Disembunyikan | - | ya | - |
+| Gunting Batu Kertas | Game | Disembunyikan | - | - | - |
+| Sky Stacker | Game | Tampil | v2.4.1 | ya | ya |
+| Momo Games | Game | Tampil | v3.8.0 | ya | ya |
+| Rimba Tycoon | Game | Tampil | v5.27.0 | ya | ya |
+| Billiard Mabar | Game | Pengembangan | v1.3.0 | ya | ya |
+| Nusapoli | Game | Tampil | v1.15.2 | ya | ya |
+| Kuis Konservasi Alam | Game | Disembunyikan | - | - | - |
+| Kuis Lingkungan & Sosial | Game | Disembunyikan | - | - | - |
+| Kuis Usahatani | Game | Disembunyikan | - | - | - |
+| Kuis MSDM | Game | Disembunyikan | - | - | - |
+| Manajemen Panen Sawit | Aplikasi | Pengembangan | - | ya | - |
+| SMART Sensus | Aplikasi | Pengembangan | v1.16.0 | ya | ya |
+| Roda Siklus Kebun | Aplikasi | Pengembangan | - | ya | - |
+| Deteksi Kematangan TBS | Aplikasi | Pengembangan | - | ya | - |
+| SafeRoute Jogja | Aplikasi | Disembunyikan | - | - | - |
+| Rekap Foto | Aplikasi | Pengembangan | - | - | - |
+| Magic Converter | Web | Pengembangan | - | ya | - |
+| AI Hand Tracker | Web | Pengembangan | - | ya | - |
+| Dashboard Tangkapan Ngengat | IoT | Pengembangan | - | ya | - |
+| Smart Sanyo Control | IoT | Pengembangan | - | ya | - |
+| Keamanan Laser & Kontrol Kipas | IoT | Disembunyikan | - | - | - |
+| IoT Dashboard | IoT | Tampil | - | ya | - |
+| Wemos IoT Logger | IoT | Disembunyikan | - | - | - |
+| Suhu Kulkas Mini | IoT | Disembunyikan | - | - | - |
+| Car Wi-Fi | IoT | Disembunyikan | - | - | - |
+<!-- daftar:selesai -->
 
 ## 6. Data project
 
@@ -270,12 +299,12 @@ Menambah ikon: salin isi SVG dari [Ionicons](https://ionic.io/ionicons) sebagai 
 ## 8. Keterbatasan
 
 - Tidak ada server: tidak bisa login, unggah file dari web, komentar, atau menyimpan pesan.
-- Konten diubah lewat kode atau GitHub, belum ada halaman admin.
+- Panel `#admin` hanya mengatur status project; menambah atau mengubah isi project tetap lewat kode atau GitHub.
 - Halaman statis hanya Indonesia dan Inggris; Arab, Mandarin, Jepang tidak terindeks terpisah. Katalog `p/` hanya Indonesia.
 - Judul project tidak diterjemahkan, termasuk yang berbahasa Indonesia.
 - Gambar pratinjau sosial berteks Indonesia, juga untuk halaman Inggris.
 - Semua gambar dan video ada di repo, jadi ukuran repo terus bertambah (`projects/` paling besar).
-- Tujuh project belum punya screenshot asli; sebagian besar belum punya `story`, `gallery`, `year`, atau `device` (daftarnya dicetak `check-site.mjs`).
+- Rekap Foto belum punya video; beberapa project tersembunyi belum punya screenshot asli; sebagian besar belum punya `story`, `gallery`, `year`, atau `device` (daftarnya dicetak `check-site.mjs`).
 - Project di `projects/` adalah salinan; perubahan di folder asli tidak ikut sendiri.
 - Terjemahan belum diperiksa penutur asli.
 - Kamera (Hand Tracker) dan sebagian game belum diuji di banyak HP.
@@ -285,14 +314,14 @@ Menambah ikon: salin isi SVG dari [Ionicons](https://ionic.io/ionicons) sebagai 
 | Ide | Kesulitan | Catatan |
 |---|---|---|
 | Screenshot asli dan `gallery` per project | mudah | butuh gambar |
-| Halaman admin untuk menambah project | sulit | butuh backend (misalnya Supabase) |
+| Menambah/mengubah project dari panel admin | sedang | bisa lewat GitHub API seperti panel status |
 | Domain sendiri | mudah, berbayar | diarahkan ke GitHub Pages; ganti `SITE` di `generate-seo.mjs` |
 
 ## 10. Pertanyaan untuk didiskusikan
 
 1. Tetap tanpa build (halaman `p/<id>/` dibuat skrip sendiri), atau pindah ke generator statis (Astro, Eleventy)?
 2. Data project tetap di file JS, dipindah ke JSON, atau dibaca seluruhnya dari GitHub?
-3. Apakah 34 project terlalu banyak untuk perekrut? Apa yang sebaiknya disembunyikan atau diarsipkan?
+3. Project mana lagi yang layak tampil, dan mana yang sebaiknya tetap disembunyikan?
 4. Salinan game di `projects/` tetap di repo ini, atau tiap game di repo sendiri dan cukup ditautkan?
 5. Perlukah backend untuk pesan masuk, atau WhatsApp sudah cukup?
 

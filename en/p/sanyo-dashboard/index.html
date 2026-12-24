@@ -29,7 +29,7 @@ if (['emerald', 'blue', 'coral'].indexOf(s.accent) > -1) document.documentElemen
 <body>
 <main>
 <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/?lang=en">Home</a></li><li><a href="/p/">Project</a></li><li aria-current="page">Smart Sanyo Control</li></ol></nav>
-<video class="media" src="/assets/videos/sanyo-dashboard.mp4" poster="/assets/images/projects/sanyo-dashboard.webp" controls muted playsinline preload="none"></video>
+<video class="media" src="/assets/videos/sanyo-dashboard.mp4" poster="/assets/images/projects/sanyo-dashboard.webp" controls muted playsinline preload="none" controlsList="nodownload noremoteplayback" disablepictureinpicture></video>
 
 <h1>Smart Sanyo Control</h1>
 <p class="meta">IoT · 2026</p>
@@ -37,7 +37,7 @@ if (['emerald', 'blue', 'coral'].indexOf(s.accent) > -1) document.documentElemen
 
 <p class="preview-note"><strong>In development</strong></p>
 <p>Tank level monitoring and automatic water pump control from the web or an Android app.</p>
-<p class="preview-note"><strong>Preview only</strong> Interface preview only — not connected to real IoT hardware and runs no live control.</p>
+<p class="preview-note"><strong>Preview</strong> Interface preview only — not connected to real IoT hardware and runs no live control.</p>
 
 <dl>
 <dt>Flow</dt><dd>Ultrasonic sensor → WeMos D1 Mini → MQTT → Android app or web</dd>

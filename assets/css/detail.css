@@ -56,3 +56,7 @@ body { min-height: 100vh; min-height: 100dvh; }
   h1, h2, h3, dt, a { color: #000; }
   .actions, .langs, .related, .related-title, video { display: none; }
 }
+
+/* no copying or saving: a deterrent only */
+body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+img, video, a { -webkit-user-drag: none; }

@@ -158,7 +158,9 @@ const I18N = [
   ['Kode', 'Code', 'الشيفرة', '代码', 'コード'],
 
   // preview saja (ar/zh/ja belum dicek penutur asli)
-  ['Preview Saja', 'Preview only', 'للمعاينة فقط', '仅供预览', 'プレビューのみ'],
+  ['Preview', 'Preview', 'معاينة', '预览', 'プレビュー'],
+  ['Profil', 'Profile', 'الملف', '简介', 'プロフィール'],
+  ['Selamat datang', 'Welcome', 'أهلاً وسهلاً', '欢迎光临', 'ようこそ'],
   ['Lihat Preview', 'View preview', 'عرض المعاينة', '查看预览', 'プレビューを見る'],
   ['Hanya preview tampilan — tidak terhubung ke perangkat IoT asli dan tidak menjalankan kontrol live.', 'Interface preview only — not connected to real IoT hardware and runs no live control.', 'معاينة للواجهة فقط — غير متصلة بأجهزة إنترنت الأشياء الحقيقية ولا تنفّذ أي تحكم مباشر.', '仅为界面预览——未连接真实的物联网设备，也不执行任何实时控制。', '画面のプレビューのみです。実際のIoT機器には接続されておらず、ライブ操作も行いません。'],
 
