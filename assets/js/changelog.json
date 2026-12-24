@@ -179,6 +179,14 @@
  ],
  "momo-games-rilis": [
   {
+   "tag": "v4.3.0",
+   "date": "2026-12-24T12:32:57Z",
+   "notes": "29 pencapaian = 40, bingkai Komet, Nebula, Abadi dan hiasan Boss sampai L100; Tantangan Mingguan tanpa papan = Peringkat Mingguan, bonus beruntun, Lantai Licin dan Cahaya Terbatas; Boss Rush hanya sendiri = Boss Rush tim di Mabar; Gabung lewat IP = Pindai QR Host; Tak ada umpan balik level = penilaian Mudah, Pas, Sulit (semua HP wajib 4.3.0 untuk mabar)",
+   "apkSize": 57019886,
+   "downloads": 1,
+   "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.3.0"
+  },
+  {
    "tag": "v4.2.0",
    "date": "2026-12-24T11:03:12Z",
    "notes": "Ketuk angka level langsung tur peta = kartu level berisi cuplikan, bintang, rekor, Lanjutkan atau Mulai Ulang; Koleksi tersebar = Museum Koleksi dengan persentase dan kartu bagikan; Boss tumbang biasa = gerak lambat dan zoom; Peti langsung terbuka = animasi bergetar dan sinar emas; Buah Emas mudah terlewat = kilau di tepi layar; Bar progres polos = titik checkpoint dan kepala Boss; Proyektil datang tiba-tiba = panah peringatan merah; Zona 66-95 seragam = bara, uap, kabut ungu, 3 lagu baru; Menu tanpa penanda = titik emas dan rival terdekat; Teks Profil…",
@@ -209,14 +217,6 @@
    "apkSize": 56020256,
    "downloads": 1,
    "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.0.0"
-  },
-  {
-   "tag": "v3.8.0",
-   "date": "2026-12-23T19:24:40Z",
-   "notes": "Boss hanya di level = Boss Rush dan Latihan Boss; Tanpa pembanding waktu = split di tiap checkpoint dan titik tersulit; Ghost hanya rekor sendiri = balapan ghost teman (kode atau server); 23 pencapaian = 29 dan 8 hiasan kepala Boss; Mabar satu aturan = host memilih Kooperatif atau Balapan Skor dan Jurus (semua HP wajib 3.8.0); Musik zona 26-50 sama = 4 lagu baru; Latar level 1-25 polos = siluet, cuaca, bayangan, efek 1 hati; Tema tanpa contoh = panggung pratinjau; Profil teman angka = grafik; Level Selesai = bar buah dan koin mengalir",
-   "apkSize": 55904827,
-   "downloads": 1,
-   "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v3.8.0"
   }
  ],
  "rimba-tycoon-rilis": [
