@@ -423,4 +423,8 @@ const I18N = [
   // spotlight
   ['Sorotan', 'Spotlight', 'أبرز الأعمال', '聚焦', '注目'],
   ['Main', 'Play', 'العب', '开玩', 'プレイ'],
+
+  // updates
+  ['2 Kolom', '2 columns', 'عمودان', '两列', '2列'],
+  ['Update!', 'Updated!', 'تحديث!', '有更新!', '更新!'],
 ];

@@ -2157,3 +2157,30 @@ img, video, a { -webkit-user-drag: none; }
   .templates { margin-block: 6px 4px; }
 }
 
+/*-----------------------------------*\
+  #UPDATES: two-column phone grid, playing card, "Update!" badge
+\*-----------------------------------*/
+
+[data-layout="duo"] { display: none; }
+.update-badge { flex: none; min-height: 34px; padding: 5px 12px; border-radius: 30px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: var(--on-accent); font-size: 12px; font-weight: var(--fw-600); }
+[data-motion="on"] .update-badge { animation: update-pulse 1.8s ease-in-out infinite; }
+@keyframes update-pulse { 50% { box-shadow: 0 0 0 5px var(--accent-soft); } }
+.project-list .project-item.playing { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+
+@media (max-width: 768px) {
+  [data-layout="duo"] { display: block; }
+  .project-list.duo { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .project-list.duo .project-item.active { border-radius: 12px; }
+  .project-list.duo .project-card { padding: 5px 5px 0; }
+  .project-list.duo .project-img { margin-bottom: 6px; border-radius: 8px; }
+  .project-list.duo .project-card > * { margin-inline: 2px; }
+  .project-list.duo .project-title { font-size: 13px; overflow-wrap: anywhere; }
+  .project-list.duo .project-category { flex-wrap: wrap; font-size: 11px; }
+  .project-list.duo :is(.project-tech, .card-status, .device-tags, .video-badge) { display: none; }
+  .project-list.duo .project-badge { top: 4px; right: 4px; padding: 1px 5px; font-size: 8px; white-space: nowrap; }
+  .project-list.duo .card-actions { flex-wrap: wrap; justify-content: center; gap: 5px; padding: 8px 6px 8px; }
+  .project-list.duo .card-actions a { flex: 1 1 100%; min-height: 34px; padding: 5px 4px; font-size: 11px; white-space: nowrap; }
+  .project-list.duo .card-actions a .ion { display: none; }
+  .project-list.duo .update-badge { order: 1; padding: 4px 9px; font-size: 11px; }
+  .project-list.duo .fav-btn { order: 2; margin: 0; }
+}

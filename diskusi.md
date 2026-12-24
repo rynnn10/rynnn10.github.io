@@ -96,7 +96,7 @@ Satu `index.html` dengan lima bagian, hanya satu yang tampil. Menu memuat **Bera
 Jendela di tengah layar, tidak pernah tampil sendiri di halaman. Isi: foto, nama, teks mengetik, **email (ditekan langsung tersalin)**, Profil & Resume, Perjalanan, Unduh CV, ikon sosmed, Tutup. Tidak ada informasi lokasi. Ditutup dengan tombol Tutup, Esc, atau tekan di luar kartu.
 
 ### 5.3 Beranda
-Dari atas: sambutan beranimasi **"Selamat datang"** (ikon bintang berkelip, teks muncul lalu bergradasi); hero dengan tombol **Main Sekarang** dan **Unduh Aplikasi**; angka (project, bisa dicoba, APK); **Sorotan** bergantian (project `featured` yang Tampil: video 3:2, versi, ukuran dan unduhan APK, tombol Main/Unduh APK, titik navigasi, geser sentuh, otomatis tiap 6 detik kecuali saat disorot, difokus, baru disentuh, hemat data, atau animasi mati); rak Karya Pilihan, **Baru Diperbarui** (4 rilis terbaru), Siap diunduh (APK), Main di browser, Sedang Dikembangkan; **Yang Saya Kerjakan** (empat kartu dengan ikon, judul, teks, dan "Lihat project" sejajar: satu kartu per baris dengan ikon di samping pada HP, 2 kolom di tablet, 4 di layar lebar); Cara pasang APK dalam 3 langkah bergambar (Unduh, Izinkan sumber tak dikenal, Pasang; berjajar di layar lebar, bersusun di HP). Semua media project memakai bingkai 3:2 dengan kerangka memuat (shimmer) sampai gambar muncul. Rak, angka, dan tombol yang kosong disembunyikan.
+Dari atas: sambutan beranimasi **"Selamat datang"** (ikon bintang berkelip, teks muncul lalu bergradasi); hero dengan tombol **Main Sekarang** dan **Unduh Aplikasi**; angka (project, bisa dicoba, APK); **Sorotan** bergantian (project `featured` yang Tampil: video 3:2, versi, ukuran dan unduhan APK, tombol Main/Unduh APK, titik navigasi, geser sentuh, otomatis tiap 6 detik kecuali saat disorot, difokus, baru disentuh, hemat data, atau animasi mati); rak Karya Pilihan (kartu yang dapat versi baru sejak kunjungan terakhir diberi tombol **Update!** yang membuka tab Changelog; kunjungan pertama tidak memunculkannya), **Baru Diperbarui** (4 rilis terbaru), Siap diunduh (APK), Main di browser, Sedang Dikembangkan; **Yang Saya Kerjakan** (empat kartu dengan ikon, judul, teks, dan "Lihat project" sejajar: satu kartu per baris dengan ikon di samping pada HP, 2 kolom di tablet, 4 di layar lebar); Cara pasang APK dalam 3 langkah bergambar (Unduh, Izinkan sumber tak dikenal, Pasang; berjajar di layar lebar, bersusun di HP). Semua media project memakai bingkai 3:2 dengan kerangka memuat (shimmer) sampai gambar muncul. Rak, angka, dan tombol yang kosong disembunyikan.
 
 Karya Pilihan saat ini: Nusapoli, UCard, Rimba Tycoon, Momo Games (`featured: 1–4`).
 
@@ -322,6 +322,9 @@ Menambah ikon: salin isi SVG dari [Ionicons](https://ionic.io/ionicons) sebagai 
 | Screenshot asli dan `gallery` per project | mudah | butuh gambar |
 | Menambah/mengubah project dari panel admin | sedang | bisa lewat GitHub API seperti panel status |
 | Domain sendiri | mudah, berbayar | diarahkan ke GitHub Pages; ganti `SITE` di `generate-seo.mjs` |
+
+### Tampilan daftar Project
+Kisi, **2 Kolom** (hanya HP, diingat selama tab terbuka), dan Ringkas. Kartu yang video pratinjaunya sedang diputar diberi garis aksen.
 
 ## 10. Pertanyaan untuk didiskusikan
 

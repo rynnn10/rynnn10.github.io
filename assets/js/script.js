@@ -161,6 +161,20 @@ const apkMeta = p => {
 };
 const releaseTime = p => Date.parse(p.release?.date) || 0;
 const versionTag = p => p.version ? `<span class="version notranslate">${escapeHtml(p.version)}</span>` : '';
+// "Update!" marks what got a newer version since the last visit. The first visit only takes note.
+let seen = {};
+try { seen = JSON.parse(localStorage.getItem('seen-versions')) || {}; } catch { /* storage blocked or damaged */ }
+const saveSeen = () => { try { localStorage.setItem('seen-versions', JSON.stringify(seen)); } catch { /* not remembered */ } };
+PROJECTS.forEach(p => { if (p.release?.tag) seen[p.id] ??= p.release.tag; });
+saveSeen();
+const isUpdated = p => !!p.release?.tag && p.release.tag.localeCompare(seen[p.id], undefined, { numeric: true }) > 0;
+const markSeen = p => {
+  if (!p || !isUpdated(p)) return;
+  seen[p.id] = p.release.tag;
+  saveSeen();
+  $$(`[data-update="${p.id}"]`).forEach(badge => badge.remove());
+};
+const updateBadge = p => isUpdated(p) ? `<button type="button" class="update-badge" data-update="${p.id}">Update!</button>` : '';
 const card = (p, i) => `
   <li class="project-item active${p.archived ? ' archived' : ''}" data-filter-item data-category="${p.cat}">
     <button class="project-card" data-project="${i}">
@@ -180,7 +194,7 @@ const card = (p, i) => `
       ${p.archived ? '<p class="device-tags"><span>Arsip</span></p>' : ''}
       ${p.device ? `<p class="device-tags">${devices(p)}</p>` : ''}
     </button>
-    <div class="card-actions">${actions(p)}<button type="button" class="fav-btn" data-fav="${p.id}" aria-pressed="false" aria-label="Favorit" title="Favorit"><svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#bookmark-outline"></use></svg></button></div>
+    <div class="card-actions">${updateBadge(p)}${actions(p)}<button type="button" class="fav-btn" data-fav="${p.id}" aria-pressed="false" aria-label="Favorit" title="Favorit"><svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#bookmark-outline"></use></svg></button></div>
   </li>`;
 projectList.innerHTML = projects.map(card).join('');
 
@@ -221,7 +235,7 @@ $$('[data-shelf]').forEach(list => {
       <span class="pick-title notranslate">${p.title}</span>
       <span class="pick-meta"><span>${catLabel[p.cat]}</span>${versionTag(p)}${list.dataset.shelf === 'new' ? `<span class="notranslate">${new Date(p.release.date).toLocaleDateString(lang, { day: 'numeric', month: 'short' })}</span>` : ''}${p.previewOnly ? '<span class="preview-chip">Preview</span>' : ''}${list.dataset.shelf === 'new' && p.dev ? '<span class="preview-chip">Dalam Pengembangan</span>' : ''}</span>
     </button>
-    <div class="card-actions">${actions(p)}</div>
+    <div class="card-actions">${updateBadge(p)}${actions(p)}</div>
   </li>`).join('');
 });
 
@@ -340,12 +354,15 @@ thumbs.addEventListener('click', e => {
 });
 // Ringkasan | Changelog, offered only when the newest release has something to show
 const tabs = [...$$('[data-tab]', dialog)];
-const showTab = name => tabs.forEach(tab => {
-  const on = tab.dataset.tab === name;
-  tab.setAttribute('aria-selected', on);
-  tab.tabIndex = on ? 0 : -1;
-  $(`#${tab.getAttribute('aria-controls')}`).hidden = !on;
-});
+const showTab = name => {
+  tabs.forEach(tab => {
+    const on = tab.dataset.tab === name;
+    tab.setAttribute('aria-selected', on);
+    tab.tabIndex = on ? 0 : -1;
+    $(`#${tab.getAttribute('aria-controls')}`).hidden = !on;
+  });
+  if (name === 'log') markSeen(shared);
+};
 tabs.forEach(tab => {
   tab.addEventListener('click', () => showTab(tab.dataset.tab));
   tab.addEventListener('keydown', e => {
@@ -656,8 +673,9 @@ document.addEventListener('click', e => {
 let layout = 'grid';
 const layoutBtns = $$('[data-layout]');
 const setLayout = value => {
-  layout = value === 'list' ? 'list' : 'grid';
+  layout = ['list', 'duo'].includes(value) ? value : 'grid';
   projectList.classList.toggle('list', layout === 'list');
+  projectList.classList.toggle('duo', layout === 'duo');   // two columns, offered on phones only
   layoutBtns.forEach(b => {
     b.classList.toggle('active', b.dataset.layout === layout);
     b.setAttribute('aria-pressed', b.dataset.layout === layout);
@@ -903,6 +921,21 @@ if (motion) document.addEventListener('click', e => {
 ['contextmenu', 'copy', 'cut', 'dragstart'].forEach(type => document.addEventListener(type, e => {
   if (!e.target.closest?.('input, textarea, [data-toast]')) e.preventDefault();
 }));
+
+// the badge opens the project straight on its changelog
+document.addEventListener('click', e => {
+  const badge = e.target.closest('[data-update]');
+  if (!badge) return;
+  const p = PROJECTS.find(item => item.id === badge.dataset.update);
+  openProject(p);
+  if (!$('[data-dialog-tabs]').hidden) showTab('log');
+  markSeen(p);
+});
+
+// the card whose preview is playing is outlined
+['play', 'pause'].forEach(type => document.addEventListener(type, e => {
+  e.target.closest?.('.project-item')?.classList.toggle('playing', type === 'play');
+}, true));
 
 markFavs();
 
