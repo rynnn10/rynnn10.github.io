@@ -344,6 +344,9 @@ Kisi, **2 Kolom** (hanya HP, diingat selama tab terbuka), dan Ringkas. Kartu yan
 ### Catatan Rilis
 Tab Changelog di dialog project menampilkan sampai 5 rilis terakhir (`assets/js/changelog.json`, diisi `versions.yml`, teks polos). Semua rilis lintas aplikasi terlihat di **Catatan Rilis** (`#changelog`, tautan di rak Baru Diperbarui, atau Command Palette).
 
+### Main di aplikasi atau web
+Catur Master, Momo Games, Rimba Tycoon, dan Nusapoli punya dua tombol: **Unduh APK** (disarankan, berwarna penuh) dan **Main di Web**, dengan teks "Disarankan main di aplikasi: lebih lancar.". Tautan web diisi di `projects.js` (`web`), dan hanya boleh alamat `rynnn10.github.io` pada project ber-APK. Versi web diterbitkan dari repo masing-masing, jadi ikut terbaru tanpa mengubah web ini.
+
 ### Donasi
 Kartu **Dukung pengembangan game** di Beranda (di bawah Sorotan) dengan cangkir beruap, tombol **Dukung** beranimasi, dan QR (QR disembunyikan di layar HP). Jendela detail dan halaman `p/` project kategori Game juga punya tombol **Dukung**. Semua menuju https://saweria.co/rynnnn10 (Saweria); pembayaran sepenuhnya di sana. Nama layanan tidak ditulis di tampilan. Ganti akun: cari `saweria.co` di `index.html` dan `scripts/generate-seo.mjs`. Animasi ikut pengaturan Animasi.
 

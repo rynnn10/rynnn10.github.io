@@ -455,4 +455,8 @@ const I18N = [
 
   // donation button
   ['Dukung', 'Support', 'ادعم', '支持', '応援'],
+
+  // web version next to the app
+  ['Main di Web', 'Play on the web', 'العب على الويب', '网页版游玩', 'ウェブで遊ぶ'],
+  ['Disarankan main di aplikasi: lebih lancar.', 'We recommend the app: it runs more smoothly.', 'ننصح باللعب في التطبيق: أداؤه أكثر سلاسة.', '推荐使用应用游玩：运行更流畅。', 'アプリでのプレイがおすすめです。より滑らかに動きます。'],
 ];

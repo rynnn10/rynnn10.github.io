@@ -2003,7 +2003,7 @@ p, dd { text-wrap: pretty; }
 /* the main action takes a full line, the rest sit in even pairs */
 .project-dialog-actions { gap: 10px; }
 .project-dialog-actions .form-btn { flex: 1 1 auto; white-space: nowrap; padding-inline: 14px; }
-.project-dialog-actions :is([data-dialog-play], [data-dialog-apk]) { order: -1; flex-basis: 100%; }
+.project-dialog-actions :is([data-dialog-play], [data-dialog-apk], [data-dialog-web]) { order: -1; flex-basis: 100%; }
 .project-category { display: flex; flex-wrap: wrap; column-gap: 4px; }
 .project-category > span { display: inline; }
 .dialog-tabs { display: flex; gap: 4px; margin: 12px 0; padding: 4px; border-radius: 12px; background: var(--onyx); }
@@ -2287,3 +2287,12 @@ img, video, a { -webkit-user-drag: none; }
   .donate-qr { display: none; }
 }
 @media print { .donate { display: none; } }
+
+/* game with both an APK and a web version: the app is the recommended button */
+.card-actions a.best, .form-btn.best { background: var(--accent); border-color: var(--accent); color: var(--eerie-black-2); font-weight: 600; }
+.form-btn.best::before { display: none; }
+/* two choices read better stacked than squeezed side by side */
+.picks-list .card-actions a.best, .project-list .card-actions a.best, .picks-list .card-actions a.best ~ a, .project-list .card-actions a.best ~ a { flex: 1 1 100%; white-space: nowrap; }
+.app-tip { display: block; flex-basis: 100%; color: var(--light-gray-70); font-size: 11.5px; line-height: 1.45; text-align: center; }
+.project-dialog-content > .app-tip, p.app-tip[data-dialog-tip] { margin-top: 14px; font-size: 13px; }
+.app-tip[hidden] { display: none; }

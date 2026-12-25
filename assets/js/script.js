@@ -142,12 +142,14 @@ const projects = [...PROJECTS].sort((a, b) => !!b.video - !!a.video);
 
 const projectList = $('[data-project-list]');
 // direct actions under each card, so nothing needs the dialog to be opened or downloaded
+const playable = p => !!(p.play || p.web) && !p.previewOnly;
 const actions = p => [
   [p.play && `./projects/${p.id}/index.html`, 'play-outline', p.previewOnly ? 'Lihat Preview' : 'Coba', 'play'],
   [p.link, 'open-outline', p.previewOnly ? 'Lihat Preview' : 'Buka', 'open'],
   [p.apk, 'download-outline', 'Unduh APK', 'apk'],
+  [p.web, 'play-outline', 'Main di Web', 'web'],
 ].filter(([href]) => href).map(([href, icon, label, event]) =>
-  `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" data-event="${event}/${escapeHtml(p.id)}"><svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#${icon}"></use></svg><span>${label}</span></a>`).join('');
+  `<a${event === 'apk' && p.web ? ' class="best"' : ''} href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" data-event="${event}/${escapeHtml(p.id)}"><svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#${icon}"></use></svg><span>${label}</span></a>`).join('') + (p.web && p.apk ? '<small class="app-tip">Disarankan main di aplikasi: lebih lancar.</small>' : '');
 
 // bookmarked projects, kept in this browser only
 let favs = new Set();
@@ -195,7 +197,7 @@ const card = (p, i) => `
         ${media(p, 'preload="none"')}
         ${p.video ? '<span class="project-badge video-badge">▶ Video</span>' : ''}
         ${p.previewOnly ? '<span class="project-badge play-badge preview-badge">Preview</span>' : ''}
-        ${p.play && !p.previewOnly ? '<span class="project-badge play-badge">Bisa dicoba</span>' : ''}
+        ${playable(p) ? '<span class="project-badge play-badge">Bisa dicoba</span>' : ''}
         ${p.dev && !p.previewOnly ? '<span class="project-badge play-badge">Dalam Pengembangan</span>' : ''}
       </figure>
       <h3 class="project-title notranslate">${p.title}</h3>
@@ -232,7 +234,7 @@ $('[data-featured-list]').innerHTML = PROJECTS.filter(p => p.story).sort((a, b) 
 const shelves = {
   best: PROJECTS.filter(p => p.featured || p.story).sort((a, b) => (a.featured || 99) - (b.featured || 99)).slice(0, 4),
   apk: PROJECTS.filter(p => p.apk),
-  play: PROJECTS.filter(p => p.play && !p.previewOnly),
+  play: PROJECTS.filter(playable),
   new: PROJECTS.filter(releaseTime).sort((a, b) => releaseTime(b) - releaseTime(a)).slice(0, 4),
   dev: PROJECTS.filter(p => p.dev),
 };
@@ -515,12 +517,15 @@ const openProject = p => {
   translate($('[data-dialog-tags]'));
   $('[data-dialog-updated]').textContent = p.updated ? `${t('Diperbarui')}: ${new Date(p.updated).toLocaleDateString(lang, { dateStyle: 'medium' })}` : '';
 
-  [['play', p.play && `./projects/${p.id}/index.html`], ['apk', p.apk], ['link', p.link]].forEach(([name, href]) => {
+  [['play', p.play && `./projects/${p.id}/index.html`], ['web', p.web], ['apk', p.apk], ['link', p.link]].forEach(([name, href]) => {
     const a = $(`[data-dialog-${name}]`);
     a.hidden = !href;
     if (href) a.href = href;
     a.dataset.event = `${name === 'link' ? 'open' : name}/${p.id}`;
   });
+
+  $('[data-dialog-tip]').hidden = !(p.web && p.apk);
+  $('[data-dialog-apk]').classList.toggle('best', !!(p.web && p.apk));
 
   $('[data-dialog-copy] span').textContent = t('Salin link');
   $('[data-dialog-copy]').dataset.event = `copy/${p.id}`;
@@ -579,7 +584,7 @@ const SKILLS = [
   ['AI & Computer Vision', /Computer Vision|MediaPipe/],
 ];
 const renderNumbers = () => {
-  const stats = { total: PROJECTS.length, play: PROJECTS.filter(p => p.play && !p.previewOnly).length, apk: PROJECTS.filter(p => p.apk).length };
+  const stats = { total: PROJECTS.length, play: PROJECTS.filter(playable).length, apk: PROJECTS.filter(p => p.apk).length };
   Object.keys(catLabel).forEach(cat => { stats[cat] = PROJECTS.filter(p => p.cat === cat).length; });
   $$('[data-stat]').forEach(el => {
     el.textContent = el.dataset.value = stats[el.dataset.stat];
@@ -666,7 +671,7 @@ const sortCards = () => [...projectList.children]
 const techsOf = p => p.tech.split(',').map(x => x.trim());
 const chipTests = new Map([
   ['fav', [t('Favorit'), p => favs.has(p.id)]],
-  ['play', [t('Bisa dicoba'), p => !!p.play && !p.previewOnly]],
+  ['play', [t('Bisa dicoba'), playable]],
   ['apk', [t('Ada APK'), p => !!p.apk]],
   ['video', [t('Ada Video'), p => !!p.video]],
   ['preview', [t('Preview IoT'), p => !!p.previewOnly]],

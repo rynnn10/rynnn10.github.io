@@ -167,7 +167,7 @@ check('teks dan gambar tidak bisa disalin, kotak isian tetap bisa', await blocke
 await size(1366, 850);
 check('menu hanya Beranda, Project, Kontak', await js(`[...document.querySelectorAll('[data-nav-link]')].map(b => b.dataset.navLink).join() === 'about,project,contact'`));
 check('judul dan data mesin pencari tanpa kampus atau lokasi', await js(`!/Politeknik|Perkebunan|Padang/.test([document.title, ...[...document.querySelectorAll('meta, script[type="application/ld+json"]')].map(e => e.content || e.textContent)].join(' '))`));
-for (const [chip, count] of [['play', PROJECTS.filter(p => p.play && !p.previewOnly).length], ['apk', PROJECTS.filter(p => p.apk).length]]) {
+for (const [chip, count] of [['play', PROJECTS.filter(p => (p.play || p.web) && !p.previewOnly).length], ['apk', PROJECTS.filter(p => p.apk).length]]) {
   await open('');
   await js(`document.querySelector('.hero a[href="#project?chip=${chip}"]').click()`);
   check(`tombol beranda menyaring ${chip}`, await until(`location.hash === '#project' && document.querySelectorAll('.project-item.active').length === ${count}`, 5000));
@@ -178,7 +178,7 @@ await open('');
 check('project disembunyikan hilang, yang dikembangkan tanpa tombol unduh', await js(`!document.querySelector('[data-open="panen"]') && !!document.querySelector('[data-shelf="dev"] [data-open="catur-master"]') && !document.querySelector('a[data-event="apk/catur-master"]')`));
 await open('#admin');
 check('panel admin terbuka, daftar terkunci sebelum token', await until(`document.querySelector('.admin')?.open && document.querySelector('[data-admin-panel]').hidden`, 20000), { errors, state: await js(`[location.hash, !!document.querySelector('script.admin-js'), !!document.querySelector('.admin'), document.querySelector('.admin')?.open]`) });
-testStatus = Object.fromEntries(PROJECTS.filter(p => p.play).map(p => [p.id, 'hidden']));
+testStatus = Object.fromEntries(PROJECTS.filter(p => p.play || p.web).map(p => [p.id, 'hidden']));
 await open('');
 check('tombol Main Sekarang hilang bila tak ada yang bisa dimainkan', await js(`document.querySelector('.hero a[href="#project?chip=play"]').offsetParent === null`));
 testStatus = {};
@@ -223,6 +223,10 @@ await open('#project/momo-games');
 const donasiGame = await js(`!document.querySelector('[data-dialog-donate]').hidden`);
 await open('#project/panen');
 check('donasi: tombol dialog hanya untuk game', donasiGame && await js(`document.querySelector('[data-dialog-donate]').hidden`));
+await open('#project/momo-games');
+check('pilihan APK atau web, aplikasi disarankan', await js(`(a => a.classList.contains('best') && !document.querySelector('[data-dialog-web]').hidden && !document.querySelector('[data-dialog-tip]').hidden)(document.querySelector('[data-dialog-apk]'))`));
+await open('#project/ucard');
+check('tanpa versi web: tidak ada saran', await js(`document.querySelector('[data-dialog-web]').hidden && document.querySelector('[data-dialog-tip]').hidden`));
 check('fitur baru tanpa error', !errors.length, errors);
 
 } else if (PART === 'rtl') {

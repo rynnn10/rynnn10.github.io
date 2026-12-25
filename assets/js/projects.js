@@ -1,7 +1,7 @@
 // Data pameran project. Tambah project baru: tambah satu objek di sini.
 // cat: game | aplikasi | web | iot
 // img: true = assets/images/projects/<id>.webp   video: true = assets/videos/<id>.mp4
-// play: true = projects/<id>/index.html   link: web live   apk: halaman unduh   repo: nama repo GitHub
+// play: true = projects/<id>/index.html   web: versi web game yang juga punya APK   link: web live   apk: halaman unduh   repo: nama repo GitHub
 // Opsional: featured: 1, 2, ... (urutan di Karya Pilihan; masuk tampilan Pilihan; project ber-story sudah otomatis), archived (ditaruh paling belakang),
 //           year (urutan Terbaru bila tidak ada tanggal GitHub), gallery: ['./assets/images/projects/<id>-2.webp', ...]
 //           device: ['mobile', 'desktop', 'keyboard', 'camera', 'offline'] — isi hanya yang sudah diuji
@@ -12,7 +12,7 @@
 // Otomatis: repo publik bertopik "portfolio" masuk sendiri (lihat script.js).
 const PROJECTS = [
   { id: "catur-master", cat: "game", title: "Catur Master", tech: "Godot, GDScript, Android", video: true, img: true, repo: "Catur-Master",
-    apk: "https://github.com/rynnn10/Catur-Master/releases/latest/download/CaturMaster.apk",
+    web: "https://rynnn10.github.io/Catur-Master/", apk: "https://github.com/rynnn10/Catur-Master/releases/latest/download/CaturMaster.apk",
     desc: "Catur 3D Android: 6 tingkat lawan komputer, mabar internet dan WiFi, jam catur, dan papan peringkat." },
   { id: "ucard", themeColor: "#ba3c44", featured: 2, repo: "UCard", cat: "game", title: "UCard", tech: "Godot, GDScript, Android", video: true, img: true,
     apk: "https://github.com/rynnn10/UCard/releases/latest/download/UCard.apk",
@@ -37,15 +37,15 @@ const PROJECTS = [
     apk: "https://github.com/rynnn10/menyusun-tower-rilis/releases/latest/download/SkyStacker.apk",
     desc: "Susun lantai setinggi mungkin: 10 level, lawan komputer, dan peringkat online." },
   { id: "momo-games", themeColor: "#5498ca", featured: 4, cat: "game", title: "Momo Games", tech: "Godot, GDScript, Android", video: true, img: true, repo: "momo-games-rilis",
-    apk: "https://github.com/rynnn10/momo-games-rilis/releases/latest/download/MomoGames.apk",
+    web: "https://rynnn10.github.io/momo-games-rilis/", apk: "https://github.com/rynnn10/momo-games-rilis/releases/latest/download/MomoGames.apk",
     desc: "Platformer 2D bergaya piksel: 50 level, 13 karakter dengan jurus masing-masing, boss, dan mabar." },
-  { id: "tebang-pohon", themeColor: "#9e6b2b", featured: 3, year: 2025, repo: "rimba-tycoon-rilis", apk: "https://github.com/rynnn10/rimba-tycoon-rilis/releases/latest/download/RimbaTycoon.apk", cat: "game", title: "Rimba Tycoon", tech: "Godot, GDScript, Android", video: true, img: true,
+  { id: "tebang-pohon", themeColor: "#9e6b2b", featured: 3, year: 2025, repo: "rimba-tycoon-rilis", web: "https://rynnn10.github.io/rimba-tycoon-rilis/play/", apk: "https://github.com/rynnn10/rimba-tycoon-rilis/releases/latest/download/RimbaTycoon.apk", cat: "game", title: "Rimba Tycoon", tech: "Godot, GDScript, Android", video: true, img: true,
     desc: "Game arcade tebang pohon: babak 60 detik, perburuan bos, petualangan, dan mabar." },
   { id: "billiard", year: 2026, repo: "billiard-mabar-rilis", cat: "game", title: "Billiard Mabar", tech: "Godot, GDScript, Android", video: true, img: true,
     apk: "https://github.com/rynnn10/billiard-mabar-rilis/releases/latest",
     desc: "Billiard 8-ball & 9-ball: lawan komputer, 2 pemain 1 HP, Wi-Fi/hotspot, dan online." },
   { id: "monopoli", themeColor: "#dd8732", featured: 1, repo: "juragan-nusantara-rilis", cat: "game", title: "Nusapoli", tech: "Godot, GDScript, Android", video: true, img: true,
-    apk: "https://github.com/rynnn10/juragan-nusantara-rilis/releases/latest/download/Nusapoli.apk",
+    web: "https://rynnn10.github.io/juragan-nusantara-rilis/main/", apk: "https://github.com/rynnn10/juragan-nusantara-rilis/releases/latest/download/Nusapoli.apk",
     desc: "Game papan ala monopoli bertema Nusantara." },
   { id: "kuis-konservasi", cat: "game", title: "Kuis Konservasi Alam", tech: "HTML, JavaScript", img: true, repo: "Kuis-Konservasi-UAS",
     link: "https://rynnn10.github.io/Kuis-Konservasi-UAS/",
@@ -111,5 +111,5 @@ for (let i = PROJECTS.length - 1; i >= 0; i--) {
   const status = typeof PROJECT_STATUS === 'object' && PROJECT_STATUS[PROJECTS[i].id];
   if (status === 'hidden') PROJECTS.splice(i, 1);
   // belum selesai: tetap terlihat, tanpa tombol coba/unduh dan tidak masuk Pilihan
-  else if (status === 'dev') PROJECTS[i] = { ...PROJECTS[i], dev: true, play: false, link: '', apk: '', featured: false, story: undefined };
+  else if (status === 'dev') PROJECTS[i] = { ...PROJECTS[i], dev: true, play: false, web: '', link: '', apk: '', featured: false, story: undefined };
 }

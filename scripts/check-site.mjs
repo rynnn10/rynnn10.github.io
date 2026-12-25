@@ -57,6 +57,7 @@ for (const p of PROJECTS) {
   if (p.img) need(p.img === true ? `assets/images/projects/${p.id}.webp` : p.img, who);
   if (p.video) need(`assets/videos/${p.id}.mp4`, who);
   if (p.play) need(`projects/${p.id}/index.html`, who);
+  if (p.web && !p.dev && !(p.apk && p.web.startsWith('https://rynnn10.github.io/'))) errors.push(`${who}: web harus di rynnn10.github.io dan punya apk`);
   for (const path of p.gallery || []) need(path, who);
   if (!p.img && !p.video) warnings.push(`${who}: belum ada gambar (memakai ilustrasi kategori)`);
 }

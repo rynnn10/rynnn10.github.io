@@ -103,6 +103,7 @@ const page = (p, lang) => {
     [p.play && `/projects/${p.id}/index.html`, 'play', p.previewOnly ? 'Lihat Preview' : 'Coba di Browser', 'play'],
     [p.link, 'open-outline', p.previewOnly ? 'Lihat Preview' : 'Buka Web Live', 'open'],
     [p.apk, 'download-outline', 'Unduh APK', 'apk'],
+    [p.web, 'play', 'Main di Web', 'web'],
     [`${home}#project/${p.id}`, 'eye-outline', 'Buka di Portofolio Interaktif'],
   ].filter(([href]) => href).map(([href, name, label, event]) =>
     `<a href="${esc(href)}"${event ? ` data-event="${event}/${esc(p.id)}"` : ''}${/^https?:/.test(href) ? ' target="_blank" rel="noopener noreferrer"' : ''}>${icon(name)}<span>${tr(label)}</span>${event === 'apk' && apkMeta(p, lang) ? `<small>${apkMeta(p, lang)}</small>` : ''}</a>`);
@@ -150,7 +151,7 @@ ${p.dev ? `<p class="preview-note"><strong>${tr('Dalam Pengembangan')}</strong><
 ${p.previewOnly ? `<p class="preview-note"><strong>${tr('Preview')}</strong> ${esc(tr(p.previewNote || PREVIEW_NOTE))}</p>` : ''}
 ${story}
 ${specs}
-<div class="actions">
+${p.web && p.apk ? `<p class="app-tip">${tr('Disarankan main di aplikasi: lebih lancar.')}</p>\n` : ''}<div class="actions">
 ${actions.join('\n')}
 <button type="button" data-share data-event="copy/${esc(p.id)}" data-copied="${tr('Link disalin')}" data-ask="${tr('Salin link ini:')}">${icon('link-outline')}<span>${tr('Bagikan')}</span></button>
 </div>
@@ -178,7 +179,7 @@ const badges = (p, lang) => {
   if (lang === 'id') return `${p.previewOnly ? '<em>Preview</em>' : ''}${p.dev ? '<em>Dalam Pengembangan</em>' : ''}`;
   const size = p.apk && p.release?.apkSize > 0 ? `${new Intl.NumberFormat('en', { maximumFractionDigits: 1 }).format(p.release.apkSize / 1048576)} MB` : '';
   const facts = [p.version && esc(p.version), size].filter(Boolean).join(' · ');
-  const marks = [p.dev && 'In Development', p.dev && { konsep: 'Concept', alpha: 'Alpha', beta: 'Beta' }[p.stage], p.previewOnly && 'Preview Only', p.apk && 'APK', p.play && !p.previewOnly && 'Try in Browser'];
+  const marks = [p.dev && 'In Development', p.dev && { konsep: 'Concept', alpha: 'Alpha', beta: 'Beta' }[p.stage], p.previewOnly && 'Preview Only', p.apk && 'APK', (p.play || p.web) && !p.previewOnly && 'Try in Browser'];
   return `${marks.filter(Boolean).map(mark => `<em>${mark}</em>`).join('')}${facts ? `<small>${facts}</small>` : ''}`;
 };
 const catalog = lang => {
