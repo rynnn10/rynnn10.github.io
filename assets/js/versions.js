@@ -1,12 +1,12 @@
 // Dibuat otomatis oleh scripts/sync-versions.mjs. Jangan diedit.
 const VERSIONS = {
   "Catur-Master": {
-    "tag": "v2.2.29",
-    "date": "2026-12-25T04:34:21Z",
-    "notes": "tombol donasi Saweria di halaman utama lengkap dengan kode QR dan salin link",
-    "apkSize": 59264363,
+    "tag": "v2.2.34",
+    "date": "2026-12-25T15:42:28Z",
+    "notes": "masuk dengan Google memakai cara yang sama dengan Momo Games dan Nusapoli",
+    "apkSize": 59281023,
     "downloads": 1,
-    "releaseUrl": "https://github.com/rynnn10/Catur-Master/releases/tag/v2.2.29"
+    "releaseUrl": "https://github.com/rynnn10/Catur-Master/releases/tag/v2.2.34"
   },
   "UCard": {
     "tag": "v1.24.0",
@@ -25,12 +25,12 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/billiard-mabar-rilis/releases/tag/v1.3.0"
   },
   "juragan-nusantara-rilis": {
-    "tag": "v1.16.0",
-    "date": "2026-12-25T04:25:39Z",
-    "notes": "Tombol hati Dukung Developer di menu utama: buka Saweria, salin link, atau pindai QR",
-    "apkSize": 45219584,
+    "tag": "v1.18.0",
+    "date": "2026-12-25T13:14:31Z",
+    "notes": "Animasi saat mencadangkan dan memulihkan profil; Persiapan login Google untuk menyimpan akun, tombolnya muncul setelah diaktifkan",
+    "apkSize": 45232259,
     "downloads": 1,
-    "releaseUrl": "https://github.com/rynnn10/juragan-nusantara-rilis/releases/tag/v1.16.0"
+    "releaseUrl": "https://github.com/rynnn10/juragan-nusantara-rilis/releases/tag/v1.18.0"
   },
   "menyusun-tower-rilis": {
     "tag": "v2.4.1",
@@ -41,20 +41,20 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/menyusun-tower-rilis/releases/tag/v2.4.1"
   },
   "momo-games-rilis": {
-    "tag": "v4.4.1",
-    "date": "2026-12-25T04:08:44Z",
-    "notes": "Pop-up donasi banyak teks = satu kalimat dan tombol Dukung",
-    "apkSize": 57024925,
+    "tag": "v4.7.1",
+    "date": "2026-12-25T14:29:18Z",
+    "notes": "Memuat data muncul tiap buka game = sinkron akun berjalan diam di belakang layar",
+    "apkSize": 57030074,
     "downloads": 1,
-    "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.4.1"
+    "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.7.1"
   },
   "rimba-tycoon-rilis": {
-    "tag": "v5.28.1",
-    "date": "2026-12-25T05:35:56Z",
-    "notes": "Donasi di kanan bawah jam, warna merah = Di samping Bagikan, desain sama dengan tombol atas",
-    "apkSize": 74012197,
+    "tag": "v5.31.0",
+    "date": "2026-12-25T14:08:23Z",
+    "notes": "Pindah perangkat harus ketik kode 16 huruf = Cukup masuk Google, kode lama tetap bisa; Akun di server tidak bisa dihapus sendiri = Tombol Hapus akun di game dan halaman login",
+    "apkSize": 74023081,
     "downloads": 1,
-    "releaseUrl": "https://github.com/rynnn10/rimba-tycoon-rilis/releases/tag/v5.28.1"
+    "releaseUrl": "https://github.com/rynnn10/rimba-tycoon-rilis/releases/tag/v5.31.0"
   },
   "smart-sensus": {
     "tag": "v1.16.0",
@@ -65,4 +65,4 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/smart-sensus/releases/tag/v1.16.0"
   }
 };
-const SYNCED_AT = '2026-12-25T09:09:11.681Z';
+const SYNCED_AT = '2026-12-25T16:40:33.840Z';
