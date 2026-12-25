@@ -41,12 +41,12 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/menyusun-tower-rilis/releases/tag/v2.4.1"
   },
   "momo-games-rilis": {
-    "tag": "v4.3.0",
-    "date": "2026-12-24T12:32:57Z",
-    "notes": "29 pencapaian = 40, bingkai Komet, Nebula, Abadi dan hiasan Boss sampai L100; Tantangan Mingguan tanpa papan = Peringkat Mingguan, bonus beruntun, Lantai Licin dan Cahaya Terbatas; Boss Rush hanya sendiri = Boss Rush tim di Mabar; Gabung lewat IP = Pindai QR Host; Tak ada umpan balik level = penilaian Mudah, Pas, Sulit (semua HP wajib 4.3.0 untuk mabar)",
-    "apkSize": 57019886,
+    "tag": "v4.4.0",
+    "date": "2026-12-24T21:44:20Z",
+    "notes": "Tak ada cara mendukung pengembang = tombol Donasi Saweria di menu dengan QR; Hati habis = pilihan Dukung +1 Hati, sekali per level",
+    "apkSize": 57025049,
     "downloads": 1,
-    "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.3.0"
+    "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.4.0"
   },
   "rimba-tycoon-rilis": {
     "tag": "v5.27.0",
@@ -65,4 +65,4 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/smart-sensus/releases/tag/v1.16.0"
   }
 };
-const SYNCED_AT = '2026-12-24T14:54:35.595Z';
+const SYNCED_AT = '2026-12-25T01:25:36.023Z';
