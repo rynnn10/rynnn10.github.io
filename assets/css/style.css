@@ -2233,8 +2233,8 @@ img, video, a { -webkit-user-drag: none; }
 .chart rect { fill: var(--accent); }
 .chart-note { margin: -10px 0 -6px; color: var(--light-gray-70); font-size: 11px; }
 .stats-body > * { flex: none; }
-.stats-body [data-month-chart] { display: flex; flex-direction: column; gap: 14px; }
-.stats-body [data-month-chart]:empty { display: none; }
+.stats-body :is([data-month-chart], [data-visits]) { display: flex; flex-direction: column; gap: 14px; }
+.stats-body :is([data-month-chart], [data-visits]):empty { display: none; }
 
 [data-favs] { position: relative; }
 [data-favs]::after { content: attr(data-favs); position: absolute; top: 2px; inset-inline-end: calc(50% - 22px); min-width: 16px; padding: 0 4px; border-radius: 16px; background: var(--accent); color: var(--on-accent); font-size: 10px; font-weight: var(--fw-600); line-height: 16px; text-align: center; }
@@ -2296,3 +2296,5 @@ img, video, a { -webkit-user-drag: none; }
 .app-tip { display: block; flex-basis: 100%; color: var(--light-gray-70); font-size: 11.5px; line-height: 1.45; text-align: center; }
 .project-dialog-content > .app-tip, p.app-tip[data-dialog-tip] { margin-top: 14px; font-size: 13px; }
 .app-tip[hidden] { display: none; }
+
+.visits-link { display: block; min-height: 44px; margin: 4px auto 0; }

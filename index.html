@@ -155,6 +155,7 @@
           <li class="stat" data-stats-open><strong data-stat="play">0</strong><span>Bisa dicoba di web</span></li>
           <li class="stat" data-stats-open><strong data-stat="apk">0</strong><span>Aplikasi APK</span></li>
         </ul>
+        <button type="button" class="service-link visits-link" data-stats-open>Grafik kunjungan</button>
         </div>
 
         <section class="spot" data-spot aria-label="Sorotan">
@@ -694,6 +695,7 @@
 
   <script src="./assets/js/i18n.js"></script>
   <!-- visitor statistics, no cookies: https://rynnn10.goatcounter.com -->
+  <script>if (location.hash === '#jangan-hitung') try { localStorage.setItem('skipgc', 't'); } catch { /* storage blocked */ }</script>
   <script>window.goatcounter = { path: () => location.pathname + location.hash };</script>
   <script data-goatcounter="https://rynnn10.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   <script src="./assets/js/status.js"></script>

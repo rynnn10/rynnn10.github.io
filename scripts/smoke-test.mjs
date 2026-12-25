@@ -227,6 +227,13 @@ await open('#project/momo-games');
 check('pilihan APK atau web, aplikasi disarankan', await js(`(a => a.classList.contains('best') && !document.querySelector('[data-dialog-web]').hidden && !document.querySelector('[data-dialog-tip]').hidden)(document.querySelector('[data-dialog-apk]'))`));
 await open('#project/ucard');
 check('tanpa versi web: tidak ada saran', await js(`document.querySelector('[data-dialog-web]').hidden && document.querySelector('[data-dialog-tip]').hidden`));
+await open('#about');
+check('Beranda: tiap project sekali', await js(`(ids => ids.length === new Set(ids).size)([...document.querySelectorAll('[data-shelf] [data-open]')].map(b => b.dataset.open))`));
+await js(`window.realFetch = fetch; window.fetch = (u, o) => String(u).includes('/counter/') ? Promise.resolve(new Response('{"count":"1 234"}')) : realFetch(u, o); document.querySelector('.visits-link').click()`);
+check('grafik kunjungan', await until(`document.querySelectorAll('[data-visits] rect').length === 7 && /1.?234/.test(document.querySelector('[data-visits] strong').textContent)`, 5000));
+await js(`document.querySelector('#stats-dialog').close(); window.fetch = realFetch`);
+await open('#jangan-hitung');
+check('perangkat pemilik tidak dihitung', await js(`(v => { localStorage.removeItem('skipgc'); return v === 't'; })(localStorage.getItem('skipgc'))`));
 check('fitur baru tanpa error', !errors.length, errors);
 
 } else if (PART === 'rtl') {
@@ -439,7 +446,7 @@ testVersions = {
 await size(390, 844, true);
 await open('#about');
 await js(`sessionStorage.clear()`);
-check('rak Baru Diperbarui, rilis terbaru di depan', await js(`[...document.querySelectorAll('[data-shelf="new"] [data-open]')].map(b => b.dataset.open).join() === 'ucard,catur-master'`));
+check('rak Baru Diperbarui tanpa mengulang Sorotan', await js(`[...document.querySelectorAll('[data-shelf="new"] [data-open]')].map(b => b.dataset.open).join() === 'catur-master'`));
 await open('#project?sort=release');
 check('urutan Rilis Terbaru', await until(`[...document.querySelectorAll('.project-item.active [data-fav]')].slice(0, 2).map(b => b.dataset.fav).join() === 'ucard,catur-master'`, 3000));
 await open('#project/catur-master');

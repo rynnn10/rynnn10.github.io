@@ -60,6 +60,7 @@
       e.target.hidden = true;
       $('[data-admin-panel]').hidden = false;
       note('');
+      try { localStorage.setItem('skipgc', 't'); } catch { /* storage blocked */ }   // the owner's device is not counted
     } catch (error) { token = ''; note(error.message); }
   });
 

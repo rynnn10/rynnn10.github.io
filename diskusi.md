@@ -344,6 +344,13 @@ Kisi, **2 Kolom** (hanya HP, diingat selama tab terbuka), dan Ringkas. Kartu yan
 ### Catatan Rilis
 Tab Changelog di dialog project menampilkan sampai 5 rilis terakhir (`assets/js/changelog.json`, diisi `versions.yml`, teks polos). Semua rilis lintas aplikasi terlihat di **Catatan Rilis** (`#changelog`, tautan di rak Baru Diperbarui, atau Command Palette).
 
+### Kunjungan dan Beranda tanpa ulangan
+Di Beranda tiap project tampil sekali: yang sudah ada di Sorotan atau rak di atasnya tidak diulang, dan rak kosong disembunyikan.
+
+**Grafik kunjungan** (tombol di bawah angka Beranda, ada di Statistik Etalase): total, hari ini, 7 hari terakhir, dari penghitung publik GoatCounter. Syarat: **Allow adding visitor counts on your website** aktif di setelan GoatCounter. Data tertunda sampai 4 jam; angka langsung ada di dasbor https://rynnn10.goatcounter.com.
+
+**Perangkat sendiri tidak dihitung:** buka `https://rynnn10.github.io/#jangan-hitung` sekali di tiap browser milik sendiri. Ulangi bila data browser dihapus.
+
 ### Main di aplikasi atau web
 Catur Master, Momo Games, Rimba Tycoon, dan Nusapoli punya dua tombol: **Unduh APK** (disarankan, berwarna penuh) dan **Main di Web**, dengan teks "Disarankan main di aplikasi: lebih lancar.". Tautan web diisi di `projects.js` (`web`), dan hanya boleh alamat `rynnn10.github.io` pada project ber-APK. Versi web diterbitkan dari repo masing-masing, jadi ikut terbaru tanpa mengubah web ini.
 

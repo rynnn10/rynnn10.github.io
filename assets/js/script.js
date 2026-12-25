@@ -235,14 +235,18 @@ const shelves = {
   best: PROJECTS.filter(p => p.featured || p.story).sort((a, b) => (a.featured || 99) - (b.featured || 99)).slice(0, 4),
   apk: PROJECTS.filter(p => p.apk),
   play: PROJECTS.filter(playable),
-  new: PROJECTS.filter(releaseTime).sort((a, b) => releaseTime(b) - releaseTime(a)).slice(0, 4),
+  new: PROJECTS.filter(p => releaseTime(p) && !p.dev).sort((a, b) => releaseTime(b) - releaseTime(a)).slice(0, 4),
   dev: PROJECTS.filter(p => p.dev),
 };
 // a shortcut that would lead to an empty list is not offered
 ['apk', 'play'].forEach(chip => { $(`.hero a[href="#project?chip=${chip}"]`).hidden = !shelves[chip].length; });
+// one card per project on Home: what the spotlight or an earlier shelf shows is not repeated below
+const onHome = new Set(PROJECTS.filter(p => p.featured && !p.dev).sort((a, b) => a.featured - b.featured).slice(0, 4).map(p => p.id));
 $$('[data-shelf]').forEach(list => {
-  list.closest('section').hidden = !shelves[list.dataset.shelf].length;
-  list.innerHTML = shelves[list.dataset.shelf].map(p => `
+  const items = shelves[list.dataset.shelf].filter(p => !onHome.has(p.id));
+  items.forEach(p => onHome.add(p.id));
+  list.closest('section').hidden = !items.length;
+  list.innerHTML = items.map(p => `
   <li>
     <button type="button" class="pick" data-open="${p.id}">
       <span class="pick-media">${media(p, 'preload="none"')}</span>
@@ -1025,6 +1029,7 @@ const openStats = () => {
     <rect x="112" y="${i * 24 + 7}" width="${p.release.downloads / top * 176}" height="10" rx="5"/>
     <text x="320" y="${i * 24 + 16}" text-anchor="end">${number(p.release.downloads)}</text>`).join(''))}` : '';
   $('[data-stats]').innerHTML = `
+    <div data-visits></div>
     <ul class="stats-tiles">${tiles.map(([label, value]) => `<li><strong>${typeof value === 'number' ? number(value) : value}</strong><span>${t(label)}</span></li>`).join('')}</ul>
     <h3 class="h5">${t('Per kategori')}</h3>
     <ul class="stats-bars">${cats.map(([cat, n]) => `<li><span>${t(catLabel[cat])}</span><i style="--w: ${n / Math.max(...cats.map(c => c[1])) * 100}%"></i><b>${number(n)}</b></li>`).join('')}</ul>
@@ -1033,6 +1038,7 @@ const openStats = () => {
     ${synced ? `<p class="stats-new">${t('Data rilis disinkronkan')}: <span class="notranslate">${synced}</span></p>` : ''}
     ${newest ? `<p class="stats-new">${t('Terakhir diperbarui')}: <a class="notranslate" href="#project/${newest.id}">${newest.title} ${escapeHtml(newest.release.tag)}</a></p>` : ''}`;
   statsDialog.showModal();
+  fillVisits($('[data-visits]'), svg, number);
   releaseHistory().then(all => {
     const months = new Map();
     // one repository once, however many cards share it
@@ -1049,6 +1055,31 @@ const openStats = () => {
       return `<rect x="${x - 14}" y="${90 - height}" width="28" height="${height}" rx="5"/><text x="${x}" y="${84 - height}" text-anchor="middle">${number(n)}</text><text x="${x}" y="105" text-anchor="middle">${escapeHtml(name)}</text>`;
     }).join(''))}`;
   });
+};
+// public counter of GoatCounter (needs "Allow adding visitor counts" in its settings); it caches for up to 4 hours
+const visitCount = async query => {
+  const res = await fetch(`https://rynnn10.goatcounter.com/counter/TOTAL.json${query}`);
+  if (!res.ok && res.status !== 404) throw new Error(res.status);   // 404 = no visit in that range
+  return Number(String((await res.json()).count).replace(/\D/g, ''));
+};
+const fillVisits = async (box, svg, number) => {
+  const day = n => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10);
+  try {
+    // end is the midnight that starts that day, so one day runs up to the next date
+    const [total, ...week] = await Promise.all([visitCount(''), ...[6, 5, 4, 3, 2, 1, 0].map(n => visitCount(`?start=${day(n)}&end=${day(n - 1)}`))]);
+    const most = Math.max(...week, 1);
+    const tiles = [['Total', total], ['Hari ini', week[6]], ['7 hari terakhir', week.reduce((a, b) => a + b, 0)]];
+    box.innerHTML = `<h3 class="h5">${t('Kunjungan web')}</h3>
+      <ul class="stats-tiles">${tiles.map(([label, n]) => `<li><strong>${number(n)}</strong><span>${t(label)}</span></li>`).join('')}</ul>
+      ${svg(t('Kunjungan web'), 110, week.map((n, i) => {
+        const x = i * 320 / 7 + 160 / 7, height = n / most * 70;
+        const name = new Date(`${day(6 - i)}T00:00:00Z`).toLocaleDateString(lang, { weekday: 'short', timeZone: 'UTC' });
+        return `<rect x="${x - 13}" y="${90 - height}" width="26" height="${height}" rx="5"/><text x="${x}" y="${84 - height}" text-anchor="middle">${number(n)}</text><text x="${x}" y="105" text-anchor="middle">${escapeHtml(name)}</text>`;
+      }).join(''))}
+      <p class="chart-note">${t('Diperbarui paling lambat 4 jam sekali.')}</p>`;
+  } catch {
+    box.innerHTML = `<h3 class="h5">${t('Kunjungan web')}</h3><p class="chart-note">${t('Data kunjungan belum tersedia.')}</p>`;
+  }
 };
 statsDialog.addEventListener('click', e => {
   if (e.target === statsDialog || e.target.closest('[data-stats-close], a')) statsDialog.close();
@@ -1353,3 +1384,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || ['localho
     });
   }).catch(() => {});
 }
+
+// the owner opens /#jangan-hitung once on each own device; unlike #toggle-goatcounter it cannot switch back by accident
+addEventListener('hashchange', () => { if (location.hash === '#jangan-hitung') location.reload(); });
+if (location.hash === '#jangan-hitung') showNote(t('Perangkat ini tidak lagi dihitung.'));

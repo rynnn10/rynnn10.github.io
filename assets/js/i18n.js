@@ -459,4 +459,14 @@ const I18N = [
   // web version next to the app
   ['Main di Web', 'Play on the web', 'العب على الويب', '网页版游玩', 'ウェブで遊ぶ'],
   ['Disarankan main di aplikasi: lebih lancar.', 'We recommend the app: it runs more smoothly.', 'ننصح باللعب في التطبيق: أداؤه أكثر سلاسة.', '推荐使用应用游玩：运行更流畅。', 'アプリでのプレイがおすすめです。より滑らかに動きます。'],
+
+  // visits
+  ['Kunjungan web', 'Site visits', 'زيارات الموقع', '网站访问量', 'サイト訪問数'],
+  ['Total', 'Total', 'الإجمالي', '总计', '合計'],
+  ['Hari ini', 'Today', 'اليوم', '今天', '今日'],
+  ['7 hari terakhir', 'Last 7 days', 'آخر 7 أيام', '最近 7 天', '過去7日間'],
+  ['Diperbarui paling lambat 4 jam sekali.', 'Updated at least every 4 hours.', 'يُحدَّث كل 4 ساعات على الأكثر.', '最迟每 4 小时更新一次。', '遅くとも4時間ごとに更新されます。'],
+  ['Data kunjungan belum tersedia.', 'Visit data is not available yet.', 'بيانات الزيارات غير متاحة بعد.', '暂无访问数据。', '訪問データはまだありません。'],
+  ['Grafik kunjungan', 'Visit chart', 'مخطط الزيارات', '访问图表', '訪問グラフ'],
+  ['Perangkat ini tidak lagi dihitung.', 'This device is no longer counted.', 'لم يعد هذا الجهاز يُحتسب.', '此设备不再计入统计。', 'この端末はカウントされなくなりました。'],
 ];
