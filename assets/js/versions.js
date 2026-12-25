@@ -1,12 +1,12 @@
 // Dibuat otomatis oleh scripts/sync-versions.mjs. Jangan diedit.
 const VERSIONS = {
   "Catur-Master": {
-    "tag": "v2.2.27",
-    "date": "2026-12-13T09:42:01Z",
-    "notes": "jam catur opsional per pemain, pilihan 3+2, 10 menit, 15+10 atau 30 menit, waktu habis berarti kalah",
-    "apkSize": 59255650,
-    "downloads": 3,
-    "releaseUrl": "https://github.com/rynnn10/Catur-Master/releases/tag/v2.2.27"
+    "tag": "v2.2.29",
+    "date": "2026-12-25T04:34:21Z",
+    "notes": "tombol donasi Saweria di halaman utama lengkap dengan kode QR dan salin link",
+    "apkSize": 59264363,
+    "downloads": 1,
+    "releaseUrl": "https://github.com/rynnn10/Catur-Master/releases/tag/v2.2.29"
   },
   "UCard": {
     "tag": "v1.24.0",
@@ -25,12 +25,12 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/billiard-mabar-rilis/releases/tag/v1.3.0"
   },
   "juragan-nusantara-rilis": {
-    "tag": "v1.15.2",
-    "date": "2026-12-12T04:08:48Z",
-    "notes": "Mendarat lagi di tanah sendiri yang digadai: muncul popup TEBUS; Popup konfirmasi seperti keluar aplikasi ditata ulang dengan tombol di bawah",
-    "apkSize": 45214967,
-    "downloads": 3,
-    "releaseUrl": "https://github.com/rynnn10/juragan-nusantara-rilis/releases/tag/v1.15.2"
+    "tag": "v1.16.0",
+    "date": "2026-12-25T04:25:39Z",
+    "notes": "Tombol hati Dukung Developer di menu utama: buka Saweria, salin link, atau pindai QR",
+    "apkSize": 45219584,
+    "downloads": 1,
+    "releaseUrl": "https://github.com/rynnn10/juragan-nusantara-rilis/releases/tag/v1.16.0"
   },
   "menyusun-tower-rilis": {
     "tag": "v2.4.1",
@@ -41,20 +41,20 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/menyusun-tower-rilis/releases/tag/v2.4.1"
   },
   "momo-games-rilis": {
-    "tag": "v4.4.0",
-    "date": "2026-12-24T21:44:20Z",
-    "notes": "Tak ada cara mendukung pengembang = tombol Donasi Saweria di menu dengan QR; Hati habis = pilihan Dukung +1 Hati, sekali per level",
-    "apkSize": 57025049,
+    "tag": "v4.4.1",
+    "date": "2026-12-25T04:08:44Z",
+    "notes": "Pop-up donasi banyak teks = satu kalimat dan tombol Dukung",
+    "apkSize": 57024925,
     "downloads": 1,
-    "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.4.0"
+    "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.4.1"
   },
   "rimba-tycoon-rilis": {
-    "tag": "v5.27.0",
-    "date": "2026-12-21T04:05:54Z",
-    "notes": "Host online keluar, room tutup = Pemain tertua jadi host, room lanjut; Ekspedisi dan Gua hanya sendiri = Main bersama sampai empat orang, bos dibagi",
-    "apkSize": 73985291,
-    "downloads": 2,
-    "releaseUrl": "https://github.com/rynnn10/rimba-tycoon-rilis/releases/tag/v5.27.0"
+    "tag": "v5.28.1",
+    "date": "2026-12-25T05:35:56Z",
+    "notes": "Donasi di kanan bawah jam, warna merah = Di samping Bagikan, desain sama dengan tombol atas",
+    "apkSize": 74012197,
+    "downloads": 1,
+    "releaseUrl": "https://github.com/rynnn10/rimba-tycoon-rilis/releases/tag/v5.28.1"
   },
   "smart-sensus": {
     "tag": "v1.16.0",
@@ -65,4 +65,4 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/smart-sensus/releases/tag/v1.16.0"
   }
 };
-const SYNCED_AT = '2026-12-25T01:25:36.023Z';
+const SYNCED_AT = '2026-12-25T09:09:11.681Z';

@@ -1,6 +1,14 @@
 {
  "Catur-Master": [
   {
+   "tag": "v2.2.29",
+   "date": "2026-12-25T04:34:21Z",
+   "notes": "tombol donasi Saweria di halaman utama lengkap dengan kode QR dan salin link",
+   "apkSize": 59264363,
+   "downloads": 1,
+   "releaseUrl": "https://github.com/rynnn10/Catur-Master/releases/tag/v2.2.29"
+  },
+  {
    "tag": "v2.2.27",
    "date": "2026-12-13T09:42:01Z",
    "notes": "jam catur opsional per pemain, pilihan 3+2, 10 menit, 15+10 atau 30 menit, waktu habis berarti kalah",
@@ -31,14 +39,6 @@
    "apkSize": 59243174,
    "downloads": 2,
    "releaseUrl": "https://github.com/rynnn10/Catur-Master/releases/tag/v2.2.23"
-  },
-  {
-   "tag": "v2.2.22",
-   "date": "2026-12-13T04:58:43Z",
-   "notes": "tangan pemain membawa bidak, pilih 5 karakter, 4 tempat main, undian warna roda putar, suara kayu dan suasana, halaman utama bisa digeser dan diperbesar, daftar teman diperbarui",
-   "apkSize": 59230886,
-   "downloads": 2,
-   "releaseUrl": "https://github.com/rynnn10/Catur-Master/releases/tag/v2.2.22"
   }
  ],
  "UCard": [
@@ -95,6 +95,14 @@
  ],
  "juragan-nusantara-rilis": [
   {
+   "tag": "v1.16.0",
+   "date": "2026-12-25T04:25:39Z",
+   "notes": "Tombol hati Dukung Developer di menu utama: buka Saweria, salin link, atau pindai QR",
+   "apkSize": 45219584,
+   "downloads": 1,
+   "releaseUrl": "https://github.com/rynnn10/juragan-nusantara-rilis/releases/tag/v1.16.0"
+  },
+  {
    "tag": "v1.15.2",
    "date": "2026-12-12T04:08:48Z",
    "notes": "Mendarat lagi di tanah sendiri yang digadai: muncul popup TEBUS; Popup konfirmasi seperti keluar aplikasi ditata ulang dengan tombol di bawah",
@@ -125,14 +133,6 @@
    "apkSize": 43450314,
    "downloads": 2,
    "releaseUrl": "https://github.com/rynnn10/juragan-nusantara-rilis/releases/tag/v1.14.1"
-  },
-  {
-   "tag": "v1.14.0",
-   "date": "2026-12-11T13:02:15Z",
-   "notes": "Dua peta baru: Dunia dan Antariksa, dengan mata uang sendiri; Voting peta sebelum mulai, seri diundi; Foto petak lebih tajam di papan 3D",
-   "apkSize": 43446218,
-   "downloads": 2,
-   "releaseUrl": "https://github.com/rynnn10/juragan-nusantara-rilis/releases/tag/v1.14.0"
   }
  ],
  "menyusun-tower-rilis": [
@@ -179,6 +179,14 @@
  ],
  "momo-games-rilis": [
   {
+   "tag": "v4.4.1",
+   "date": "2026-12-25T04:08:44Z",
+   "notes": "Pop-up donasi banyak teks = satu kalimat dan tombol Dukung",
+   "apkSize": 57024925,
+   "downloads": 1,
+   "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.4.1"
+  },
+  {
    "tag": "v4.4.0",
    "date": "2026-12-24T21:44:20Z",
    "notes": "Tak ada cara mendukung pengembang = tombol Donasi Saweria di menu dengan QR; Hati habis = pilihan Dukung +1 Hati, sekali per level",
@@ -209,17 +217,25 @@
    "apkSize": 56052294,
    "downloads": 1,
    "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.1.1"
-  },
-  {
-   "tag": "v4.1.0",
-   "date": "2026-12-24T06:19:12Z",
-   "notes": "Boss Rush satu daftar tanpa papan = Klasik, Ekstrem, Semua 18, tingkat Ganas, Peringkat Rush dan kartu skor; Tak tahu tempat sering mati = Titik Mati di Pratinjau, tengkorak dan Buah Emas di Peta Dunia; Tidak ada tantangan berkala = Tantangan Mingguan berhadiah koin dan lencana; Koin menumpuk = Peti Harian, emote tambahan, 2 tema koin; Lapor masalah sulit = tombol Lapor Bug ke WhatsApp; Latar datar = cahaya, kabut, kunang-kunang, petir, ronde Boss, combo emas; Intro dan hero diam = bisa dilewati dan diketuk; Riwayat panjang = chip per versi (semua HP…",
-   "apkSize": 56050561,
-   "downloads": 1,
-   "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.1.0"
   }
  ],
  "rimba-tycoon-rilis": [
+  {
+   "tag": "v5.28.1",
+   "date": "2026-12-25T05:35:56Z",
+   "notes": "Donasi di kanan bawah jam, warna merah = Di samping Bagikan, desain sama dengan tombol atas",
+   "apkSize": 74012197,
+   "downloads": 1,
+   "releaseUrl": "https://github.com/rynnn10/rimba-tycoon-rilis/releases/tag/v5.28.1"
+  },
+  {
+   "tag": "v5.28.0",
+   "date": "2026-12-25T04:44:41Z",
+   "notes": "Game hanya dimainkan sendiri = Gift, like, dan komentar penonton memengaruhi ronde (profil tetap aman); Tak ada cara mendukung pengembang = Tombol Donasi dengan QR, dan Dukung +1 Hati saat pingsan",
+   "apkSize": 74012017,
+   "downloads": 1,
+   "releaseUrl": "https://github.com/rynnn10/rimba-tycoon-rilis/releases/tag/v5.28.0"
+  },
   {
    "tag": "v5.27.0",
    "date": "2026-12-21T04:05:54Z",
@@ -243,22 +259,6 @@
    "apkSize": 73979719,
    "downloads": 1,
    "releaseUrl": "https://github.com/rynnn10/rimba-tycoon-rilis/releases/tag/v5.25.0"
-  },
-  {
-   "tag": "v5.24.0",
-   "date": "2026-12-20T15:50:36Z",
-   "notes": "Jaga Api bersama hanya lewat Wi-Fi = Bisa juga lewat internet; Pesan undangan tanpa tautan https = Tautan https membuka halaman undangan; MELEDAK! selalu 40 = 40 sampai 80 menurut level; World Boss Keras x3, Babak 5 target 14 = Keras x2,5, Mimpi x4, Babak 5 target 12; Tiga papan rekor online = Rantai Bos dan Jaga Api ikut diperingkat",
-   "apkSize": 73960675,
-   "downloads": 3,
-   "releaseUrl": "https://github.com/rynnn10/rimba-tycoon-rilis/releases/tag/v5.24.0"
-  },
-  {
-   "tag": "v5.23.0",
-   "date": "2026-12-20T12:26:37Z",
-   "notes": "Undangan hanya berisi tautan unduh = Bagikan Link dan Salin Undangan berisi room; Kode room diketik sendiri = Satu tombol membaca pesan undangan; Tautan tidak membuka game terpasang = Tautan rimbatycoon membuka game dan masuk room; Hanya MELEDAK! dan PECAH! = Bakar + Beku: UAP! memperlambat MUSUH; Peti suplai hanya saat sendiri = Peti suplai dan kabar aksi teman; Kemajuan karakter tidak terlihat = Penguasaan, reaksi, dan tahap berikutnya; Bonus tersembunyi di angka total = Persen tiap bonus tertulis; Tidak ada misi reaksi dan gaya = Misi reaksi, MUSUH…",
-   "apkSize": 73957603,
-   "downloads": 6,
-   "releaseUrl": "https://github.com/rynnn10/rimba-tycoon-rilis/releases/tag/v5.23.0"
   }
  ],
  "smart-sensus": [

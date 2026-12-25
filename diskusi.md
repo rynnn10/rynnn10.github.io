@@ -181,7 +181,7 @@ _Blok ini dibuat otomatis oleh `scripts/generate-seo.mjs`, jangan diedit._
 
 | Project | Kategori | Status | Versi | Video | APK |
 |---|---|---|---|---|---|
-| Catur Master | Game | Tampil | v2.2.27 | ya | ya |
+| Catur Master | Game | Tampil | v2.2.29 | ya | ya |
 | UCard | Game | Tampil | v1.24.0 | ya | ya |
 | Math Matrix | Game | Pengembangan | - | ya | - |
 | Tile Explorer | Game | Disembunyikan | - | ya | - |
@@ -192,10 +192,10 @@ _Blok ini dibuat otomatis oleh `scripts/generate-seo.mjs`, jangan diedit._
 | Bio-Quiz | Game | Disembunyikan | - | ya | - |
 | Gunting Batu Kertas | Game | Disembunyikan | - | - | - |
 | Sky Stacker | Game | Tampil | v2.4.1 | ya | ya |
-| Momo Games | Game | Tampil | v4.4.0 | ya | ya |
-| Rimba Tycoon | Game | Tampil | v5.27.0 | ya | ya |
+| Momo Games | Game | Tampil | v4.4.1 | ya | ya |
+| Rimba Tycoon | Game | Tampil | v5.28.1 | ya | ya |
 | Billiard Mabar | Game | Pengembangan | v1.3.0 | ya | ya |
-| Nusapoli | Game | Tampil | v1.15.2 | ya | ya |
+| Nusapoli | Game | Tampil | v1.16.0 | ya | ya |
 | Kuis Konservasi Alam | Game | Disembunyikan | - | - | - |
 | Kuis Lingkungan & Sosial | Game | Disembunyikan | - | - | - |
 | Kuis Usahatani | Game | Disembunyikan | - | - | - |
