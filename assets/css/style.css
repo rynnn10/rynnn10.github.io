@@ -2264,23 +2264,18 @@ img, video, a { -webkit-user-drag: none; }
 .donate-cup .heart { fill: var(--accent); stroke: none; transform-origin: 30px 43px; }
 .donate-text { flex: 1; min-width: 0; }
 .donate-text p { margin: 6px 0 14px; color: var(--light-gray); font-size: var(--fs-6); }
-.donate-text small { display: block; margin-top: 8px; color: var(--light-gray-70); font-size: 12px; }
-.donate-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 24px; overflow: hidden; border-radius: 48px; background: var(--accent); color: var(--eerie-black-2); font-weight: 600; text-align: center; }
-.donate-btn::before { content: "♥"; font-size: 18px; }
+.donate-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-width: 150px; min-height: 48px; padding: 0 28px; overflow: hidden; border-radius: 48px; background: var(--accent); color: var(--eerie-black-2); font-weight: 600; text-align: center; }
 .donate-btn::after { content: ""; position: absolute; inset-block: 0; inset-inline-start: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.55), transparent); pointer-events: none; }
 .donate-qr { flex: none; width: 110px; margin: 0; text-align: center; }
 .donate-qr svg { display: block; width: 110px; height: 110px; border-radius: 10px; background: #fff; }
 .donate-qr figcaption { margin-top: 6px; color: var(--light-gray-70); font-size: 12px; }
-.donate-mini .beat { color: var(--accent); }
-.beat { display: inline-block; }
 [data-motion="on"] .donate-cup .steam { animation: steam 2.4s ease-in-out infinite; }
 [data-motion="on"] .donate-cup .steam:nth-child(2) { animation-delay: 0.4s; }
 [data-motion="on"] .donate-cup .steam:nth-child(3) { animation-delay: 0.8s; }
-[data-motion="on"] :is(.donate-cup .heart, .donate-btn::before, .beat) { animation: beat 1.3s ease-in-out infinite; }
+[data-motion="on"] .donate-cup .heart { animation: beat 1.3s ease-in-out infinite; }
 [data-motion="on"] .donate-btn { animation: donate-glow 2s ease-out infinite; }
 [data-motion="on"] .donate-btn::after { animation: shine 2.8s ease-in-out infinite; }
 [data-motion="on"] .donate-btn:hover { scale: 1.04; }
-[data-motion="on"] .donate-btn::before { display: inline-block; }
 @keyframes steam { 0% { opacity: 0; translate: 0 5px; } 50% { opacity: 1; } 100% { opacity: 0; translate: 0 -5px; } }
 @keyframes beat { 0%, 40%, 100% { scale: 1; } 20% { scale: 1.3; } }
 @keyframes donate-glow { from { box-shadow: 0 0 0 0 var(--accent); } to { box-shadow: 0 0 0 14px transparent; } }

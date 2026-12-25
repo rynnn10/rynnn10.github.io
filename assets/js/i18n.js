@@ -451,8 +451,8 @@ const I18N = [
   //   // donation
   ['Dukung pengembangan game', 'Support game development', 'ادعم تطوير الألعاب', '支持游戏开发', 'ゲーム開発を応援'],
   ['Suka gamenya? Traktir kopi biar saya terus membuat level dan game baru.', 'Enjoying the games? Buy me a coffee so I can keep making new levels and games.', 'هل أعجبتك الألعاب؟ ادعني على قهوة لأواصل صنع مراحل وألعاب جديدة.', '喜欢这些游戏吗？请我喝杯咖啡，让我继续制作新关卡和新游戏。', 'ゲームを気に入りましたか？コーヒーをおごって、新しいステージやゲーム作りを応援してください。'],
-  ['Traktir lewat Saweria', 'Tip via Saweria', 'ادعم عبر Saweria', '通过 Saweria 打赏', 'Saweriaで応援する'],
-  ['Pembayaran diproses di Saweria.', 'Payments are handled by Saweria.', 'تتم معالجة الدفع عبر Saweria.', '付款由 Saweria 处理。', 'お支払いは Saweria で処理されます。'],
   ['Pindai pakai HP', 'Scan with your phone', 'امسح بهاتفك', '用手机扫描', 'スマホで読み取る'],
-  ['Dukung game ini', 'Support this game', 'ادعم هذه اللعبة', '支持这款游戏', 'このゲームを応援'],
+
+  // donation button
+  ['Dukung', 'Support', 'ادعم', '支持', '応援'],
 ];

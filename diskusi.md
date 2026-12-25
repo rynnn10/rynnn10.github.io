@@ -344,8 +344,8 @@ Kisi, **2 Kolom** (hanya HP, diingat selama tab terbuka), dan Ringkas. Kartu yan
 ### Catatan Rilis
 Tab Changelog di dialog project menampilkan sampai 5 rilis terakhir (`assets/js/changelog.json`, diisi `versions.yml`, teks polos). Semua rilis lintas aplikasi terlihat di **Catatan Rilis** (`#changelog`, tautan di rak Baru Diperbarui, atau Command Palette).
 
-### Donasi Saweria
-Kartu **Dukung pengembangan game** di Beranda (di bawah Sorotan) dengan cangkir beruap, tombol beranimasi, dan QR (QR disembunyikan di layar HP). Jendela detail dan halaman `p/` project kategori Game punya tombol **Dukung game ini**. Semua menuju https://saweria.co/rynnnn10; pembayaran sepenuhnya di Saweria. Ganti akun: cari `saweria.co` di `index.html` dan `scripts/generate-seo.mjs`. Animasi ikut pengaturan Animasi.
+### Donasi
+Kartu **Dukung pengembangan game** di Beranda (di bawah Sorotan) dengan cangkir beruap, tombol **Dukung** beranimasi, dan QR (QR disembunyikan di layar HP). Jendela detail dan halaman `p/` project kategori Game juga punya tombol **Dukung**. Semua menuju https://saweria.co/rynnnn10 (Saweria); pembayaran sepenuhnya di sana. Nama layanan tidak ditulis di tampilan. Ganti akun: cari `saweria.co` di `index.html` dan `scripts/generate-seo.mjs`. Animasi ikut pengaturan Animasi.
 
 ### Statistik Etalase
 **Statistik Etalase** dibuka dari angka di Beranda atau Command Palette: project siap pakai, unduhan dan rata-rata ukuran APK rilis terbaru, jumlah per kategori, dan project yang paling baru diperbarui; semuanya dihitung dari data di halaman.

@@ -136,7 +136,7 @@ ${[['Masalah', 'problem'], ['Solusi', 'solution'], ['Hasil', 'result']].map(([la
 <p>${esc(p.apk.replace(/^https:\/\//, ''))}</p>
 </details>\n` : '';
   const donate = p.cat === 'game'
-    ? `<p class="donate"><a href="https://saweria.co/rynnnn10" target="_blank" rel="noopener noreferrer" data-event="donate/${esc(p.id)}"><span class="beat" aria-hidden="true">♥</span> ${tr('Dukung game ini')}</a></p>\n` : '';
+    ? `<p class="donate"><a href="https://saweria.co/rynnnn10" target="_blank" rel="noopener noreferrer" data-event="donate/${esc(p.id)}">${tr('Dukung')}</a></p>\n` : '';
   const report = !p.dev && !p.previewOnly && ['game', 'aplikasi', 'web'].includes(p.cat)
     ? `<p class="report"><a href="${home}#contact?report=${p.id}" data-event="report/${esc(p.id)}">${tr('Laporkan Bug / Saran')}</a></p>\n` : '';
   const body = `${crumbs([[tr('Beranda'), home], ['Project', '/p/'], [p.title]])}

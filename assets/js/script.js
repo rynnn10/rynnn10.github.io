@@ -938,7 +938,7 @@ deskWarn.addEventListener('click', e => {
   deskWarn.close();
   navigator.clipboard.writeText(url).then(() => showNote(t('Link disalin')), () => showNote(`${t('Salin manual')}: ${url}`));
 });
-$('[data-donate-qr]').innerHTML = RiyanQR.toSvg($('[data-donate]').href, 'QR Saweria');
+$('[data-donate-qr]').innerHTML = RiyanQR.toSvg($('[data-donate]').href, 'QR Dukung');
 
 /* ---------- "Scan di HP": the same link as Unduh APK, as a QR code drawn here (qr.js) ---------- */
 const qrDialog = $('#qr-dialog');
