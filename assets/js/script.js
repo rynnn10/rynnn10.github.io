@@ -235,7 +235,6 @@ const shelves = {
   best: PROJECTS.filter(p => p.featured || p.story).sort((a, b) => (a.featured || 99) - (b.featured || 99)).slice(0, 4),
   apk: PROJECTS.filter(p => p.apk),
   play: PROJECTS.filter(playable),
-  new: PROJECTS.filter(p => releaseTime(p) && !p.dev).sort((a, b) => releaseTime(b) - releaseTime(a)).slice(0, 4),
   dev: PROJECTS.filter(p => p.dev),
 };
 // a shortcut that would lead to an empty list is not offered
@@ -251,7 +250,7 @@ $$('[data-shelf]').forEach(list => {
     <button type="button" class="pick" data-open="${p.id}">
       <span class="pick-media">${media(p, 'preload="none"')}</span>
       <span class="pick-title notranslate">${p.title}</span>
-      <span class="pick-meta"><span>${catLabel[p.cat]}</span>${versionTag(p)}${tags(p)}${list.dataset.shelf === 'new' ? `<span class="notranslate">${new Date(p.release.date).toLocaleDateString(lang, { day: 'numeric', month: 'short' })}</span>` : ''}${p.previewOnly ? '<span class="preview-chip">Preview</span>' : ''}${list.dataset.shelf === 'new' && p.dev ? '<span class="preview-chip">Dalam Pengembangan</span>' : ''}</span>
+      <span class="pick-meta"><span>${catLabel[p.cat]}</span>${versionTag(p)}${tags(p)}${p.previewOnly ? '<span class="preview-chip">Preview</span>' : ''}</span>
     </button>
     <div class="card-actions">${updateBadge(p)}${actions(p)}</div>
   </li>`).join('');
@@ -1004,13 +1003,15 @@ document.addEventListener('click', e => {
 
 /* ---------- numbers of the storefront, worked out from the data already on the page ---------- */
 const statsDialog = $('#stats-dialog');
+const number = n => new Intl.NumberFormat(lang, { maximumFractionDigits: 1 }).format(n);
+// charts are drawn here as SVG; left to right in every language, like a timeline
+const svg = (label, height, body) => `<svg class="chart" viewBox="0 0 320 ${height}" role="img" aria-label="${escapeHtml(label)}" direction="ltr">${body}</svg>`;
 const openStats = () => {
   const ready = PROJECTS.filter(p => !p.dev);
   // one release per repository, so two cards of one app are not counted twice
   const apps = [...new Map(ready.filter(p => p.apk && p.release).map(p => [p.repo, p.release])).values()];
   const downloads = apps.reduce((sum, r) => sum + (r.downloads || 0), 0);
   const sizes = apps.map(r => r.apkSize).filter(size => size > 0);
-  const number = n => new Intl.NumberFormat(lang, { maximumFractionDigits: 1 }).format(n);
   const tiles = [
     ['Siap dipakai', ready.length],
     ['Unduhan rilis terbaru', downloads],
@@ -1018,8 +1019,6 @@ const openStats = () => {
   ].filter(([, value]) => value);
   const cats = ['game', 'aplikasi', 'web', 'iot'].map(cat => [cat, PROJECTS.filter(p => p.cat === cat).length]).filter(([, n]) => n);
   const newest = PROJECTS.filter(releaseTime).sort((a, b) => releaseTime(b) - releaseTime(a))[0];
-  // drawn here as SVG; left to right in every language, like a timeline
-  const svg = (label, height, body) => `<svg class="chart" viewBox="0 0 320 ${height}" role="img" aria-label="${escapeHtml(label)}" direction="ltr">${body}</svg>`;
   const synced = typeof SYNCED_AT === 'string' && Date.parse(SYNCED_AT) ? new Date(SYNCED_AT).toLocaleString(lang, { dateStyle: 'medium', timeStyle: 'short' }) : '';
   const ranked = [...new Map(ready.filter(p => p.apk && p.release?.downloads > 0).map(p => [p.repo, p])).values()]
     .sort((a, b) => b.release.downloads - a.release.downloads).slice(0, 6);
@@ -1029,7 +1028,6 @@ const openStats = () => {
     <rect x="112" y="${i * 24 + 7}" width="${p.release.downloads / top * 176}" height="10" rx="5"/>
     <text x="320" y="${i * 24 + 16}" text-anchor="end">${number(p.release.downloads)}</text>`).join(''))}` : '';
   $('[data-stats]').innerHTML = `
-    <div data-visits></div>
     <ul class="stats-tiles">${tiles.map(([label, value]) => `<li><strong>${typeof value === 'number' ? number(value) : value}</strong><span>${t(label)}</span></li>`).join('')}</ul>
     <h3 class="h5">${t('Per kategori')}</h3>
     <ul class="stats-bars">${cats.map(([cat, n]) => `<li><span>${t(catLabel[cat])}</span><i style="--w: ${n / Math.max(...cats.map(c => c[1])) * 100}%"></i><b>${number(n)}</b></li>`).join('')}</ul>
@@ -1038,7 +1036,6 @@ const openStats = () => {
     ${synced ? `<p class="stats-new">${t('Data rilis disinkronkan')}: <span class="notranslate">${synced}</span></p>` : ''}
     ${newest ? `<p class="stats-new">${t('Terakhir diperbarui')}: <a class="notranslate" href="#project/${newest.id}">${newest.title} ${escapeHtml(newest.release.tag)}</a></p>` : ''}`;
   statsDialog.showModal();
-  fillVisits($('[data-visits]'), svg, number);
   releaseHistory().then(all => {
     const months = new Map();
     // one repository once, however many cards share it
@@ -1062,25 +1059,29 @@ const visitCount = async query => {
   if (!res.ok && res.status !== 404) throw new Error(res.status);   // 404 = no visit in that range
   return Number(String((await res.json()).count).replace(/\D/g, ''));
 };
-const fillVisits = async (box, svg, number) => {
+// the visit card stays hidden until the counter answers
+const fillVisits = async card => {
   const day = n => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10);
   try {
     // end is the midnight that starts that day, so one day runs up to the next date
     const [total, ...week] = await Promise.all([visitCount(''), ...[6, 5, 4, 3, 2, 1, 0].map(n => visitCount(`?start=${day(n)}&end=${day(n - 1)}`))]);
     const most = Math.max(...week, 1);
-    const tiles = [['Total', total], ['Hari ini', week[6]], ['7 hari terakhir', week.reduce((a, b) => a + b, 0)]];
-    box.innerHTML = `<h3 class="h5">${t('Kunjungan web')}</h3>
-      <ul class="stats-tiles">${tiles.map(([label, n]) => `<li><strong>${number(n)}</strong><span>${t(label)}</span></li>`).join('')}</ul>
+    const figures = [['Hari ini', week[6]], ['7 hari terakhir', week.reduce((a, b) => a + b, 0)], ['Total', total]];
+    card.innerHTML = `<h3 class="h3 visits-title"><i aria-hidden="true"></i><span>${t('Kunjungan web')}</span></h3>
+      <ul class="visits-figures">${figures.map(([label, n]) => `<li><strong>${number(n)}</strong><span>${t(label)}</span></li>`).join('')}</ul>
       ${svg(t('Kunjungan web'), 110, week.map((n, i) => {
-        const x = i * 320 / 7 + 160 / 7, height = n / most * 70;
+        const x = i * 320 / 7 + 160 / 7, height = Math.max(n / most * 70, 3);
         const name = new Date(`${day(6 - i)}T00:00:00Z`).toLocaleDateString(lang, { weekday: 'short', timeZone: 'UTC' });
-        return `<rect x="${x - 13}" y="${90 - height}" width="26" height="${height}" rx="5"/><text x="${x}" y="${84 - height}" text-anchor="middle">${number(n)}</text><text x="${x}" y="105" text-anchor="middle">${escapeHtml(name)}</text>`;
+        return `<rect style="--i: ${i}" x="${x - 13}" y="${90 - height}" width="26" height="${height}" rx="5"/><text x="${x}" y="${84 - height}" text-anchor="middle">${number(n)}</text><text x="${x}" y="105" text-anchor="middle">${escapeHtml(name)}</text>`;
       }).join(''))}
       <p class="chart-note">${t('Diperbarui paling lambat 4 jam sekali.')}</p>`;
+    card.hidden = false;
   } catch {
-    box.innerHTML = `<h3 class="h5">${t('Kunjungan web')}</h3><p class="chart-note">${t('Data kunjungan belum tersedia.')}</p>`;
+    card.hidden = true;
   }
 };
+fillVisits($('[data-visits]'));
+
 statsDialog.addEventListener('click', e => {
   if (e.target === statsDialog || e.target.closest('[data-stats-close], a')) statsDialog.close();
 });
@@ -1234,7 +1235,8 @@ if (motion) {
     });
   }, { threshold: 0.1 });
 
-  $$('.stat, .service-item, .timeline-item, .skills-item, .feature, .project-item, .road-item, .gallery-list li')
+  // not .project-item: .active already animates it, and dropping the reveal class would replay that
+  $$('.stat, .service-item, .timeline-item, .skills-item, .feature, .road-item, .gallery-list li')
     .forEach(el => { el.classList.add('reveal'); revealer.observe(el); });
 
   // 3D tilt + glow following the cursor

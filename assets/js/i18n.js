@@ -271,7 +271,6 @@ const I18N = [
   ['Main Sekarang', 'Play now', 'العب الآن', '立即游玩', '今すぐ遊ぶ'],
   ['Unduh Aplikasi', 'Download apps', 'نزّل التطبيقات', '下载应用', 'アプリをダウンロード'],
   ['Aplikasi APK', 'APK apps', 'تطبيقات APK', 'APK 应用', 'APKアプリ'],
-  ['Siap diunduh (APK)', 'Ready to download (APK)', 'جاهزة للتنزيل (APK)', '可下载 (APK)', 'ダウンロード可能 (APK)'],
   ['Main di browser', 'Play in the browser', 'العب في المتصفح', '在浏览器中游玩', 'ブラウザーで遊ぶ'],
   ['Lihat Semua', 'See all', 'عرض الكل', '查看全部', 'すべて見る'],
   ['Cara pasang APK', 'How to install an APK', 'طريقة تثبيت APK', '如何安装 APK', 'APKのインストール方法'],
@@ -389,7 +388,6 @@ const I18N = [
   ['Buka file APK yang terunduh, lalu pasang. Selesai.', 'Open the downloaded APK and install it. Done.', 'افتح ملف APK الذي نزّلته ثم ثبّته. انتهى.', '打开下载的 APK 并安装，即可完成。', 'ダウンロードしたAPKを開いてインストールすれば完了です。'],
 
   // rilis terbaru: rak, urutan, tab changelog
-  ['Baru Diperbarui', 'Recently Updated', 'حُدّث مؤخرًا', '最近更新', '最近の更新'],
   ['Rilis Terbaru', 'Latest release', 'أحدث إصدار', '最新发布', '新しいリリース順'],
   ['Ringkasan', 'Summary', 'ملخص', '概要', '概要'],
   ['Changelog', 'Changelog', 'سجل التغييرات', '更新日志', '変更履歴'],
@@ -467,6 +465,5 @@ const I18N = [
   ['7 hari terakhir', 'Last 7 days', 'آخر 7 أيام', '最近 7 天', '過去7日間'],
   ['Diperbarui paling lambat 4 jam sekali.', 'Updated at least every 4 hours.', 'يُحدَّث كل 4 ساعات على الأكثر.', '最迟每 4 小时更新一次。', '遅くとも4時間ごとに更新されます。'],
   ['Data kunjungan belum tersedia.', 'Visit data is not available yet.', 'بيانات الزيارات غير متاحة بعد.', '暂无访问数据。', '訪問データはまだありません。'],
-  ['Grafik kunjungan', 'Visit chart', 'مخطط الزيارات', '访问图表', '訪問グラフ'],
   ['Perangkat ini tidak lagi dihitung.', 'This device is no longer counted.', 'لم يعد هذا الجهاز يُحتسب.', '此设备不再计入统计。', 'この端末はカウントされなくなりました。'],
 ];
