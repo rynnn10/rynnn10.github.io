@@ -13,7 +13,7 @@ const VERSIONS = {
     "date": "2026-12-26T11:18:55Z",
     "notes": "akun Google dipindah ke Profil dengan tanda terhubung atau belum; tombol dukung pembuat game jadi ikon hati di halaman utama",
     "apkSize": 79933325,
-    "downloads": 1,
+    "downloads": 2,
     "releaseUrl": "https://github.com/rynnn10/UCard/releases/tag/v1.26.0"
   },
   "billiard-mabar-rilis": {
@@ -49,12 +49,12 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.8.0"
   },
   "rimba-tycoon-rilis": {
-    "tag": "v5.31.0",
-    "date": "2026-12-25T14:08:23Z",
-    "notes": "Pindah perangkat harus ketik kode 16 huruf = Cukup masuk Google, kode lama tetap bisa; Akun di server tidak bisa dihapus sendiri = Tombol Hapus akun di game dan halaman login",
-    "apkSize": 74023081,
+    "tag": "v5.32.0",
+    "date": "2026-12-26T19:21:39Z",
+    "notes": "17 karakter, tanpa pendekar keris = Karakter premium Jaka, 15000 koin; Belum ada serangan keris = Tebasan keris cepat dan jurus Tusuk Naga",
+    "apkSize": 75708189,
     "downloads": 1,
-    "releaseUrl": "https://github.com/rynnn10/rimba-tycoon-rilis/releases/tag/v5.31.0"
+    "releaseUrl": "https://github.com/rynnn10/rimba-tycoon-rilis/releases/tag/v5.32.0"
   },
   "smart-sensus": {
     "tag": "v1.16.0",
@@ -65,4 +65,4 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/smart-sensus/releases/tag/v1.16.0"
   }
 };
-const SYNCED_AT = '2026-12-26T16:29:34.057Z';
+const SYNCED_AT = '2026-12-26T20:58:07.588Z';
