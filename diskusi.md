@@ -182,7 +182,7 @@ _Blok ini dibuat otomatis oleh `scripts/generate-seo.mjs`, jangan diedit._
 | Project | Kategori | Status | Versi | Video | APK |
 |---|---|---|---|---|---|
 | Catur Master | Game | Tampil | v2.2.34 | ya | ya |
-| UCard | Game | Tampil | v1.24.0 | ya | ya |
+| UCard | Game | Tampil | v1.25.0 | ya | ya |
 | Math Matrix | Game | Pengembangan | - | ya | - |
 | Tile Explorer | Game | Disembunyikan | - | ya | - |
 | Space Adventure | Game | Disembunyikan | - | ya | - |
