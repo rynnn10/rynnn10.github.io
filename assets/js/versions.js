@@ -9,12 +9,12 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/Catur-Master/releases/tag/v2.2.34"
   },
   "UCard": {
-    "tag": "v1.25.0",
-    "date": "2026-12-26T09:26:57Z",
-    "notes": "masuk dengan Google untuk mencadangkan dan memulihkan data profil; cadangan otomatis tiap selesai bertanding; tombol dukung pembuat game lewat Saweria di Pengaturan",
+    "tag": "v1.26.0",
+    "date": "2026-12-26T11:18:55Z",
+    "notes": "akun Google dipindah ke Profil dengan tanda terhubung atau belum; tombol dukung pembuat game jadi ikon hati di halaman utama",
     "apkSize": 79933325,
     "downloads": 1,
-    "releaseUrl": "https://github.com/rynnn10/UCard/releases/tag/v1.25.0"
+    "releaseUrl": "https://github.com/rynnn10/UCard/releases/tag/v1.26.0"
   },
   "billiard-mabar-rilis": {
     "tag": "v1.3.0",
@@ -65,4 +65,4 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/smart-sensus/releases/tag/v1.16.0"
   }
 };
-const SYNCED_AT = '2026-12-26T10:14:27.339Z';
+const SYNCED_AT = '2026-12-26T16:29:34.057Z';

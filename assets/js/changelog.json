@@ -43,6 +43,14 @@
  ],
  "UCard": [
   {
+   "tag": "v1.26.0",
+   "date": "2026-12-26T11:18:55Z",
+   "notes": "akun Google dipindah ke Profil dengan tanda terhubung atau belum; tombol dukung pembuat game jadi ikon hati di halaman utama",
+   "apkSize": 79933325,
+   "downloads": 1,
+   "releaseUrl": "https://github.com/rynnn10/UCard/releases/tag/v1.26.0"
+  },
+  {
    "tag": "v1.25.0",
    "date": "2026-12-26T09:26:57Z",
    "notes": "masuk dengan Google untuk mencadangkan dan memulihkan data profil; cadangan otomatis tiap selesai bertanding; tombol dukung pembuat game lewat Saweria di Pengaturan",
@@ -73,14 +81,6 @@
    "apkSize": 65018227,
    "downloads": 2,
    "releaseUrl": "https://github.com/rynnn10/UCard/releases/tag/v1.21.1"
-  },
-  {
-   "tag": "v1.21.0",
-   "date": "2026-12-16T05:58:18Z",
-   "notes": "pemain yang keluar dari mabar digantikan bot dan bisa kembali lewat kode room yang sama dengan pilihan main lagi atau hanya menonton; ikon penonton dengan foto, nama, dan profil pemain; info jelas saat jaringanmu terputus, pembuat room menutup room, atau pembuat room keluar; animasi kocok mengocok tumpukan kartu yang sebenarnya; kolom isian di semua popup seragam dengan pinggir emas berpendar; popup teman memakai animasi pesawat kertas dan kartu melompat; memori jauh lebih hemat karena tekstur dikompresi dan dipakai bersama",
-   "apkSize": 65014131,
-   "downloads": 1,
-   "releaseUrl": "https://github.com/rynnn10/UCard/releases/tag/v1.21.0"
   }
  ],
  "billiard-mabar-rilis": [
