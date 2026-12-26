@@ -41,12 +41,12 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/menyusun-tower-rilis/releases/tag/v2.4.1"
   },
   "momo-games-rilis": {
-    "tag": "v4.7.1",
-    "date": "2026-12-25T14:29:18Z",
-    "notes": "Memuat data muncul tiap buka game = sinkron akun berjalan diam di belakang layar",
-    "apkSize": 57030074,
+    "tag": "v4.8.0",
+    "date": "2026-12-25T23:18:40Z",
+    "notes": "5 karakter punya jurus kembar = jurus baru Sayap, Amuk, Teleport, Panen Emas, Laser; 13 karakter 13 jurus berbeda",
+    "apkSize": 57033630,
     "downloads": 1,
-    "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.7.1"
+    "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.8.0"
   },
   "rimba-tycoon-rilis": {
     "tag": "v5.31.0",
@@ -65,4 +65,4 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/smart-sensus/releases/tag/v1.16.0"
   }
 };
-const SYNCED_AT = '2026-12-25T16:40:33.840Z';
+const SYNCED_AT = '2026-12-26T02:24:15.472Z';
