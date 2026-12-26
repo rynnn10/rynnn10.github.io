@@ -232,7 +232,8 @@ $('[data-featured-list]').innerHTML = PROJECTS.filter(p => p.story).sort((a, b) 
 
 // the first page shows the strongest work right away
 const shelves = {
-  best: PROJECTS.filter(p => p.featured || p.story).sort((a, b) => (a.featured || 99) - (b.featured || 99)).slice(0, 4),
+  // every finished project in one list: the chosen order first, then the newest release
+  best: PROJECTS.filter(p => !p.dev).sort((a, b) => (a.featured || 99) - (b.featured || 99) || (releaseTime(b) || 0) - (releaseTime(a) || 0)),
   apk: PROJECTS.filter(p => p.apk),
   play: PROJECTS.filter(playable),
   dev: PROJECTS.filter(p => p.dev),

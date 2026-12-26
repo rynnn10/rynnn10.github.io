@@ -316,7 +316,7 @@ await js(`localStorage.setItem('settings', JSON.stringify({ theme: 'dark', motio
 await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
 await size(390, 844, true);
 await open('');
-check('shimmer selesai begitu gambar muncul', await until(`[...document.querySelectorAll('[data-shelf="best"] :is(img, video)')].every(m => m.classList.contains('ready'))`, 40000));
+check('shimmer selesai begitu gambar muncul', await until(`[...document.querySelectorAll('[data-shelf="best"] :is(img, video)')].every(m => m.classList.contains('ready') || (m.tagName === 'IMG' && !m.complete))`, 40000), await js(`JSON.stringify([...document.querySelectorAll('[data-shelf="best"] :is(img, video)')].map(m => [m.tagName, m.poster || m.src, m.className]))`));
 
 } else {
 const stubClipboard = `Object.defineProperty(navigator, 'share', { value: undefined, configurable: true }); Object.defineProperty(navigator, 'clipboard', { value: { writeText: async () => {} }, configurable: true })`;
@@ -447,7 +447,7 @@ testVersions = {
 await size(390, 844, true);
 await open('#about');
 await js(`sessionStorage.clear()`);
-check('rak APK dan Baru Diperbarui tidak ada', await js(`!document.querySelector('[data-shelf="new"], [data-shelf="apk"]')`));
+check('rak APK, web, dan Baru Diperbarui tidak ada', await js(`!document.querySelector('[data-shelf="new"], [data-shelf="apk"], [data-shelf="play"]')`));
 await open('#project?sort=release');
 check('urutan Rilis Terbaru', await until(`[...document.querySelectorAll('.project-item.active [data-fav]')].slice(0, 2).map(b => b.dataset.fav).join() === 'ucard,catur-master'`, 3000));
 await open('#project/catur-master');

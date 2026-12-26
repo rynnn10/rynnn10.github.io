@@ -271,7 +271,6 @@ const I18N = [
   ['Main Sekarang', 'Play now', 'العب الآن', '立即游玩', '今すぐ遊ぶ'],
   ['Unduh Aplikasi', 'Download apps', 'نزّل التطبيقات', '下载应用', 'アプリをダウンロード'],
   ['Aplikasi APK', 'APK apps', 'تطبيقات APK', 'APK 应用', 'APKアプリ'],
-  ['Main di browser', 'Play in the browser', 'العب في المتصفح', '在浏览器中游玩', 'ブラウザーで遊ぶ'],
   ['Lihat Semua', 'See all', 'عرض الكل', '查看全部', 'すべて見る'],
   ['Cara pasang APK', 'How to install an APK', 'طريقة تثبيت APK', '如何安装 APK', 'APKのインストール方法'],
   ['Profil & Resume', 'Profile & Resume', 'الملف الشخصي والسيرة', '简介与履历', 'プロフィールと経歴'],
