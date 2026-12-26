@@ -25,6 +25,7 @@ const PROJECT_STATUS = {
   "sanyo-dashboard": "dev",
   "laser-kipas": "hidden",
   "iot-logger": "hidden",
+  "whos-the-spy": "dev",
   "suhu-kulkas": "hidden",
   "car-wifi": "hidden"
 };

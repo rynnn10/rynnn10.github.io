@@ -98,7 +98,7 @@ Satu `index.html` dengan lima bagian, hanya satu yang tampil. Menu memuat **Bera
 Jendela di tengah layar, tidak pernah tampil sendiri di halaman. Isi: foto, nama, teks mengetik, **email (ditekan langsung tersalin)**, Profil & Resume, Perjalanan, Unduh CV, ikon sosmed, Tutup. Tidak ada informasi lokasi. Ditutup dengan tombol Tutup, Esc, atau tekan di luar kartu.
 
 ### 5.3 Beranda
-Dari atas: sambutan beranimasi **"Selamat datang"** (ikon bintang berkelip, teks muncul lalu bergradasi); hero dengan tombol **Main Sekarang** dan **Unduh Aplikasi**; angka (project, bisa dicoba, APK); **Sorotan** bergantian (project `featured` yang Tampil: video 3:2, versi, ukuran dan unduhan APK, tombol Main/Unduh APK, titik navigasi, geser sentuh, otomatis tiap 6 detik kecuali saat disorot, difokus, baru disentuh, hemat data, atau animasi mati); daftar **Siap dipakai**: semua project yang Tampil dan belum ada di Sorotan, urut `featured` lalu rilis terbaru (kartu yang dapat versi baru sejak kunjungan terakhir diberi tombol **Update!** yang membuka tab Changelog; kunjungan pertama tidak memunculkannya), lalu Sedang Dikembangkan; **Yang Saya Kerjakan** (empat kartu dengan ikon, judul, teks, dan "Lihat project" sejajar: satu kartu per baris dengan ikon di samping pada HP, 2 kolom di tablet, 4 di layar lebar); Cara pasang APK dalam 3 langkah bergambar (Unduh, Izinkan sumber tak dikenal, Pasang; tanpa nomor, berjajar di layar lebar, bersusun di HP). Semua media project memakai bingkai 3:2 dengan kerangka memuat (shimmer) sampai gambar muncul. Rak, angka, dan tombol yang kosong disembunyikan.
+Dari atas: sambutan beranimasi **"Selamat datang"** (ikon bintang berkelip, teks muncul lalu bergradasi); hero dengan tombol **Main Sekarang** dan **Unduh Aplikasi**; angka (project, bisa dicoba, APK); kartu dukungan; kartu kunjungan; **Galeri Karya** (semua project yang Tampil, urut `featured` lalu rilis terbaru; kartu yang dapat versi baru sejak kunjungan terakhir diberi tombol **Update!**), lalu Sedang Dikembangkan (bergaris bergerak dengan **Terakhir dikerjakan**, terbaru di depan; tanggal dari `devDate` di `projects.js` atau repo publik); **Yang Saya Kerjakan** (empat kartu dengan ikon, judul, teks, dan "Lihat project" sejajar: satu kartu per baris dengan ikon di samping pada HP, 2 kolom di tablet, 4 di layar lebar); Cara pasang APK dalam 3 langkah bergambar (Unduh, Izinkan sumber tak dikenal, Pasang; tanpa nomor, berjajar di layar lebar, bersusun di HP). Semua media project memakai bingkai 3:2 dengan kerangka memuat (shimmer) sampai gambar muncul. Rak, angka, dan tombol yang kosong disembunyikan.
 
 Karya Pilihan saat ini: Nusapoli, UCard, Rimba Tycoon, Momo Games (`featured: 1–4`).
 
@@ -177,10 +177,11 @@ GoatCounter (tanpa cookie) menghitung kunjungan, halaman, project yang dibuka, s
 <!-- daftar:mulai -->
 _Blok ini dibuat otomatis oleh `scripts/generate-seo.mjs`, jangan diedit._
 
-34 project: 7 tampil, 12 dalam pengembangan, 15 disembunyikan.
+35 project: 7 tampil, 13 dalam pengembangan, 15 disembunyikan.
 
 | Project | Kategori | Status | Versi | Video | APK |
 |---|---|---|---|---|---|
+| Who's the Spy? | Game | Pengembangan | - | ya | - |
 | Catur Master | Game | Tampil | v2.2.34 | ya | ya |
 | UCard | Game | Tampil | v1.25.0 | ya | ya |
 | Math Matrix | Game | Pengembangan | - | ya | - |
@@ -302,7 +303,7 @@ Menambah ikon: salin isi SVG dari [Ionicons](https://ionic.io/ionicons) sebagai 
 **Baru**: rilis paling lama 14 hari. **Populer**: unduhan APK rilis terbaru tertinggi di antara project Tampil (tidak muncul bila lebih dari dua project imbang). **Konsep/Alpha/Beta**: isi `stage` di `projects.js` untuk project Pengembangan.
 
 ### Nuansa warna project
-`themeColor` di `projects.js` (sekarang empat project unggulan) memberi gradasi tipis di Sorotan dan kepala dialog; `check-site.mjs` memastikan teks tetap terbaca.
+`themeColor` di `projects.js` (sekarang empat project unggulan) memberi gradasi tipis di kepala dialog; `check-site.mjs` memastikan teks tetap terbaca.
 
 ### Grafik statistik
 Statistik Etalase menggambar dua grafik SVG: rilis per bulan (maks. 5 rilis terakhir per project) dan peringkat unduhan APK (rilis terbaru). `SYNCED_AT` di `versions.js` diisi `sync-versions.mjs` hanya saat data rilis berubah.
@@ -314,7 +315,6 @@ Jumlah favorit tampil di tombol Project dan Cari; **Tersimpan** (atas halaman Pr
 
 - Riwayat hanya 5 rilis terakhir per project; unduhan di Statistik Etalase hanya menghitung rilis terbaru.
 - Tanda **Update!** disimpan per browser; menghapus data situs memulainya dari awal.
-- Geser otomatis Sorotan mati bila sistem meminta gerakan dikurangi (kecuali Animasi dinyalakan di Pengaturan).
 - Tidak ada server: tidak bisa login, unggah file dari web, komentar, atau menyimpan pesan.
 - Panel `#admin` hanya mengatur status project; menambah atau mengubah isi project tetap lewat kode atau GitHub.
 - Halaman statis hanya Indonesia dan Inggris; Arab, Mandarin, Jepang tidak terindeks terpisah.
@@ -345,7 +345,7 @@ Kisi, **2 Kolom** (hanya HP, diingat selama tab terbuka), dan Ringkas. Kartu yan
 Tab Changelog di dialog project menampilkan sampai 5 rilis terakhir (`assets/js/changelog.json`, diisi `versions.yml`, teks polos). Semua rilis lintas aplikasi terlihat di **Catatan Rilis** (`#changelog`, tautan di rak Baru Diperbarui, atau Command Palette).
 
 ### Kunjungan dan Beranda tanpa ulangan
-Di Beranda tiap project tampil sekali: yang sudah ada di Sorotan atau rak di atasnya tidak diulang, dan rak kosong disembunyikan.
+Di Beranda tiap project tampil sekali: satu daftar untuk yang sudah jadi dan satu untuk yang dikembangkan; rak kosong disembunyikan.
 
 **Kartu Kunjungan web** di Beranda (di bawah kartu dukungan): hari ini, 7 hari terakhir, total, dan grafik per hari dari penghitung publik GoatCounter. Kartu tersembunyi selama penghitung belum menjawab; syaratnya **Allow adding visitor counts on your website** aktif di setelan GoatCounter. Data tertunda sampai 4 jam; angka langsung ada di dasbor https://rynnn10.goatcounter.com. Rak "Baru Diperbarui" dan "Siap diunduh" dihapus; keterangannya cukup di kartu project. Catatan Rilis dibuka dari bawah "Cara pasang APK".
 
@@ -355,7 +355,7 @@ Di Beranda tiap project tampil sekali: yang sudah ada di Sorotan atau rak di ata
 Catur Master, Momo Games, Rimba Tycoon, dan Nusapoli punya dua tombol: **Unduh APK** (disarankan, berwarna penuh) dan **Main di Web**, dengan teks "Disarankan main di aplikasi: lebih lancar.". Tautan web diisi di `projects.js` (`web`), dan hanya boleh alamat `rynnn10.github.io` pada project ber-APK. Versi web diterbitkan dari repo masing-masing, jadi ikut terbaru tanpa mengubah web ini.
 
 ### Donasi
-Kartu **Dukung pengembangan game** di Beranda (di bawah Sorotan) dengan cangkir beruap, tombol **Dukung** beranimasi, dan QR (QR disembunyikan di layar HP). Jendela detail dan halaman `p/` project kategori Game juga punya tombol **Dukung**. Semua menuju https://saweria.co/rynnnn10 (Saweria); pembayaran sepenuhnya di sana. Nama layanan tidak ditulis di tampilan. Ganti akun: cari `saweria.co` di `index.html` dan `scripts/generate-seo.mjs`. Animasi ikut pengaturan Animasi.
+Kartu **Dukung pengembangan game** di Beranda (di bawah angka) dengan cangkir beruap, tombol **Dukung** beranimasi, dan QR (QR disembunyikan di layar HP). Jendela detail dan halaman `p/` project kategori Game juga punya tombol **Dukung**. Semua menuju https://saweria.co/rynnnn10 (Saweria); pembayaran sepenuhnya di sana. Nama layanan tidak ditulis di tampilan. Ganti akun: cari `saweria.co` di `index.html` dan `scripts/generate-seo.mjs`. Animasi ikut pengaturan Animasi.
 
 ### Statistik Etalase
 **Statistik Etalase** dibuka dari angka di Beranda atau Command Palette: project siap pakai, unduhan dan rata-rata ukuran APK rilis terbaru, jumlah per kategori, dan project yang paling baru diperbarui; semuanya dihitung dari data di halaman.

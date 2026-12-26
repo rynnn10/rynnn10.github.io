@@ -410,7 +410,6 @@ const I18N = [
   ['Dihapus dari favorit', 'Removed from favorites', 'أُزيل من المفضلة', '已从收藏移除', 'お気に入りから削除しました'],
 
   // spotlight
-  ['Sorotan', 'Spotlight', 'أبرز الأعمال', '聚焦', '注目'],
   ['Main', 'Play', 'العب', '开玩', 'プレイ'],
 
   // updates
@@ -422,7 +421,6 @@ const I18N = [
 
   // stats
   ['Statistik Etalase', 'Storefront statistics', 'إحصاءات المعرض', '展示统计', 'ショーケース統計'],
-  ['Siap dipakai', 'Ready to use', 'جاهزة للاستخدام', '可直接使用', 'すぐ使える'],
   ['Unduhan rilis terbaru', 'Downloads of the latest releases', 'تنزيلات أحدث الإصدارات', '最新版本下载量', '最新版のダウンロード数'],
   ['Rata-rata ukuran APK', 'Average APK size', 'متوسط حجم APK', 'APK 平均大小', 'APKの平均サイズ'],
   ['Per kategori', 'By category', 'حسب الفئة', '按类别', 'カテゴリ別'],
@@ -465,4 +463,10 @@ const I18N = [
   ['Diperbarui paling lambat 4 jam sekali.', 'Updated at least every 4 hours.', 'يُحدَّث كل 4 ساعات على الأكثر.', '最迟每 4 小时更新一次。', '遅くとも4時間ごとに更新されます。'],
   ['Data kunjungan belum tersedia.', 'Visit data is not available yet.', 'بيانات الزيارات غير متاحة بعد.', '暂无访问数据。', '訪問データはまだありません。'],
   ['Perangkat ini tidak lagi dihitung.', 'This device is no longer counted.', 'لم يعد هذا الجهاز يُحتسب.', '此设备不再计入统计。', 'この端末はカウントされなくなりました。'],
+
+  // gallery and unfinished work
+  ['Galeri Karya', 'Work gallery', 'معرض الأعمال', '作品展', '作品ギャラリー'],
+  ['Sudah jadi', 'Finished', 'مكتملة', '已完成', '完成済み'],
+  ['Terakhir dikerjakan', 'Last worked on', 'آخر عمل عليه', '最近开发于', '最終作業日'],
+  ['Game pesta tebak mata-mata untuk 3 sampai 12 pemain: satu HP, WiFi, atau online.', 'A party game of finding the spy for 3 to 12 players: one phone, WiFi, or online.', 'لعبة جماعية لكشف الجاسوس من 3 إلى 12 لاعبًا: على هاتف واحد أو عبر الواي فاي أو الإنترنت.', '3 到 12 人的猜卧底派对游戏：单机传手机、WiFi 或在线。', '3〜12人で遊ぶスパイ当てパーティーゲーム。1台のスマホ、WiFi、オンラインに対応。'],
 ];

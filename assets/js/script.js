@@ -137,6 +137,11 @@ const settle = box => box.querySelectorAll('img, video:not(.ready)').forEach(m =
   poster.src = m.poster;
 });
 
+// when an unfinished project was last worked on: the written date, or a newer one of its public repository
+const devTime = p => Math.max(Date.parse(p.devDate) || 0, Date.parse(p.updated) || 0);
+const devInfo = p => p.dev && devTime(p) ? `<div class="dev-info" data-dev="${p.id}"><i aria-hidden="true"></i><span class="notranslate">${devText(p)}</span></div>` : '';
+const devText = p => `${t('Terakhir dikerjakan')}: ${new Date(devTime(p)).toLocaleDateString(lang, { day: 'numeric', month: 'short', year: 'numeric' })}`;
+
 // projects with a video first, order otherwise kept
 const projects = [...PROJECTS].sort((a, b) => !!b.video - !!a.video);
 
@@ -207,6 +212,7 @@ const card = (p, i) => `
       ${p.dev && p.previewOnly ? '<p class="device-tags"><span>Dalam Pengembangan</span></p>' : ''}
       ${p.archived ? '<p class="device-tags"><span>Arsip</span></p>' : ''}
       ${p.device ? `<p class="device-tags">${devices(p)}</p>` : ''}
+      ${devInfo(p)}
     </button>
     <div class="card-actions">${updateBadge(p)}${actions(p)}<button type="button" class="fav-btn" data-fav="${p.id}" aria-pressed="false" aria-label="Favorit" title="Favorit"><svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#bookmark-outline"></use></svg></button></div>
   </li>`;
@@ -236,15 +242,12 @@ const shelves = {
   best: PROJECTS.filter(p => !p.dev).sort((a, b) => (a.featured || 99) - (b.featured || 99) || (releaseTime(b) || 0) - (releaseTime(a) || 0)),
   apk: PROJECTS.filter(p => p.apk),
   play: PROJECTS.filter(playable),
-  dev: PROJECTS.filter(p => p.dev),
+  dev: PROJECTS.filter(p => p.dev).sort((a, b) => devTime(b) - devTime(a)),
 };
 // a shortcut that would lead to an empty list is not offered
 ['apk', 'play'].forEach(chip => { $(`.hero a[href="#project?chip=${chip}"]`).hidden = !shelves[chip].length; });
-// one card per project on Home: what the spotlight or an earlier shelf shows is not repeated below
-const onHome = new Set(PROJECTS.filter(p => p.featured && !p.dev).sort((a, b) => a.featured - b.featured).slice(0, 4).map(p => p.id));
 $$('[data-shelf]').forEach(list => {
-  const items = shelves[list.dataset.shelf].filter(p => !onHome.has(p.id));
-  items.forEach(p => onHome.add(p.id));
+  const items = shelves[list.dataset.shelf];
   list.closest('section').hidden = !items.length;
   list.innerHTML = items.map(p => `
   <li>
@@ -253,24 +256,10 @@ $$('[data-shelf]').forEach(list => {
       <span class="pick-title notranslate">${p.title}</span>
       <span class="pick-meta"><span>${catLabel[p.cat]}</span>${versionTag(p)}${tags(p)}${p.previewOnly ? '<span class="preview-chip">Preview</span>' : ''}</span>
     </button>
+    ${devInfo(p)}
     <div class="card-actions">${updateBadge(p)}${actions(p)}</div>
   </li>`).join('');
 });
-
-/* ---------- spotlight: the featured projects, one at a time ---------- */
-const spot = $('[data-spot]');
-const spotTrack = $('[data-spot-track]');
-const spotlight = PROJECTS.filter(p => p.featured && !p.dev).sort((a, b) => a.featured - b.featured).slice(0, 4);
-spot.hidden = !spotlight.length;
-spotTrack.innerHTML = spotlight.map(p => `
-  <li class="spot-slide"${p.themeColor ? ` style="--tint: ${p.themeColor}"` : ''}>
-    <button type="button" class="spot-media" data-open="${p.id}" aria-label="${p.title}">${media(p, 'preload="none"')}</button>
-    <div class="spot-body">
-      <h3 class="h3 notranslate">${p.title}</h3>
-      <p class="spot-meta">${versionTag(p)}<span class="notranslate" dir="auto">${apkMeta(p)}</span></p>
-      <div class="card-actions">${p.cat === 'game' ? actions(p).replace('<span>Coba</span>', '<span>Main</span>') : actions(p)}</div>
-    </div>
-  </li>`).join('');
 
 settle(document);
 $('.install-steps').hidden = !shelves.apk.length;
@@ -282,38 +271,7 @@ if (autoplay) {
     if (isIntersecting) target.play().catch(() => {});
     else target.pause();
   }), { threshold: 0.6 });
-  $$('.projects video, .spot video').forEach(v => watcher.observe(v));
-}
-
-// spotlight: swiping is native scroll snapping; dots follow it, and it advances by itself only with animation on
-const spotSlides = [...spotTrack.children];
-const spotDots = $('[data-spot-dots]');
-spotDots.innerHTML = spotSlides.length > 1 ? spotlight.map((p, i) => `<button type="button" data-spot-dot="${i}" aria-label="${p.title}" aria-current="${!i}"></button>`).join('') : '';
-let spotAt = 0, spotTouched = 0;
-const spotSeen = new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting }) => {
-  if (!isIntersecting) return;
-  spotAt = spotSlides.indexOf(target);
-  [...spotDots.children].forEach((dot, i) => dot.setAttribute('aria-current', i === spotAt));
-}), { root: spotTrack, threshold: 0.6 });
-spotSlides.forEach(slide => spotSeen.observe(slide));
-// measured from the slide's own edge, so right-to-left needs nothing extra
-const showSpot = i => spotTrack.scrollBy({
-  left: spotSlides[i].getBoundingClientRect().left - spotTrack.getBoundingClientRect().left,
-  behavior: root.dataset.motion === 'on' ? 'smooth' : 'instant',
-});
-spot.addEventListener('pointerdown', () => { spotTouched = Date.now(); });
-spotDots.addEventListener('click', e => {
-  const dot = e.target.closest('[data-spot-dot]');
-  if (dot) { spotTouched = Date.now(); showSpot(Number(dot.dataset.spotDot)); }
-});
-if (autoplay && spotSlides.length > 1) {   // data-motion already starts off for reduced-motion visitors
-  setInterval(() => {
-    const box = spot.getBoundingClientRect();
-    const busy = root.dataset.motion !== 'on' || document.hidden || $('dialog[open], [popover]:popover-open')
-      || spot.matches(':focus-within') || (matchMedia('(hover: hover)').matches && spot.matches(':hover'))
-      || Date.now() - spotTouched < 8000 || !box.height || box.bottom <= 0 || box.top >= innerHeight;
-    if (!busy) showSpot((spotAt + 1) % spotSlides.length);
-  }, 6000);
+  $$('.projects video').forEach(v => watcher.observe(v));
 }
 
 const dialog = $('[data-project-dialog]');
@@ -519,7 +477,7 @@ const openProject = p => {
   dialog.style.setProperty('--tint', p.themeColor || 'transparent');
   $('[data-dialog-tags]').innerHTML = tags(p);
   translate($('[data-dialog-tags]'));
-  $('[data-dialog-updated]').textContent = p.updated ? `${t('Diperbarui')}: ${new Date(p.updated).toLocaleDateString(lang, { dateStyle: 'medium' })}` : '';
+  $('[data-dialog-updated]').textContent = p.dev && devTime(p) ? devText(p) : p.updated ? `${t('Diperbarui')}: ${new Date(p.updated).toLocaleDateString(lang, { dateStyle: 'medium' })}` : '';
 
   [['play', p.play && `./projects/${p.id}/index.html`], ['web', p.web], ['apk', p.apk], ['link', p.link]].forEach(([name, href]) => {
     const a = $(`[data-dialog-${name}]`);
@@ -541,7 +499,7 @@ const openProject = p => {
   if (autoplay) $('video', dialog)?.play().catch(() => {});
 };
 
-[featured, spotTrack, ...$$('[data-shelf]')].forEach(box => box.addEventListener('click', e => {
+[featured, ...$$('[data-shelf]')].forEach(box => box.addEventListener('click', e => {
   const btn = e.target.closest('[data-open]');
   if (btn) runViewTransition(() => openProject(PROJECTS.find(p => p.id === btn.dataset.open)));
 }));
@@ -1014,7 +972,7 @@ const openStats = () => {
   const downloads = apps.reduce((sum, r) => sum + (r.downloads || 0), 0);
   const sizes = apps.map(r => r.apkSize).filter(size => size > 0);
   const tiles = [
-    ['Siap dipakai', ready.length],
+    ['Sudah jadi', ready.length],
     ['Unduhan rilis terbaru', downloads],
     ['Rata-rata ukuran APK', sizes.length ? `${number(sizes.reduce((a, b) => a + b, 0) / sizes.length / 1048576)} MB` : 0],
   ].filter(([, value]) => value);
@@ -1202,6 +1160,7 @@ const loadRepos = async () => {
 const reposReady = loadRepos();
 reposReady.then(repos => {
   repos.forEach(r => PROJECTS.filter(p => p.repo === r.name).forEach(p => { p.updated ||= r.pushed_at; }));
+  $$('[data-dev]').forEach(box => { box.querySelector('span').textContent = devText(PROJECTS.find(p => p.id === box.dataset.dev)); });
   const known = new Set(ALL_PROJECTS.map(p => p.repo));   // hidden ones stay hidden
   const added = repos.filter(r => r.topics.includes('portfolio') && !known.has(r.name)).map(fromRepo);
   if (added.length) {

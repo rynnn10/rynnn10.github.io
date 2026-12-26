@@ -233,6 +233,11 @@ testExtra = `const goatFetch = window.fetch; window.fetch = (u, o) => String(u).
 await open('#about');
 check('kartu kunjungan', await until(`document.querySelectorAll('[data-visits] rect').length === 7 && /1.?234/.test(document.querySelector('[data-visits] strong').textContent)`, 5000));
 testExtra = '';
+testStatus = { 'whos-the-spy': 'dev' };
+await open('#about');
+check('Who\'s the Spy? di rak pengembangan dengan tanggal', await js(`/2026/.test(document.querySelector('[data-shelf="dev"] [data-dev="whos-the-spy"]')?.textContent || '')`));
+check('Galeri berisi semua project yang sudah jadi', await js(`document.querySelectorAll('[data-shelf="best"] [data-open]').length === ${PROJECTS.length - 1}`));
+testStatus = {};
 await open('#jangan-hitung');
 check('perangkat pemilik tidak dihitung', await js(`(v => { localStorage.removeItem('skipgc'); return v === 't'; })(localStorage.getItem('skipgc'))`));
 check('fitur baru tanpa error', !errors.length, errors);
@@ -323,7 +328,7 @@ const stubClipboard = `Object.defineProperty(navigator, 'share', { value: undefi
 // hosts the site itself uses on every page
 const KNOWN = /(^|\.)(fonts\.googleapis\.com|fonts\.gstatic\.com|gc\.zgo\.at|goatcounter\.com|api\.github\.com|githubassets\.com)$/;
 
-// spotlight, two columns, "Update!", release history, feed and statistics
+// two columns, "Update!", release history, feed and statistics
 errors.length = 0;
 const spill = `document.documentElement.scrollWidth - document.documentElement.clientWidth`;
 testVersions = { 'UCard': { tag: 'v9', date: '2030-01-05T00:00:00Z', notes: 'baru' } };
@@ -332,8 +337,7 @@ await size(320, 568, true);
 await open('#about');
 await js(`sessionStorage.clear(); localStorage.removeItem('seen-versions')`);
 await open('#about');
-await js(`document.querySelectorAll('[data-spot-dot]')[1].click()`);
-check('Sorotan: titik berpindah slide, tanpa meluber', await until(`document.querySelectorAll('[data-spot-dot]')[1].getAttribute('aria-current') === 'true'`, 4000) && await js(spill) <= 0);
+check('tanpa Sorotan, tanpa meluber', await js(`!document.querySelector('[data-spot]')`) && await js(spill) <= 0);
 check('kunjungan pertama tanpa Update!', await js(`!document.querySelector('[data-update]')`));
 await js(`localStorage.setItem('seen-versions', JSON.stringify({ ucard: 'v8' }))`);
 await open('#project');
