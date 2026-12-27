@@ -43,6 +43,22 @@
  ],
  "UCard": [
   {
+   "tag": "v1.28.0",
+   "date": "2026-12-27T06:51:35Z",
+   "notes": "QR pertemanan di menu Teman, teman tinggal memindai dengan kamera HP atau Google Lens",
+   "apkSize": 79945867,
+   "downloads": 1,
+   "releaseUrl": "https://github.com/rynnn10/UCard/releases/tag/v1.28.0"
+  },
+  {
+   "tag": "v1.27.0",
+   "date": "2026-12-27T06:27:50Z",
+   "notes": "undang teman ke mabar online dari dalam game; tombol lonceng untuk mengingatkan pemain yang sedang giliran, dan HP bergetar bila giliranmu diam 10 detik; mode grafik hemat untuk HP RAM kecil, otomatis dan bisa diubah di Pengaturan; penampil FPS dan RAM",
+   "apkSize": 79941648,
+   "downloads": 5,
+   "releaseUrl": "https://github.com/rynnn10/UCard/releases/tag/v1.27.0"
+  },
+  {
    "tag": "v1.26.0",
    "date": "2026-12-26T11:18:55Z",
    "notes": "akun Google dipindah ke Profil dengan tanda terhubung atau belum; tombol dukung pembuat game jadi ikon hati di halaman utama",
@@ -65,22 +81,6 @@
    "apkSize": 79924813,
    "downloads": 1,
    "releaseUrl": "https://github.com/rynnn10/UCard/releases/tag/v1.24.0"
-  },
-  {
-   "tag": "v1.23.0",
-   "date": "2026-12-16T09:02:39Z",
-   "notes": "mode Gantian di 1 HP tanpa jaringan untuk 2 sampai 5 pemain, layar menutup kartu di antara giliran dan menampilkan tombol UCARD! untuk pemain yang baru menyisakan satu kartu; tes mabar disesuaikan dengan pilihan main lagi atau menonton",
-   "apkSize": 65022323,
-   "downloads": 8,
-   "releaseUrl": "https://github.com/rynnn10/UCard/releases/tag/v1.23.0"
-  },
-  {
-   "tag": "v1.21.1",
-   "date": "2026-12-16T06:22:26Z",
-   "notes": "mabar online lebih cepat karena pesan baru langsung diterima lewat aliran Firebase tanpa menunggu giliran pengecekan; pengecekan cadangan melambat saat aliran sehat dan kembali cepat saat aliran putus",
-   "apkSize": 65018227,
-   "downloads": 2,
-   "releaseUrl": "https://github.com/rynnn10/UCard/releases/tag/v1.21.1"
   }
  ],
  "billiard-mabar-rilis": [
@@ -221,6 +221,14 @@
  ],
  "rimba-tycoon-rilis": [
   {
+   "tag": "v5.33.0",
+   "date": "2026-12-27T02:46:58Z",
+   "notes": "Pet dan burung kurir dari bola polos = Tupai, serigala, burung hantu, kurir lebih rinci; Hewan musuh dari bentuk dasar = Model baru dengan bulu, mata, dan sayap",
+   "apkSize": 76330231,
+   "downloads": 1,
+   "releaseUrl": "https://github.com/rynnn10/rimba-tycoon-rilis/releases/tag/v5.33.0"
+  },
+  {
    "tag": "v5.32.0",
    "date": "2026-12-26T19:21:39Z",
    "notes": "17 karakter, tanpa pendekar keris = Karakter premium Jaka, 15000 koin; Belum ada serangan keris = Tebasan keris cepat dan jurus Tusuk Naga",
@@ -251,14 +259,6 @@
    "apkSize": 74012745,
    "downloads": 1,
    "releaseUrl": "https://github.com/rynnn10/rimba-tycoon-rilis/releases/tag/v5.29.0"
-  },
-  {
-   "tag": "v5.28.1",
-   "date": "2026-12-25T05:35:56Z",
-   "notes": "Donasi di kanan bawah jam, warna merah = Di samping Bagikan, desain sama dengan tombol atas",
-   "apkSize": 74012197,
-   "downloads": 1,
-   "releaseUrl": "https://github.com/rynnn10/rimba-tycoon-rilis/releases/tag/v5.28.1"
   }
  ],
  "smart-sensus": [

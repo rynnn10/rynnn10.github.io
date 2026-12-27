@@ -183,7 +183,7 @@ _Blok ini dibuat otomatis oleh `scripts/generate-seo.mjs`, jangan diedit._
 |---|---|---|---|---|---|
 | Who's the Spy? | Game | Pengembangan | - | ya | - |
 | Catur Master | Game | Tampil | v2.2.34 | ya | ya |
-| UCard | Game | Tampil | v1.26.0 | ya | ya |
+| UCard | Game | Tampil | v1.28.0 | ya | ya |
 | Math Matrix | Game | Pengembangan | - | ya | - |
 | Tile Explorer | Game | Disembunyikan | - | ya | - |
 | Space Adventure | Game | Disembunyikan | - | ya | - |
@@ -194,7 +194,7 @@ _Blok ini dibuat otomatis oleh `scripts/generate-seo.mjs`, jangan diedit._
 | Gunting Batu Kertas | Game | Disembunyikan | - | - | - |
 | Sky Stacker | Game | Tampil | v2.4.1 | ya | ya |
 | Momo Games | Game | Tampil | v4.8.0 | ya | ya |
-| Rimba Tycoon | Game | Tampil | v5.32.0 | ya | ya |
+| Rimba Tycoon | Game | Tampil | v5.33.0 | ya | ya |
 | Billiard Mabar | Game | Pengembangan | v1.3.0 | ya | ya |
 | Nusapoli | Game | Tampil | v1.18.0 | ya | ya |
 | Kuis Konservasi Alam | Game | Disembunyikan | - | - | - |

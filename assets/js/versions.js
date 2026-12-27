@@ -9,12 +9,12 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/Catur-Master/releases/tag/v2.2.34"
   },
   "UCard": {
-    "tag": "v1.26.0",
-    "date": "2026-12-26T11:18:55Z",
-    "notes": "akun Google dipindah ke Profil dengan tanda terhubung atau belum; tombol dukung pembuat game jadi ikon hati di halaman utama",
-    "apkSize": 79933325,
-    "downloads": 2,
-    "releaseUrl": "https://github.com/rynnn10/UCard/releases/tag/v1.26.0"
+    "tag": "v1.28.0",
+    "date": "2026-12-27T06:51:35Z",
+    "notes": "QR pertemanan di menu Teman, teman tinggal memindai dengan kamera HP atau Google Lens",
+    "apkSize": 79945867,
+    "downloads": 1,
+    "releaseUrl": "https://github.com/rynnn10/UCard/releases/tag/v1.28.0"
   },
   "billiard-mabar-rilis": {
     "tag": "v1.3.0",
@@ -49,12 +49,12 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.8.0"
   },
   "rimba-tycoon-rilis": {
-    "tag": "v5.32.0",
-    "date": "2026-12-26T19:21:39Z",
-    "notes": "17 karakter, tanpa pendekar keris = Karakter premium Jaka, 15000 koin; Belum ada serangan keris = Tebasan keris cepat dan jurus Tusuk Naga",
-    "apkSize": 75708189,
+    "tag": "v5.33.0",
+    "date": "2026-12-27T02:46:58Z",
+    "notes": "Pet dan burung kurir dari bola polos = Tupai, serigala, burung hantu, kurir lebih rinci; Hewan musuh dari bentuk dasar = Model baru dengan bulu, mata, dan sayap",
+    "apkSize": 76330231,
     "downloads": 1,
-    "releaseUrl": "https://github.com/rynnn10/rimba-tycoon-rilis/releases/tag/v5.32.0"
+    "releaseUrl": "https://github.com/rynnn10/rimba-tycoon-rilis/releases/tag/v5.33.0"
   },
   "smart-sensus": {
     "tag": "v1.16.0",
@@ -65,4 +65,4 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/smart-sensus/releases/tag/v1.16.0"
   }
 };
-const SYNCED_AT = '2026-12-26T20:58:07.588Z';
+const SYNCED_AT = '2026-12-27T07:21:22.353Z';
