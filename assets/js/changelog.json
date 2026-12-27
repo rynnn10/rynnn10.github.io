@@ -43,6 +43,30 @@
  ],
  "UCard": [
   {
+   "tag": "v1.29.0",
+   "date": "2026-12-27T14:48:36Z",
+   "notes": "pemain baru diminta membuat profil saat pertama membuka game; menautkan akun Google tetap pilihan",
+   "apkSize": 72609931,
+   "downloads": 1,
+   "releaseUrl": "https://github.com/rynnn10/UCard/releases/tag/v1.29.0"
+  },
+  {
+   "tag": "v1.28.2",
+   "date": "2026-12-27T12:20:58Z",
+   "notes": "penampil FPS dan RAM pindah ke atas teks versi, saat bermain di baris atas, tanpa menimpa apa pun; ukuran unduhan aplikasi diperkecil sekitar 7 MB dengan musik yang dipadatkan",
+   "apkSize": 72609931,
+   "downloads": 1,
+   "releaseUrl": "https://github.com/rynnn10/UCard/releases/tag/v1.28.2"
+  },
+  {
+   "tag": "v1.28.1",
+   "date": "2026-12-27T11:09:17Z",
+   "notes": "penampil FPS dan RAM pindah ke kiri atas dan angka RAM tampil di HP; tombol Pengaturan ditata ulang per kelompok dengan teks lebih singkat",
+   "apkSize": 79949963,
+   "downloads": 1,
+   "releaseUrl": "https://github.com/rynnn10/UCard/releases/tag/v1.28.1"
+  },
+  {
    "tag": "v1.28.0",
    "date": "2026-12-27T06:51:35Z",
    "notes": "QR pertemanan di menu Teman, teman tinggal memindai dengan kamera HP atau Google Lens",
@@ -57,30 +81,6 @@
    "apkSize": 79941648,
    "downloads": 5,
    "releaseUrl": "https://github.com/rynnn10/UCard/releases/tag/v1.27.0"
-  },
-  {
-   "tag": "v1.26.0",
-   "date": "2026-12-26T11:18:55Z",
-   "notes": "akun Google dipindah ke Profil dengan tanda terhubung atau belum; tombol dukung pembuat game jadi ikon hati di halaman utama",
-   "apkSize": 79933325,
-   "downloads": 2,
-   "releaseUrl": "https://github.com/rynnn10/UCard/releases/tag/v1.26.0"
-  },
-  {
-   "tag": "v1.25.0",
-   "date": "2026-12-26T09:26:57Z",
-   "notes": "masuk dengan Google untuk mencadangkan dan memulihkan data profil; cadangan otomatis tiap selesai bertanding; tombol dukung pembuat game lewat Saweria di Pengaturan",
-   "apkSize": 79933325,
-   "downloads": 1,
-   "releaseUrl": "https://github.com/rynnn10/UCard/releases/tag/v1.25.0"
-  },
-  {
-   "tag": "v1.24.0",
-   "date": "2026-12-16T15:06:43Z",
-   "notes": "enam lagu latar rekaman Morning, Paradise Found, Voxel Revolution, Tiki Bar Mixer, Ripples, dan Del Rio Bravo karya Kevin MacLeod bisa dipilih di Pengaturan Suara dan lobi room; kredit dan lisensi CC BY 4.0 dicantumkan di halaman Kredit dan lisensi; pilihan lagu di lobi room jadi dua kolom supaya judul terbaca",
-   "apkSize": 79924813,
-   "downloads": 1,
-   "releaseUrl": "https://github.com/rynnn10/UCard/releases/tag/v1.24.0"
   }
  ],
  "billiard-mabar-rilis": [
