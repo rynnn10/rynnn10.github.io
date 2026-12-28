@@ -43,6 +43,14 @@
  ],
  "UCard": [
   {
+   "tag": "v1.33.0",
+   "date": "2026-12-28T19:52:34Z",
+   "notes": "turnamen dengan klasemen dan pilihan panjang; turnamen bisa dilanjutkan; babak gugur dengan bagan; turnamen mabar; riwayat juara",
+   "apkSize": 66656385,
+   "downloads": 0,
+   "releaseUrl": "https://github.com/rynnn10/UCard/releases/tag/v1.33.0"
+  },
+  {
    "tag": "v1.32.0",
    "date": "2026-12-28T10:37:25Z",
    "notes": "nama dan foto akun Google jadi isian awal profil; bisa diganti kapan saja",
@@ -73,14 +81,6 @@
    "apkSize": 68462586,
    "downloads": 1,
    "releaseUrl": "https://github.com/rynnn10/UCard/releases/tag/v1.30.0"
-  },
-  {
-   "tag": "v1.29.0",
-   "date": "2026-12-27T14:48:36Z",
-   "notes": "pemain baru diminta membuat profil saat pertama membuka game; menautkan akun Google tetap pilihan",
-   "apkSize": 72609931,
-   "downloads": 1,
-   "releaseUrl": "https://github.com/rynnn10/UCard/releases/tag/v1.29.0"
   }
  ],
  "apkdeteksitbs": [
@@ -89,7 +89,7 @@
    "date": "2026-12-28T19:03:20Z",
    "notes": "• Ikon aplikasi baru: Smart TBS",
    "apkSize": 29559194,
-   "downloads": 0,
+   "downloads": 2,
    "releaseUrl": "https://github.com/rynnn10/apkdeteksitbs/releases/tag/v2.14.0"
   },
   {

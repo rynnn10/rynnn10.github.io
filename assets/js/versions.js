@@ -10,13 +10,13 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/Catur-Master/releases/tag/v2.2.34"
   },
   "UCard": {
-    "tag": "v1.32.0",
-    "date": "2026-12-28T10:37:25Z",
-    "icon": "./assets/images/apps/UCard.webp?v=v1.32.0",
-    "notes": "nama dan foto akun Google jadi isian awal profil; bisa diganti kapan saja",
-    "apkSize": 66648058,
-    "downloads": 6,
-    "releaseUrl": "https://github.com/rynnn10/UCard/releases/tag/v1.32.0"
+    "tag": "v1.33.0",
+    "date": "2026-12-28T19:52:34Z",
+    "icon": "./assets/images/apps/UCard.webp?v=v1.33.0",
+    "notes": "turnamen dengan klasemen dan pilihan panjang; turnamen bisa dilanjutkan; babak gugur dengan bagan; turnamen mabar; riwayat juara",
+    "apkSize": 66656385,
+    "downloads": 0,
+    "releaseUrl": "https://github.com/rynnn10/UCard/releases/tag/v1.33.0"
   },
   "apkdeteksitbs": {
     "tag": "v2.14.0",
@@ -24,7 +24,7 @@ const VERSIONS = {
     "icon": "./assets/images/apps/apkdeteksitbs.png?v=v2.14.0",
     "notes": "• Ikon aplikasi baru: Smart TBS",
     "apkSize": 29559194,
-    "downloads": 0,
+    "downloads": 2,
     "releaseUrl": "https://github.com/rynnn10/apkdeteksitbs/releases/tag/v2.14.0"
   },
   "billiard-mabar-rilis": {
@@ -82,4 +82,4 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/smart-sensus/releases/tag/v1.16.0"
   }
 };
-const SYNCED_AT = '2026-12-28T19:05:41.914Z';
+const SYNCED_AT = '2026-12-28T19:53:07.080Z';
