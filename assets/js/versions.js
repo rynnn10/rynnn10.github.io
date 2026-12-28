@@ -9,12 +9,12 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/Catur-Master/releases/tag/v2.2.34"
   },
   "UCard": {
-    "tag": "v1.29.0",
-    "date": "2026-12-27T14:48:36Z",
-    "notes": "pemain baru diminta membuat profil saat pertama membuka game; menautkan akun Google tetap pilihan",
-    "apkSize": 72609931,
+    "tag": "v1.30.0",
+    "date": "2026-12-27T22:33:25Z",
+    "notes": "maskot baru badut Si Kilat di menu utama dengan suara bicara; meja lebih lega tanpa karakter dan kursi; pemain tampil dengan foto profil di meja, podium, dan Arcade",
+    "apkSize": 68462586,
     "downloads": 1,
-    "releaseUrl": "https://github.com/rynnn10/UCard/releases/tag/v1.29.0"
+    "releaseUrl": "https://github.com/rynnn10/UCard/releases/tag/v1.30.0"
   },
   "billiard-mabar-rilis": {
     "tag": "v1.3.0",
@@ -65,4 +65,4 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/smart-sensus/releases/tag/v1.16.0"
   }
 };
-const SYNCED_AT = '2026-12-27T15:25:22.485Z';
+const SYNCED_AT = '2026-12-28T01:18:16.761Z';
