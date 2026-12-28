@@ -204,7 +204,7 @@ _Blok ini dibuat otomatis oleh `scripts/generate-seo.mjs`, jangan diedit._
 | Manajemen Panen Sawit | Aplikasi | Pengembangan | - | ya | - |
 | SMART Sensus | Aplikasi | Pengembangan | v1.16.0 | ya | ya |
 | Roda Siklus Kebun | Aplikasi | Pengembangan | - | ya | - |
-| Deteksi Kematangan TBS | Aplikasi | Pengembangan | v2.13.0 | ya | - |
+| Deteksi Kematangan TBS | Aplikasi | Pengembangan | v2.14.0 | ya | - |
 | SafeRoute Jogja | Aplikasi | Disembunyikan | - | - | - |
 | Rekap Foto | Aplikasi | Pengembangan | - | - | - |
 | Magic Converter | Web | Pengembangan | - | ya | - |
