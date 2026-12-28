@@ -15,7 +15,7 @@ const VERSIONS = {
     "icon": "./assets/images/apps/UCard.webp?v=v1.34.0",
     "notes": "versi web bisa dimainkan di browser",
     "apkSize": 66668938,
-    "downloads": 0,
+    "downloads": 4,
     "releaseUrl": "https://github.com/rynnn10/UCard/releases/tag/v1.34.0"
   },
   "apkdeteksitbs": {
@@ -82,4 +82,4 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/smart-sensus/releases/tag/v1.16.0"
   }
 };
-const SYNCED_AT = '2026-12-28T20:33:10.598Z';
+const SYNCED_AT = '2026-12-28T20:52:27.664Z';
