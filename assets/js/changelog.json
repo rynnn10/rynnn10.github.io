@@ -43,6 +43,14 @@
  ],
  "UCard": [
   {
+   "tag": "v1.32.0",
+   "date": "2026-12-28T10:37:25Z",
+   "notes": "nama dan foto akun Google jadi isian awal profil; bisa diganti kapan saja",
+   "apkSize": 66648058,
+   "downloads": 4,
+   "releaseUrl": "https://github.com/rynnn10/UCard/releases/tag/v1.32.0"
+  },
+  {
    "tag": "v1.31.0",
    "date": "2026-12-28T08:16:42Z",
    "notes": "papan pemain ringkas dengan angka hitung mundur giliran; deretan urutan main; tiga buangan terakhir; misi harian; statistik tambahan; unduhan lebih kecil per jenis HP",
@@ -73,32 +81,48 @@
    "apkSize": 72609931,
    "downloads": 1,
    "releaseUrl": "https://github.com/rynnn10/UCard/releases/tag/v1.29.0"
-  },
-  {
-   "tag": "v1.28.2",
-   "date": "2026-12-27T12:20:58Z",
-   "notes": "penampil FPS dan RAM pindah ke atas teks versi, saat bermain di baris atas, tanpa menimpa apa pun; ukuran unduhan aplikasi diperkecil sekitar 7 MB dengan musik yang dipadatkan",
-   "apkSize": 72609931,
-   "downloads": 1,
-   "releaseUrl": "https://github.com/rynnn10/UCard/releases/tag/v1.28.2"
   }
  ],
  "apkdeteksitbs": [
   {
-   "tag": "v2.10.1",
-   "date": "2026-12-28T09:54:00Z",
-   "notes": "• Aplikasi selalu tegak (potret)\n• Menu Pengaturan dirapikan\n• Riwayat update punya jendela sendiri",
-   "apkSize": 34632115,
-   "downloads": 0,
-   "releaseUrl": "https://github.com/rynnn10/apkdeteksitbs/releases/tag/v2.10.1"
+   "tag": "v2.13.0",
+   "date": "2026-12-28T13:05:51Z",
+   "notes": "• Popup keluar aplikasi dengan tampilan baru\n• Kartu hasil lebih ringkas, persen dibulatkan\n• Tren harian lebih mudah dibaca\n• Perbaikan: kotak deteksi bergeser pada foto tegak",
+   "apkSize": 30090318,
+   "downloads": 1,
+   "releaseUrl": "https://github.com/rynnn10/apkdeteksitbs/releases/tag/v2.13.0"
   },
   {
-   "tag": "v2.10.0",
-   "date": "2026-12-28T08:14:35Z",
-   "notes": "• Aplikasi bisa update sendiri dari dalam aplikasi\n• Tidak ada lagi hasil tebakan acak saat tandan tidak ditemukan\n• Grafik 7 hari hanya menghitung 7 hari terakhir\n• Ukuran aplikasi lebih kecil\n• Riwayat versi di menu Tentang Aplikasi",
-   "apkSize": 34632463,
+   "tag": "v2.12.0",
+   "date": "2026-12-28T12:11:17Z",
+   "notes": "• Tombol \"Unduh Foto Hasil\": foto dengan kotak dan persen tersimpan di Galeri\n• Deteksi lebih teliti untuk foto berisi banyak tandan (sedikit lebih lama)",
+   "apkSize": 29561020,
+   "downloads": 1,
+   "releaseUrl": "https://github.com/rynnn10/apkdeteksitbs/releases/tag/v2.12.0"
+  },
+  {
+   "tag": "v2.11.3",
+   "date": "2026-12-28T11:43:33Z",
+   "notes": "• Perbaikan: di sebagian HP, tandan sawit tidak terdeteksi sama sekali\n• Mesin AI di HP diganti (ONNX), lebih akurat",
+   "apkSize": 29558772,
+   "downloads": 1,
+   "releaseUrl": "https://github.com/rynnn10/apkdeteksitbs/releases/tag/v2.11.3"
+  },
+  {
+   "tag": "v2.11.2",
+   "date": "2026-12-28T10:58:58Z",
+   "notes": "• Jendela update baru dengan bar unduhan\n• Update juga dicek saat kembali ke aplikasi",
+   "apkSize": 35114052,
    "downloads": 2,
-   "releaseUrl": "https://github.com/rynnn10/apkdeteksitbs/releases/tag/v2.10.0"
+   "releaseUrl": "https://github.com/rynnn10/apkdeteksitbs/releases/tag/v2.11.2"
+  },
+  {
+   "tag": "v2.11.1",
+   "date": "2026-12-28T10:55:38Z",
+   "notes": "• Jendela update baru dengan bar unduhan\n• Update juga dicek saat kembali ke aplikasi",
+   "apkSize": 35114052,
+   "downloads": 1,
+   "releaseUrl": "https://github.com/rynnn10/apkdeteksitbs/releases/tag/v2.11.1"
   }
  ],
  "billiard-mabar-rilis": [
@@ -239,11 +263,19 @@
  ],
  "rimba-tycoon-rilis": [
   {
+   "tag": "v5.37.0",
+   "date": "2026-12-28T10:09:25Z",
+   "notes": "Tidak tahu login Google berhasil atau belum = Ada animasi hasil, status tertaut di tombol, dan Putuskan akun Google",
+   "apkSize": 82805619,
+   "downloads": 1,
+   "releaseUrl": "https://github.com/rynnn10/rimba-tycoon-rilis/releases/tag/v5.37.0"
+  },
+  {
    "tag": "v5.36.0",
    "date": "2026-12-28T08:36:00Z",
    "notes": "Sesudah masuk Google, nama dan foto tetap bawaan game = Nama dan foto akun Google jadi bawaan, bisa diganti di Profil",
    "apkSize": 82808395,
-   "downloads": 0,
+   "downloads": 1,
    "releaseUrl": "https://github.com/rynnn10/rimba-tycoon-rilis/releases/tag/v5.36.0"
   },
   {
@@ -269,14 +301,6 @@
    "apkSize": 82804347,
    "downloads": 1,
    "releaseUrl": "https://github.com/rynnn10/rimba-tycoon-rilis/releases/tag/v5.34.0"
-  },
-  {
-   "tag": "v5.33.0",
-   "date": "2026-12-27T02:46:58Z",
-   "notes": "Pet dan burung kurir dari bola polos = Tupai, serigala, burung hantu, kurir lebih rinci; Hewan musuh dari bentuk dasar = Model baru dengan bulu, mata, dan sayap",
-   "apkSize": 76330231,
-   "downloads": 1,
-   "releaseUrl": "https://github.com/rynnn10/rimba-tycoon-rilis/releases/tag/v5.33.0"
   }
  ],
  "smart-sensus": [

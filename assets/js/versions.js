@@ -9,20 +9,20 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/Catur-Master/releases/tag/v2.2.34"
   },
   "UCard": {
-    "tag": "v1.31.0",
-    "date": "2026-12-28T08:16:42Z",
-    "notes": "papan pemain ringkas dengan angka hitung mundur giliran; deretan urutan main; tiga buangan terakhir; misi harian; statistik tambahan; unduhan lebih kecil per jenis HP",
+    "tag": "v1.32.0",
+    "date": "2026-12-28T10:37:25Z",
+    "notes": "nama dan foto akun Google jadi isian awal profil; bisa diganti kapan saja",
     "apkSize": 66648058,
-    "downloads": 7,
-    "releaseUrl": "https://github.com/rynnn10/UCard/releases/tag/v1.31.0"
+    "downloads": 4,
+    "releaseUrl": "https://github.com/rynnn10/UCard/releases/tag/v1.32.0"
   },
   "apkdeteksitbs": {
-    "tag": "v2.10.1",
-    "date": "2026-12-28T09:54:00Z",
-    "notes": "• Aplikasi selalu tegak (potret)\n• Menu Pengaturan dirapikan\n• Riwayat update punya jendela sendiri",
-    "apkSize": 34632115,
-    "downloads": 0,
-    "releaseUrl": "https://github.com/rynnn10/apkdeteksitbs/releases/tag/v2.10.1"
+    "tag": "v2.13.0",
+    "date": "2026-12-28T13:05:51Z",
+    "notes": "• Popup keluar aplikasi dengan tampilan baru\n• Kartu hasil lebih ringkas, persen dibulatkan\n• Tren harian lebih mudah dibaca\n• Perbaikan: kotak deteksi bergeser pada foto tegak",
+    "apkSize": 30090318,
+    "downloads": 1,
+    "releaseUrl": "https://github.com/rynnn10/apkdeteksitbs/releases/tag/v2.13.0"
   },
   "billiard-mabar-rilis": {
     "tag": "v1.3.0",
@@ -57,12 +57,12 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.8.0"
   },
   "rimba-tycoon-rilis": {
-    "tag": "v5.36.0",
-    "date": "2026-12-28T08:36:00Z",
-    "notes": "Sesudah masuk Google, nama dan foto tetap bawaan game = Nama dan foto akun Google jadi bawaan, bisa diganti di Profil",
-    "apkSize": 82808395,
-    "downloads": 0,
-    "releaseUrl": "https://github.com/rynnn10/rimba-tycoon-rilis/releases/tag/v5.36.0"
+    "tag": "v5.37.0",
+    "date": "2026-12-28T10:09:25Z",
+    "notes": "Tidak tahu login Google berhasil atau belum = Ada animasi hasil, status tertaut di tombol, dan Putuskan akun Google",
+    "apkSize": 82805619,
+    "downloads": 1,
+    "releaseUrl": "https://github.com/rynnn10/rimba-tycoon-rilis/releases/tag/v5.37.0"
   },
   "smart-sensus": {
     "tag": "v1.16.0",
@@ -73,4 +73,4 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/smart-sensus/releases/tag/v1.16.0"
   }
 };
-const SYNCED_AT = '2026-12-28T09:56:11.015Z';
+const SYNCED_AT = '2026-12-28T18:23:30.251Z';
