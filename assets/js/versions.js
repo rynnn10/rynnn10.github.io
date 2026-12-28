@@ -9,12 +9,20 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/Catur-Master/releases/tag/v2.2.34"
   },
   "UCard": {
-    "tag": "v1.30.0",
-    "date": "2026-12-27T22:33:25Z",
-    "notes": "maskot baru badut Si Kilat di menu utama dengan suara bicara; meja lebih lega tanpa karakter dan kursi; pemain tampil dengan foto profil di meja, podium, dan Arcade",
-    "apkSize": 68462586,
-    "downloads": 1,
-    "releaseUrl": "https://github.com/rynnn10/UCard/releases/tag/v1.30.0"
+    "tag": "v1.31.0",
+    "date": "2026-12-28T08:16:42Z",
+    "notes": "papan pemain ringkas dengan angka hitung mundur giliran; deretan urutan main; tiga buangan terakhir; misi harian; statistik tambahan; unduhan lebih kecil per jenis HP",
+    "apkSize": 66648058,
+    "downloads": 7,
+    "releaseUrl": "https://github.com/rynnn10/UCard/releases/tag/v1.31.0"
+  },
+  "apkdeteksitbs": {
+    "tag": "v2.10.1",
+    "date": "2026-12-28T09:54:00Z",
+    "notes": "• Aplikasi selalu tegak (potret)\n• Menu Pengaturan dirapikan\n• Riwayat update punya jendela sendiri",
+    "apkSize": 34632115,
+    "downloads": 0,
+    "releaseUrl": "https://github.com/rynnn10/apkdeteksitbs/releases/tag/v2.10.1"
   },
   "billiard-mabar-rilis": {
     "tag": "v1.3.0",
@@ -37,7 +45,7 @@ const VERSIONS = {
     "date": "2026-12-06T11:12:31Z",
     "notes": "Gedung dasar lebih 3D dan realistis: dinding samping, atap, bayangan, dan pencahayaan seperti blok di atasnya.",
     "apkSize": 2226406,
-    "downloads": 8,
+    "downloads": 12,
     "releaseUrl": "https://github.com/rynnn10/menyusun-tower-rilis/releases/tag/v2.4.1"
   },
   "momo-games-rilis": {
@@ -49,12 +57,12 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.8.0"
   },
   "rimba-tycoon-rilis": {
-    "tag": "v5.33.0",
-    "date": "2026-12-27T02:46:58Z",
-    "notes": "Pet dan burung kurir dari bola polos = Tupai, serigala, burung hantu, kurir lebih rinci; Hewan musuh dari bentuk dasar = Model baru dengan bulu, mata, dan sayap",
-    "apkSize": 76330231,
-    "downloads": 1,
-    "releaseUrl": "https://github.com/rynnn10/rimba-tycoon-rilis/releases/tag/v5.33.0"
+    "tag": "v5.36.0",
+    "date": "2026-12-28T08:36:00Z",
+    "notes": "Sesudah masuk Google, nama dan foto tetap bawaan game = Nama dan foto akun Google jadi bawaan, bisa diganti di Profil",
+    "apkSize": 82808395,
+    "downloads": 0,
+    "releaseUrl": "https://github.com/rynnn10/rimba-tycoon-rilis/releases/tag/v5.36.0"
   },
   "smart-sensus": {
     "tag": "v1.16.0",
@@ -65,4 +73,4 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/smart-sensus/releases/tag/v1.16.0"
   }
 };
-const SYNCED_AT = '2026-12-28T01:18:16.761Z';
+const SYNCED_AT = '2026-12-28T09:56:11.015Z';
