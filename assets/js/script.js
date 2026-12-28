@@ -182,20 +182,6 @@ const tags = p => [
 // the app's own launcher icon, read from its latest APK by sync-versions.mjs
 const appIcon = p => p.release?.icon ? `<img class="app-icon" src="${p.release.icon}" alt="">` : '';
 const versionTag = p => p.version ? `<span class="version notranslate">${escapeHtml(p.version)}</span>` : '';
-// "Update!" marks what got a newer version since the last visit. The first visit only takes note.
-let seen = {};
-try { seen = JSON.parse(localStorage.getItem('seen-versions')) || {}; } catch { /* storage blocked or damaged */ }
-const saveSeen = () => { try { localStorage.setItem('seen-versions', JSON.stringify(seen)); } catch { /* not remembered */ } };
-PROJECTS.forEach(p => { if (p.release?.tag) seen[p.id] ??= p.release.tag; });
-saveSeen();
-const isUpdated = p => !!p.release?.tag && p.release.tag.localeCompare(seen[p.id], undefined, { numeric: true }) > 0;
-const markSeen = p => {
-  if (!p || !isUpdated(p)) return;
-  seen[p.id] = p.release.tag;
-  saveSeen();
-  $$(`[data-update="${p.id}"]`).forEach(badge => badge.remove());
-};
-const updateBadge = p => isUpdated(p) ? `<button type="button" class="update-badge" data-update="${p.id}">Update!</button>` : '';
 const card = (p, i) => `
   <li class="project-item active${p.archived ? ' archived' : ''}" data-filter-item data-category="${p.cat}">
     <button class="project-card" data-project="${i}">
@@ -216,7 +202,7 @@ const card = (p, i) => `
       ${p.device ? `<p class="device-tags">${devices(p)}</p>` : ''}
       ${devInfo(p)}
     </button>
-    <div class="card-actions">${updateBadge(p)}${actions(p)}<button type="button" class="fav-btn" data-fav="${p.id}" aria-pressed="false" aria-label="Favorit" title="Favorit"><svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#bookmark-outline"></use></svg></button></div>
+    <div class="card-actions">${actions(p)}<button type="button" class="fav-btn" data-fav="${p.id}" aria-pressed="false" aria-label="Favorit" title="Favorit"><svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#bookmark-outline"></use></svg></button></div>
   </li>`;
 projectList.innerHTML = projects.map(card).join('');
 
@@ -259,7 +245,7 @@ $$('[data-shelf]').forEach(list => {
       <span class="pick-meta"><span>${catLabel[p.cat]}</span>${versionTag(p)}${tags(p)}${p.previewOnly ? '<span class="preview-chip">Preview</span>' : ''}</span>
     </button>
     ${devInfo(p)}
-    <div class="card-actions">${updateBadge(p)}${actions(p)}</div>
+    <div class="card-actions">${actions(p)}</div>
   </li>`).join('');
 });
 
@@ -339,7 +325,7 @@ const showTab = name => {
     tab.tabIndex = on ? 0 : -1;
     $(`#${tab.getAttribute('aria-controls')}`).hidden = !on;
   });
-  if (name === 'log') { markSeen(shared); fillReleases(shared); }
+  if (name === 'log') fillReleases(shared);
 };
 tabs.forEach(tab => {
   tab.addEventListener('click', () => showTab(tab.dataset.tab));
@@ -948,15 +934,6 @@ if (motion) document.addEventListener('click', e => {
   if (!e.target.closest?.('input, textarea, [data-toast]')) e.preventDefault();
 }));
 
-// the badge opens the project straight on its changelog
-document.addEventListener('click', e => {
-  const badge = e.target.closest('[data-update]');
-  if (!badge) return;
-  const p = PROJECTS.find(item => item.id === badge.dataset.update);
-  openProject(p);
-  if (!$('[data-dialog-tabs]').hidden) showTab('log');
-  markSeen(p);
-});
 
 // the card whose preview is playing is outlined
 ['play', 'pause'].forEach(type => document.addEventListener(type, e => {

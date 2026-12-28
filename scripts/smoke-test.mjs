@@ -328,7 +328,7 @@ const stubClipboard = `Object.defineProperty(navigator, 'share', { value: undefi
 // hosts the site itself uses on every page
 const KNOWN = /(^|\.)(fonts\.googleapis\.com|fonts\.gstatic\.com|gc\.zgo\.at|goatcounter\.com|api\.github\.com|githubassets\.com)$/;
 
-// two columns, "Update!", release history, feed and statistics
+// two columns, release history, feed and statistics
 errors.length = 0;
 const spill = `document.documentElement.scrollWidth - document.documentElement.clientWidth`;
 testVersions = { 'UCard': { tag: 'v9', date: '2030-01-05T00:00:00Z', notes: 'baru' } };
@@ -338,13 +338,13 @@ await open('#about');
 await js(`sessionStorage.clear(); localStorage.removeItem('seen-versions')`);
 await open('#about');
 check('tanpa Sorotan, tanpa meluber', await js(`!document.querySelector('[data-spot]')`) && await js(spill) <= 0);
-check('kunjungan pertama tanpa Update!', await js(`!document.querySelector('[data-update]')`));
-await js(`localStorage.setItem('seen-versions', JSON.stringify({ ucard: 'v8' }))`);
 await open('#project');
 await js(`document.querySelector('[data-layout="duo"]').click()`);
 check('2 Kolom di 320px tanpa meluber', await until(`getComputedStyle(document.querySelector('[data-project-list]')).gridTemplateColumns.split(' ').length === 2`, 3000) && await js(spill) <= 0 && await js(`![...document.querySelectorAll('.project-item.active')].some(li => li.scrollWidth > li.clientWidth + 1)`));
-await js(`document.querySelector('.project-item [data-update="ucard"]').click()`);
-check('Update! membuka Changelog lalu hilang', await until(`location.hash === '#project/ucard' && !document.querySelector('#panel-log').hidden && !document.querySelector('[data-update]')`, 5000));
+check('tanpa tombol Update! di kartu', await js(`!document.querySelector('[data-update]')`));
+await open('#project/ucard');
+await until(`!!document.querySelector('[data-tab="log"]')`, 4000);
+await js(`document.querySelector('[data-tab="log"]')?.click()`);
 check('Changelog multi-versi sebagai teks', await until(`[...document.querySelectorAll('[data-dialog-notes] .release-notes')].map(n => n.textContent).join('|') === 'baru|lama <i>uji</i>'`, 4000));
 await open('#changelog');
 check('#changelog: semua rilis, terbaru di depan', await until(`document.querySelector('#changelog-dialog').open && document.querySelectorAll('[data-log] .release').length === 2`, 5000) && await js(spill) <= 0);
