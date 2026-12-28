@@ -179,6 +179,8 @@ const tags = p => [
   popular.has(p.id) && '<span class="tag tag-hot">Populer</span>',
   p.dev && stageLabel[p.stage] && `<span class="tag tag-stage">${stageLabel[p.stage]}</span>`,
 ].filter(Boolean).join('');
+// the app's own launcher icon, read from its latest APK by sync-versions.mjs
+const appIcon = p => p.release?.icon ? `<img class="app-icon" src="${p.release.icon}" alt="">` : '';
 const versionTag = p => p.version ? `<span class="version notranslate">${escapeHtml(p.version)}</span>` : '';
 // "Update!" marks what got a newer version since the last visit. The first visit only takes note.
 let seen = {};
@@ -205,7 +207,7 @@ const card = (p, i) => `
         ${playable(p) ? '<span class="project-badge play-badge">Bisa dicoba</span>' : ''}
         ${p.dev && !p.previewOnly ? '<span class="project-badge play-badge">Dalam Pengembangan</span>' : ''}
       </figure>
-      <h3 class="project-title notranslate">${p.title}</h3>
+      <h3 class="project-title notranslate">${appIcon(p)}${p.title}</h3>
       <p class="project-category"><span>${catLabel[p.cat]}</span>${versionTag(p)}${tags(p)}</p>
       <p class="project-tech notranslate">${p.tech.split(',').slice(0, 3).join(', ')}</p>
       ${p.previewOnly ? '<p class="card-status"><span class="preview-chip">Preview</span></p>' : ''}
@@ -253,7 +255,7 @@ $$('[data-shelf]').forEach(list => {
   <li>
     <button type="button" class="pick" data-open="${p.id}">
       <span class="pick-media">${media(p, 'preload="none"')}</span>
-      <span class="pick-title notranslate">${p.title}</span>
+      <span class="pick-title notranslate">${appIcon(p)}${p.title}</span>
       <span class="pick-meta"><span>${catLabel[p.cat]}</span>${versionTag(p)}${tags(p)}${p.previewOnly ? '<span class="preview-chip">Preview</span>' : ''}</span>
     </button>
     ${devInfo(p)}
@@ -448,6 +450,7 @@ const openProject = p => {
   remind(p.id);
   showMedia(p);
   $('[data-dialog-title]').textContent = p.title;
+  $('[data-dialog-title]').insertAdjacentHTML('afterbegin', appIcon(p));
   $('[data-dialog-tech]').textContent = p.tech;
   $('[data-dialog-desc]').textContent = p.desc;
   $('[data-dialog-device]').innerHTML = versionTag(p) + devices(p) + (p.dev ? '<span>Dalam Pengembangan</span>' : '');

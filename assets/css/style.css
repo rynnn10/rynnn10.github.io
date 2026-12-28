@@ -2306,3 +2306,6 @@ img, video, a { -webkit-user-drag: none; }
 @keyframes working { to { background-position: 17.65px 0; } }
 @keyframes building { 50% { filter: brightness(0.82) saturate(0.7); } }
 .list .dev-info i { display: none; }
+
+/* app icon beside a project's name */
+.app-icon { display: inline-block; width: 1.5em; height: 1.5em; margin-inline-end: 6px; border-radius: 24%; vertical-align: -0.4em; object-fit: cover; }

@@ -1,7 +1,10 @@
 // Menulis assets/js/versions.js (rilis terbaru) dan changelog.json (5 rilis terakhir) tiap project (yang punya `repo`).
 // Gambar kartu ikut diganti hanya bila rilisnya menyertakan file bernama tampilan.jpg / .png / .webp.
+// Icon kartu diambil dari APK rilis itu sendiri (butuh aapt2 dan unzip; di CI sudah tersedia).
 // Jalankan: node scripts/sync-versions.mjs  (di CI otomatis tiap jam, lihat .github/workflows/versions.yml)
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync, rmSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -38,6 +41,35 @@ const entry = (repo, { tag_name: tag, published_at: date, assets, body, html_url
   };
 };
 
+// aapt2 from the Android SDK; without it the icons already stored are kept
+const SDK = process.env.ANDROID_HOME || process.env.ANDROID_SDK_ROOT;
+const AAPT = SDK && existsSync(join(SDK, 'build-tools')) && join(SDK, 'build-tools', readdirSync(join(SDK, 'build-tools')).sort().at(-1), process.platform === 'win32' ? 'aapt2.exe' : 'aapt2');
+const run = (cmd, args, options) => execFileSync(cmd, args, { maxBuffer: 32e6, stdio: ['ignore', 'pipe', 'ignore'], ...options });
+
+// the launcher icon as a plain picture: the sharpest raster of the resource the app names as its icon
+export const iconPath = (badging, resources) => {
+  const icon = badging.match(/^application: .*icon='([^']+)'/m)?.[1];
+  if (!icon) return null;
+  const block = resources.split(/^\s*resource 0x/m).find(part => part.includes(`(file) ${icon} `) || part.includes(`(file) ${icon}\n`)) || '';
+  return block.match(/\(xxxhdpi\) \(file\) (\S+\.(?:png|webp))/)?.[1] || (/\.(png|webp)$/.test(icon) ? icon : null);
+};
+
+const appIcon = async (repo, url) => {
+  const apk = join(tmpdir(), `${repo}.apk`);
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`unduh APK ${res.status}`);
+  writeFileSync(apk, Buffer.from(await res.arrayBuffer()));
+  try {
+    const path = iconPath(String(run(AAPT, ['dump', 'badging', apk])), String(run(AAPT, ['dump', 'resources', apk])).replace(/\r/g, ''));
+    if (!path) return null;
+    const file = `assets/images/apps/${repo}${path.slice(path.lastIndexOf('.'))}`;
+    mkdirSync(join(ROOT, 'assets/images/apps'), { recursive: true });
+    writeFileSync(join(ROOT, file), run('unzip', ['-p', apk, path]));
+    return file;
+  } finally { rmSync(apk, { force: true }); }
+};
+
+const previous = new Function(`${readFileSync(OUT, 'utf8')}\nreturn VERSIONS;`)();
 const versions = {}, history = {};
 for (const repo of [...new Set(PROJECTS.map(p => p.repo).filter(Boolean))].sort()) {
   // ponytail: newest first as GitHub lists them; a release hand-marked "latest" out of order is not honoured
@@ -49,8 +81,19 @@ for (const repo of [...new Set(PROJECTS.map(p => p.repo).filter(Boolean))].sort(
   history[repo] = releases.map(r => entry(repo, r));
   const shot = releases[0].assets.find(a => /^tampilan\.(jpe?g|png|webp)$/i.test(a.name));
   const { tag, date, ...rest } = history[repo][0];
+  // the icon is read again only when there is a new release
+  let icon = previous[repo]?.tag === tag ? previous[repo].icon : undefined;
+  const apk = releases[0].assets.find(a => /universal/i.test(a.name)) || releases[0].assets.filter(a => /\.apk$/i.test(a.name)).sort((a, b) => b.size - a.size)[0];
+  if (!icon && AAPT && apk) {
+    try {
+      const file = await appIcon(repo, apk.browser_download_url);
+      if (file) icon = `./${file}?v=${encodeURIComponent(tag)}`;
+    } catch (error) { console.warn(`${repo}: icon gagal diambil (${error.message})`); }
+  }
+  icon ||= previous[repo]?.icon;   // better last release's icon than none
   versions[repo] = {
     tag, date,
+    ...(icon && { icon }),
     ...(shot && { img: `https://github.com/rynnn10/${repo}/releases/latest/download/${shot.name}?v=${encodeURIComponent(tag)}` }),
     ...rest,
   };
