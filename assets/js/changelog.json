@@ -43,11 +43,19 @@
  ],
  "UCard": [
   {
+   "tag": "v1.34.0",
+   "date": "2026-12-28T20:32:36Z",
+   "notes": "versi web bisa dimainkan di browser",
+   "apkSize": 66668938,
+   "downloads": 0,
+   "releaseUrl": "https://github.com/rynnn10/UCard/releases/tag/v1.34.0"
+  },
+  {
    "tag": "v1.33.0",
    "date": "2026-12-28T19:52:34Z",
    "notes": "turnamen dengan klasemen dan pilihan panjang; turnamen bisa dilanjutkan; babak gugur dengan bagan; turnamen mabar; riwayat juara",
    "apkSize": 66656385,
-   "downloads": 0,
+   "downloads": 4,
    "releaseUrl": "https://github.com/rynnn10/UCard/releases/tag/v1.33.0"
   },
   {
@@ -73,14 +81,6 @@
    "apkSize": 68462586,
    "downloads": 1,
    "releaseUrl": "https://github.com/rynnn10/UCard/releases/tag/v1.30.1"
-  },
-  {
-   "tag": "v1.30.0",
-   "date": "2026-12-27T22:33:25Z",
-   "notes": "maskot baru badut Si Kilat di menu utama dengan suara bicara; meja lebih lega tanpa karakter dan kursi; pemain tampil dengan foto profil di meja, podium, dan Arcade",
-   "apkSize": 68462586,
-   "downloads": 1,
-   "releaseUrl": "https://github.com/rynnn10/UCard/releases/tag/v1.30.0"
   }
  ],
  "apkdeteksitbs": [

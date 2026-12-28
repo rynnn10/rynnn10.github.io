@@ -10,13 +10,13 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/Catur-Master/releases/tag/v2.2.34"
   },
   "UCard": {
-    "tag": "v1.33.0",
-    "date": "2026-12-28T19:52:34Z",
-    "icon": "./assets/images/apps/UCard.webp?v=v1.33.0",
-    "notes": "turnamen dengan klasemen dan pilihan panjang; turnamen bisa dilanjutkan; babak gugur dengan bagan; turnamen mabar; riwayat juara",
-    "apkSize": 66656385,
+    "tag": "v1.34.0",
+    "date": "2026-12-28T20:32:36Z",
+    "icon": "./assets/images/apps/UCard.webp?v=v1.34.0",
+    "notes": "versi web bisa dimainkan di browser",
+    "apkSize": 66668938,
     "downloads": 0,
-    "releaseUrl": "https://github.com/rynnn10/UCard/releases/tag/v1.33.0"
+    "releaseUrl": "https://github.com/rynnn10/UCard/releases/tag/v1.34.0"
   },
   "apkdeteksitbs": {
     "tag": "v2.14.0",
@@ -82,4 +82,4 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/smart-sensus/releases/tag/v1.16.0"
   }
 };
-const SYNCED_AT = '2026-12-28T19:53:07.080Z';
+const SYNCED_AT = '2026-12-28T20:33:10.598Z';
