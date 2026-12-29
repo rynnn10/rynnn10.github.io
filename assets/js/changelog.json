@@ -1,6 +1,14 @@
 {
  "Catur-Master": [
   {
+   "tag": "v2.3.36",
+   "date": "2026-12-29T09:49:21Z",
+   "notes": "info FPS, RAM, baterai, dan suhu di Setelan, permainan lebih ringan, ada keterangan saat web menyiapkan grafis",
+   "apkSize": 59285248,
+   "downloads": 1,
+   "releaseUrl": "https://github.com/rynnn10/Catur-Master/releases/tag/v2.3.36"
+  },
+  {
    "tag": "v2.2.34",
    "date": "2026-12-25T15:42:28Z",
    "notes": "masuk dengan Google memakai cara yang sama dengan Momo Games dan Nusapoli",
@@ -31,14 +39,6 @@
    "apkSize": 59264363,
    "downloads": 1,
    "releaseUrl": "https://github.com/rynnn10/Catur-Master/releases/tag/v2.2.30"
-  },
-  {
-   "tag": "v2.2.29",
-   "date": "2026-12-25T04:34:21Z",
-   "notes": "tombol donasi Saweria di halaman utama lengkap dengan kode QR dan salin link",
-   "apkSize": 59264363,
-   "downloads": 1,
-   "releaseUrl": "https://github.com/rynnn10/Catur-Master/releases/tag/v2.2.29"
   }
  ],
  "UCard": [
@@ -47,7 +47,7 @@
    "date": "2026-12-29T08:40:20Z",
    "notes": "penampil baterai dan suhu di Pengaturan; grafik Hemat lebih ringan supaya FPS naik; final Babak Gugur tidak macet lagi setelah finis kedua",
    "apkSize": 64870794,
-   "downloads": 0,
+   "downloads": 4,
    "releaseUrl": "https://github.com/rynnn10/UCard/releases/tag/v1.36.0"
   },
   {
@@ -263,6 +263,14 @@
  ],
  "rimba-tycoon-rilis": [
   {
+   "tag": "v5.38.0",
+   "date": "2026-12-29T11:10:30Z",
+   "notes": "FPS terkunci 60, grafis baru turun bila di bawah 30 = Pilih 30/60/90/120; Otomatis menurunkan grafis bertahap agar mendekati 60",
+   "apkSize": 73931987,
+   "downloads": 0,
+   "releaseUrl": "https://github.com/rynnn10/rimba-tycoon-rilis/releases/tag/v5.38.0"
+  },
+  {
    "tag": "v5.37.1",
    "date": "2026-12-29T07:53:58Z",
    "notes": "Unduhan web sekitar 40 MB, berisi animasi tak terpakai = Unduhan web sekitar 31 MB, APK ikut mengecil; Zombie, hantu, vampir muncul tanpa gerakan diam = Muncul dengan gerakan normal",
@@ -293,14 +301,6 @@
    "apkSize": 82805195,
    "downloads": 1,
    "releaseUrl": "https://github.com/rynnn10/rimba-tycoon-rilis/releases/tag/v5.35.1"
-  },
-  {
-   "tag": "v5.35.0",
-   "date": "2026-12-28T05:34:07Z",
-   "notes": "Hewan hanya terlihat saat bermain = Menu Prestasi  Pet & Hewan menampilkan 7 hewan 3D; Layar ikut miring walau rotasi otomatis mati = Layar diam bila rotasi otomatis dimatikan",
-   "apkSize": 82805363,
-   "downloads": 2,
-   "releaseUrl": "https://github.com/rynnn10/rimba-tycoon-rilis/releases/tag/v5.35.0"
   }
  ],
  "smart-sensus": [

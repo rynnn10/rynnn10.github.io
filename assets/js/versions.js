@@ -1,14 +1,14 @@
 // Dibuat otomatis oleh scripts/sync-versions.mjs. Jangan diedit.
 const VERSIONS = {
   "Catur-Master": {
-    "tag": "v2.2.34",
-    "date": "2026-12-25T15:42:28Z",
+    "tag": "v2.3.36",
+    "date": "2026-12-29T09:49:21Z",
     "web": "https://rynnn10.github.io/Catur-Master/",
-    "icon": "./assets/images/apps/Catur-Master.webp?v=v2.2.34",
-    "notes": "masuk dengan Google memakai cara yang sama dengan Momo Games dan Nusapoli",
-    "apkSize": 59281023,
-    "downloads": 3,
-    "releaseUrl": "https://github.com/rynnn10/Catur-Master/releases/tag/v2.2.34"
+    "icon": "./assets/images/apps/Catur-Master.webp?v=v2.3.36",
+    "notes": "info FPS, RAM, baterai, dan suhu di Setelan, permainan lebih ringan, ada keterangan saat web menyiapkan grafis",
+    "apkSize": 59285248,
+    "downloads": 1,
+    "releaseUrl": "https://github.com/rynnn10/Catur-Master/releases/tag/v2.3.36"
   },
   "UCard": {
     "tag": "v1.36.0",
@@ -17,7 +17,7 @@ const VERSIONS = {
     "icon": "./assets/images/apps/UCard.webp?v=v1.36.0",
     "notes": "penampil baterai dan suhu di Pengaturan; grafik Hemat lebih ringan supaya FPS naik; final Babak Gugur tidak macet lagi setelah finis kedua",
     "apkSize": 64870794,
-    "downloads": 0,
+    "downloads": 4,
     "releaseUrl": "https://github.com/rynnn10/UCard/releases/tag/v1.36.0"
   },
   "apkdeteksitbs": {
@@ -68,14 +68,14 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.10.0"
   },
   "rimba-tycoon-rilis": {
-    "tag": "v5.37.1",
-    "date": "2026-12-29T07:53:58Z",
+    "tag": "v5.38.0",
+    "date": "2026-12-29T11:10:30Z",
     "web": "https://rynnn10.github.io/rimba-tycoon-rilis/play/",
-    "icon": "./assets/images/apps/rimba-tycoon-rilis.webp?v=v5.37.1",
-    "notes": "Unduhan web sekitar 40 MB, berisi animasi tak terpakai = Unduhan web sekitar 31 MB, APK ikut mengecil; Zombie, hantu, vampir muncul tanpa gerakan diam = Muncul dengan gerakan normal",
-    "apkSize": 73931343,
-    "downloads": 2,
-    "releaseUrl": "https://github.com/rynnn10/rimba-tycoon-rilis/releases/tag/v5.37.1"
+    "icon": "./assets/images/apps/rimba-tycoon-rilis.webp?v=v5.38.0",
+    "notes": "FPS terkunci 60, grafis baru turun bila di bawah 30 = Pilih 30/60/90/120; Otomatis menurunkan grafis bertahap agar mendekati 60",
+    "apkSize": 73931987,
+    "downloads": 0,
+    "releaseUrl": "https://github.com/rynnn10/rimba-tycoon-rilis/releases/tag/v5.38.0"
   },
   "smart-sensus": {
     "tag": "v1.16.0",
@@ -87,4 +87,4 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/smart-sensus/releases/tag/v1.16.0"
   }
 };
-const SYNCED_AT = '2026-12-29T08:41:10.588Z';
+const SYNCED_AT = '2026-12-29T11:11:21.699Z';
