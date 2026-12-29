@@ -221,11 +221,19 @@
  ],
  "momo-games-rilis": [
   {
+   "tag": "v4.12.0",
+   "date": "2026-12-29T18:38:00Z",
+   "notes": "Boss Dino di Level 30 sampai 100 = 15 Boss baru dengan gambar 3D, jurus, dan suaranya sendiri, sama dengan video pratinjau; Panduan tab Boss = menampilkan nama, jurus, dan cara menghindar tiap Boss",
+   "apkSize": 63466147,
+   "downloads": 0,
+   "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.12.0"
+  },
+  {
    "tag": "v4.11.2",
    "date": "2026-12-29T15:34:39Z",
    "notes": "Banner, Peta Dunia, dan info Level 15/20/25 masih menyebut Boss Dino = memakai nama Rex Rimba, Raja Jamur, Golem Batu",
    "apkSize": 58089662,
-   "downloads": 0,
+   "downloads": 2,
    "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.11.2"
   },
   {
@@ -251,14 +259,6 @@
    "apkSize": 57144662,
    "downloads": 2,
    "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.10.0"
-  },
-  {
-   "tag": "v4.9.0",
-   "date": "2026-12-29T05:54:29Z",
-   "notes": "13 karakter = 15: Rubi (jurus Gali) dan Bibo (jurus Pijakan), model 3D dari Blender, dibeli di Toko",
-   "apkSize": 57106082,
-   "downloads": 2,
-   "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.9.0"
   }
  ],
  "rimba-tycoon-rilis": [

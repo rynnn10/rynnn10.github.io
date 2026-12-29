@@ -58,14 +58,14 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/menyusun-tower-rilis/releases/tag/v2.4.1"
   },
   "momo-games-rilis": {
-    "tag": "v4.11.2",
-    "date": "2026-12-29T15:34:39Z",
+    "tag": "v4.12.0",
+    "date": "2026-12-29T18:38:00Z",
     "web": "https://rynnn10.github.io/momo-games-rilis/",
-    "icon": "./assets/images/apps/momo-games-rilis.webp?v=v4.11.2",
-    "notes": "Banner, Peta Dunia, dan info Level 15/20/25 masih menyebut Boss Dino = memakai nama Rex Rimba, Raja Jamur, Golem Batu",
-    "apkSize": 58089662,
+    "icon": "./assets/images/apps/momo-games-rilis.webp?v=v4.12.0",
+    "notes": "Boss Dino di Level 30 sampai 100 = 15 Boss baru dengan gambar 3D, jurus, dan suaranya sendiri, sama dengan video pratinjau; Panduan tab Boss = menampilkan nama, jurus, dan cara menghindar tiap Boss",
+    "apkSize": 63466147,
     "downloads": 0,
-    "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.11.2"
+    "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.12.0"
   },
   "rimba-tycoon-rilis": {
     "tag": "v5.38.1",
@@ -87,4 +87,4 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/smart-sensus/releases/tag/v1.16.0"
   }
 };
-const SYNCED_AT = '2026-12-29T15:35:26.284Z';
+const SYNCED_AT = '2026-12-29T18:38:32.833Z';
