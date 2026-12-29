@@ -64,18 +64,18 @@ const VERSIONS = {
     "icon": "./assets/images/apps/momo-games-rilis.webp?v=v4.10.0",
     "notes": "Piksel diganti Nagi si naga; jurus punya animasi besar dan bisa diperagakan di Pilih Karakter; gulir popup tidak loncat ke atas lagi; Pencapaian jadi kartu medali",
     "apkSize": 57144662,
-    "downloads": 0,
+    "downloads": 1,
     "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.10.0"
   },
   "rimba-tycoon-rilis": {
-    "tag": "v5.37.0",
-    "date": "2026-12-28T10:09:25Z",
+    "tag": "v5.37.1",
+    "date": "2026-12-29T07:53:58Z",
     "web": "https://rynnn10.github.io/rimba-tycoon-rilis/play/",
-    "icon": "./assets/images/apps/rimba-tycoon-rilis.webp?v=v5.37.0",
-    "notes": "Tidak tahu login Google berhasil atau belum = Ada animasi hasil, status tertaut di tombol, dan Putuskan akun Google",
-    "apkSize": 82805619,
-    "downloads": 3,
-    "releaseUrl": "https://github.com/rynnn10/rimba-tycoon-rilis/releases/tag/v5.37.0"
+    "icon": "./assets/images/apps/rimba-tycoon-rilis.webp?v=v5.37.1",
+    "notes": "Unduhan web sekitar 40 MB, berisi animasi tak terpakai = Unduhan web sekitar 31 MB, APK ikut mengecil; Zombie, hantu, vampir muncul tanpa gerakan diam = Muncul dengan gerakan normal",
+    "apkSize": 73931343,
+    "downloads": 0,
+    "releaseUrl": "https://github.com/rynnn10/rimba-tycoon-rilis/releases/tag/v5.37.1"
   },
   "smart-sensus": {
     "tag": "v1.16.0",
@@ -87,4 +87,4 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/smart-sensus/releases/tag/v1.16.0"
   }
 };
-const SYNCED_AT = '2026-12-29T07:42:39.633Z';
+const SYNCED_AT = '2026-12-29T07:54:32.917Z';

@@ -225,7 +225,7 @@
    "date": "2026-12-29T07:42:09Z",
    "notes": "Piksel diganti Nagi si naga; jurus punya animasi besar dan bisa diperagakan di Pilih Karakter; gulir popup tidak loncat ke atas lagi; Pencapaian jadi kartu medali",
    "apkSize": 57144662,
-   "downloads": 0,
+   "downloads": 1,
    "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.10.0"
   },
   {
@@ -263,6 +263,14 @@
  ],
  "rimba-tycoon-rilis": [
   {
+   "tag": "v5.37.1",
+   "date": "2026-12-29T07:53:58Z",
+   "notes": "Unduhan web sekitar 40 MB, berisi animasi tak terpakai = Unduhan web sekitar 31 MB, APK ikut mengecil; Zombie, hantu, vampir muncul tanpa gerakan diam = Muncul dengan gerakan normal",
+   "apkSize": 73931343,
+   "downloads": 0,
+   "releaseUrl": "https://github.com/rynnn10/rimba-tycoon-rilis/releases/tag/v5.37.1"
+  },
+  {
    "tag": "v5.37.0",
    "date": "2026-12-28T10:09:25Z",
    "notes": "Tidak tahu login Google berhasil atau belum = Ada animasi hasil, status tertaut di tombol, dan Putuskan akun Google",
@@ -293,14 +301,6 @@
    "apkSize": 82805363,
    "downloads": 2,
    "releaseUrl": "https://github.com/rynnn10/rimba-tycoon-rilis/releases/tag/v5.35.0"
-  },
-  {
-   "tag": "v5.34.0",
-   "date": "2026-12-28T04:55:01Z",
-   "notes": "Karakter kotak-kotak dan wajah polos = Badan berlekuk, jari menggenggam, wajah pahatan; Bunyi jurus mirip semua = Tiap jurus punya suara sendiri; Ikon lama = Ikon dua kapak dan tulisan Rimba Tycoon",
-   "apkSize": 82804347,
-   "downloads": 1,
-   "releaseUrl": "https://github.com/rynnn10/rimba-tycoon-rilis/releases/tag/v5.34.0"
   }
  ],
  "smart-sensus": [
