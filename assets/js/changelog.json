@@ -221,6 +221,14 @@
  ],
  "momo-games-rilis": [
   {
+   "tag": "v4.11.0",
+   "date": "2026-12-29T13:44:58Z",
+   "notes": "Boss Dino di Level 15, 20, 25 = Boss baru Rex Rimba, Raja Jamur, Golem Batu dengan gambar 3D; ketiganya punya jurus khas (semburan api, hujan spora, gempa) beserta suaranya",
+   "apkSize": 58075558,
+   "downloads": 0,
+   "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.11.0"
+  },
+  {
    "tag": "v4.10.0",
    "date": "2026-12-29T07:42:09Z",
    "notes": "Piksel diganti Nagi si naga; jurus punya animasi besar dan bisa diperagakan di Pilih Karakter; gulir popup tidak loncat ke atas lagi; Pencapaian jadi kartu medali",
@@ -251,14 +259,6 @@
    "apkSize": 57030074,
    "downloads": 1,
    "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.7.1"
-  },
-  {
-   "tag": "v4.7.0",
-   "date": "2026-12-25T13:49:21Z",
-   "notes": "Masuk akun hanya dengan nama dan sandi = bisa Masuk dengan Google di HP, web, dan perangkat lain",
-   "apkSize": 57029974,
-   "downloads": 1,
-   "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.7.0"
   }
  ],
  "rimba-tycoon-rilis": [

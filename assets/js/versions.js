@@ -58,14 +58,14 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/menyusun-tower-rilis/releases/tag/v2.4.1"
   },
   "momo-games-rilis": {
-    "tag": "v4.10.0",
-    "date": "2026-12-29T07:42:09Z",
+    "tag": "v4.11.0",
+    "date": "2026-12-29T13:44:58Z",
     "web": "https://rynnn10.github.io/momo-games-rilis/",
-    "icon": "./assets/images/apps/momo-games-rilis.webp?v=v4.10.0",
-    "notes": "Piksel diganti Nagi si naga; jurus punya animasi besar dan bisa diperagakan di Pilih Karakter; gulir popup tidak loncat ke atas lagi; Pencapaian jadi kartu medali",
-    "apkSize": 57144662,
-    "downloads": 2,
-    "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.10.0"
+    "icon": "./assets/images/apps/momo-games-rilis.webp?v=v4.11.0",
+    "notes": "Boss Dino di Level 15, 20, 25 = Boss baru Rex Rimba, Raja Jamur, Golem Batu dengan gambar 3D; ketiganya punya jurus khas (semburan api, hujan spora, gempa) beserta suaranya",
+    "apkSize": 58075558,
+    "downloads": 0,
+    "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.11.0"
   },
   "rimba-tycoon-rilis": {
     "tag": "v5.38.1",
@@ -87,4 +87,4 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/smart-sensus/releases/tag/v1.16.0"
   }
 };
-const SYNCED_AT = '2026-12-29T13:39:29.141Z';
+const SYNCED_AT = '2026-12-29T13:45:33.288Z';
