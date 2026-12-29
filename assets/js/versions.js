@@ -17,7 +17,7 @@ const VERSIONS = {
     "icon": "./assets/images/apps/UCard.webp?v=v1.36.1",
     "notes": "grafik Hemat tidak lagi dibatasi 30 FPS; grafik Bagus di web lebih lancar",
     "apkSize": 64870794,
-    "downloads": 0,
+    "downloads": 4,
     "releaseUrl": "https://github.com/rynnn10/UCard/releases/tag/v1.36.1"
   },
   "apkdeteksitbs": {
@@ -87,4 +87,4 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/smart-sensus/releases/tag/v1.16.0"
   }
 };
-const SYNCED_AT = '2026-12-29T11:30:04.031Z';
+const SYNCED_AT = '2026-12-29T12:44:14.014Z';
