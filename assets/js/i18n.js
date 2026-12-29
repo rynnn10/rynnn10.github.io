@@ -65,7 +65,6 @@ const I18N = [
   ['project', 'projects', 'مشروع', '个项目', '件'],
 
   // projects page
-  ['Project Unggulan', 'Featured Projects', 'مشاريع مميزة', '重点项目', '注目のプロジェクト'],
   ['Semua Project', 'All Projects', 'كل المشاريع', '全部项目', 'すべてのプロジェクト'],
   ['Semua', 'All', 'الكل', '全部', 'すべて'],
   ['Game', 'Games', 'ألعاب', '游戏', 'ゲーム'],
@@ -106,7 +105,7 @@ const I18N = [
   ['Tampilan project', 'Project view', 'طريقة عرض المشاريع', '项目视图', 'プロジェクトの表示'],
   ['Pilihan', 'Highlights', 'المختارة', '精选', '厳選'],
   ['Urutkan', 'Sort by', 'الترتيب', '排序', '並び順'],
-  ['Unggulan', 'Featured', 'المميزة', '推荐', 'おすすめ'],
+  ['Disarankan', 'Recommended', 'المقترحة', '推荐', 'おすすめ'],
   ['Terbaru', 'Newest', 'الأحدث', '最新', '新しい順'],
   ['A–Z', 'A–Z', 'A–Z', 'A–Z', 'A–Z'],
   ['Pengalaman', 'Experience', 'الخبرة', '经历', '職務経験'],

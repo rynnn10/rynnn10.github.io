@@ -107,6 +107,7 @@ if (typeof VERSIONS === 'object') for (const p of PROJECTS) {
   p.updated = release.date;
   if (release.web && !p.previewOnly) p.web ||= release.web;   // found by the sync; a hand-written one wins
   if (release.img) { p.img = release.img; p.video = false; }   // a newer picture beats the old video
+  if (release.video) p.video = true;   // preview.mp4 of that release, stored by the sync
 }
 
 // status dari status.js (diatur lewat /#admin). ALL_PROJECTS tetap utuh untuk panel admin dan pemeriksaan.

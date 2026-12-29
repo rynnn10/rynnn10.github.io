@@ -7,7 +7,7 @@ const VERSIONS = {
     "icon": "./assets/images/apps/Catur-Master.webp?v=v2.3.36",
     "notes": "info FPS, RAM, baterai, dan suhu di Setelan, permainan lebih ringan, ada keterangan saat web menyiapkan grafis",
     "apkSize": 59285248,
-    "downloads": 1,
+    "downloads": 2,
     "releaseUrl": "https://github.com/rynnn10/Catur-Master/releases/tag/v2.3.36"
   },
   "UCard": {
@@ -87,4 +87,4 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/smart-sensus/releases/tag/v1.16.0"
   }
 };
-const SYNCED_AT = '2026-12-29T11:11:21.699Z';
+const SYNCED_AT = '2026-12-29T11:18:58.715Z';

@@ -1,5 +1,11 @@
 # Catatan perubahan
 
+## 1.5.0 (29-12-2026)
+
+- Halaman Project punya bagian "Project Unggulan" dan saringan Semua/Pilihan => langsung daftar semua project.
+- Karakter animasi hanya di Beranda => juga di judul tab Project, Resume, Perjalanan, dan Kontak.
+- Video pratinjau diganti manual => ikut berganti bila rilis aplikasi menyertakan file preview.mp4.
+
 ## 1.4.0 (29-12-2026)
 
 - Sapaan Beranda tanpa karakter => ada karakter animasi (melayang, berkedip, melambai) yang berganti tiap gaya: Standar berhoodie, Retro 90s bertopi dan bersarung tangan, Ghibli dengan daun di kepala, Shonen berambut runcing dengan ikat kepala dan aura.

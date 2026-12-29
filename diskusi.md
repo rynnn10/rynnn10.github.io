@@ -104,8 +104,7 @@ Karya Pilihan saat ini: Nusapoli, UCard, Rimba Tycoon, Momo Games (`featured: 1�
 
 ### 5.4 Project
 - Kartu berisi video pratinjau, judul, kategori, versi, tombol Coba / Unduh APK, dan favorit. Bentuk **Kisi** atau **Ringkas**.
-- **Cari** (nama, teknologi, deskripsi; tombol `/`), kategori, tampilan Semua/Pilihan, urutan Unggulan/Terbaru/A–Z, chip cepat. Di HP saringan ada di lembar **Filter**.
-- **Project Unggulan** (yang punya `story`) di atas daftar.
+- **Cari** (nama, teknologi, deskripsi; tombol `/`), kategori, urutan Disarankan/Terbaru/A–Z, chip cepat. Di HP saringan ada di lembar **Filter**.
 - **Detail:** video/galeri, teknologi, deskripsi, perangkat, spesifikasi, project terkait, tanggal, tombol aksi, Bagikan, Favorit, Salin link; tombol project sebelumnya/berikutnya; di HP bisa ditarik ke bawah untuk ditutup.
 - **Video pratinjau** 1200×800 tanpa suara, diputar hanya saat terlihat (tidak diputar sendiri bila animasi mati atau mode hemat data).
 - Peringatan sebelum membuka project khusus komputer di HP (berdasarkan `device`).
@@ -249,7 +248,7 @@ Satu objek di `assets/js/projects.js`:
 | `link` | alamat web live |
 | `apk` | link unduhan APK |
 | `repo` | nama repo GitHub, untuk tanggal "Diperbarui" |
-| `story` | `{problem, solution, result}`; menjadikannya project unggulan |
+| `story` | `{problem, solution, result}`; tampil di jendela detail |
 | `featured` | masuk tampilan Pilihan |
 | `archived` | ditaruh paling belakang |
 | `year` | urutan Terbaru bila tidak ada tanggal dari GitHub |
@@ -309,7 +308,7 @@ Menambah ikon: salin isi SVG dari [Ionicons](https://ionic.io/ionicons) sebagai 
 **Baru**: rilis paling lama 14 hari. **Populer**: unduhan APK rilis terbaru tertinggi di antara project Tampil (tidak muncul bila lebih dari dua project imbang). **Konsep/Alpha/Beta**: isi `stage` di `projects.js` untuk project Pengembangan.
 
 ### Nuansa warna project
-`themeColor` di `projects.js` (sekarang empat project unggulan) memberi gradasi tipis di kepala dialog; `check-site.mjs` memastikan teks tetap terbaca.
+`themeColor` di `projects.js` (sekarang empat project) memberi gradasi tipis di kepala dialog; `check-site.mjs` memastikan teks tetap terbaca.
 
 ### Grafik statistik
 Statistik Etalase menggambar dua grafik SVG: rilis per bulan (maks. 5 rilis terakhir per project) dan peringkat unduhan APK (rilis terbaru). `SYNCED_AT` di `versions.js` diisi `sync-versions.mjs` hanya saat data rilis berubah.
@@ -385,4 +384,4 @@ Render ulang setelah mengubah `assets/images/og-cover.svg` (Git Bash, dari folde
 
 Nomor versi tampil di bagian paling bawah halaman (`index.html`, `.site-version`) dan riwayatnya di `CHANGELOG.md`. Perubahan tampilan atau perilaku menaikkan versi; push dilakukan langsung setelah tes lolos.
 
-**Gaya tampilan:** Pengaturan > Gaya memilih Standar, Retro 90s, Ghibli, atau Shonen (`data-style` di `<html>`, aturannya di bagian `#STYLES` pada `style.css`). Tiga tema kartun selalu terang dengan warna, garis, sudut, bayangan, dan huruf sendiri (huruf dari Google Fonts, diunduh saat dipilih); Tema Gelap dan warna aksen berlaku di Standar (memilih Gelap mengembalikan ke Standar). Sapaan Beranda punya karakter animasi orisinal (`.avatar` di `index.html`) yang berganti rambut, pakaian, dan hiasan tiap gaya; diam bila Animasi dimatikan.
+**Gaya tampilan:** Pengaturan > Gaya memilih Standar, Retro 90s, Ghibli, atau Shonen (`data-style` di `<html>`, aturannya di bagian `#STYLES` pada `style.css`). Tiga tema kartun selalu terang dengan warna, garis, sudut, bayangan, dan huruf sendiri (huruf dari Google Fonts, diunduh saat dipilih); Tema Gelap dan warna aksen berlaku di Standar (memilih Gelap mengembalikan ke Standar). Video pratinjau ikut berganti otomatis bila rilis GitHub project menyertakan `preview.mp4` (tanpa suara, maks. 2 MB). Sapaan Beranda dan judul tiap tab punya karakter animasi orisinal (`.avatar` di `index.html`) yang berganti rambut, pakaian, dan hiasan tiap gaya; diam bila Animasi dimatikan.

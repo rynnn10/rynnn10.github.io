@@ -1,6 +1,7 @@
 // Menulis assets/js/versions.js (rilis terbaru) dan changelog.json (5 rilis terakhir) tiap project (yang punya `repo`).
 // Gambar kartu ikut diganti hanya bila rilisnya menyertakan file bernama tampilan.jpg / .png / .webp.
 // Icon kartu diambil dari APK rilis itu sendiri (butuh aapt2 dan unzip; di CI sudah tersedia).
+// Video pratinjau ikut diganti bila rilisnya menyertakan file preview.mp4 (tanpa suara, maks. 2 MB).
 // Jalankan: node scripts/sync-versions.mjs  (di CI otomatis tiap jam, lihat .github/workflows/versions.yml)
 import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync, rmSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -105,10 +106,24 @@ for (const repo of [...new Set(PROJECTS.map(p => p.repo).filter(Boolean))].sort(
   icon ||= previous[repo]?.icon;   // better last release's icon than none
   // checked every run: a web version can appear without a new release
   const web = await webGame(repo).catch(error => { console.warn(error.message); return previous[repo]?.web; });
+  // a preview video attached to a new release replaces the stored one of every project of this repo
+  let video = previous[repo]?.video;
+  const clip = releases[0].assets.find(a => /^preview\.mp4$/i.test(a.name));
+  if (clip && video !== tag && clip.size <= 2e6) {
+    try {
+      const res = await fetch(clip.browser_download_url);
+      if (!res.ok) throw new Error(`unduh ${res.status}`);
+      const data = Buffer.from(await res.arrayBuffer());
+      if (data.toString('latin1', 4, 8) !== 'ftyp') throw new Error('bukan berkas MP4');
+      for (const p of PROJECTS.filter(p => p.repo === repo)) writeFileSync(join(ROOT, `assets/videos/${p.id}.mp4`), data);
+      video = tag;
+    } catch (error) { console.warn(`${repo}: video gagal diambil (${error.message})`); }
+  }
   versions[repo] = {
     tag, date,
     ...(web && { web }),
     ...(icon && { icon }),
+    ...(video && { video }),
     ...(shot && { img: `https://github.com/rynnn10/${repo}/releases/latest/download/${shot.name}?v=${encodeURIComponent(tag)}` }),
     ...rest,
   };

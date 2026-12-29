@@ -142,7 +142,7 @@ const deviceLabel = { mobile: 'HP', desktop: 'Komputer', keyboard: 'Keyboard', c
 const devices = p => (p.device || []).map(d => `<span>${deviceLabel[d] || escapeHtml(d)}</span>`).join('');
 
 const media = (p, attrs) => {
-  if (p.video) return `<video src="./assets/videos/${p.id}.mp4" ${p.img ? `poster="${poster(p)}"` : ''} muted loop playsinline controlsList="nodownload noremoteplayback" disablepictureinpicture ${attrs}></video>`;
+  if (p.video) return `<video src="./assets/videos/${p.id}.mp4${p.release?.video ? `?v=${p.release.video}` : ''}" ${p.img ? `poster="${poster(p)}"` : ''} muted loop playsinline controlsList="nodownload noremoteplayback" disablepictureinpicture ${attrs}></video>`;
   if (p.img) return `<img src="${poster(p)}" alt="${p.title}" loading="lazy" decoding="async" data-cat="${p.cat}">`;
   return placeholder(p.cat);
 };
@@ -233,23 +233,8 @@ const card = (p, i) => `
   </li>`;
 projectList.innerHTML = projects.map(card).join('');
 
-// featured: projects that carry a story (problem, solution, result)
-const featured = $('[data-featured]');
-$('[data-featured-list]').innerHTML = PROJECTS.filter(p => p.story).sort((a, b) => !!b.video - !!a.video).map(p => `
-  <li class="feature">
-    <div class="feature-media">${media(p, 'preload="none"')}</div>
-    <div class="feature-body">
-      <h4 class="h4 notranslate">${p.title}</h4>
-      <p class="project-dialog-tech notranslate">${p.tech}</p>
-      ${p.previewOnly ? '<p><span class="preview-chip">Preview</span></p>' : ''}
-      <dl>
-        <dt>Masalah</dt><dd>${p.story.problem}</dd>
-        <dt>Solusi</dt><dd>${p.story.solution}</dd>
-        <dt>Hasil</dt><dd>${p.story.result}</dd>
-      </dl>
-      <button class="service-link" data-open="${p.id}">Lihat detail</button>
-    </div>
-  </li>`).join('');
+// the greeting character also stands beside the heading of every other tab
+$$('article[data-page]:not([data-page="about"]) > header').forEach(header => header.append($('.avatar').cloneNode(true)));
 
 // the first page shows the strongest work right away
 const shelves = {
@@ -515,7 +500,7 @@ const openProject = p => {
   if (autoplay) $('video', dialog)?.play().catch(() => {});
 };
 
-[featured, ...$$('[data-shelf]')].forEach(box => box.addEventListener('click', e => {
+$$('[data-shelf]').forEach(box => box.addEventListener('click', e => {
   const btn = e.target.closest('[data-open]');
   if (btn) runViewTransition(() => openProject(PROJECTS.find(p => p.id === btn.dataset.open)));
 }));
@@ -752,7 +737,6 @@ activeBox.addEventListener('click', e => {
 const applyFilter = () => {
   const q = search.value.trim().toLowerCase();
   const wanted = SKILLS.find(([name]) => name === skill)?.[1];
-  featured.hidden = filter !== 'all' || q !== '' || view === 'pick' || !!wanted || chips.size > 0 || layout === 'list';
   $$('[data-chip]', chipBox).forEach(b => b.setAttribute('aria-pressed', chips.has(b.dataset.chip)));
   viewBtns.forEach(b => {
     b.classList.toggle('active', b.dataset.view === view);

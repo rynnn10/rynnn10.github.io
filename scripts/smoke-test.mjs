@@ -206,7 +206,7 @@ await js(`document.querySelector('[data-dialog-fav]').click(); document.querySel
 
 await open('#project');
 await js(`document.querySelector('[data-layout="list"]').click()`);
-check('tampilan Ringkas', await js(`document.querySelector('[data-project-list]').classList.contains('list') && document.querySelector('[data-featured]').hidden`));
+check('tampilan Ringkas', await js(`document.querySelector('[data-project-list]').classList.contains('list')`));
 await js(`document.querySelector('[data-layout="grid"]').click()`);
 check('tampilan Kisi', await js(`!document.querySelector('[data-project-list]').classList.contains('list')`));
 await js(`document.querySelector('[data-chip="apk"]').click()`);
