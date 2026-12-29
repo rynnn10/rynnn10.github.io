@@ -221,11 +221,19 @@
  ],
  "momo-games-rilis": [
   {
+   "tag": "v4.11.2",
+   "date": "2026-12-29T15:34:39Z",
+   "notes": "Banner, Peta Dunia, dan info Level 15/20/25 masih menyebut Boss Dino = memakai nama Rex Rimba, Raja Jamur, Golem Batu",
+   "apkSize": 58089662,
+   "downloads": 0,
+   "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.11.2"
+  },
+  {
    "tag": "v4.11.1",
    "date": "2026-12-29T14:32:59Z",
    "notes": "Jurus Rex, Raja Jamur, Golem berbeda dari video = sama dengan video pratinjau (semburan api, spora dari tudung, pilar batu menjalar); hiasan kepala karakter mengambang = menempel di kepala tiap karakter",
    "apkSize": 58089414,
-   "downloads": 0,
+   "downloads": 2,
    "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.11.1"
   },
   {
@@ -251,14 +259,6 @@
    "apkSize": 57106082,
    "downloads": 2,
    "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.9.0"
-  },
-  {
-   "tag": "v4.8.0",
-   "date": "2026-12-25T23:18:40Z",
-   "notes": "5 karakter punya jurus kembar = jurus baru Sayap, Amuk, Teleport, Panen Emas, Laser; 13 karakter 13 jurus berbeda",
-   "apkSize": 57033630,
-   "downloads": 3,
-   "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.8.0"
   }
  ],
  "rimba-tycoon-rilis": [

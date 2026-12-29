@@ -58,14 +58,14 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/menyusun-tower-rilis/releases/tag/v2.4.1"
   },
   "momo-games-rilis": {
-    "tag": "v4.11.1",
-    "date": "2026-12-29T14:32:59Z",
+    "tag": "v4.11.2",
+    "date": "2026-12-29T15:34:39Z",
     "web": "https://rynnn10.github.io/momo-games-rilis/",
-    "icon": "./assets/images/apps/momo-games-rilis.webp?v=v4.11.1",
-    "notes": "Jurus Rex, Raja Jamur, Golem berbeda dari video = sama dengan video pratinjau (semburan api, spora dari tudung, pilar batu menjalar); hiasan kepala karakter mengambang = menempel di kepala tiap karakter",
-    "apkSize": 58089414,
+    "icon": "./assets/images/apps/momo-games-rilis.webp?v=v4.11.2",
+    "notes": "Banner, Peta Dunia, dan info Level 15/20/25 masih menyebut Boss Dino = memakai nama Rex Rimba, Raja Jamur, Golem Batu",
+    "apkSize": 58089662,
     "downloads": 0,
-    "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.11.1"
+    "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.11.2"
   },
   "rimba-tycoon-rilis": {
     "tag": "v5.38.1",
@@ -87,4 +87,4 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/smart-sensus/releases/tag/v1.16.0"
   }
 };
-const SYNCED_AT = '2026-12-29T14:33:30.364Z';
+const SYNCED_AT = '2026-12-29T15:35:26.284Z';
