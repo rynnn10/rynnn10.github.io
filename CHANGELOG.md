@@ -1,5 +1,10 @@
 # Catatan perubahan
 
+## 1.2.0 (29-12-2026)
+
+- Gaya Kartu hanya bingkai dan lambang remi => kartu koleksi: bingkai berwarna sesuai jenis project, nama di bagian atas, bintang, kilap holografik, dan kartu miring mengikuti jari atau kursor.
+- Gaya Anime hanya latar senja dan garis => gaya kartun komik: latar sinar dan titik halftone, garis tinta tebal, tombol timbul, judul berbentuk stiker, dan maskot orisinal dengan balon ucapan di Beranda.
+
 ## 1.1.0 (29-12-2026)
 
 - Dashboard Tangkapan Ngengat dan Smart Sanyo Control berlabel "Dalam Pengembangan" => tampil di galeri sebagai project jadi, hanya pratinjau (sama seperti IoT Dashboard).

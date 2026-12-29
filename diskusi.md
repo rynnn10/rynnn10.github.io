@@ -383,6 +383,6 @@ Render ulang setelah mengubah `assets/images/og-cover.svg` (Git Bash, dari folde
 
 ## Versi web
 
-Nomor versi tampil di bagian paling bawah halaman (`index.html`, `.site-version`) dan riwayatnya di `CHANGELOG.md`. Perubahan tampilan atau perilaku menaikkan versi; push baru dilakukan setelah pemilik menyetujui.
+Nomor versi tampil di bagian paling bawah halaman (`index.html`, `.site-version`) dan riwayatnya di `CHANGELOG.md`. Perubahan tampilan atau perilaku menaikkan versi; push dilakukan langsung setelah tes lolos.
 
 **Gaya tampilan:** Pengaturan > Gaya memilih Standar, Kartu, atau Anime (`data-style` di `<html>`, aturannya di bagian `#STYLES` pada `style.css`). Keduanya mengikuti tema gelap/terang dan warna aksen.

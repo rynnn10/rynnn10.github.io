@@ -62,6 +62,21 @@ $$('[data-style-btn]').forEach(btn => btn.addEventListener('click', () => runVie
   markSettings();
 })));
 
+// the card style tilts the card under the pointer and moves its foil with it
+let tilted;
+const untilt = () => { tilted?.classList.remove('tilting'); tilted = null; };
+document.addEventListener('pointermove', e => {
+  if (root.dataset.style !== 'kartu' || root.dataset.motion !== 'on') return untilt();
+  const card = e.target.closest?.('.picks-list li, .project-list:not(.list) .project-item.active');
+  if (card !== tilted) untilt();
+  if (!card) return;
+  const box = card.getBoundingClientRect(), x = (e.clientX - box.left) / box.width, y = (e.clientY - box.top) / box.height;
+  tilted = card;
+  card.classList.add('tilting');
+  [['--mx', `${x * 100}%`], ['--my', `${y * 100}%`], ['--ry', `${(x - 0.5) * 14}deg`], ['--rx', `${(0.5 - y) * 14}deg`]].forEach(([k, v]) => card.style.setProperty(k, v));
+});
+['pointerup', 'pointercancel', 'scroll'].forEach(type => document.addEventListener(type, untilt, { passive: true, capture: true }));
+
 $$('[data-motion-btn]').forEach(btn => btn.addEventListener('click', () => {
   saveSetting('motion', btn.dataset.motionBtn);
   location.reload();
@@ -190,7 +205,7 @@ const tags = p => [
 const appIcon = p => p.release?.icon ? `<img class="app-icon" src="${p.release.icon}" alt="">` : '';
 const versionTag = p => p.version ? `<span class="version notranslate">${escapeHtml(p.version)}</span>` : '';
 const card = (p, i) => `
-  <li class="project-item active${p.archived ? ' archived' : ''}" data-filter-item data-category="${p.cat}">
+  <li data-kind="${p.cat}" class="project-item active${p.archived ? ' archived' : ''}" data-filter-item data-category="${p.cat}">
     <button class="project-card" data-project="${i}">
       <figure class="project-img">
         <div class="project-item-icon-box"><svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#eye-outline"></use></svg></div>
@@ -245,7 +260,7 @@ $$('[data-shelf]').forEach(list => {
   const items = shelves[list.dataset.shelf];
   list.closest('section').hidden = !items.length;
   list.innerHTML = items.map(p => `
-  <li>
+  <li data-kind="${p.cat}">
     <button type="button" class="pick" data-open="${p.id}">
       <span class="pick-media">${media(p, 'preload="none"')}</span>
       <span class="pick-title notranslate">${appIcon(p)}${p.title}</span>
