@@ -2336,3 +2336,30 @@ img, video, a { -webkit-user-drag: none; }
 :root[data-style] .tag { border: 1.5px solid var(--line); background: var(--deco); color: #141414; }
 /* each cartoon theme brings its own colours */
 :root[data-style] :is(.swatches, .settings-label:has(+ .swatches)) { display: none; }
+
+/* the greeting character: one drawing, each theme shows its own hair, clothes and extras */
+.avatar { flex: none; width: clamp(84px, 24vw, 120px); height: auto; margin-inline-start: auto; }
+.avatar [class*="only-"] { display: none; }
+.avatar .shirt { fill: var(--accent); }
+.avatar .sleeve { stroke: var(--accent); }
+.avatar .hand { fill: #ffd9bd; }
+.avatar .hair { fill: #2b2440; }
+:root:not([data-style]) .avatar .only-standar, :root[data-style="retro"] .avatar .only-retro, :root[data-style="ghibli"] .avatar .only-ghibli, :root[data-style="shonen"] .avatar .only-shonen { display: inline; }
+:root[data-style="retro"] .avatar .hand { fill: #fff; }
+.avatar :is(.bob, .wave, .eyes, .aura, .leaf, .tail) { animation: 2.4s ease-in-out infinite; }
+.avatar .bob { animation-name: avatar-bob; }
+.avatar .wave { animation-name: avatar-wave; animation-duration: 1.2s; transform-origin: 142px 168px; }
+.avatar .eyes { animation-name: avatar-blink; animation-duration: 3.6s; transform-origin: 100px 102px; }
+.avatar .aura { animation-name: avatar-aura; animation-duration: 0.7s; transform-origin: 100px 100px; opacity: 0.55; }
+.avatar .leaf { animation-name: avatar-sway; transform-origin: 108px 18px; }
+.avatar .tail { animation-name: avatar-sway; animation-duration: 0.5s; transform-origin: 42px 84px; }
+:root[data-style="retro"] .avatar .bob { animation-duration: 1s; animation-timing-function: steps(4); }
+:root[data-style="ghibli"] .avatar .bob { animation-duration: 4s; }
+@keyframes avatar-bob { 50% { transform: translateY(-7px); } }
+@keyframes avatar-wave { 50% { transform: rotate(-18deg); } }
+@keyframes avatar-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.08); } }
+@keyframes avatar-aura { 50% { transform: scale(1.08) rotate(6deg); opacity: 0.3; } }
+@keyframes avatar-sway { 50% { transform: rotate(14deg); } }
+:root[data-motion="off"] .avatar * { animation: none; }
+@media (prefers-reduced-motion: reduce) { .avatar * { animation: none; } }
+@media print { .avatar { display: none; } }

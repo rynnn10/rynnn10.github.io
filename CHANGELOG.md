@@ -1,5 +1,9 @@
 # Catatan perubahan
 
+## 1.4.0 (29-12-2026)
+
+- Sapaan Beranda tanpa karakter => ada karakter animasi (melayang, berkedip, melambai) yang berganti tiap gaya: Standar berhoodie, Retro 90s bertopi dan bersarung tangan, Ghibli dengan daun di kepala, Shonen berambut runcing dengan ikat kepala dan aura.
+
 ## 1.3.0 (29-12-2026)
 
 - Pilihan gaya Standar, Kartu, Anime => Standar, Retro 90s, Ghibli, Shonen (tema Kartu dan maskot dihapus).
