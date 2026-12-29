@@ -11,14 +11,14 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/Catur-Master/releases/tag/v2.2.34"
   },
   "UCard": {
-    "tag": "v1.35.0",
-    "date": "2026-12-29T04:53:37Z",
+    "tag": "v1.36.0",
+    "date": "2026-12-29T08:40:20Z",
     "web": "https://rynnn10.github.io/UCard/main/",
-    "icon": "./assets/images/apps/UCard.webp?v=v1.35.0",
-    "notes": "versi web lebih ringan dan lagu diunduh saat dipakai; grafik Hemat otomatis di browser HP; lagu lebih kecil",
-    "apkSize": 64866698,
-    "downloads": 4,
-    "releaseUrl": "https://github.com/rynnn10/UCard/releases/tag/v1.35.0"
+    "icon": "./assets/images/apps/UCard.webp?v=v1.36.0",
+    "notes": "penampil baterai dan suhu di Pengaturan; grafik Hemat lebih ringan supaya FPS naik; final Babak Gugur tidak macet lagi setelah finis kedua",
+    "apkSize": 64870794,
+    "downloads": 0,
+    "releaseUrl": "https://github.com/rynnn10/UCard/releases/tag/v1.36.0"
   },
   "apkdeteksitbs": {
     "tag": "v2.14.0",
@@ -64,7 +64,7 @@ const VERSIONS = {
     "icon": "./assets/images/apps/momo-games-rilis.webp?v=v4.10.0",
     "notes": "Piksel diganti Nagi si naga; jurus punya animasi besar dan bisa diperagakan di Pilih Karakter; gulir popup tidak loncat ke atas lagi; Pencapaian jadi kartu medali",
     "apkSize": 57144662,
-    "downloads": 1,
+    "downloads": 2,
     "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.10.0"
   },
   "rimba-tycoon-rilis": {
@@ -74,7 +74,7 @@ const VERSIONS = {
     "icon": "./assets/images/apps/rimba-tycoon-rilis.webp?v=v5.37.1",
     "notes": "Unduhan web sekitar 40 MB, berisi animasi tak terpakai = Unduhan web sekitar 31 MB, APK ikut mengecil; Zombie, hantu, vampir muncul tanpa gerakan diam = Muncul dengan gerakan normal",
     "apkSize": 73931343,
-    "downloads": 0,
+    "downloads": 2,
     "releaseUrl": "https://github.com/rynnn10/rimba-tycoon-rilis/releases/tag/v5.37.1"
   },
   "smart-sensus": {
@@ -87,4 +87,4 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/smart-sensus/releases/tag/v1.16.0"
   }
 };
-const SYNCED_AT = '2026-12-29T07:54:32.917Z';
+const SYNCED_AT = '2026-12-29T08:41:10.588Z';

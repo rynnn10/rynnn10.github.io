@@ -43,6 +43,14 @@
  ],
  "UCard": [
   {
+   "tag": "v1.36.0",
+   "date": "2026-12-29T08:40:20Z",
+   "notes": "penampil baterai dan suhu di Pengaturan; grafik Hemat lebih ringan supaya FPS naik; final Babak Gugur tidak macet lagi setelah finis kedua",
+   "apkSize": 64870794,
+   "downloads": 0,
+   "releaseUrl": "https://github.com/rynnn10/UCard/releases/tag/v1.36.0"
+  },
+  {
    "tag": "v1.35.0",
    "date": "2026-12-29T04:53:37Z",
    "notes": "versi web lebih ringan dan lagu diunduh saat dipakai; grafik Hemat otomatis di browser HP; lagu lebih kecil",
@@ -73,14 +81,6 @@
    "apkSize": 66648058,
    "downloads": 6,
    "releaseUrl": "https://github.com/rynnn10/UCard/releases/tag/v1.32.0"
-  },
-  {
-   "tag": "v1.31.0",
-   "date": "2026-12-28T08:16:42Z",
-   "notes": "papan pemain ringkas dengan angka hitung mundur giliran; deretan urutan main; tiga buangan terakhir; misi harian; statistik tambahan; unduhan lebih kecil per jenis HP",
-   "apkSize": 66648058,
-   "downloads": 7,
-   "releaseUrl": "https://github.com/rynnn10/UCard/releases/tag/v1.31.0"
   }
  ],
  "apkdeteksitbs": [
@@ -225,7 +225,7 @@
    "date": "2026-12-29T07:42:09Z",
    "notes": "Piksel diganti Nagi si naga; jurus punya animasi besar dan bisa diperagakan di Pilih Karakter; gulir popup tidak loncat ke atas lagi; Pencapaian jadi kartu medali",
    "apkSize": 57144662,
-   "downloads": 1,
+   "downloads": 2,
    "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.10.0"
   },
   {
@@ -267,7 +267,7 @@
    "date": "2026-12-29T07:53:58Z",
    "notes": "Unduhan web sekitar 40 MB, berisi animasi tak terpakai = Unduhan web sekitar 31 MB, APK ikut mengecil; Zombie, hantu, vampir muncul tanpa gerakan diam = Muncul dengan gerakan normal",
    "apkSize": 73931343,
-   "downloads": 0,
+   "downloads": 2,
    "releaseUrl": "https://github.com/rynnn10/rimba-tycoon-rilis/releases/tag/v5.37.1"
   },
   {
