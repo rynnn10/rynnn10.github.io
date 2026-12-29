@@ -182,7 +182,7 @@ _Blok ini dibuat otomatis oleh `scripts/generate-seo.mjs`, jangan diedit._
 |---|---|---|---|---|---|
 | Who's the Spy? | Game | Pengembangan | - | ya | - |
 | Catur Master | Game | Tampil | v2.3.36 | ya | ya |
-| UCard | Game | Tampil | v1.36.0 | ya | ya |
+| UCard | Game | Tampil | v1.36.1 | ya | ya |
 | Math Matrix | Game | Pengembangan | - | ya | - |
 | Tile Explorer | Game | Disembunyikan | - | ya | - |
 | Space Adventure | Game | Disembunyikan | - | ya | - |

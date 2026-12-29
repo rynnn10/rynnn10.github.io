@@ -7,18 +7,18 @@ const VERSIONS = {
     "icon": "./assets/images/apps/Catur-Master.webp?v=v2.3.36",
     "notes": "info FPS, RAM, baterai, dan suhu di Setelan, permainan lebih ringan, ada keterangan saat web menyiapkan grafis",
     "apkSize": 59285248,
-    "downloads": 2,
+    "downloads": 3,
     "releaseUrl": "https://github.com/rynnn10/Catur-Master/releases/tag/v2.3.36"
   },
   "UCard": {
-    "tag": "v1.36.0",
-    "date": "2026-12-29T08:40:20Z",
+    "tag": "v1.36.1",
+    "date": "2026-12-29T11:29:31Z",
     "web": "https://rynnn10.github.io/UCard/main/",
-    "icon": "./assets/images/apps/UCard.webp?v=v1.36.0",
-    "notes": "penampil baterai dan suhu di Pengaturan; grafik Hemat lebih ringan supaya FPS naik; final Babak Gugur tidak macet lagi setelah finis kedua",
+    "icon": "./assets/images/apps/UCard.webp?v=v1.36.1",
+    "notes": "grafik Hemat tidak lagi dibatasi 30 FPS; grafik Bagus di web lebih lancar",
     "apkSize": 64870794,
-    "downloads": 4,
-    "releaseUrl": "https://github.com/rynnn10/UCard/releases/tag/v1.36.0"
+    "downloads": 0,
+    "releaseUrl": "https://github.com/rynnn10/UCard/releases/tag/v1.36.1"
   },
   "apkdeteksitbs": {
     "tag": "v2.14.0",
@@ -74,7 +74,7 @@ const VERSIONS = {
     "icon": "./assets/images/apps/rimba-tycoon-rilis.webp?v=v5.38.0",
     "notes": "FPS terkunci 60, grafis baru turun bila di bawah 30 = Pilih 30/60/90/120; Otomatis menurunkan grafis bertahap agar mendekati 60",
     "apkSize": 73931987,
-    "downloads": 0,
+    "downloads": 2,
     "releaseUrl": "https://github.com/rynnn10/rimba-tycoon-rilis/releases/tag/v5.38.0"
   },
   "smart-sensus": {
@@ -87,4 +87,4 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/smart-sensus/releases/tag/v1.16.0"
   }
 };
-const SYNCED_AT = '2026-12-29T11:18:58.715Z';
+const SYNCED_AT = '2026-12-29T11:30:04.031Z';
