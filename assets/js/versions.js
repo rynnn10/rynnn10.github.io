@@ -68,14 +68,14 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.10.0"
   },
   "rimba-tycoon-rilis": {
-    "tag": "v5.38.0",
-    "date": "2026-12-29T11:10:30Z",
+    "tag": "v5.38.1",
+    "date": "2026-12-29T13:38:31Z",
     "web": "https://rynnn10.github.io/rimba-tycoon-rilis/play/",
-    "icon": "./assets/images/apps/rimba-tycoon-rilis.webp?v=v5.38.0",
-    "notes": "FPS terkunci 60, grafis baru turun bila di bawah 30 = Pilih 30/60/90/120; Otomatis menurunkan grafis bertahap agar mendekati 60",
-    "apkSize": 73931987,
-    "downloads": 2,
-    "releaseUrl": "https://github.com/rynnn10/rimba-tycoon-rilis/releases/tag/v5.38.0"
+    "icon": "./assets/images/apps/rimba-tycoon-rilis.webp?v=v5.38.1",
+    "notes": "Grafis Tinggi patah-patah di HP layar 1080p = Bayangan dan resolusi 3D dipangkas, FPS naik",
+    "apkSize": 73932063,
+    "downloads": 0,
+    "releaseUrl": "https://github.com/rynnn10/rimba-tycoon-rilis/releases/tag/v5.38.1"
   },
   "smart-sensus": {
     "tag": "v1.16.0",
@@ -87,4 +87,4 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/smart-sensus/releases/tag/v1.16.0"
   }
 };
-const SYNCED_AT = '2026-12-29T12:44:14.014Z';
+const SYNCED_AT = '2026-12-29T13:39:29.141Z';
