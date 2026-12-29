@@ -241,6 +241,13 @@ check('Who\'s the Spy? di rak pengembangan dengan tanggal', await js(`/2026/.tes
 check('Galeri berisi semua project yang sudah jadi', await js(`document.querySelectorAll('[data-shelf="spot"] [data-open], [data-shelf="best"] [data-open]').length === ${PROJECTS.length - 1}`));
 testStatus = {};
 await open('#about');
+testStatus = Object.fromEntries(PROJECTS.slice(0, 6).map(p => [p.id, 'dev']));
+await size(360, 740, true);
+await open('#about');
+check('HP: rak Beranda tanpa geser samping, Lihat Semua menambah kartu', await js(`(() => { const l = document.querySelector('[data-shelf="dev"]'), n = () => [...l.children].filter(li => li.offsetParent).length, a = n(); document.querySelector('[data-dev-more]').click(); return l.children.length > 4 && l.scrollWidth <= l.clientWidth + 1 && n() > a; })()`));
+await size(1280, 800);
+testStatus = {};
+await open('#about');
 await js(`document.querySelector('[data-style-btn="shonen"]').click()`);
 check('tema Shonen dipakai, terang, dan diingat', await until(`document.documentElement.dataset.style === 'shonen' && document.documentElement.dataset.theme === 'light' && JSON.parse(localStorage.getItem('settings')).style === 'shonen'`, 4000) && await js(`document.documentElement.scrollWidth <= document.documentElement.clientWidth`));
 await js(`document.querySelector('[data-style-btn="standar"]').click()`);

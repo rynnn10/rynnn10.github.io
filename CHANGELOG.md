@@ -1,5 +1,10 @@
 # Catatan perubahan
 
+## 1.6.1 (30-12-2026)
+
+- Di HP, tombol Lihat Semua pada Sedang Dikembangkan seperti tidak berfungsi => kartu tambahan muncul ke bawah.
+- Di HP, kartu project di Beranda digeser menyamping => kisi 2 kolom, cukup gulir ke bawah. Galeri Karya menampilkan 6 kartu setelah kartu lebar; sisanya lewat Lihat Semua di judulnya.
+
 ## 1.6.0 (29-12-2026)
 
 - Video kartu di Beranda diam => di HP jalan sendiri saat kartunya terlihat.

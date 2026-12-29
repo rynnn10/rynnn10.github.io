@@ -290,7 +290,7 @@ if (autoplay) {
   const watcher = new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting }) => {
     if (isIntersecting) target.play().catch(() => {});
     else target.pause();
-  }), { threshold: 0.6 });
+  }), { threshold: 0.6, rootMargin: matchMedia('(max-width: 579px)').matches ? '-15% 0px' : '0px' });
   // on a phone the home cards play too, as each one comes to the middle of the screen
   $$(matchMedia('(max-width: 579px)').matches ? '.projects video, [data-shelf] video' : '.projects video').forEach(v => watcher.observe(v));
 }
