@@ -221,11 +221,19 @@
  ],
  "momo-games-rilis": [
   {
+   "tag": "v4.10.0",
+   "date": "2026-12-29T07:42:09Z",
+   "notes": "Piksel diganti Nagi si naga; jurus punya animasi besar dan bisa diperagakan di Pilih Karakter; gulir popup tidak loncat ke atas lagi; Pencapaian jadi kartu medali",
+   "apkSize": 57144662,
+   "downloads": 0,
+   "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.10.0"
+  },
+  {
    "tag": "v4.9.0",
    "date": "2026-12-29T05:54:29Z",
    "notes": "13 karakter = 15: Rubi (jurus Gali) dan Bibo (jurus Pijakan), model 3D dari Blender, dibeli di Toko",
    "apkSize": 57106082,
-   "downloads": 0,
+   "downloads": 2,
    "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.9.0"
   },
   {
@@ -251,14 +259,6 @@
    "apkSize": 57029974,
    "downloads": 1,
    "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.7.0"
-  },
-  {
-   "tag": "v4.6.1",
-   "date": "2026-12-25T13:21:03Z",
-   "notes": "PIN pemulihan tak dijelaskan = keterangan PIN di popup Simpan dan Pulihkan serta di Panduan",
-   "apkSize": 57027003,
-   "downloads": 1,
-   "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.6.1"
   }
  ],
  "rimba-tycoon-rilis": [

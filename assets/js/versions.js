@@ -58,14 +58,14 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/menyusun-tower-rilis/releases/tag/v2.4.1"
   },
   "momo-games-rilis": {
-    "tag": "v4.9.0",
-    "date": "2026-12-29T05:54:29Z",
+    "tag": "v4.10.0",
+    "date": "2026-12-29T07:42:09Z",
     "web": "https://rynnn10.github.io/momo-games-rilis/",
-    "icon": "./assets/images/apps/momo-games-rilis.webp?v=v4.9.0",
-    "notes": "13 karakter = 15: Rubi (jurus Gali) dan Bibo (jurus Pijakan), model 3D dari Blender, dibeli di Toko",
-    "apkSize": 57106082,
+    "icon": "./assets/images/apps/momo-games-rilis.webp?v=v4.10.0",
+    "notes": "Piksel diganti Nagi si naga; jurus punya animasi besar dan bisa diperagakan di Pilih Karakter; gulir popup tidak loncat ke atas lagi; Pencapaian jadi kartu medali",
+    "apkSize": 57144662,
     "downloads": 0,
-    "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.9.0"
+    "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.10.0"
   },
   "rimba-tycoon-rilis": {
     "tag": "v5.37.0",
@@ -87,4 +87,4 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/smart-sensus/releases/tag/v1.16.0"
   }
 };
-const SYNCED_AT = '2026-12-29T05:54:59.293Z';
+const SYNCED_AT = '2026-12-29T07:42:39.633Z';
