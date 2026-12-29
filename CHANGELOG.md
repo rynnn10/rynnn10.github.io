@@ -1,5 +1,12 @@
 # Catatan perubahan
 
+## 1.6.0 (29-12-2026)
+
+- Video kartu di Beranda diam => di HP jalan sendiri saat kartunya terlihat.
+- Sedang Dikembangkan menampilkan semua kartu => 4 kartu dulu, sisanya lewat tombol Lihat Semua.
+- Galeri Karya berisi kartu sama besar => rilis terbaru tampil sebagai satu kartu lebar di atas.
+- Karakter hanya bergerak sendiri => melompat dan menyapa "Hi!" saat ditekan.
+
 ## 1.5.1 (29-12-2026)
 
 - Foto yang diperbesar di Perjalanan tidak bisa ditutup atau digeser => tombol tutup, panah, dan zoom berfungsi lagi.

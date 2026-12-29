@@ -237,9 +237,12 @@ projectList.innerHTML = projects.map(card).join('');
 $$('article[data-page]:not([data-page="about"]) > header').forEach(header => header.append($('.avatar').cloneNode(true)));
 
 // the first page shows the strongest work right away
+// finished projects: the chosen order first, then the newest release; the latest release gets the big card
+const finished = PROJECTS.filter(p => !p.dev).sort((a, b) => (a.featured || 99) - (b.featured || 99) || releaseTime(b) - releaseTime(a));
+const latest = finished.reduce((top, p) => releaseTime(p) > releaseTime(top) ? p : top, finished[0]);
 const shelves = {
-  // every finished project in one list: the chosen order first, then the newest release
-  best: PROJECTS.filter(p => !p.dev).sort((a, b) => (a.featured || 99) - (b.featured || 99) || (releaseTime(b) || 0) - (releaseTime(a) || 0)),
+  spot: latest ? [latest] : [],
+  best: finished.filter(p => p !== latest),
   apk: PROJECTS.filter(p => p.apk),
   play: PROJECTS.filter(playable),
   dev: PROJECTS.filter(p => p.dev).sort((a, b) => devTime(b) - devTime(a)),
@@ -248,7 +251,7 @@ const shelves = {
 ['apk', 'play'].forEach(chip => { $(`.hero a[href="#project?chip=${chip}"]`).hidden = !shelves[chip].length; });
 $$('[data-shelf]').forEach(list => {
   const items = shelves[list.dataset.shelf];
-  list.closest('section').hidden = !items.length;
+  list.closest('section').hidden = !(list.dataset.shelf === 'best' ? finished : items).length;
   list.innerHTML = items.map(p => `
   <li>
     <button type="button" class="pick" data-open="${p.id}">
@@ -261,6 +264,23 @@ $$('[data-shelf]').forEach(list => {
   </li>`).join('');
 });
 
+// the development shelf opens with four cards
+const devList = $('[data-shelf="dev"]'), devMore = $('[data-dev-more]');
+devMore.hidden = shelves.dev.length <= 4;
+devMore.addEventListener('click', () => {
+  const all = devList.classList.toggle('all');
+  devMore.setAttribute('aria-expanded', all);
+  devMore.textContent = t(all ? 'Lebih Sedikit' : 'Lihat Semua');
+});
+
+// the greeting character answers a tap
+document.addEventListener('click', e => {
+  const character = e.target.closest?.('.avatar');
+  if (!character || character.classList.contains('hop')) return;
+  character.classList.add('hop');
+  setTimeout(() => character.classList.remove('hop'), 1400);
+});
+
 settle(document);
 $('.install-steps').hidden = !shelves.apk.length;
 
@@ -271,7 +291,8 @@ if (autoplay) {
     if (isIntersecting) target.play().catch(() => {});
     else target.pause();
   }), { threshold: 0.6 });
-  $$('.projects video').forEach(v => watcher.observe(v));
+  // on a phone the home cards play too, as each one comes to the middle of the screen
+  $$(matchMedia('(max-width: 579px)').matches ? '.projects video, [data-shelf] video' : '.projects video').forEach(v => watcher.observe(v));
 }
 
 const dialog = $('[data-project-dialog]');

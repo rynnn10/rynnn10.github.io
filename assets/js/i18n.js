@@ -276,6 +276,7 @@ const I18N = [
   ['Unduh Aplikasi', 'Download apps', 'نزّل التطبيقات', '下载应用', 'アプリをダウンロード'],
   ['Aplikasi APK', 'APK apps', 'تطبيقات APK', 'APK 应用', 'APKアプリ'],
   ['Lihat Semua', 'See all', 'عرض الكل', '查看全部', 'すべて見る'],
+  ['Lebih Sedikit', 'Show less', 'عرض أقل', '收起', '閉じる'],
   ['Cara pasang APK', 'How to install an APK', 'طريقة تثبيت APK', '如何安装 APK', 'APKのインストール方法'],
   ['Profil & Resume', 'Profile & Resume', 'الملف الشخصي والسيرة', '简介与履历', 'プロフィールと経歴'],
 
