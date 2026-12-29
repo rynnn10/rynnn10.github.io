@@ -17,7 +17,7 @@ const VERSIONS = {
     "icon": "./assets/images/apps/UCard.webp?v=v1.35.0",
     "notes": "versi web lebih ringan dan lagu diunduh saat dipakai; grafik Hemat otomatis di browser HP; lagu lebih kecil",
     "apkSize": 64866698,
-    "downloads": 0,
+    "downloads": 4,
     "releaseUrl": "https://github.com/rynnn10/UCard/releases/tag/v1.35.0"
   },
   "apkdeteksitbs": {
@@ -58,14 +58,14 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/menyusun-tower-rilis/releases/tag/v2.4.1"
   },
   "momo-games-rilis": {
-    "tag": "v4.8.0",
-    "date": "2026-12-25T23:18:40Z",
+    "tag": "v4.9.0",
+    "date": "2026-12-29T05:54:29Z",
     "web": "https://rynnn10.github.io/momo-games-rilis/",
-    "icon": "./assets/images/apps/momo-games-rilis.webp?v=v4.8.0",
-    "notes": "5 karakter punya jurus kembar = jurus baru Sayap, Amuk, Teleport, Panen Emas, Laser; 13 karakter 13 jurus berbeda",
-    "apkSize": 57033630,
-    "downloads": 3,
-    "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.8.0"
+    "icon": "./assets/images/apps/momo-games-rilis.webp?v=v4.9.0",
+    "notes": "13 karakter = 15: Rubi (jurus Gali) dan Bibo (jurus Pijakan), model 3D dari Blender, dibeli di Toko",
+    "apkSize": 57106082,
+    "downloads": 0,
+    "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.9.0"
   },
   "rimba-tycoon-rilis": {
     "tag": "v5.37.0",
@@ -87,4 +87,4 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/smart-sensus/releases/tag/v1.16.0"
   }
 };
-const SYNCED_AT = '2026-12-29T04:54:12.001Z';
+const SYNCED_AT = '2026-12-29T05:54:59.293Z';
