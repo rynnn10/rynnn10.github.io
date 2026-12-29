@@ -36,7 +36,27 @@ const markSettings = () => {
   });
 };
 
+// cartoon themes are light ones; their fonts are fetched only when one is picked
+const styleFonts = { retro: 'Fredoka:wght@600', ghibli: 'Fraunces:wght@600', shonen: 'Bangers' };
+const loadStyleFonts = () => {
+  const family = styleFonts[root.dataset.style];
+  if (!family || $(`link[data-font="${root.dataset.style}"]`)) return;
+  const link = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: `https://fonts.googleapis.com/css2?family=${family}&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap` });
+  link.dataset.font = root.dataset.style;
+  document.head.append(link);
+};
+const savedTheme = () => { try { return JSON.parse(localStorage.getItem('settings')).theme; } catch { return null; } };
+const setStyle = name => {
+  const styled = name in styleFonts;
+  if (styled) root.dataset.style = name; else delete root.dataset.style;
+  saveSetting('style', name);
+  // the saved dark/light choice comes back with Standar
+  root.dataset.theme = styled ? 'light' : savedTheme() || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  loadStyleFonts();
+};
+
 const setTheme = value => {
+  if (value === 'dark') { delete root.dataset.style; saveSetting('style', 'standar'); }
   root.dataset.theme = value;
   saveSetting('theme', value);
   $('meta[name="theme-color"]').content = value === 'light' ? '#e6e9ef' : '#121212';
@@ -57,30 +77,15 @@ $$('[data-theme-btn]').forEach(btn => btn.addEventListener('click', () => runVie
 $$('[data-accent-btn]').forEach(btn => btn.addEventListener('click', () => runViewTransition(() => setAccent(btn.dataset.accentBtn))));
 
 $$('[data-style-btn]').forEach(btn => btn.addEventListener('click', () => runViewTransition(() => {
-  root.dataset.style = btn.dataset.styleBtn;
-  saveSetting('style', btn.dataset.styleBtn);
+  setStyle(btn.dataset.styleBtn);
   markSettings();
 })));
-
-// the card style tilts the card under the pointer and moves its foil with it
-let tilted;
-const untilt = () => { tilted?.classList.remove('tilting'); tilted = null; };
-document.addEventListener('pointermove', e => {
-  if (root.dataset.style !== 'kartu' || root.dataset.motion !== 'on') return untilt();
-  const card = e.target.closest?.('.picks-list li, .project-list:not(.list) .project-item.active');
-  if (card !== tilted) untilt();
-  if (!card) return;
-  const box = card.getBoundingClientRect(), x = (e.clientX - box.left) / box.width, y = (e.clientY - box.top) / box.height;
-  tilted = card;
-  card.classList.add('tilting');
-  [['--mx', `${x * 100}%`], ['--my', `${y * 100}%`], ['--ry', `${(x - 0.5) * 14}deg`], ['--rx', `${(0.5 - y) * 14}deg`]].forEach(([k, v]) => card.style.setProperty(k, v));
-});
-['pointerup', 'pointercancel', 'scroll'].forEach(type => document.addEventListener(type, untilt, { passive: true, capture: true }));
 
 $$('[data-motion-btn]').forEach(btn => btn.addEventListener('click', () => {
   saveSetting('motion', btn.dataset.motionBtn);
   location.reload();
 }));
+loadStyleFonts();
 markSettings();
 readAccent();
 
@@ -205,7 +210,7 @@ const tags = p => [
 const appIcon = p => p.release?.icon ? `<img class="app-icon" src="${p.release.icon}" alt="">` : '';
 const versionTag = p => p.version ? `<span class="version notranslate">${escapeHtml(p.version)}</span>` : '';
 const card = (p, i) => `
-  <li data-kind="${p.cat}" class="project-item active${p.archived ? ' archived' : ''}" data-filter-item data-category="${p.cat}">
+  <li class="project-item active${p.archived ? ' archived' : ''}" data-filter-item data-category="${p.cat}">
     <button class="project-card" data-project="${i}">
       <figure class="project-img">
         <div class="project-item-icon-box"><svg class="ion" aria-hidden="true"><use href="./assets/images/icons.svg#eye-outline"></use></svg></div>
@@ -260,7 +265,7 @@ $$('[data-shelf]').forEach(list => {
   const items = shelves[list.dataset.shelf];
   list.closest('section').hidden = !items.length;
   list.innerHTML = items.map(p => `
-  <li data-kind="${p.cat}">
+  <li>
     <button type="button" class="pick" data-open="${p.id}">
       <span class="pick-media">${media(p, 'preload="none"')}</span>
       <span class="pick-title notranslate">${appIcon(p)}${p.title}</span>

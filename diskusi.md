@@ -385,4 +385,4 @@ Render ulang setelah mengubah `assets/images/og-cover.svg` (Git Bash, dari folde
 
 Nomor versi tampil di bagian paling bawah halaman (`index.html`, `.site-version`) dan riwayatnya di `CHANGELOG.md`. Perubahan tampilan atau perilaku menaikkan versi; push dilakukan langsung setelah tes lolos.
 
-**Gaya tampilan:** Pengaturan > Gaya memilih Standar, Kartu, atau Anime (`data-style` di `<html>`, aturannya di bagian `#STYLES` pada `style.css`). Keduanya mengikuti tema gelap/terang dan warna aksen.
+**Gaya tampilan:** Pengaturan > Gaya memilih Standar, Retro 90s, Ghibli, atau Shonen (`data-style` di `<html>`, aturannya di bagian `#STYLES` pada `style.css`). Tiga tema kartun selalu terang dengan warna, garis, sudut, bayangan, dan huruf sendiri (huruf dari Google Fonts, diunduh saat dipilih); Tema Gelap dan warna aksen berlaku di Standar (memilih Gelap mengembalikan ke Standar).

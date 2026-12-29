@@ -1,5 +1,10 @@
 # Catatan perubahan
 
+## 1.3.0 (29-12-2026)
+
+- Pilihan gaya Standar, Kartu, Anime => Standar, Retro 90s, Ghibli, Shonen (tema Kartu dan maskot dihapus).
+- Tiap tema kartun punya warna, tebal garis, sudut, bayangan, dan huruf sendiri.
+
 ## 1.2.0 (29-12-2026)
 
 - Gaya Kartu hanya bingkai dan lambang remi => kartu koleksi: bingkai berwarna sesuai jenis project, nama di bagian atas, bintang, kilap holografik, dan kartu miring mengikuti jari atau kursor.

@@ -239,9 +239,10 @@ check('Who\'s the Spy? di rak pengembangan dengan tanggal', await js(`/2026/.tes
 check('Galeri berisi semua project yang sudah jadi', await js(`document.querySelectorAll('[data-shelf="best"] [data-open]').length === ${PROJECTS.length - 1}`));
 testStatus = {};
 await open('#about');
-await js(`document.querySelector('[data-style-btn="anime"]').click()`);
-check('gaya anime dipakai dan diingat', await until(`document.documentElement.dataset.style === 'anime' && JSON.parse(localStorage.getItem('settings')).style === 'anime'`, 4000) && await js(`document.documentElement.scrollWidth <= document.documentElement.clientWidth`));
+await js(`document.querySelector('[data-style-btn="shonen"]').click()`);
+check('tema Shonen dipakai, terang, dan diingat', await until(`document.documentElement.dataset.style === 'shonen' && document.documentElement.dataset.theme === 'light' && JSON.parse(localStorage.getItem('settings')).style === 'shonen'`, 4000) && await js(`document.documentElement.scrollWidth <= document.documentElement.clientWidth`));
 await js(`document.querySelector('[data-style-btn="standar"]').click()`);
+check('kembali ke Standar', await until(`!document.documentElement.dataset.style && !!document.documentElement.dataset.theme`, 4000));
 await open('#jangan-hitung');
 check('perangkat pemilik tidak dihitung', await js(`(v => { localStorage.removeItem('skipgc'); return v === 't'; })(localStorage.getItem('skipgc'))`));
 check('fitur baru tanpa error', !errors.length, errors);

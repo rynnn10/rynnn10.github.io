@@ -2310,64 +2310,29 @@ img, video, a { -webkit-user-drag: none; }
 .site-version { grid-column: 1 / -1; margin-top: 16px; text-align: center; color: var(--light-gray-70); font-size: 12px; }
 
 /*-----------------------------------*\
-  #STYLES: optional looks picked in Settings (data-style on <html>); original art, CSS only
+  #STYLES: cartoon themes picked in Settings (data-style on <html>); each one is light, fonts are loaded by script.js
 \*-----------------------------------*/
-
-/* the page panel lets the chosen backdrop through */
-:root:is([data-style="kartu"], [data-style="anime"]) article[data-page] { background: color-mix(in srgb, var(--eerie-black-2) 55%, transparent); }
-
-/* ---- collectible cards: framed by category, name on top, foil that follows the finger ---- */
-:root[data-style="kartu"] body { background: radial-gradient(circle at 50% 0%, hsl(150, 45%, 20%), transparent 70%), repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.025) 0 2px, transparent 2px 5px), hsl(152, 48%, 10%) fixed; }
-:root[data-style="kartu"][data-theme="light"] body { background: radial-gradient(circle at 50% 0%, hsl(140, 45%, 90%), transparent 70%), repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.025) 0 2px, transparent 2px 5px), hsl(142, 30%, 80%) fixed; }
-:root[data-style="kartu"] :is(.picks-list li, .project-list:not(.list) .project-item.active) { --frame: #c8952e; --frame-2: #f7e08a; position: relative; border: 7px solid transparent; border-radius: 18px; background: linear-gradient(var(--eerie-black-1), var(--eerie-black-1)) padding-box, linear-gradient(150deg, var(--frame-2), var(--frame) 30%, var(--frame-2) 55%, var(--frame) 80%, var(--frame-2)) border-box; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.55), 0 10px 22px rgba(0, 0, 0, 0.45); }
-:root[data-style="kartu"] :is(.picks-list li, .project-list:not(.list) .project-item.active)[data-kind="game"] { --frame: #b3261e; --frame-2: #ff9a76; }
-:root[data-style="kartu"] :is(.picks-list li, .project-list:not(.list) .project-item.active)[data-kind="aplikasi"] { --frame: #1d5fc4; --frame-2: #8fd0ff; }
-:root[data-style="kartu"] :is(.picks-list li, .project-list:not(.list) .project-item.active)[data-kind="iot"] { --frame: #15803d; --frame-2: #9ff0b4; }
-:root[data-style="kartu"] :is(.picks-list li, .project-list:not(.list) .project-item.active)::before { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; border-radius: 11px; mix-blend-mode: color-dodge; opacity: 0.18;
-  background: linear-gradient(115deg, transparent 20%, #ff6ad5 36%, #ffe66d 44%, #6affd2 52%, #6ab8ff 60%, transparent 76%) var(--mx, 0%) var(--my, 0%) / 250% 250%; }
-:root[data-style="kartu"][data-motion="on"] :is(.picks-list li, .project-list:not(.list) .project-item.active)::before { animation: foil 5s ease-in-out infinite alternate; }
-:root[data-style="kartu"] :is(.picks-list li, .project-list:not(.list) .project-item.active).tilting::before { animation: none; opacity: 0.45; }
-@keyframes foil { from { background-position: 0% 0%; } to { background-position: 100% 100%; } }
-:root[data-style="kartu"][data-motion="on"] :is(.picks-list li, .project-list:not(.list) .project-item.active) { transition: transform 0.25s ease; }
-:root[data-style="kartu"][data-motion="on"] :is(.picks-list li, .project-list:not(.list) .project-item.active).tilting { transform: perspective(700px) rotateX(var(--rx)) rotateY(var(--ry)) scale(1.02); transition: none; }
-:root[data-style="kartu"] :is(.pick-title, .project-list:not(.list) .project-title) { order: -1; display: flex; align-items: center; margin: 0 0 2px; padding: 5px 8px; border-radius: 8px; background: linear-gradient(180deg, var(--frame-2), var(--frame)); color: #17120a; font-weight: var(--fw-600); text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45); }
-:root[data-style="kartu"] :is(.pick-title, .project-list:not(.list) .project-title)::after { content: "\2605\2605\2605"; margin-inline-start: auto; padding-inline-start: 6px; font-size: 10px; letter-spacing: 1px; white-space: nowrap; }
-:root[data-style="kartu"] :is(.pick-media, .project-list:not(.list) .project-img) { border: 3px solid var(--frame); border-radius: 6px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5); }
-:root[data-style="kartu"] :is(.pick-meta, .project-list:not(.list) .project-category) { padding: 3px 8px; border-block: 2px solid var(--frame); }
-:root[data-style="kartu"] :is(.stat, .service-item) { border: 4px double var(--accent); border-radius: 14px; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3); }
-/* two cards fanned beside the greeting */
-:root[data-style="kartu"] .welcome { position: relative; padding-inline-end: 96px; }
-:root[data-style="kartu"] .welcome::before, :root[data-style="kartu"] .welcome::after { position: absolute; top: 50%; width: 40px; height: 56px; margin-top: -28px; border: 2px solid #c8952e; border-radius: 7px; background: #fff; font-size: 24px; line-height: 52px; text-align: center; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4); }
-:root[data-style="kartu"] .welcome::before { content: "\2665"; color: #c62828; inset-inline-end: 40px; transform: rotate(-12deg); }
-:root[data-style="kartu"] .welcome::after { content: "\2660"; color: #17181d; inset-inline-end: 14px; transform: rotate(10deg); }
-
-/* ---- cartoon / anime: flat bright colour, thick ink, comic stickers, a mascot of our own ---- */
-:root[data-style="anime"] { --ink: #15112b; --pop: #ffd23f; --pop-2: #ff4f8b; --eerie-black-1: #241d4a; --eerie-black-2: #1c1740; --onyx: #2d2560; --jet: #0b0920; }
-:root[data-style="anime"][data-theme="light"] { --eerie-black-1: #fffdf6; --eerie-black-2: #fff8e6; --onyx: #ffeec2; --jet: #15112b; }
-:root[data-style="anime"] body { background: radial-gradient(rgba(255, 255, 255, 0.09) 2px, transparent 2.5px) 0 0 / 16px 16px fixed, repeating-conic-gradient(from 0deg at 50% -10%, #2a1f63 0deg 9deg, #33246f 9deg 18deg) fixed; }
-:root[data-style="anime"][data-theme="light"] body { background: radial-gradient(rgba(21, 17, 43, 0.14) 2px, transparent 2.5px) 0 0 / 16px 16px fixed, repeating-conic-gradient(from 0deg at 50% -10%, #7fd4ff 0deg 9deg, #a9e4ff 9deg 18deg) fixed; }
-:root[data-style="anime"] :is(.picks-list li, .project-list:not(.list) .project-item.active, .stat, .service-item, .hero) { border: 3px solid var(--ink); border-radius: 18px; background: var(--eerie-black-1); box-shadow: 6px 6px 0 var(--ink); }
-:root[data-style="anime"] .hero { background: radial-gradient(rgba(255, 79, 139, 0.22) 2px, transparent 2.6px) 0 0 / 13px 13px, var(--eerie-black-1); }
-:root[data-style="anime"] :is(.pick-media, .project-list:not(.list) .project-img) { border: 3px solid var(--ink); border-radius: 12px; }
-:root[data-style="anime"] :is(.pick-title, .project-title) { font-weight: 800; letter-spacing: 0.2px; }
-:root[data-style="anime"] :is(.card-actions a, .card-actions button, .hero a, .pill-btn) { border: 3px solid var(--ink); border-radius: 14px; background: #fff; color: var(--ink); font-weight: 700; box-shadow: 3px 3px 0 var(--ink); }
-:root[data-style="anime"] :is(.card-actions a:first-of-type, .hero a:first-of-type) { background: var(--pop); }
-:root[data-style="anime"] :is(.card-actions a, .card-actions button, .hero a, .pill-btn):active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
-:root[data-style="anime"] :is(.card-actions a, .hero a)::before { content: none; }
-:root[data-style="anime"] :is(.service-title, #donate-title) { display: inline-block; padding: 5px 14px; border: 3px solid var(--ink); border-radius: 6px; background: var(--pop); color: var(--ink); font-weight: 800; box-shadow: 4px 4px 0 var(--ink); transform: rotate(-2deg); }
-:root[data-style="anime"] .tag { border: 2px solid var(--ink); background: var(--pop-2); color: var(--ink); font-weight: 800; transform: rotate(-6deg); }
-/* the mascot says hello in a speech balloon */
-:root[data-style="anime"] .welcome { position: relative; min-height: 118px; padding-inline-end: 112px; }
-:root[data-style="anime"] .welcome-icon { display: none; }
-:root[data-style="anime"] .welcome-text { position: relative; padding: 10px 16px; border: 3px solid var(--ink); border-radius: 22px; background: #fff; color: var(--ink); font-weight: 800; box-shadow: 5px 5px 0 var(--ink); animation: none; }
-:root[data-style="anime"] .welcome-text::after { content: ""; position: absolute; inset-inline-end: -13px; top: 50%; width: 18px; height: 18px; margin-top: -9px; background: #fff; border: solid var(--ink); border-width: 3px 3px 0 0; transform: rotate(45deg); }
-:root[dir="rtl"][data-style="anime"] .welcome-text::after { transform: rotate(-135deg); }
-:root[data-style="anime"] .welcome::after { content: ""; position: absolute; inset-inline-end: 0; bottom: 0; width: 108px; height: 108px; background: url(../images/mascot.svg) center / contain no-repeat; }
-:root[data-style="anime"][data-motion="on"] .welcome::after { animation: bob 2.2s ease-in-out infinite; }
-@keyframes bob { 50% { transform: translateY(-8px) rotate(3deg); } }
-:root[data-style="anime"] body::after { content: ""; position: fixed; inset: -120px 0 0; z-index: 60; pointer-events: none; opacity: 0.55;
-  background: radial-gradient(ellipse 7px 4px at 20px 30px, #ffb7d5 98%, transparent) 0 0 / 190px 230px, radial-gradient(ellipse 5px 8px at 90px 120px, #ffd1e4 98%, transparent) 40px 60px / 260px 310px, radial-gradient(ellipse 6px 3px at 60px 60px, #ff9cc4 98%, transparent) 100px 10px / 310px 270px; }
-:root[data-style="anime"][data-motion="off"] body::after { display: none; }
-:root[data-style="anime"][data-motion="on"] body::after { animation: petals 24s linear infinite; }
-@keyframes petals { from { background-position: 0 0, 40px 60px, 100px 10px; } to { background-position: 190px 920px, -220px 990px, 410px 1090px; } }
-@media print { :root[data-style] body::after { display: none; } }
+:root[data-style="retro"][data-theme] { --page: #FFFBE6; --alt: #FFE97D; --accent: #2563EB; --accent-2: #2563EB; --on-accent: #ffffff; --fill: #2563EB; --on-fill: #FFFFFF; --deco: #FACC15; --line: #1A1A1A; --line-w: 3px; --radius: 20px; --radius-btn: 999px; --card-shadow: 7px 7px 0 #1A1A1A; --font-display: 'Fredoka', sans-serif; --display-weight: 600; --ff-poppins: 'Plus Jakarta Sans', sans-serif;
+  --eerie-black-1: #FFFFFF; --eerie-black-2: #FFFFFF; --onyx: #FFE97D; --smoky-black: #FFFBE6; --panel: #FFFFFF; --jet: #1A1A1A; --glass-line: #1A1A1A; --white-1: #1A1A1A; --white-2: #1A1A1A; --light-gray: #1A1A1A; --light-gray-70: #454545; }
+:root[data-style="ghibli"][data-theme] { --page: #F5F1E6; --alt: #E7EBD9; --accent: #3E6B4F; --accent-2: #3E6B4F; --on-accent: #ffffff; --fill: #3E6B4F; --on-fill: #FFFFFF; --deco: #D97E54; --line: #C5CCB6; --line-w: 1.5px; --radius: 22px; --radius-btn: 14px; --card-shadow: 0 10px 30px rgba(46, 48, 40, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8); --font-display: 'Fraunces', sans-serif; --display-weight: 600; --ff-poppins: 'Plus Jakarta Sans', sans-serif;
+  --eerie-black-1: #FCF9F2; --eerie-black-2: #FCF9F2; --onyx: #E7EBD9; --smoky-black: #F5F1E6; --panel: #FCF9F2; --jet: #C5CCB6; --glass-line: #C5CCB6; --white-1: #2E3028; --white-2: #2E3028; --light-gray: #2E3028; --light-gray-70: #5C6152; }
+:root[data-style="shonen"][data-theme] { --page: #FFF7E8; --alt: #FFE9BF; --accent: #B83700; --accent-2: #B83700; --on-accent: #ffffff; --fill: #FF4D00; --on-fill: #141414; --deco: #FFB800; --line: #141414; --line-w: 3px; --radius: 10px; --radius-btn: 8px; --card-shadow: 6px 6px 0 #141414; --font-display: 'Bangers', sans-serif; --display-weight: 400; --ff-poppins: 'Plus Jakarta Sans', sans-serif;
+  --eerie-black-1: #FFFFFF; --eerie-black-2: #FFFFFF; --onyx: #FFE9BF; --smoky-black: #FFF7E8; --panel: #FFFFFF; --jet: #141414; --glass-line: #141414; --white-1: #141414; --white-2: #141414; --light-gray: #141414; --light-gray-70: #4B4339; }
+:root[data-style][data-theme] body { background: var(--page); }
+:root[data-style="retro"][data-theme] body { background: radial-gradient(rgba(26, 26, 26, 0.12) 1.6px, transparent 2px) 0 0 / 18px 18px fixed, var(--page); }
+:root[data-style="ghibli"][data-theme] body { background: radial-gradient(60% 40% at 15% 0%, rgba(91, 146, 196, 0.22), transparent) fixed, radial-gradient(70% 45% at 90% 100%, rgba(62, 107, 79, 0.2), transparent) fixed, var(--page); }
+:root[data-style="shonen"][data-theme] body { background: repeating-conic-gradient(from 0deg at 50% -10%, rgba(255, 184, 0, 0.2) 0deg 5deg, transparent 5deg 11deg) fixed, var(--page); }
+:root[data-style] article[data-page] { background: transparent; border: 0; box-shadow: none; }
+:root[data-style] :is(.picks-list li, .project-list:not(.list) .project-item.active, .stat, .service-item, .hero) { border: var(--line-w) solid var(--line); border-radius: var(--radius); background: var(--eerie-black-1); box-shadow: var(--card-shadow); }
+:root[data-style] .hero { background: var(--alt); }
+:root[data-style] :is(.pick-media, .project-list:not(.list) .project-img) { border: var(--line-w) solid var(--line); border-radius: calc(var(--radius) * 0.6); }
+:root[data-style] :is(.welcome, .h1, .h2, .h3, .article-title, .service-title, .pick-title, .project-title, .name) { font-family: var(--font-display); font-weight: var(--display-weight); }
+:root[data-style="shonen"] :is(.welcome, .h1, .h2, .h3, .article-title, .service-title, .pick-title, .project-title, .name) { letter-spacing: 1px; }
+:root[data-style] :is(.card-actions a, .card-actions button, .hero a, .pill-btn, .form-btn) { border: var(--line-w) solid var(--line); border-radius: var(--radius-btn); background: var(--eerie-black-1); color: var(--white-1); font-weight: 700; }
+:root[data-style] :is(.card-actions a:first-of-type, .hero a:first-of-type, .form-btn[type="submit"]) { background: var(--fill); color: var(--on-fill); }
+:root[data-style] :is(.card-actions a, .hero a, .form-btn)::before { content: none; }
+:root[data-style] :is(.service-title, #donate-title) { display: inline-block; padding: 4px 14px; border: var(--line-w) solid var(--line); border-radius: var(--radius-btn); background: var(--deco); color: #141414; }
+:root[data-style="ghibli"] :is(.service-title, #donate-title) { background: var(--alt); color: var(--white-1); }
+:root[data-style] .tag { border: 1.5px solid var(--line); background: var(--deco); color: #141414; }
+/* each cartoon theme brings its own colours */
+:root[data-style] :is(.swatches, .settings-label:has(+ .swatches)) { display: none; }
