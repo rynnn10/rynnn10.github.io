@@ -64,7 +64,7 @@ const VERSIONS = {
     "icon": "./assets/images/apps/momo-games-rilis.webp?v=v4.12.0",
     "notes": "Boss Dino di Level 30 sampai 100 = 15 Boss baru dengan gambar 3D, jurus, dan suaranya sendiri, sama dengan video pratinjau; Panduan tab Boss = menampilkan nama, jurus, dan cara menghindar tiap Boss",
     "apkSize": 63466147,
-    "downloads": 0,
+    "downloads": 2,
     "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.12.0"
   },
   "rimba-tycoon-rilis": {
@@ -87,4 +87,4 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/smart-sensus/releases/tag/v1.16.0"
   }
 };
-const SYNCED_AT = '2026-12-29T18:38:32.833Z';
+const SYNCED_AT = '2026-12-29T20:51:01.730Z';
