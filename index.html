@@ -29,6 +29,7 @@
       try { s = JSON.parse(localStorage.getItem('settings')) || {}; } catch (e) {}
       d.dataset.theme = s.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
       if (['emerald', 'blue', 'coral'].indexOf(s.accent) > -1) d.dataset.accent = s.accent;
+      if (['kartu', 'anime'].indexOf(s.style) > -1) d.dataset.style = s.style;
       if (d.dataset.theme === 'light') document.querySelector('meta[name="theme-color"]').content = '#e6e9ef';
       var q = new URLSearchParams(location.search).get('lang');
       var l = ['id', 'en', 'ar', 'zh', 'ja'].indexOf(q) > -1 ? q : s.lang;
@@ -72,6 +73,12 @@
       <button type="button" data-accent-btn="emerald" style="--c: #2fbf85" aria-label="Zamrud" title="Zamrud"></button>
       <button type="button" data-accent-btn="blue" style="--c: #35a9e8" aria-label="Biru" title="Biru"></button>
       <button type="button" data-accent-btn="coral" style="--c: #f4735a" aria-label="Koral" title="Koral"></button>
+    </div>
+    <p class="settings-label">Gaya</p>
+    <div class="segmented">
+      <button type="button" data-style-btn="standar"><span>Standar</span></button>
+      <button type="button" data-style-btn="kartu"><span>Kartu</span></button>
+      <button type="button" data-style-btn="anime"><span>Anime</span></button>
     </div>
     <p class="settings-label">Animasi</p>
     <div class="segmented">
@@ -602,6 +609,7 @@
         <button type="button" data-step-project="1" aria-label="Project berikutnya"><span>Project</span> <span>›</span></button>
       </div>
     </dialog>
+    <footer class="site-version notranslate">v1.1.0</footer>
   </main>
 
   <dialog class="palette log-dialog" id="changelog-dialog" aria-labelledby="log-title">

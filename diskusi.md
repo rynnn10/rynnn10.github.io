@@ -177,7 +177,7 @@ GoatCounter (tanpa cookie) menghitung kunjungan, halaman, project yang dibuka, s
 <!-- daftar:mulai -->
 _Blok ini dibuat otomatis oleh `scripts/generate-seo.mjs`, jangan diedit._
 
-35 project: 7 tampil, 13 dalam pengembangan, 15 disembunyikan.
+35 project: 9 tampil, 11 dalam pengembangan, 15 disembunyikan.
 
 | Project | Kategori | Status | Versi | Video | APK |
 |---|---|---|---|---|---|
@@ -209,8 +209,8 @@ _Blok ini dibuat otomatis oleh `scripts/generate-seo.mjs`, jangan diedit._
 | Rekap Foto | Aplikasi | Pengembangan | - | - | - |
 | Magic Converter | Web | Pengembangan | - | ya | - |
 | AI Hand Tracker | Web | Pengembangan | - | ya | - |
-| Dashboard Tangkapan Ngengat | IoT | Pengembangan | - | ya | - |
-| Smart Sanyo Control | IoT | Pengembangan | - | ya | - |
+| Dashboard Tangkapan Ngengat | IoT | Tampil | - | ya | - |
+| Smart Sanyo Control | IoT | Tampil | - | ya | - |
 | Keamanan Laser & Kontrol Kipas | IoT | Disembunyikan | - | - | - |
 | IoT Dashboard | IoT | Tampil | - | ya | - |
 | Wemos IoT Logger | IoT | Disembunyikan | - | - | - |
@@ -380,3 +380,9 @@ Render ulang setelah mengubah `assets/images/og-cover.svg` (Git Bash, dari folde
 ```sh
 "/c/Program Files/Google/Chrome/Application/chrome.exe" --headless --disable-gpu --hide-scrollbars --window-size=1200,630 --screenshot="$(cygpath -w "$PWD/assets/images/og-cover.png")" "file:///$(cygpath -m "$PWD/assets/images/og-cover.svg")"
 ```
+
+## Versi web
+
+Nomor versi tampil di bagian paling bawah halaman (`index.html`, `.site-version`) dan riwayatnya di `CHANGELOG.md`. Perubahan tampilan atau perilaku menaikkan versi; push baru dilakukan setelah pemilik menyetujui.
+
+**Gaya tampilan:** Pengaturan > Gaya memilih Standar, Kartu, atau Anime (`data-style` di `<html>`, aturannya di bagian `#STYLES` pada `style.css`). Keduanya mengikuti tema gelap/terang dan warna aksen.

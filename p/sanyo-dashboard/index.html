@@ -35,10 +35,13 @@ if (['emerald', 'blue', 'coral'].indexOf(s.accent) > -1) document.documentElemen
 <p class="meta">IoT · 2026</p>
 <ul class="badges" aria-label="Teknologi"><li>WeMos D1 Mini</li><li>MQTT</li><li>Android</li><li>Kotlin</li></ul>
 
-<p class="preview-note"><strong>Dalam Pengembangan</strong></p>
 <p>Monitoring level tandon dan kontrol otomatis pompa air dari web atau aplikasi Android.</p>
 <p class="preview-note"><strong>Preview</strong> Hanya preview tampilan — tidak terhubung ke perangkat IoT asli dan tidak menjalankan kontrol live.</p>
-
+<dl>
+<dt>Masalah</dt><dd>Pompa air harus dinyalakan dan dimatikan manual, dan isi tandon tidak kelihatan dari jauh.</dd>
+<dt>Solusi</dt><dd>WeMos D1 Mini dengan sensor ultrasonik mengukur air dan mengatur relay, dikendalikan lewat MQTT dari aplikasi Android atau web, dengan tombol fisik sebagai cadangan.</dd>
+<dt>Hasil</dt><dd>Firmware versi 2.8.1, aplikasi Android 3.6.0, dan dashboard web yang bisa diakses online.</dd>
+</dl>
 <dl>
 <dt>Alur</dt><dd>Sensor ultrasonik → WeMos D1 Mini → MQTT → aplikasi Android atau web</dd>
 <dt>Aktuator</dt><dd>Relay pompa air</dd>

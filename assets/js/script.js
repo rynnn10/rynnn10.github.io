@@ -28,6 +28,7 @@ const saveSetting = (key, value) => {
 const markSettings = () => {
   $$('[data-theme-btn]').forEach(b => b.classList.toggle('active', b.dataset.themeBtn === root.dataset.theme));
   $$('[data-motion-btn]').forEach(b => b.classList.toggle('active', b.dataset.motionBtn === root.dataset.motion));
+  $$('[data-style-btn]').forEach(b => b.classList.toggle('active', b.dataset.styleBtn === (root.dataset.style || 'standar')));
   $$('[data-accent-btn]').forEach(b => {
     const on = b.dataset.accentBtn === (root.dataset.accent || 'gold');
     b.classList.toggle('active', on);
@@ -54,6 +55,12 @@ const readAccent = () => { accent = getComputedStyle(root).getPropertyValue('--o
 
 $$('[data-theme-btn]').forEach(btn => btn.addEventListener('click', () => runViewTransition(() => setTheme(btn.dataset.themeBtn))));
 $$('[data-accent-btn]').forEach(btn => btn.addEventListener('click', () => runViewTransition(() => setAccent(btn.dataset.accentBtn))));
+
+$$('[data-style-btn]').forEach(btn => btn.addEventListener('click', () => runViewTransition(() => {
+  root.dataset.style = btn.dataset.styleBtn;
+  saveSetting('style', btn.dataset.styleBtn);
+  markSettings();
+})));
 
 $$('[data-motion-btn]').forEach(btn => btn.addEventListener('click', () => {
   saveSetting('motion', btn.dataset.motionBtn);

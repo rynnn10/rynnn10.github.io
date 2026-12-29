@@ -1,0 +1,15 @@
+# Catatan perubahan
+
+## 1.1.0 (29-12-2026)
+
+- Dashboard Tangkapan Ngengat dan Smart Sanyo Control berlabel "Dalam Pengembangan" => tampil di galeri sebagai project jadi, hanya pratinjau (sama seperti IoT Dashboard).
+- Satu tampilan web saja => pilihan **Gaya** di Pengaturan: Standar, Kartu (meja kartu remi, lambang di tiap kartu, kartu terangkat saat disentuh kursor), dan Anime (langit senja, pola titik manga, garis tebal, kelopak berjatuhan). Gaya digambar dengan CSS, tanpa gambar karakter siapa pun; pilihan diingat di perangkat.
+
+## 1.0.0 (29-12-2026)
+
+Versi bernomor pertama. Dibanding sebelumnya:
+
+- Web tanpa nomor versi => nomor versi tampil di bagian paling bawah halaman.
+- Preview Deteksi Kematangan TBS berupa tampilan lama => gambar dan video dari aplikasi v2.14.0 (layar utama, hasil deteksi, riwayat, dashboard).
+- Keterangan TBS "eksperimen AI" => "aplikasi Android penilai kematangan dengan deteksi langsung di HP, riwayat, dan statistik"; teknologi Python, Computer Vision => Android, React, ONNX (YOLO).
+- Preview IoT Dashboard berupa tampilan lama => gambar dan video dari aplikasi v1.99.1 (beranda, Stella Spray, monitor suhu, smart control, kalender, kompas kiblat, pemecah rubik), direkam dengan perangkat tiruan.

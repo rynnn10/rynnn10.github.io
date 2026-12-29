@@ -21,8 +21,6 @@ const PROJECT_STATUS = {
   "rekap-foto": "dev",
   "magic-converter": "dev",
   "hand-tracker": "dev",
-  "ngengat": "dev",
-  "sanyo-dashboard": "dev",
   "laser-kipas": "hidden",
   "iot-logger": "hidden",
   "whos-the-spy": "dev",
