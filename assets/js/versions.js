@@ -11,14 +11,14 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/Catur-Master/releases/tag/v2.2.34"
   },
   "UCard": {
-    "tag": "v1.34.0",
-    "date": "2026-12-28T20:32:36Z",
+    "tag": "v1.35.0",
+    "date": "2026-12-29T04:53:37Z",
     "web": "https://rynnn10.github.io/UCard/main/",
-    "icon": "./assets/images/apps/UCard.webp?v=v1.34.0",
-    "notes": "versi web bisa dimainkan di browser",
-    "apkSize": 66668938,
-    "downloads": 4,
-    "releaseUrl": "https://github.com/rynnn10/UCard/releases/tag/v1.34.0"
+    "icon": "./assets/images/apps/UCard.webp?v=v1.35.0",
+    "notes": "versi web lebih ringan dan lagu diunduh saat dipakai; grafik Hemat otomatis di browser HP; lagu lebih kecil",
+    "apkSize": 64866698,
+    "downloads": 0,
+    "releaseUrl": "https://github.com/rynnn10/UCard/releases/tag/v1.35.0"
   },
   "apkdeteksitbs": {
     "tag": "v2.14.0",
@@ -87,4 +87,4 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/smart-sensus/releases/tag/v1.16.0"
   }
 };
-const SYNCED_AT = '2026-12-29T03:05:17.812Z';
+const SYNCED_AT = '2026-12-29T04:54:12.001Z';
