@@ -221,11 +221,19 @@
  ],
  "momo-games-rilis": [
   {
+   "tag": "v4.11.1",
+   "date": "2026-12-29T14:32:59Z",
+   "notes": "Jurus Rex, Raja Jamur, Golem berbeda dari video = sama dengan video pratinjau (semburan api, spora dari tudung, pilar batu menjalar); hiasan kepala karakter mengambang = menempel di kepala tiap karakter",
+   "apkSize": 58089414,
+   "downloads": 0,
+   "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.11.1"
+  },
+  {
    "tag": "v4.11.0",
    "date": "2026-12-29T13:44:58Z",
    "notes": "Boss Dino di Level 15, 20, 25 = Boss baru Rex Rimba, Raja Jamur, Golem Batu dengan gambar 3D; ketiganya punya jurus khas (semburan api, hujan spora, gempa) beserta suaranya",
    "apkSize": 58075558,
-   "downloads": 0,
+   "downloads": 2,
    "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.11.0"
   },
   {
@@ -251,14 +259,6 @@
    "apkSize": 57033630,
    "downloads": 3,
    "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.8.0"
-  },
-  {
-   "tag": "v4.7.1",
-   "date": "2026-12-25T14:29:18Z",
-   "notes": "Memuat data muncul tiap buka game = sinkron akun berjalan diam di belakang layar",
-   "apkSize": 57030074,
-   "downloads": 1,
-   "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.7.1"
   }
  ],
  "rimba-tycoon-rilis": [
@@ -267,7 +267,7 @@
    "date": "2026-12-29T13:38:31Z",
    "notes": "Grafis Tinggi patah-patah di HP layar 1080p = Bayangan dan resolusi 3D dipangkas, FPS naik",
    "apkSize": 73932063,
-   "downloads": 0,
+   "downloads": 2,
    "releaseUrl": "https://github.com/rynnn10/rimba-tycoon-rilis/releases/tag/v5.38.1"
   },
   {
