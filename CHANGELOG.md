@@ -1,5 +1,10 @@
 # Catatan perubahan
 
+## 1.5.1 (29-12-2026)
+
+- Foto yang diperbesar di Perjalanan tidak bisa ditutup atau digeser => tombol tutup, panah, dan zoom berfungsi lagi.
+- Rak "Sedang Dikembangkan" digeser menyamping juga di laptop => kisi biasa seperti Galeri Karya (geser hanya di HP).
+
 ## 1.5.0 (29-12-2026)
 
 - Halaman Project punya bagian "Project Unggulan" dan saringan Semua/Pilihan => langsung daftar semua project.

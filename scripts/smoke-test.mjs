@@ -208,6 +208,7 @@ await open('#project');
 await js(`document.querySelector('[data-layout="list"]').click()`);
 check('tampilan Ringkas', await js(`document.querySelector('[data-project-list]').classList.contains('list')`));
 await js(`document.querySelector('[data-layout="grid"]').click()`);
+check('jendela foto bisa disentuh', await js(`getComputedStyle(document.querySelector('#popup')).pointerEvents !== 'none'`));
 check('tampilan Kisi', await js(`!document.querySelector('[data-project-list]').classList.contains('list')`));
 await js(`document.querySelector('[data-chip="apk"]').click()`);
 check('chip Ada APK', await visible() === PROJECTS.filter(p => p.apk).length, await visible());
