@@ -69,6 +69,18 @@ const appIcon = async (repo, url) => {
   } finally { rmSync(apk, { force: true }); }
 };
 
+// the web version of a game: a Godot web export on the release repo's own GitHub Pages.
+// Download and invite pages on the same site do not load the engine, so they are not mistaken for it.
+const webGame = async repo => {
+  for (const path of ['play/', 'main/', '']) {
+    const url = `https://rynnn10.github.io/${repo}/${path}`;
+    const res = await fetch(url);
+    if (res.ok && /\.wasm|GODOT_CONFIG/.test(await res.text())) return url;
+    if (!res.ok && res.status !== 404) throw new Error(`${url}: ${res.status}`);
+  }
+  return null;
+};
+
 const previous = new Function(`${readFileSync(OUT, 'utf8')}\nreturn VERSIONS;`)();
 const versions = {}, history = {};
 for (const repo of [...new Set(PROJECTS.map(p => p.repo).filter(Boolean))].sort()) {
@@ -91,8 +103,11 @@ for (const repo of [...new Set(PROJECTS.map(p => p.repo).filter(Boolean))].sort(
     } catch (error) { console.warn(`${repo}: icon gagal diambil (${error.message})`); }
   }
   icon ||= previous[repo]?.icon;   // better last release's icon than none
+  // checked every run: a web version can appear without a new release
+  const web = await webGame(repo).catch(error => { console.warn(error.message); return previous[repo]?.web; });
   versions[repo] = {
     tag, date,
+    ...(web && { web }),
     ...(icon && { icon }),
     ...(shot && { img: `https://github.com/rynnn10/${repo}/releases/latest/download/${shot.name}?v=${encodeURIComponent(tag)}` }),
     ...rest,

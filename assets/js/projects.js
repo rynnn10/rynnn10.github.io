@@ -105,6 +105,7 @@ if (typeof VERSIONS === 'object') for (const p of PROJECTS) {
   p.version = release.tag;
   p.release = release;
   p.updated = release.date;
+  if (release.web && !p.previewOnly) p.web ||= release.web;   // found by the sync; a hand-written one wins
   if (release.img) { p.img = release.img; p.video = false; }   // a newer picture beats the old video
 }
 

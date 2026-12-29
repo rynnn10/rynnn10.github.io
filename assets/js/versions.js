@@ -3,6 +3,7 @@ const VERSIONS = {
   "Catur-Master": {
     "tag": "v2.2.34",
     "date": "2026-12-25T15:42:28Z",
+    "web": "https://rynnn10.github.io/Catur-Master/",
     "icon": "./assets/images/apps/Catur-Master.webp?v=v2.2.34",
     "notes": "masuk dengan Google memakai cara yang sama dengan Momo Games dan Nusapoli",
     "apkSize": 59281023,
@@ -12,6 +13,7 @@ const VERSIONS = {
   "UCard": {
     "tag": "v1.34.0",
     "date": "2026-12-28T20:32:36Z",
+    "web": "https://rynnn10.github.io/UCard/main/",
     "icon": "./assets/images/apps/UCard.webp?v=v1.34.0",
     "notes": "versi web bisa dimainkan di browser",
     "apkSize": 66668938,
@@ -39,6 +41,7 @@ const VERSIONS = {
   "juragan-nusantara-rilis": {
     "tag": "v1.18.0",
     "date": "2026-12-25T13:14:31Z",
+    "web": "https://rynnn10.github.io/juragan-nusantara-rilis/main/",
     "icon": "./assets/images/apps/juragan-nusantara-rilis.webp?v=v1.18.0",
     "notes": "Animasi saat mencadangkan dan memulihkan profil; Persiapan login Google untuk menyimpan akun, tombolnya muncul setelah diaktifkan",
     "apkSize": 45232259,
@@ -57,6 +60,7 @@ const VERSIONS = {
   "momo-games-rilis": {
     "tag": "v4.8.0",
     "date": "2026-12-25T23:18:40Z",
+    "web": "https://rynnn10.github.io/momo-games-rilis/",
     "icon": "./assets/images/apps/momo-games-rilis.webp?v=v4.8.0",
     "notes": "5 karakter punya jurus kembar = jurus baru Sayap, Amuk, Teleport, Panen Emas, Laser; 13 karakter 13 jurus berbeda",
     "apkSize": 57033630,
@@ -66,6 +70,7 @@ const VERSIONS = {
   "rimba-tycoon-rilis": {
     "tag": "v5.37.0",
     "date": "2026-12-28T10:09:25Z",
+    "web": "https://rynnn10.github.io/rimba-tycoon-rilis/play/",
     "icon": "./assets/images/apps/rimba-tycoon-rilis.webp?v=v5.37.0",
     "notes": "Tidak tahu login Google berhasil atau belum = Ada animasi hasil, status tertaut di tombol, dan Putuskan akun Google",
     "apkSize": 82805619,
@@ -82,4 +87,4 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/smart-sensus/releases/tag/v1.16.0"
   }
 };
-const SYNCED_AT = '2026-12-28T20:52:27.664Z';
+const SYNCED_AT = '2026-12-29T03:05:17.812Z';

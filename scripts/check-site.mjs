@@ -218,6 +218,7 @@ catch { warnings.push('halaman p/ atau sitemap belum mutakhir: jalankan node scr
 /* ---------- release data written by sync-versions.mjs: plain text and sane numbers ---------- */
 for (const [repo, v] of Object.entries(load('assets/js/versions.js', 'VERSIONS').VERSIONS)) {
   const who = `versions.js "${repo}"`;
+  if (v.web && !v.web.startsWith(`https://rynnn10.github.io/${repo}/`)) errors.push(`${who}: web harus di GitHub Pages repo itu`);
   if (v.icon && !existsSync(join(ROOT, v.icon.split('?')[0]))) errors.push(`${who}: file icon tidak ada`);
   if (!v.tag || Number.isNaN(Date.parse(v.date))) errors.push(`${who}: tag atau tanggal tidak sah`);
   if (v.notes !== undefined && (typeof v.notes !== 'string' || /<[a-z!\/]/i.test(v.notes) || v.notes.length > 600)) errors.push(`${who}: notes harus teks polos, maks 600 karakter`);

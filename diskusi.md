@@ -222,6 +222,8 @@ _Blok ini dibuat otomatis oleh `scripts/generate-seo.mjs`, jangan diedit._
 
 **Icon otomatis:** `sync-versions.mjs` mengunduh APK rilis terbaru (hanya saat tag berubah), mengambil icon aplikasinya, menyimpannya di `assets/images/apps/`, dan icon itu tampil di samping nama project (rak, kartu, detail).
 
+**Versi web otomatis:** setiap sinkron, halaman `play/`, `main/`, dan akar GitHub Pages tiap repo rilis diperiksa; yang berisi game web Godot menjadi tombol **Main di Web** di kartu. Field `web` di `projects.js` yang diisi manual tetap diutamakan.
+
 **Sinkron seketika:** tiap repo rilis punya `.github/workflows/beritahu-portofolio.yml` (salinan `scripts/beritahu-portofolio.yml`) yang menjalankan `versions.yml` begitu rilis terbit. Butuh secret `SITE_TOKEN` di repo itu; tanpa secret, web tetap ikut jadwal tiap jam.
 
 ### 6.0 Admin: status project (`/#admin`)
