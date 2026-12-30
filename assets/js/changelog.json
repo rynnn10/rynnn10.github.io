@@ -221,11 +221,19 @@
  ],
  "momo-games-rilis": [
   {
+   "tag": "v4.13.1",
+   "date": "2026-12-30T06:26:03Z",
+   "notes": "Pesan sekilas polos menimpa kartu pemain = kartu rapi di bawahnya; Versi dan nama di kaki menu dua baris teks = lencana versi, waktu update, dan nama pembuat; Tanda Offline menempel terus = dicek ulang otomatis dan hilang sendiri",
+   "apkSize": 63472055,
+   "downloads": 0,
+   "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.13.1"
+  },
+  {
    "tag": "v4.13.0",
    "date": "2026-12-30T04:48:45Z",
    "notes": "Popup level meloncat saat muncul = memudar masuk dengan rapi; Jurus Momo dan Bibo terlihat kaku = Dash dengan cincin udara dan debu, Pijakan hologram yang tumbuh dari badan; Catatan update dan popup info berupa teks polos = kartu Sebelum dan Sesudah",
    "apkSize": 63470379,
-   "downloads": 0,
+   "downloads": 2,
    "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.13.0"
   },
   {
@@ -251,14 +259,6 @@
    "apkSize": 58089662,
    "downloads": 2,
    "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.11.2"
-  },
-  {
-   "tag": "v4.11.1",
-   "date": "2026-12-29T14:32:59Z",
-   "notes": "Jurus Rex, Raja Jamur, Golem berbeda dari video = sama dengan video pratinjau (semburan api, spora dari tudung, pilar batu menjalar); hiasan kepala karakter mengambang = menempel di kepala tiap karakter",
-   "apkSize": 58089414,
-   "downloads": 2,
-   "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.11.1"
   }
  ],
  "rimba-tycoon-rilis": [

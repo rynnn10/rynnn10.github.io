@@ -58,14 +58,14 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/menyusun-tower-rilis/releases/tag/v2.4.1"
   },
   "momo-games-rilis": {
-    "tag": "v4.13.0",
-    "date": "2026-12-30T04:48:45Z",
+    "tag": "v4.13.1",
+    "date": "2026-12-30T06:26:03Z",
     "web": "https://rynnn10.github.io/momo-games-rilis/",
-    "icon": "./assets/images/apps/momo-games-rilis.webp?v=v4.13.0",
-    "notes": "Popup level meloncat saat muncul = memudar masuk dengan rapi; Jurus Momo dan Bibo terlihat kaku = Dash dengan cincin udara dan debu, Pijakan hologram yang tumbuh dari badan; Catatan update dan popup info berupa teks polos = kartu Sebelum dan Sesudah",
-    "apkSize": 63470379,
+    "icon": "./assets/images/apps/momo-games-rilis.webp?v=v4.13.1",
+    "notes": "Pesan sekilas polos menimpa kartu pemain = kartu rapi di bawahnya; Versi dan nama di kaki menu dua baris teks = lencana versi, waktu update, dan nama pembuat; Tanda Offline menempel terus = dicek ulang otomatis dan hilang sendiri",
+    "apkSize": 63472055,
     "downloads": 0,
-    "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.13.0"
+    "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.13.1"
   },
   "rimba-tycoon-rilis": {
     "tag": "v5.38.1",
@@ -87,4 +87,4 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/smart-sensus/releases/tag/v1.16.0"
   }
 };
-const SYNCED_AT = '2026-12-30T04:49:15.606Z';
+const SYNCED_AT = '2026-12-30T06:26:39.022Z';
