@@ -225,7 +225,7 @@
    "date": "2026-12-30T06:26:03Z",
    "notes": "Pesan sekilas polos menimpa kartu pemain = kartu rapi di bawahnya; Versi dan nama di kaki menu dua baris teks = lencana versi, waktu update, dan nama pembuat; Tanda Offline menempel terus = dicek ulang otomatis dan hilang sendiri",
    "apkSize": 63472055,
-   "downloads": 0,
+   "downloads": 2,
    "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.13.1"
   },
   {
@@ -263,6 +263,14 @@
  ],
  "rimba-tycoon-rilis": [
   {
+   "tag": "v5.39.0",
+   "date": "2026-12-30T07:37:47Z",
+   "notes": "Hanya bisa dimainkan mendatar = Bisa tegak: Pengaturan  Orientasi, dengan animasi peralihan, tanpa mengubah rotasi otomatis HP",
+   "apkSize": 73937835,
+   "downloads": 0,
+   "releaseUrl": "https://github.com/rynnn10/rimba-tycoon-rilis/releases/tag/v5.39.0"
+  },
+  {
    "tag": "v5.38.1",
    "date": "2026-12-29T13:38:31Z",
    "notes": "Grafis Tinggi patah-patah di HP layar 1080p = Bayangan dan resolusi 3D dipangkas, FPS naik",
@@ -293,14 +301,6 @@
    "apkSize": 82805619,
    "downloads": 3,
    "releaseUrl": "https://github.com/rynnn10/rimba-tycoon-rilis/releases/tag/v5.37.0"
-  },
-  {
-   "tag": "v5.36.0",
-   "date": "2026-12-28T08:36:00Z",
-   "notes": "Sesudah masuk Google, nama dan foto tetap bawaan game = Nama dan foto akun Google jadi bawaan, bisa diganti di Profil",
-   "apkSize": 82808395,
-   "downloads": 1,
-   "releaseUrl": "https://github.com/rynnn10/rimba-tycoon-rilis/releases/tag/v5.36.0"
   }
  ],
  "smart-sensus": [
