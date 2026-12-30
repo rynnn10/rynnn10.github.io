@@ -58,14 +58,14 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/menyusun-tower-rilis/releases/tag/v2.4.1"
   },
   "momo-games-rilis": {
-    "tag": "v4.12.0",
-    "date": "2026-12-29T18:38:00Z",
+    "tag": "v4.12.1",
+    "date": "2026-12-30T03:53:00Z",
     "web": "https://rynnn10.github.io/momo-games-rilis/",
-    "icon": "./assets/images/apps/momo-games-rilis.webp?v=v4.12.0",
-    "notes": "Boss Dino di Level 30 sampai 100 = 15 Boss baru dengan gambar 3D, jurus, dan suaranya sendiri, sama dengan video pratinjau; Panduan tab Boss = menampilkan nama, jurus, dan cara menghindar tiap Boss",
-    "apkSize": 63466147,
-    "downloads": 2,
-    "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.12.0"
+    "icon": "./assets/images/apps/momo-games-rilis.webp?v=v4.12.1",
+    "notes": "Level di Pilih Level tidak bisa diketuk = ketuk level membuka rincian, cuplikan peta, dan tombol Main atau Lanjutkan",
+    "apkSize": 63466211,
+    "downloads": 0,
+    "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.12.1"
   },
   "rimba-tycoon-rilis": {
     "tag": "v5.38.1",
@@ -87,4 +87,4 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/smart-sensus/releases/tag/v1.16.0"
   }
 };
-const SYNCED_AT = '2026-12-29T20:51:01.730Z';
+const SYNCED_AT = '2026-12-30T03:53:34.076Z';

@@ -221,6 +221,14 @@
  ],
  "momo-games-rilis": [
   {
+   "tag": "v4.12.1",
+   "date": "2026-12-30T03:53:00Z",
+   "notes": "Level di Pilih Level tidak bisa diketuk = ketuk level membuka rincian, cuplikan peta, dan tombol Main atau Lanjutkan",
+   "apkSize": 63466211,
+   "downloads": 0,
+   "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.12.1"
+  },
+  {
    "tag": "v4.12.0",
    "date": "2026-12-29T18:38:00Z",
    "notes": "Boss Dino di Level 30 sampai 100 = 15 Boss baru dengan gambar 3D, jurus, dan suaranya sendiri, sama dengan video pratinjau; Panduan tab Boss = menampilkan nama, jurus, dan cara menghindar tiap Boss",
@@ -251,14 +259,6 @@
    "apkSize": 58075558,
    "downloads": 2,
    "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.11.0"
-  },
-  {
-   "tag": "v4.10.0",
-   "date": "2026-12-29T07:42:09Z",
-   "notes": "Piksel diganti Nagi si naga; jurus punya animasi besar dan bisa diperagakan di Pilih Karakter; gulir popup tidak loncat ke atas lagi; Pencapaian jadi kartu medali",
-   "apkSize": 57144662,
-   "downloads": 2,
-   "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.10.0"
   }
  ],
  "rimba-tycoon-rilis": [
