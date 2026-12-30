@@ -1,5 +1,11 @@
 # Catatan perubahan
 
+## 1.10.0 (30-12-2026)
+
+- Catatan rilis semua aplikasi tercampur => bisa dipilih per aplikasi.
+- Catatan panjang tampil utuh => diringkas 3 baris dengan tombol Selengkapnya.
+- Web langsung menampilkan Beranda => layar pembuka singkat (sekitar 1,5 detik) dengan karakter, sekali per kunjungan.
+
 ## 1.9.0 (30-12-2026)
 
 - Catatan Rilis hanya tautan teks => tombol kartu dengan lonceng berdering, kilau, dan nama rilis terbaru.

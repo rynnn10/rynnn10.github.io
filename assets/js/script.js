@@ -290,6 +290,17 @@ const speak = name => {
 const newest = PROJECTS.filter(p => p.release).sort((a, b) => releaseTime(b) - releaseTime(a))[0];
 if (newest) $('[data-log-latest]').textContent = `${newest.title} ${newest.release.tag}`;
 
+// a short opening with the character, once per visit, only when the home page is opened
+let seenSplash = true;
+try { seenSplash = sessionStorage.getItem('splash'); sessionStorage.setItem('splash', '1'); } catch { /* private mode */ }
+if (!seenSplash && root.dataset.motion === 'on' && ['', '#about'].includes(location.hash)) {
+  const splash = Object.assign(document.createElement('div'), { className: 'splash notranslate' });
+  splash.setAttribute('aria-hidden', 'true');
+  splash.append($('.avatar').cloneNode(true), Object.assign(document.createElement('b'), { textContent: 'RIYAN' }));
+  document.body.append(splash);
+  setTimeout(() => splash.remove(), 1600);
+}
+
 // the greeting character answers a tap
 document.addEventListener('click', e => {
   const character = e.target.closest?.('.avatar');
@@ -412,11 +423,28 @@ const releaseItem = (p, r, withName) => {
   return li;
 };
 
+// a long note shows three lines until "Selengkapnya" is pressed
+const clampNotes = list => list.querySelectorAll('.release-notes').forEach(notes => {
+  notes.classList.add('clamp');
+  if (notes.scrollHeight <= notes.clientHeight + 2) return;
+  const more = element('button', 'note-more', t('Selengkapnya'));
+  more.type = 'button';
+  more.setAttribute('aria-expanded', 'false');
+  more.addEventListener('click', () => {
+    const open = !notes.classList.toggle('clamp');
+    more.setAttribute('aria-expanded', open);
+    more.textContent = t(open ? 'Lebih Sedikit' : 'Selengkapnya');
+  });
+  notes.after(more);
+});
+
 let releaseShown;
 const fillReleases = async p => {
   releaseShown = p;
   const all = await releaseHistory();
-  if (releaseShown === p) $('[data-dialog-notes]').replaceChildren(...releasesOf(p, all).map(r => releaseItem(p, r)));
+  if (releaseShown !== p) return;
+  $('[data-dialog-notes]').replaceChildren(...releasesOf(p, all).map(r => releaseItem(p, r)));
+  clampNotes($('[data-dialog-notes]'));
 };
 const showRelease = p => {
   $('[data-dialog-tabs]').hidden = !p.release?.notes && !p.release?.releaseUrl;
@@ -1135,17 +1163,27 @@ const filterLink = () => {
 
 /* ---------- every release of every app, newest first (#changelog) ---------- */
 const logDialog = $('#changelog-dialog');
-const openLog = async () => {
-  if (logDialog.open) return;
-  logDialog.showModal();
-  const all = await releaseHistory();
-  const items = PROJECTS.flatMap(p => releasesOf(p, all).map(r => [p, r]))
-    .sort((a, b) => (Date.parse(b[1].date) || 0) - (Date.parse(a[1].date) || 0));
-  $('[data-log]').replaceChildren(...items.map(([p, r], i) => {
+const logApp = $('[data-log-app]');
+let logItems = [];
+const showLog = () => {
+  $('[data-log]').replaceChildren(...logItems.filter(([p]) => !logApp.value || p.id === logApp.value).map(([p, r], i) => {
     const li = releaseItem(p, r, true);
     li.style.setProperty('--i', Math.min(i, 8));   // the first ones arrive one after another
     return li;
   }));
+  $('[data-log]').scrollTop = 0;
+  clampNotes($('[data-log]'));
+};
+logApp.addEventListener('change', showLog);
+const openLog = async () => {
+  if (logDialog.open) return;
+  logDialog.showModal();
+  const all = await releaseHistory();
+  logItems = PROJECTS.flatMap(p => releasesOf(p, all).map(r => [p, r]))
+    .sort((a, b) => (Date.parse(b[1].date) || 0) - (Date.parse(a[1].date) || 0));
+  // only apps that have something to read, the most recently released first
+  logApp.replaceChildren(new Option(t('Semua'), ''), ...[...new Set(logItems.map(([p]) => p))].map(p => new Option(p.title, p.id)));
+  showLog();
 };
 logDialog.addEventListener('click', e => {
   if (e.target === logDialog || e.target.closest('[data-log-close]')) logDialog.close();

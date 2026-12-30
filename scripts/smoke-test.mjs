@@ -364,6 +364,7 @@ await js(`document.querySelector('[data-tab="log"]')?.click()`);
 check('Changelog multi-versi sebagai teks', await until(`[...document.querySelectorAll('[data-dialog-notes] .release-notes')].map(n => n.textContent).join('|') === 'baru|lama <i>uji</i>'`, 4000));
 await open('#changelog');
 check('#changelog: semua rilis, terbaru di depan', await until(`document.querySelector('#changelog-dialog').open && document.querySelectorAll('[data-log] .release').length === 2`, 5000) && await js(spill) <= 0);
+check('catatan rilis bisa dipilih per aplikasi, yang pendek tanpa Selengkapnya', await js(`(() => { const sel = document.querySelector('[data-log-app]'), count = () => document.querySelectorAll('[data-log] .release').length, all = count(); sel.selectedIndex = 1; sel.dispatchEvent(new Event('change')); const one = count(); sel.selectedIndex = 0; sel.dispatchEvent(new Event('change')); return sel.options.length === 2 && all === 2 && one === 2 && !document.querySelector('[data-log] .note-more'); })()`));
 await open('#about');
 await js(`document.querySelector('[data-stats-open]').click()`);
 check('Statistik Etalase terbuka dan muat', await js(`(d => d.open && d.querySelectorAll('.stats-bars li').length === 4 && d.scrollWidth <= d.clientWidth)(document.querySelector('#stats-dialog'))`));
