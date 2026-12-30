@@ -256,6 +256,7 @@ $$('[data-shelf]').forEach(list => {
   <li>
     <button type="button" class="pick" data-open="${p.id}">
       <span class="pick-media">${media(p, 'preload="none"')}</span>
+      ${list.dataset.shelf === 'spot' && isFresh(p) ? '<span class="burst">Baru!</span>' : ''}
       <span class="pick-title notranslate">${appIcon(p)}${p.title}</span>
       <span class="pick-meta"><span>${catLabel[p.cat]}</span>${versionTag(p)}${tags(p)}${p.previewOnly ? '<span class="preview-chip">Preview</span>' : ''}</span>
     </button>
@@ -273,11 +274,24 @@ devMore.addEventListener('click', () => {
   devMore.textContent = t(all ? 'Lebih Sedikit' : 'Lihat Semua');
 });
 
+// the character says something that fits the tab it stands on
+const sayings = { about: 'Hai!', project: 'Ayo main!', resume: 'Kenalan, yuk!', journey: 'Ini ceritaku!', contact: 'Kirim pesan!' };
+const speak = name => {
+  const box = $(`article[data-page="${name}"] .avatar`)?.parentElement;
+  if (!box || !sayings[name]) return;
+  const bubble = $('.say-bubble', box) || box.appendChild(Object.assign(document.createElement('span'), { className: 'say-bubble notranslate' }));
+  bubble.textContent = t(sayings[name]);
+  bubble.classList.add('show');
+  clearTimeout(bubble.timer);
+  bubble.timer = setTimeout(() => bubble.classList.remove('show'), 3500);
+};
+
 // the greeting character answers a tap
 document.addEventListener('click', e => {
   const character = e.target.closest?.('.avatar');
   if (!character || character.classList.contains('hop')) return;
   character.classList.add('hop');
+  speak(character.closest('[data-page]').dataset.page);
   setTimeout(() => character.classList.remove('hop'), 1400);
 });
 
@@ -856,7 +870,22 @@ const movePill = () => {
 // font loading, rotation and language change the width of the tabs
 new ResizeObserver(movePill).observe($('.navbar-list'));
 
+// speed lines sweep the screen like a manga panel change (not on the first page shown)
+let shownPage;
+const enterPage = name => {
+  if (name === shownPage) return;
+  if (shownPage && root.dataset.motion === 'on') {
+    const lines = Object.assign(document.createElement('div'), { className: 'speed-lines' });
+    lines.addEventListener('animationend', () => lines.remove());
+    document.body.append(lines);
+    setTimeout(() => lines.remove(), 900);   // a frozen animation never ends
+  }
+  shownPage = name;
+  speak(name);
+};
+
 const showPage = name => {
+  enterPage(name);
   pages.forEach(page => page.classList.toggle('active', page.dataset.page === name));
   navLinks.forEach(l => {
     l.classList.toggle('active', l.dataset.navLink === name);

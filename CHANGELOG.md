@@ -1,5 +1,11 @@
 # Catatan perubahan
 
+## 1.8.0 (30-12-2026)
+
+- Kartu rilis terbaru tanpa penanda khusus => label ledakan komik "Baru!" (selama rilisnya belum 14 hari).
+- Pindah tab hanya berganti halaman => disapu garis kecepatan ala panel manga.
+- Karakter diam sampai ditekan => menyapa sendiri dengan ucapan berbeda di tiap tab.
+
 ## 1.7.0 (30-12-2026)
 
 - Web dibuka dengan gaya Standar => dibuka dengan tema Shonen. Pilihan gaya yang sudah disimpan pengunjung tetap dipakai.

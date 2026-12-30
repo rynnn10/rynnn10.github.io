@@ -211,6 +211,7 @@ check('tampilan Ringkas', await js(`document.querySelector('[data-project-list]'
 await js(`document.querySelector('[data-layout="grid"]').click()`);
 check('jendela foto bisa disentuh', await js(`getComputedStyle(document.querySelector('#popup')).pointerEvents !== 'none'`));
 check('karakter menjawab tekanan', await js(`(a => (a.dispatchEvent(new MouseEvent('click', { bubbles: true })), a.classList.contains('hop')))(document.querySelector('.avatar'))`));
+check('karakter menyapa sesuai tab', await js(`(a => (a.dispatchEvent(new MouseEvent('click', { bubbles: true })), !!a.closest('[data-page]').querySelector('.say-bubble.show')?.textContent))([...document.querySelectorAll('.avatar')].find(a => !a.classList.contains('hop')))`));
 check('tampilan Kisi', await js(`!document.querySelector('[data-project-list]').classList.contains('list')`));
 await js(`document.querySelector('[data-chip="apk"]').click()`);
 check('chip Ada APK', await visible() === PROJECTS.filter(p => p.apk).length, await visible());
