@@ -221,6 +221,14 @@
  ],
  "momo-games-rilis": [
   {
+   "tag": "v4.15.0",
+   "date": "2026-12-30T08:39:27Z",
+   "notes": "Satu titik lanjut untuk semua level = tiap level menyimpan titik lanjutnya sendiri; Tanpa hadiah masuk = Hadiah Harian 7 hari, hari ke-7 200 koin; Boss hanya terlihat saat bertarung = Album Boss dengan putar ulang jurus; Kode ghost hanya dari Balap Ghost = tombol Tantang Teman di Level Selesai",
+   "apkSize": 63480767,
+   "downloads": 0,
+   "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.15.0"
+  },
+  {
    "tag": "v4.14.0",
    "date": "2026-12-30T08:23:49Z",
    "notes": "Menu dua kolom = ubin ikon tiga kolom; Latar menu tetap = mengikuti zona level terakhir pada tema Klasik; Karakter diketuk hanya emote = memperagakan jurusnya; Pindah layar bukaan bundar = tirai piksel",
@@ -251,14 +259,6 @@
    "apkSize": 63466211,
    "downloads": 2,
    "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.12.1"
-  },
-  {
-   "tag": "v4.12.0",
-   "date": "2026-12-29T18:38:00Z",
-   "notes": "Boss Dino di Level 30 sampai 100 = 15 Boss baru dengan gambar 3D, jurus, dan suaranya sendiri, sama dengan video pratinjau; Panduan tab Boss = menampilkan nama, jurus, dan cara menghindar tiap Boss",
-   "apkSize": 63466147,
-   "downloads": 2,
-   "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.12.0"
   }
  ],
  "rimba-tycoon-rilis": [
