@@ -179,6 +179,14 @@
  ],
  "menyusun-tower-rilis": [
   {
+   "tag": "v2.5.0",
+   "date": "2026-12-30T08:34:43Z",
+   "notes": "Ada versi web yang ringan; Siap untuk Play Store; Bisa hapus akun online",
+   "apkSize": 2275122,
+   "downloads": 0,
+   "releaseUrl": "https://github.com/rynnn10/menyusun-tower-rilis/releases/tag/v2.5.0"
+  },
+  {
    "tag": "v2.4.1",
    "date": "2026-12-06T11:12:31Z",
    "notes": "Gedung dasar lebih 3D dan realistis: dinding samping, atap, bayangan, dan pencahayaan seperti blok di atasnya.",
@@ -209,14 +217,6 @@
    "apkSize": 1736859,
    "downloads": 2,
    "releaseUrl": "https://github.com/rynnn10/menyusun-tower-rilis/releases/tag/v2.2.0"
-  },
-  {
-   "tag": "v2.1.0",
-   "date": "2026-12-05T00:17:42Z",
-   "notes": "Gedung dasar jadi 3D. Bagikan aplikasi ke medsos. Riwayat versi. Update otomatis lewat internet.",
-   "apkSize": 1732651,
-   "downloads": 2,
-   "releaseUrl": "https://github.com/rynnn10/menyusun-tower-rilis/releases/tag/v2.1.0"
   }
  ],
  "momo-games-rilis": [
@@ -225,7 +225,7 @@
    "date": "2026-12-30T08:23:49Z",
    "notes": "Menu dua kolom = ubin ikon tiga kolom; Latar menu tetap = mengikuti zona level terakhir pada tema Klasik; Karakter diketuk hanya emote = memperagakan jurusnya; Pindah layar bukaan bundar = tirai piksel",
    "apkSize": 63474327,
-   "downloads": 0,
+   "downloads": 2,
    "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.14.0"
   },
   {

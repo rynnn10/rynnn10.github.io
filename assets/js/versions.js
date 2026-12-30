@@ -49,13 +49,14 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/juragan-nusantara-rilis/releases/tag/v1.18.0"
   },
   "menyusun-tower-rilis": {
-    "tag": "v2.4.1",
-    "date": "2026-12-06T11:12:31Z",
-    "icon": "./assets/images/apps/menyusun-tower-rilis.png?v=v2.4.1",
-    "notes": "Gedung dasar lebih 3D dan realistis: dinding samping, atap, bayangan, dan pencahayaan seperti blok di atasnya.",
-    "apkSize": 2226406,
-    "downloads": 14,
-    "releaseUrl": "https://github.com/rynnn10/menyusun-tower-rilis/releases/tag/v2.4.1"
+    "tag": "v2.5.0",
+    "date": "2026-12-30T08:34:43Z",
+    "icon": "./assets/images/apps/menyusun-tower-rilis.png?v=v2.5.0",
+    "video": "v2.5.0",
+    "notes": "Ada versi web yang ringan; Siap untuk Play Store; Bisa hapus akun online",
+    "apkSize": 2275122,
+    "downloads": 0,
+    "releaseUrl": "https://github.com/rynnn10/menyusun-tower-rilis/releases/tag/v2.5.0"
   },
   "momo-games-rilis": {
     "tag": "v4.14.0",
@@ -64,7 +65,7 @@ const VERSIONS = {
     "icon": "./assets/images/apps/momo-games-rilis.webp?v=v4.14.0",
     "notes": "Menu dua kolom = ubin ikon tiga kolom; Latar menu tetap = mengikuti zona level terakhir pada tema Klasik; Karakter diketuk hanya emote = memperagakan jurusnya; Pindah layar bukaan bundar = tirai piksel",
     "apkSize": 63474327,
-    "downloads": 0,
+    "downloads": 2,
     "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.14.0"
   },
   "rimba-tycoon-rilis": {
@@ -87,4 +88,4 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/smart-sensus/releases/tag/v1.16.0"
   }
 };
-const SYNCED_AT = '2026-12-30T08:24:18.581Z';
+const SYNCED_AT = '2026-12-30T08:35:31.223Z';
