@@ -55,7 +55,7 @@ const VERSIONS = {
     "video": "v2.5.0",
     "notes": "Ada versi web yang ringan; Siap untuk Play Store; Bisa hapus akun online",
     "apkSize": 2275122,
-    "downloads": 0,
+    "downloads": 5,
     "releaseUrl": "https://github.com/rynnn10/menyusun-tower-rilis/releases/tag/v2.5.0"
   },
   "momo-games-rilis": {
@@ -65,7 +65,7 @@ const VERSIONS = {
     "icon": "./assets/images/apps/momo-games-rilis.webp?v=v4.15.0",
     "notes": "Satu titik lanjut untuk semua level = tiap level menyimpan titik lanjutnya sendiri; Tanpa hadiah masuk = Hadiah Harian 7 hari, hari ke-7 200 koin; Boss hanya terlihat saat bertarung = Album Boss dengan putar ulang jurus; Kode ghost hanya dari Balap Ghost = tombol Tantang Teman di Level Selesai",
     "apkSize": 63480767,
-    "downloads": 0,
+    "downloads": 2,
     "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.15.0"
   },
   "rimba-tycoon-rilis": {
@@ -88,4 +88,4 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/smart-sensus/releases/tag/v1.16.0"
   }
 };
-const SYNCED_AT = '2026-12-30T08:40:01.255Z';
+const SYNCED_AT = '2026-12-30T09:29:06.947Z';
