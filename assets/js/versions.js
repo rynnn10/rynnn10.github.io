@@ -58,14 +58,14 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/menyusun-tower-rilis/releases/tag/v2.4.1"
   },
   "momo-games-rilis": {
-    "tag": "v4.13.1",
-    "date": "2026-12-30T06:26:03Z",
+    "tag": "v4.14.0",
+    "date": "2026-12-30T08:23:49Z",
     "web": "https://rynnn10.github.io/momo-games-rilis/",
-    "icon": "./assets/images/apps/momo-games-rilis.webp?v=v4.13.1",
-    "notes": "Pesan sekilas polos menimpa kartu pemain = kartu rapi di bawahnya; Versi dan nama di kaki menu dua baris teks = lencana versi, waktu update, dan nama pembuat; Tanda Offline menempel terus = dicek ulang otomatis dan hilang sendiri",
-    "apkSize": 63472055,
-    "downloads": 2,
-    "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.13.1"
+    "icon": "./assets/images/apps/momo-games-rilis.webp?v=v4.14.0",
+    "notes": "Menu dua kolom = ubin ikon tiga kolom; Latar menu tetap = mengikuti zona level terakhir pada tema Klasik; Karakter diketuk hanya emote = memperagakan jurusnya; Pindah layar bukaan bundar = tirai piksel",
+    "apkSize": 63474327,
+    "downloads": 0,
+    "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.14.0"
   },
   "rimba-tycoon-rilis": {
     "tag": "v5.39.0",
@@ -74,7 +74,7 @@ const VERSIONS = {
     "icon": "./assets/images/apps/rimba-tycoon-rilis.webp?v=v5.39.0",
     "notes": "Hanya bisa dimainkan mendatar = Bisa tegak: Pengaturan  Orientasi, dengan animasi peralihan, tanpa mengubah rotasi otomatis HP",
     "apkSize": 73937835,
-    "downloads": 0,
+    "downloads": 2,
     "releaseUrl": "https://github.com/rynnn10/rimba-tycoon-rilis/releases/tag/v5.39.0"
   },
   "smart-sensus": {
@@ -87,4 +87,4 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/smart-sensus/releases/tag/v1.16.0"
   }
 };
-const SYNCED_AT = '2026-12-30T07:38:25.586Z';
+const SYNCED_AT = '2026-12-30T08:24:18.581Z';

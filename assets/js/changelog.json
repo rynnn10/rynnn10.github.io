@@ -221,6 +221,14 @@
  ],
  "momo-games-rilis": [
   {
+   "tag": "v4.14.0",
+   "date": "2026-12-30T08:23:49Z",
+   "notes": "Menu dua kolom = ubin ikon tiga kolom; Latar menu tetap = mengikuti zona level terakhir pada tema Klasik; Karakter diketuk hanya emote = memperagakan jurusnya; Pindah layar bukaan bundar = tirai piksel",
+   "apkSize": 63474327,
+   "downloads": 0,
+   "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.14.0"
+  },
+  {
    "tag": "v4.13.1",
    "date": "2026-12-30T06:26:03Z",
    "notes": "Pesan sekilas polos menimpa kartu pemain = kartu rapi di bawahnya; Versi dan nama di kaki menu dua baris teks = lencana versi, waktu update, dan nama pembuat; Tanda Offline menempel terus = dicek ulang otomatis dan hilang sendiri",
@@ -251,14 +259,6 @@
    "apkSize": 63466147,
    "downloads": 2,
    "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.12.0"
-  },
-  {
-   "tag": "v4.11.2",
-   "date": "2026-12-29T15:34:39Z",
-   "notes": "Banner, Peta Dunia, dan info Level 15/20/25 masih menyebut Boss Dino = memakai nama Rex Rimba, Raja Jamur, Golem Batu",
-   "apkSize": 58089662,
-   "downloads": 2,
-   "releaseUrl": "https://github.com/rynnn10/momo-games-rilis/releases/tag/v4.11.2"
   }
  ],
  "rimba-tycoon-rilis": [
@@ -267,7 +267,7 @@
    "date": "2026-12-30T07:37:47Z",
    "notes": "Hanya bisa dimainkan mendatar = Bisa tegak: Pengaturan  Orientasi, dengan animasi peralihan, tanpa mengubah rotasi otomatis HP",
    "apkSize": 73937835,
-   "downloads": 0,
+   "downloads": 2,
    "releaseUrl": "https://github.com/rynnn10/rimba-tycoon-rilis/releases/tag/v5.39.0"
   },
   {
