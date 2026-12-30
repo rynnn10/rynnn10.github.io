@@ -286,6 +286,10 @@ const speak = name => {
   bubble.timer = setTimeout(() => bubble.classList.remove('show'), 3500);
 };
 
+// the release notes button names the newest release
+const newest = PROJECTS.filter(p => p.release).sort((a, b) => releaseTime(b) - releaseTime(a))[0];
+if (newest) $('[data-log-latest]').textContent = `${newest.title} ${newest.release.tag}`;
+
 // the greeting character answers a tap
 document.addEventListener('click', e => {
   const character = e.target.closest?.('.avatar');
@@ -396,6 +400,7 @@ const releaseItem = (p, r, withName) => {
   if (withName) {
     const name = element('a', 'release-name notranslate', p.title);
     name.href = `#project/${p.id}`;
+    if (p.release?.icon) name.prepend(Object.assign(element('img', 'app-icon', ''), { src: p.release.icon, alt: '' }));
     li.append(name);
   }
   const date = Date.parse(r.date) ? new Date(r.date).toLocaleDateString(lang, { day: 'numeric', month: 'short', year: 'numeric' }) : '';
@@ -1136,7 +1141,11 @@ const openLog = async () => {
   const all = await releaseHistory();
   const items = PROJECTS.flatMap(p => releasesOf(p, all).map(r => [p, r]))
     .sort((a, b) => (Date.parse(b[1].date) || 0) - (Date.parse(a[1].date) || 0));
-  $('[data-log]').replaceChildren(...items.map(([p, r]) => releaseItem(p, r, true)));
+  $('[data-log]').replaceChildren(...items.map(([p, r], i) => {
+    const li = releaseItem(p, r, true);
+    li.style.setProperty('--i', Math.min(i, 8));   // the first ones arrive one after another
+    return li;
+  }));
 };
 logDialog.addEventListener('click', e => {
   if (e.target === logDialog || e.target.closest('[data-log-close]')) logDialog.close();

@@ -1,5 +1,10 @@
 # Catatan perubahan
 
+## 1.9.0 (30-12-2026)
+
+- Catatan Rilis hanya tautan teks => tombol kartu dengan lonceng berdering, kilau, dan nama rilis terbaru.
+- Daftar catatan rilis polos => garis waktu dengan ikon aplikasi, muncul bergantian.
+
 ## 1.8.0 (30-12-2026)
 
 - Kartu rilis terbaru tanpa penanda khusus => label ledakan komik "Baru!" (selama rilisnya belum 14 hari).
