@@ -184,7 +184,8 @@ check('tombol Main Sekarang hilang bila tak ada yang bisa dimainkan', await js(`
 testStatus = {};
 errors.length = 0;
 await open('');
-await js(`document.querySelector('[data-accent-btn="blue"]').click(); document.querySelector('[data-theme-btn="light"]').click()`);
+check('tema bawaan Shonen', await js(`document.documentElement.dataset.style === 'shonen'`));
+await js(`document.querySelector('[data-style-btn="standar"]').click(); document.querySelector('[data-accent-btn="blue"]').click(); document.querySelector('[data-theme-btn="light"]').click()`);
 const saved = await settings();
 check('palet aksen dan tema tersimpan', saved.accent === 'blue' && saved.theme === 'light' && await js(`document.documentElement.dataset.accent === 'blue'`), saved);
 
@@ -261,7 +262,7 @@ await size(375, 740, true);
 await open('');
 for (const [lang, dir] of [['id', 'ltr'], ['ar', 'rtl']]) {
   for (const theme of ['dark', 'light']) {
-    await js(`localStorage.setItem('settings', JSON.stringify({ theme: '${theme}', motion: 'off' }))`);
+    await js(`localStorage.setItem('settings', JSON.stringify({ style: 'standar', theme: '${theme}', motion: 'off' }))`);
     const overflow = [];
     let dock = true;
     // one load per language and theme; switching tabs by hash is what a visitor does, and much faster
@@ -282,7 +283,7 @@ for (const [lang, dir] of [['id', 'ltr'], ['ar', 'rtl']]) {
 const VIEWPORTS = [[320, 568], [360, 800], [390, 844], [430, 932], [768, 1024], [844, 390]];
 const spill = (el = 'document.documentElement') => js(`(e => e.scrollWidth - e.clientWidth)(${el})`);
 await send('Emulation.setTouchEmulationEnabled', { enabled: true });
-await js(`localStorage.setItem('settings', JSON.stringify({ theme: 'dark', motion: 'off' }))`);
+await js(`localStorage.setItem('settings', JSON.stringify({ style: 'standar', theme: 'dark', motion: 'off' }))`);
 for (const [width, height] of VIEWPORTS) {
   await size(width, height, true);
   const bad = [];
@@ -331,7 +332,7 @@ for (const [width, height] of VIEWPORTS) {
     check(`${width}px ${lang}: media kartu 3:2`, ratios.length > 0 && ratios.every(r => Math.abs(r - 1.5) < 0.03), ratios);
   }
 }
-await js(`localStorage.setItem('settings', JSON.stringify({ theme: 'dark', motion: 'on' }))`);
+await js(`localStorage.setItem('settings', JSON.stringify({ style: 'standar', theme: 'dark', motion: 'on' }))`);
 await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
 await size(390, 844, true);
 await open('');
@@ -498,7 +499,7 @@ check('QR di halaman p/', await js(`!!document.querySelector('details.qr svg rec
 await open('p/sanyo-dashboard/');
 check('halaman p/ IoT tanpa QR', await js(`!document.querySelector('.qr')`));
 await size(1366, 850);
-await js(`localStorage.setItem('settings', JSON.stringify({ theme: 'dark', motion: 'on' }))`);
+await js(`localStorage.setItem('settings', JSON.stringify({ style: 'standar', theme: 'dark', motion: 'on' }))`);
 await open('#project/catur-master');
 await js(`document.querySelector('[data-dialog-qr]').click()`);
 await sleep(500);
@@ -508,7 +509,7 @@ check('QR tetap tersusun rapi selagi menutup', await js(`getComputedStyle(docume
 check('tanpa tombol silang, ada tombol Tutup', await js(`!document.querySelector('.project-dialog .modal-close-btn') && document.querySelector('.dialog-nav [data-dialog-close]').textContent === 'Tutup'`));
 await js(`localStorage.removeItem('favorites'); document.querySelector('[data-dialog-fav]').click()`);
 check('favorit: ikon terisi dan tulisan berubah', await js(`(b => b.querySelector('use').getAttribute('href').endsWith('#bookmark') && b.textContent.trim() === 'Tersimpan')(document.querySelector('[data-dialog-fav]'))`));
-await js(`document.querySelector('[data-dialog-fav]').click(); localStorage.setItem('settings', JSON.stringify({ theme: 'dark', motion: 'off' }))`);
+await js(`document.querySelector('[data-dialog-fav]').click(); localStorage.setItem('settings', JSON.stringify({ style: 'standar', theme: 'dark', motion: 'off' }))`);
 check('QR tanpa error', !errors.length, errors);
 
 // "Laporkan Bug / Saran": from the dialog, from a link, and never over typed words

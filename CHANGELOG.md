@@ -1,5 +1,9 @@
 # Catatan perubahan
 
+## 1.7.0 (30-12-2026)
+
+- Web dibuka dengan gaya Standar => dibuka dengan tema Shonen. Pilihan gaya yang sudah disimpan pengunjung tetap dipakai.
+
 ## 1.6.1 (30-12-2026)
 
 - Di HP, tombol Lihat Semua pada Sedang Dikembangkan seperti tidak berfungsi => kartu tambahan muncul ke bawah.

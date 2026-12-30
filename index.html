@@ -29,8 +29,9 @@
       try { s = JSON.parse(localStorage.getItem('settings')) || {}; } catch (e) {}
       d.dataset.theme = s.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
       if (['emerald', 'blue', 'coral'].indexOf(s.accent) > -1) d.dataset.accent = s.accent;
-      if (['retro', 'ghibli', 'shonen'].indexOf(s.style) > -1) { d.dataset.style = s.style; d.dataset.theme = 'light'; }
-      if (d.dataset.theme === 'light') document.querySelector('meta[name="theme-color"]').content = '#e6e9ef';
+      var style = s.style || 'shonen'; // Shonen until the visitor picks another one
+      if (['retro', 'ghibli', 'shonen'].indexOf(style) > -1) { d.dataset.style = style; d.dataset.theme = 'light'; }
+      if (d.dataset.theme === 'light') document.querySelector('meta[name="theme-color"]').content = d.dataset.style === 'shonen' ? '#FFF7E8' : '#e6e9ef';
       var q = new URLSearchParams(location.search).get('lang');
       var l = ['id', 'en', 'ar', 'zh', 'ja'].indexOf(q) > -1 ? q : s.lang;
       if (['en', 'ar', 'zh', 'ja'].indexOf(l) > -1) { d.lang = l; d.dir = l === 'ar' ? 'rtl' : 'ltr'; }
@@ -617,7 +618,7 @@
         <button type="button" data-step-project="1" aria-label="Project berikutnya"><span>Project</span> <span>›</span></button>
       </div>
     </dialog>
-    <footer class="site-version notranslate">v1.6.1</footer>
+    <footer class="site-version notranslate">v1.7.0</footer>
   </main>
 
   <dialog class="palette log-dialog" id="changelog-dialog" aria-labelledby="log-title">
