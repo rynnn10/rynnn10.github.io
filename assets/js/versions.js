@@ -10,6 +10,15 @@ const VERSIONS = {
     "downloads": 3,
     "releaseUrl": "https://github.com/rynnn10/Catur-Master/releases/tag/v2.3.36"
   },
+  "Smart-Sanyo-Control": {
+    "tag": "v3.19.0",
+    "date": "2027-01-01T12:14:14Z",
+    "icon": "./assets/images/apps/Smart-Sanyo-Control.png?v=v3.19.0",
+    "notes": "• Semua dalam satu halaman panjang = menu bawah: Beranda, Jadwal, Riwayat, Pengaturan\n• Pompa dan timer harus digulir dulu = beranda lebih ringkas\n• Ikon dan huruf diambil dari internet = tersimpan di dalam aplikasi\n• Hanya tema gelap = ada tema Terang\n• Update firmware tanpa cek versi dan tanpa persen = cek versi, persen unduhan, pesan gagal jelas (firmware 2.12.0, repo privat)\n• Sumur kering tak terdeteksi = pilihan deteksi sumur kering (firmware 2.12.0)",
+    "apkSize": 16668914,
+    "downloads": 0,
+    "releaseUrl": "https://github.com/rynnn10/Smart-Sanyo-Control/releases/tag/v3.19.0"
+  },
   "UCard": {
     "tag": "v1.36.1",
     "date": "2026-12-29T11:29:31Z",
@@ -88,4 +97,4 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/smart-sensus/releases/tag/v1.16.0"
   }
 };
-const SYNCED_AT = '2026-12-30T09:29:06.947Z';
+const SYNCED_AT = '2027-01-01T12:15:36.382Z';
