@@ -1,5 +1,10 @@
 # Catatan perubahan
 
+## 1.10.1 (01-01-2027)
+
+- Sky Stacker hanya bisa diunduh => bisa juga dimainkan di web.
+- Video pratinjau Smart Sanyo tampilan lama => tampilan aplikasi terbaru (Beranda, Jadwal, Riwayat), direkam dalam Mode Uji Coba.
+
 ## 1.10.0 (30-12-2026)
 
 - Catatan rilis semua aplikasi tercampur => bisa dipilih per aplikasi.

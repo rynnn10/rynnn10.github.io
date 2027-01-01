@@ -37,7 +37,7 @@ const PROJECTS = [
   { id: "gunting-batu-kertas", year: 2024, cat: "game", title: "Gunting Batu Kertas", tech: "HTML, CSS, JavaScript", img: true, play: true,
     desc: "Suit klasik melawan komputer dengan efek suara." },
   { id: "sky-stacker", year: 2026, repo: "menyusun-tower-rilis", cat: "game", title: "Sky Stacker", tech: "JavaScript, Canvas, Android", video: true, img: true,
-    apk: "https://github.com/rynnn10/menyusun-tower-rilis/releases/latest/download/SkyStacker.apk",
+    web: "https://rynnn10.github.io/menyusun-tower-rilis/", apk: "https://github.com/rynnn10/menyusun-tower-rilis/releases/latest/download/SkyStacker.apk",
     desc: "Susun lantai setinggi mungkin: 10 level, lawan komputer, dan peringkat online." },
   { id: "momo-games", themeColor: "#5498ca", featured: 4, cat: "game", title: "Momo Games", tech: "Godot, GDScript, Android", video: true, img: true, repo: "momo-games-rilis",
     web: "https://rynnn10.github.io/momo-games-rilis/", apk: "https://github.com/rynnn10/momo-games-rilis/releases/latest/download/MomoGames.apk",

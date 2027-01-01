@@ -229,7 +229,7 @@ await open('#project/panen');
 check('donasi: tombol dialog hanya untuk game', donasiGame && await js(`document.querySelector('[data-dialog-donate]').hidden`));
 await open('#project/momo-games');
 check('pilihan APK atau web, aplikasi disarankan', await js(`(a => a.classList.contains('best') && !document.querySelector('[data-dialog-web]').hidden && !document.querySelector('[data-dialog-tip]').hidden)(document.querySelector('[data-dialog-apk]'))`));
-await open('#project/sky-stacker');
+await open('#project/ngengat');
 check('tanpa versi web: tidak ada saran', await js(`document.querySelector('[data-dialog-web]').hidden && document.querySelector('[data-dialog-tip]').hidden`));
 await open('#about');
 check('Beranda: tiap project sekali', await js(`(ids => ids.length === new Set(ids).size)([...document.querySelectorAll('[data-shelf] [data-open]')].map(b => b.dataset.open))`));
