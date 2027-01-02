@@ -11,13 +11,13 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/Catur-Master/releases/tag/v2.3.36"
   },
   "Smart-Sanyo-Control": {
-    "tag": "v3.19.0",
-    "date": "2027-01-01T12:14:14Z",
-    "icon": "./assets/images/apps/Smart-Sanyo-Control.png?v=v3.19.0",
-    "notes": "• Semua dalam satu halaman panjang = menu bawah: Beranda, Jadwal, Riwayat, Pengaturan\n• Pompa dan timer harus digulir dulu = beranda lebih ringkas\n• Ikon dan huruf diambil dari internet = tersimpan di dalam aplikasi\n• Hanya tema gelap = ada tema Terang\n• Update firmware tanpa cek versi dan tanpa persen = cek versi, persen unduhan, pesan gagal jelas (firmware 2.12.0, repo privat)\n• Sumur kering tak terdeteksi = pilihan deteksi sumur kering (firmware 2.12.0)",
-    "apkSize": 16668914,
-    "downloads": 5,
-    "releaseUrl": "https://github.com/rynnn10/Smart-Sanyo-Control/releases/tag/v3.19.0"
+    "tag": "v3.22.0",
+    "date": "2027-01-01T18:29:28Z",
+    "icon": "./assets/images/apps/Smart-Sanyo-Control.png?v=v3.22.0",
+    "notes": "• Hapus: label \"Berikutnya\" di daftar jadwal salat\n• Ubah: tombol volume mematikan azan harus diaktifkan di Aksesibilitas = otomatis, aplikasi dibuka atau di latar belakang\n• Hapus: pengaturan Tombol Volume Matikan Azan dan izin Aksesibilitas\n• Ubah: info dari atas berupa satu baris kecil = kartu berwarna dengan ikon, judul, dan garis waktu\n• Ubah: tema terpilih tak kelihatan di tema terang = disorot penuh dengan centang\n• Tambah: huruf mengikuti tema Ninja, Shonen, Retro Pop, dan Desa Hijau\n• Tambah: perkiraan penuh dalam sekian menit saat pompa…",
+    "apkSize": 16873575,
+    "downloads": 2,
+    "releaseUrl": "https://github.com/rynnn10/Smart-Sanyo-Control/releases/tag/v3.22.0"
   },
   "UCard": {
     "tag": "v1.36.1",
@@ -64,7 +64,7 @@ const VERSIONS = {
     "video": "v2.5.0",
     "notes": "Login Google kembali sendiri ke game; Animasi sinkron; Tombol popup lebih rapi",
     "apkSize": 3256909,
-    "downloads": 0,
+    "downloads": 3,
     "releaseUrl": "https://github.com/rynnn10/menyusun-tower-rilis/releases/tag/v2.8.0"
   },
   "momo-games-rilis": {
@@ -97,4 +97,4 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/smart-sensus/releases/tag/v1.16.0"
   }
 };
-const SYNCED_AT = '2027-01-01T18:12:59.661Z';
+const SYNCED_AT = '2027-01-02T01:15:38.091Z';

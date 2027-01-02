@@ -209,7 +209,7 @@ _Blok ini dibuat otomatis oleh `scripts/generate-seo.mjs`, jangan diedit._
 | Magic Converter | Web | Pengembangan | - | ya | - |
 | AI Hand Tracker | Web | Pengembangan | - | ya | - |
 | Dashboard Tangkapan Ngengat | IoT | Tampil | - | ya | - |
-| Smart Sanyo Control | IoT | Tampil | v3.19.0 | ya | - |
+| Smart Sanyo Control | IoT | Tampil | v3.22.0 | ya | - |
 | Keamanan Laser & Kontrol Kipas | IoT | Disembunyikan | - | - | - |
 | IoT Dashboard | IoT | Tampil | - | ya | - |
 | Wemos IoT Logger | IoT | Disembunyikan | - | - | - |
