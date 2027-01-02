@@ -58,14 +58,14 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/juragan-nusantara-rilis/releases/tag/v1.18.0"
   },
   "menyusun-tower-rilis": {
-    "tag": "v2.12.0",
-    "date": "2027-01-02T04:41:34Z",
-    "icon": "./assets/images/apps/menyusun-tower-rilis.png?v=v2.12.0",
+    "tag": "v2.12.1",
+    "date": "2027-01-02T06:58:13Z",
+    "icon": "./assets/images/apps/menyusun-tower-rilis.png?v=v2.12.1",
     "video": "v2.5.0",
-    "notes": "Tantangan harian; Koin dan toko gedung; Lencana; Duel dengan teman; Siang ke malam; Warga melambai; Angin; Penanda ketinggian",
-    "apkSize": 4022740,
+    "notes": "Perbaikan: aplikasi tertutup saat membuka tantangan harian",
+    "apkSize": 4022804,
     "downloads": 0,
-    "releaseUrl": "https://github.com/rynnn10/menyusun-tower-rilis/releases/tag/v2.12.0"
+    "releaseUrl": "https://github.com/rynnn10/menyusun-tower-rilis/releases/tag/v2.12.1"
   },
   "momo-games-rilis": {
     "tag": "v4.15.0",
@@ -97,4 +97,4 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/smart-sensus/releases/tag/v1.16.0"
   }
 };
-const SYNCED_AT = '2027-01-02T04:41:58.601Z';
+const SYNCED_AT = '2027-01-02T06:58:33.101Z';
