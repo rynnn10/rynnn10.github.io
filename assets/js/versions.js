@@ -11,13 +11,13 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/Catur-Master/releases/tag/v2.3.36"
   },
   "Smart-Sanyo-Control": {
-    "tag": "v3.22.0",
-    "date": "2027-01-01T18:29:28Z",
-    "icon": "./assets/images/apps/Smart-Sanyo-Control.png?v=v3.22.0",
-    "notes": "• Hapus: label \"Berikutnya\" di daftar jadwal salat\n• Ubah: tombol volume mematikan azan harus diaktifkan di Aksesibilitas = otomatis, aplikasi dibuka atau di latar belakang\n• Hapus: pengaturan Tombol Volume Matikan Azan dan izin Aksesibilitas\n• Ubah: info dari atas berupa satu baris kecil = kartu berwarna dengan ikon, judul, dan garis waktu\n• Ubah: tema terpilih tak kelihatan di tema terang = disorot penuh dengan centang\n• Tambah: huruf mengikuti tema Ninja, Shonen, Retro Pop, dan Desa Hijau\n• Tambah: perkiraan penuh dalam sekian menit saat pompa…",
-    "apkSize": 16873575,
-    "downloads": 3,
-    "releaseUrl": "https://github.com/rynnn10/Smart-Sanyo-Control/releases/tag/v3.22.0"
+    "tag": "v3.24.0",
+    "date": "2027-01-02T02:44:30Z",
+    "icon": "./assets/images/apps/Smart-Sanyo-Control.png?v=v3.24.0",
+    "notes": "• Ubah: saklar notifikasi dan suara tercampur di Pengaturan = popup sendiri, dikelompokkan Azan, Air, Pompa & alat\n• Ubah: popup selalu biru gelap = mengikuti warna, garis, dan huruf tema, termasuk dialog Keluar",
+    "apkSize": 16744180,
+    "downloads": 0,
+    "releaseUrl": "https://github.com/rynnn10/Smart-Sanyo-Control/releases/tag/v3.24.0"
   },
   "UCard": {
     "tag": "v1.36.1",
@@ -58,14 +58,14 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/juragan-nusantara-rilis/releases/tag/v1.18.0"
   },
   "menyusun-tower-rilis": {
-    "tag": "v2.9.0",
-    "date": "2027-01-02T02:13:26Z",
-    "icon": "./assets/images/apps/menyusun-tower-rilis.png?v=v2.9.0",
+    "tag": "v2.10.0",
+    "date": "2027-01-02T02:58:57Z",
+    "icon": "./assets/images/apps/menyusun-tower-rilis.png?v=v2.10.0",
     "video": "v2.5.0",
-    "notes": "Latar 3D bergerak; Mode grafis Hemat Normal Tinggi; FPS mengikuti layar; Pengaturan dan info performa dirapikan",
-    "apkSize": 3532401,
+    "notes": "Tombol donasi; Halaman profil sendiri dengan tautan Google dan sinkron otomatis",
+    "apkSize": 3535020,
     "downloads": 0,
-    "releaseUrl": "https://github.com/rynnn10/menyusun-tower-rilis/releases/tag/v2.9.0"
+    "releaseUrl": "https://github.com/rynnn10/menyusun-tower-rilis/releases/tag/v2.10.0"
   },
   "momo-games-rilis": {
     "tag": "v4.15.0",
@@ -97,4 +97,4 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/smart-sensus/releases/tag/v1.16.0"
   }
 };
-const SYNCED_AT = '2027-01-02T02:13:47.977Z';
+const SYNCED_AT = '2027-01-02T02:59:20.863Z';
