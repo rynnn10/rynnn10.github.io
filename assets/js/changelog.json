@@ -43,44 +43,44 @@
  ],
  "Smart-Sanyo-Control": [
   {
-   "tag": "v3.28.0",
-   "date": "2027-01-02T07:28:45Z",
-   "notes": "• Tambah: video putar model 3D di Info & Panduan\n• Ubah: ketuk gambar hanya memperbesar di dalam popup = layar penuh mendatar, ketuk lagi untuk memperbesar, tombol X atau Kembali untuk menutup",
-   "apkSize": 22542617,
+   "tag": "v3.31.0",
+   "date": "2027-01-02T11:20:43Z",
+   "notes": "• Ubah: simulasi sensor berupa gambar tangki = tampilan radar: kerucut area baca, cincin jarak, garis sapu, dan lebar area di jarak itu",
+   "apkSize": 27460858,
    "downloads": 1,
-   "releaseUrl": "https://github.com/rynnn10/Smart-Sanyo-Control/releases/tag/v3.28.0"
+   "releaseUrl": "https://github.com/rynnn10/Smart-Sanyo-Control/releases/tag/v3.31.0"
   },
   {
-   "tag": "v3.27.1",
-   "date": "2027-01-02T07:19:13Z",
-   "notes": "• Ubah: gambar wiring terpotong, harus digeser = utuh selebar layar, ketuk untuk memperbesar",
-   "apkSize": 20654469,
+   "tag": "v3.30.0",
+   "date": "2027-01-02T11:12:24Z",
+   "notes": "• Tambah: Simulasi sensor di Beranda: gambar tangki dan jarak dari bacaan alat yang sebenarnya (butuh firmware alat 2.22.0)",
+   "apkSize": 27460549,
    "downloads": 1,
-   "releaseUrl": "https://github.com/rynnn10/Smart-Sanyo-Control/releases/tag/v3.27.1"
+   "releaseUrl": "https://github.com/rynnn10/Smart-Sanyo-Control/releases/tag/v3.30.0"
   },
   {
-   "tag": "v3.27.0",
-   "date": "2027-01-02T07:13:17Z",
-   "notes": "• Tambah: model 3D alat di Info & Panduan, tata letak mengikuti alat asli",
-   "apkSize": 20654363,
+   "tag": "v3.29.2",
+   "date": "2027-01-02T10:54:04Z",
+   "notes": "• Ubah: internet HP sempat putus atau belum siap membuat aplikasi terus \"Terputus\" = menyambung ulang sendiri tiap 5 detik sampai berhasil (aplikasi dan layanan latar)",
+   "apkSize": 27458651,
    "downloads": 1,
-   "releaseUrl": "https://github.com/rynnn10/Smart-Sanyo-Control/releases/tag/v3.27.0"
+   "releaseUrl": "https://github.com/rynnn10/Smart-Sanyo-Control/releases/tag/v3.29.2"
   },
   {
-   "tag": "v3.26.0",
-   "date": "2027-01-02T07:03:48Z",
-   "notes": "• Ubah: gambar wiring hanya bagian kontrol dengan adaptor 5V = sesuai alat: adaptor 12V, charger 2S, BMS, baterai 2S2P, dua step-down, kontrol, dan 220V",
-   "apkSize": 18042877,
-   "downloads": 2,
-   "releaseUrl": "https://github.com/rynnn10/Smart-Sanyo-Control/releases/tag/v3.26.0"
+   "tag": "v3.29.1",
+   "date": "2027-01-02T10:19:27Z",
+   "notes": "• Ubah: sudut pandang model 3D = sama dengan foto alat dari atas (tutup di kanan, kipas di bawah)\n• Ubah: papan sensor di model membujur = melintang, ditambah adaptor 12V\n• Ubah: nama sensor JSN-SR04T = AJ-SR04M sesuai tulisan di papan",
+   "apkSize": 27457342,
+   "downloads": 1,
+   "releaseUrl": "https://github.com/rynnn10/Smart-Sanyo-Control/releases/tag/v3.29.1"
   },
   {
-   "tag": "v3.25.0",
-   "date": "2027-01-02T03:03:19Z",
-   "notes": "• Ubah: pompa dimatikan sempat tampil menyala lagi sebentar = tampilan tetap sesuai tombol sampai alat mengonfirmasi\n• Tambah: gambar wiring di Info & Panduan (sementara, belum dicek di rangkaian asli)",
-   "apkSize": 16746965,
-   "downloads": 2,
-   "releaseUrl": "https://github.com/rynnn10/Smart-Sanyo-Control/releases/tag/v3.25.0"
+   "tag": "v3.29.0",
+   "date": "2027-01-02T10:09:14Z",
+   "notes": "• Tambah: panduan bongkar dan pasang ulang lengkap, dengan gambar pin D1 Mini, pad BMS, dan arah dioda\n• Tambah: cubit dua jari untuk memperbesar gambar di titik mana pun, ketuk dua kali untuk perbesar cepat\n• Ubah: gambar wiring dan 3D agak buram saat diperbesar = dua kali lebih tajam\n• Ubah: tema awal Ocean = Shonen (dialihkan sekali, bisa diganti lagi di Pengaturan)",
+   "apkSize": 27718470,
+   "downloads": 1,
+   "releaseUrl": "https://github.com/rynnn10/Smart-Sanyo-Control/releases/tag/v3.29.0"
   }
  ],
  "UCard": [
@@ -221,6 +221,14 @@
  ],
  "menyusun-tower-rilis": [
   {
+   "tag": "v2.13.0",
+   "date": "2027-01-02T14:20:10Z",
+   "notes": "Misi harian dan hadiah login; Peringkat mingguan; Tanding ulang duel; Toko langit; Koin terbang; Api combo; Replay menara; Hujan dan petir; Kembang api; Laporan galat otomatis",
+   "apkSize": 4030696,
+   "downloads": 0,
+   "releaseUrl": "https://github.com/rynnn10/menyusun-tower-rilis/releases/tag/v2.13.0"
+  },
+  {
    "tag": "v2.12.1",
    "date": "2027-01-02T06:58:13Z",
    "notes": "Perbaikan: aplikasi tertutup saat membuka tantangan harian",
@@ -251,14 +259,6 @@
    "apkSize": 3535020,
    "downloads": 2,
    "releaseUrl": "https://github.com/rynnn10/menyusun-tower-rilis/releases/tag/v2.10.0"
-  },
-  {
-   "tag": "v2.9.0",
-   "date": "2027-01-02T02:13:26Z",
-   "notes": "Latar 3D bergerak; Mode grafis Hemat Normal Tinggi; FPS mengikuti layar; Pengaturan dan info performa dirapikan",
-   "apkSize": 3532401,
-   "downloads": 2,
-   "releaseUrl": "https://github.com/rynnn10/menyusun-tower-rilis/releases/tag/v2.9.0"
   }
  ],
  "momo-games-rilis": [

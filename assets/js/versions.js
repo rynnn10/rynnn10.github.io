@@ -11,13 +11,13 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/Catur-Master/releases/tag/v2.3.36"
   },
   "Smart-Sanyo-Control": {
-    "tag": "v3.28.0",
-    "date": "2027-01-02T07:28:45Z",
-    "icon": "./assets/images/apps/Smart-Sanyo-Control.png?v=v3.28.0",
-    "notes": "• Tambah: video putar model 3D di Info & Panduan\n• Ubah: ketuk gambar hanya memperbesar di dalam popup = layar penuh mendatar, ketuk lagi untuk memperbesar, tombol X atau Kembali untuk menutup",
-    "apkSize": 22542617,
+    "tag": "v3.31.0",
+    "date": "2027-01-02T11:20:43Z",
+    "icon": "./assets/images/apps/Smart-Sanyo-Control.png?v=v3.31.0",
+    "notes": "• Ubah: simulasi sensor berupa gambar tangki = tampilan radar: kerucut area baca, cincin jarak, garis sapu, dan lebar area di jarak itu",
+    "apkSize": 27460858,
     "downloads": 1,
-    "releaseUrl": "https://github.com/rynnn10/Smart-Sanyo-Control/releases/tag/v3.28.0"
+    "releaseUrl": "https://github.com/rynnn10/Smart-Sanyo-Control/releases/tag/v3.31.0"
   },
   "UCard": {
     "tag": "v1.36.1",
@@ -58,14 +58,14 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/juragan-nusantara-rilis/releases/tag/v1.18.0"
   },
   "menyusun-tower-rilis": {
-    "tag": "v2.12.1",
-    "date": "2027-01-02T06:58:13Z",
-    "icon": "./assets/images/apps/menyusun-tower-rilis.png?v=v2.12.1",
+    "tag": "v2.13.0",
+    "date": "2027-01-02T14:20:10Z",
+    "icon": "./assets/images/apps/menyusun-tower-rilis.png?v=v2.13.0",
     "video": "v2.5.0",
-    "notes": "Perbaikan: aplikasi tertutup saat membuka tantangan harian",
-    "apkSize": 4022804,
-    "downloads": 2,
-    "releaseUrl": "https://github.com/rynnn10/menyusun-tower-rilis/releases/tag/v2.12.1"
+    "notes": "Misi harian dan hadiah login; Peringkat mingguan; Tanding ulang duel; Toko langit; Koin terbang; Api combo; Replay menara; Hujan dan petir; Kembang api; Laporan galat otomatis",
+    "apkSize": 4030696,
+    "downloads": 0,
+    "releaseUrl": "https://github.com/rynnn10/menyusun-tower-rilis/releases/tag/v2.13.0"
   },
   "momo-games-rilis": {
     "tag": "v4.15.0",
@@ -97,4 +97,4 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/smart-sensus/releases/tag/v1.16.0"
   }
 };
-const SYNCED_AT = '2027-01-02T07:52:44.672Z';
+const SYNCED_AT = '2027-01-02T14:20:47.258Z';
