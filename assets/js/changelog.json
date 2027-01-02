@@ -43,11 +43,19 @@
  ],
  "Smart-Sanyo-Control": [
   {
+   "tag": "v3.25.0",
+   "date": "2027-01-02T03:03:19Z",
+   "notes": "• Ubah: pompa dimatikan sempat tampil menyala lagi sebentar = tampilan tetap sesuai tombol sampai alat mengonfirmasi\n• Tambah: gambar wiring di Info & Panduan (sementara, belum dicek di rangkaian asli)",
+   "apkSize": 16746965,
+   "downloads": 1,
+   "releaseUrl": "https://github.com/rynnn10/Smart-Sanyo-Control/releases/tag/v3.25.0"
+  },
+  {
    "tag": "v3.24.0",
    "date": "2027-01-02T02:44:30Z",
    "notes": "• Ubah: saklar notifikasi dan suara tercampur di Pengaturan = popup sendiri, dikelompokkan Azan, Air, Pompa & alat\n• Ubah: popup selalu biru gelap = mengikuti warna, garis, dan huruf tema, termasuk dialog Keluar",
    "apkSize": 16744180,
-   "downloads": 0,
+   "downloads": 2,
    "releaseUrl": "https://github.com/rynnn10/Smart-Sanyo-Control/releases/tag/v3.24.0"
   },
   {
@@ -213,11 +221,19 @@
  ],
  "menyusun-tower-rilis": [
   {
+   "tag": "v2.11.0",
+   "date": "2027-01-02T04:09:38Z",
+   "notes": "Helikopter membawa spanduk saat level berhasil; Crane 3D di halaman utama; Burung gambar datar dihapus",
+   "apkSize": 3748807,
+   "downloads": 0,
+   "releaseUrl": "https://github.com/rynnn10/menyusun-tower-rilis/releases/tag/v2.11.0"
+  },
+  {
    "tag": "v2.10.0",
    "date": "2027-01-02T02:58:57Z",
    "notes": "Tombol donasi; Halaman profil sendiri dengan tautan Google dan sinkron otomatis",
    "apkSize": 3535020,
-   "downloads": 0,
+   "downloads": 2,
    "releaseUrl": "https://github.com/rynnn10/menyusun-tower-rilis/releases/tag/v2.10.0"
   },
   {
@@ -243,14 +259,6 @@
    "apkSize": 3254409,
    "downloads": 2,
    "releaseUrl": "https://github.com/rynnn10/menyusun-tower-rilis/releases/tag/v2.7.0"
-  },
-  {
-   "tag": "v2.5.0",
-   "date": "2026-12-30T08:34:43Z",
-   "notes": "Ada versi web yang ringan; Siap untuk Play Store; Bisa hapus akun online",
-   "apkSize": 2275122,
-   "downloads": 5,
-   "releaseUrl": "https://github.com/rynnn10/menyusun-tower-rilis/releases/tag/v2.5.0"
   }
  ],
  "momo-games-rilis": [

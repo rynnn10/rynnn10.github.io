@@ -11,13 +11,13 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/Catur-Master/releases/tag/v2.3.36"
   },
   "Smart-Sanyo-Control": {
-    "tag": "v3.24.0",
-    "date": "2027-01-02T02:44:30Z",
-    "icon": "./assets/images/apps/Smart-Sanyo-Control.png?v=v3.24.0",
-    "notes": "• Ubah: saklar notifikasi dan suara tercampur di Pengaturan = popup sendiri, dikelompokkan Azan, Air, Pompa & alat\n• Ubah: popup selalu biru gelap = mengikuti warna, garis, dan huruf tema, termasuk dialog Keluar",
-    "apkSize": 16744180,
-    "downloads": 0,
-    "releaseUrl": "https://github.com/rynnn10/Smart-Sanyo-Control/releases/tag/v3.24.0"
+    "tag": "v3.25.0",
+    "date": "2027-01-02T03:03:19Z",
+    "icon": "./assets/images/apps/Smart-Sanyo-Control.png?v=v3.25.0",
+    "notes": "• Ubah: pompa dimatikan sempat tampil menyala lagi sebentar = tampilan tetap sesuai tombol sampai alat mengonfirmasi\n• Tambah: gambar wiring di Info & Panduan (sementara, belum dicek di rangkaian asli)",
+    "apkSize": 16746965,
+    "downloads": 1,
+    "releaseUrl": "https://github.com/rynnn10/Smart-Sanyo-Control/releases/tag/v3.25.0"
   },
   "UCard": {
     "tag": "v1.36.1",
@@ -58,14 +58,14 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/juragan-nusantara-rilis/releases/tag/v1.18.0"
   },
   "menyusun-tower-rilis": {
-    "tag": "v2.10.0",
-    "date": "2027-01-02T02:58:57Z",
-    "icon": "./assets/images/apps/menyusun-tower-rilis.png?v=v2.10.0",
+    "tag": "v2.11.0",
+    "date": "2027-01-02T04:09:38Z",
+    "icon": "./assets/images/apps/menyusun-tower-rilis.png?v=v2.11.0",
     "video": "v2.5.0",
-    "notes": "Tombol donasi; Halaman profil sendiri dengan tautan Google dan sinkron otomatis",
-    "apkSize": 3535020,
+    "notes": "Helikopter membawa spanduk saat level berhasil; Crane 3D di halaman utama; Burung gambar datar dihapus",
+    "apkSize": 3748807,
     "downloads": 0,
-    "releaseUrl": "https://github.com/rynnn10/menyusun-tower-rilis/releases/tag/v2.10.0"
+    "releaseUrl": "https://github.com/rynnn10/menyusun-tower-rilis/releases/tag/v2.11.0"
   },
   "momo-games-rilis": {
     "tag": "v4.15.0",
@@ -97,4 +97,4 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/smart-sensus/releases/tag/v1.16.0"
   }
 };
-const SYNCED_AT = '2027-01-02T02:59:20.863Z';
+const SYNCED_AT = '2027-01-02T04:10:03.751Z';

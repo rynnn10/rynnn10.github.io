@@ -191,7 +191,7 @@ _Blok ini dibuat otomatis oleh `scripts/generate-seo.mjs`, jangan diedit._
 | Pair Cute Animal | Game | Pengembangan | - | ya | - |
 | Bio-Quiz | Game | Disembunyikan | - | ya | - |
 | Gunting Batu Kertas | Game | Disembunyikan | - | - | - |
-| Sky Stacker | Game | Tampil | v2.10.0 | ya | ya |
+| Sky Stacker | Game | Tampil | v2.11.0 | ya | ya |
 | Momo Games | Game | Tampil | v4.15.0 | ya | ya |
 | Rimba Tycoon | Game | Tampil | v5.39.0 | ya | ya |
 | Billiard Mabar | Game | Pengembangan | v1.3.0 | ya | ya |
@@ -209,7 +209,7 @@ _Blok ini dibuat otomatis oleh `scripts/generate-seo.mjs`, jangan diedit._
 | Magic Converter | Web | Pengembangan | - | ya | - |
 | AI Hand Tracker | Web | Pengembangan | - | ya | - |
 | Dashboard Tangkapan Ngengat | IoT | Tampil | - | ya | - |
-| Smart Sanyo Control | IoT | Tampil | v3.24.0 | ya | - |
+| Smart Sanyo Control | IoT | Tampil | v3.25.0 | ya | - |
 | Keamanan Laser & Kontrol Kipas | IoT | Disembunyikan | - | - | - |
 | IoT Dashboard | IoT | Tampil | - | ya | - |
 | Wemos IoT Logger | IoT | Disembunyikan | - | - | - |
