@@ -11,13 +11,13 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/Catur-Master/releases/tag/v2.3.36"
   },
   "Smart-Sanyo-Control": {
-    "tag": "v3.25.0",
-    "date": "2027-01-02T03:03:19Z",
-    "icon": "./assets/images/apps/Smart-Sanyo-Control.png?v=v3.25.0",
-    "notes": "• Ubah: pompa dimatikan sempat tampil menyala lagi sebentar = tampilan tetap sesuai tombol sampai alat mengonfirmasi\n• Tambah: gambar wiring di Info & Panduan (sementara, belum dicek di rangkaian asli)",
-    "apkSize": 16746965,
-    "downloads": 2,
-    "releaseUrl": "https://github.com/rynnn10/Smart-Sanyo-Control/releases/tag/v3.25.0"
+    "tag": "v3.28.0",
+    "date": "2027-01-02T07:28:45Z",
+    "icon": "./assets/images/apps/Smart-Sanyo-Control.png?v=v3.28.0",
+    "notes": "• Tambah: video putar model 3D di Info & Panduan\n• Ubah: ketuk gambar hanya memperbesar di dalam popup = layar penuh mendatar, ketuk lagi untuk memperbesar, tombol X atau Kembali untuk menutup",
+    "apkSize": 22542617,
+    "downloads": 1,
+    "releaseUrl": "https://github.com/rynnn10/Smart-Sanyo-Control/releases/tag/v3.28.0"
   },
   "UCard": {
     "tag": "v1.36.1",
@@ -64,7 +64,7 @@ const VERSIONS = {
     "video": "v2.5.0",
     "notes": "Perbaikan: aplikasi tertutup saat membuka tantangan harian",
     "apkSize": 4022804,
-    "downloads": 0,
+    "downloads": 2,
     "releaseUrl": "https://github.com/rynnn10/menyusun-tower-rilis/releases/tag/v2.12.1"
   },
   "momo-games-rilis": {
@@ -97,4 +97,4 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/smart-sensus/releases/tag/v1.16.0"
   }
 };
-const SYNCED_AT = '2027-01-02T06:58:33.101Z';
+const SYNCED_AT = '2027-01-02T07:52:44.672Z';
