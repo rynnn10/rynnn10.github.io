@@ -16,7 +16,7 @@ const VERSIONS = {
     "icon": "./assets/images/apps/Smart-Sanyo-Control.png?v=v3.25.0",
     "notes": "• Ubah: pompa dimatikan sempat tampil menyala lagi sebentar = tampilan tetap sesuai tombol sampai alat mengonfirmasi\n• Tambah: gambar wiring di Info & Panduan (sementara, belum dicek di rangkaian asli)",
     "apkSize": 16746965,
-    "downloads": 1,
+    "downloads": 2,
     "releaseUrl": "https://github.com/rynnn10/Smart-Sanyo-Control/releases/tag/v3.25.0"
   },
   "UCard": {
@@ -58,14 +58,14 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/juragan-nusantara-rilis/releases/tag/v1.18.0"
   },
   "menyusun-tower-rilis": {
-    "tag": "v2.11.0",
-    "date": "2027-01-02T04:09:38Z",
-    "icon": "./assets/images/apps/menyusun-tower-rilis.png?v=v2.11.0",
+    "tag": "v2.12.0",
+    "date": "2027-01-02T04:41:34Z",
+    "icon": "./assets/images/apps/menyusun-tower-rilis.png?v=v2.12.0",
     "video": "v2.5.0",
-    "notes": "Helikopter membawa spanduk saat level berhasil; Crane 3D di halaman utama; Burung gambar datar dihapus",
-    "apkSize": 3748807,
+    "notes": "Tantangan harian; Koin dan toko gedung; Lencana; Duel dengan teman; Siang ke malam; Warga melambai; Angin; Penanda ketinggian",
+    "apkSize": 4022740,
     "downloads": 0,
-    "releaseUrl": "https://github.com/rynnn10/menyusun-tower-rilis/releases/tag/v2.11.0"
+    "releaseUrl": "https://github.com/rynnn10/menyusun-tower-rilis/releases/tag/v2.12.0"
   },
   "momo-games-rilis": {
     "tag": "v4.15.0",
@@ -97,4 +97,4 @@ const VERSIONS = {
     "releaseUrl": "https://github.com/rynnn10/smart-sensus/releases/tag/v1.16.0"
   }
 };
-const SYNCED_AT = '2027-01-02T04:10:03.751Z';
+const SYNCED_AT = '2027-01-02T04:41:58.601Z';
